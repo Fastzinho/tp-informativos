@@ -384,6 +384,8 @@ ul.tpi-proximos { list-style: none; padding: 0; margin: 0; }
 .tpi-pagina .entry-content h3.tpi-grupo + .tpi-cards { margin-top: 0; }
 
 /* 0.4 Anterior / próximo */
+.tpi-link-edicao { margin: 2.5rem 0 0; padding: .9rem 1rem; border-left: 3px solid var(--tpi-verde); background: #f4f8f5; border-radius: 0 var(--tpi-raio) var(--tpi-raio) 0; }
+.tpi-link-edicao + .tpi-vizinhos { margin-top: .75rem; }
 .tpi-vizinhos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 2.5rem 0 0; }
 .tpi-vizinhos a { display: flex; flex-direction: column; gap: .25rem; min-height: 44px; padding: .9rem 1rem; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio); color: var(--tpi-tinta); text-decoration: none; background: #fff; }
 .tpi-pagina .entry-content .tpi-vizinhos a { text-decoration: none; }

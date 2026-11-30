@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.29.100
+ * Version:           0.29.101
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.29.100' );
+define( 'TPI_VERSION', '0.29.101' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -320,12 +320,18 @@ function tpi_rotulo_curto( $pid ) {
 		case 'tribunal':
 			return tpi_meta( $pid, 'tp_tribunal' );
 		case 'periodico':
-			return 'Informativo ' . tpi_meta( $pid, 'tp_numero' );
+			// 0.29.101: "Informativo 911 do STJ" (a busca real), âncora igual em todos os julgados da edição.
+			return tpi_nome_edicao( $pid );
 		case 'teses':
 			return tpi_meta( $pid, 'tp_numero' ) ? 'Edição ' . tpi_meta( $pid, 'tp_numero' ) : get_the_title( $pid );
 		default:
 			return get_the_title( $pid );
 	}
+}
+
+/* 0.29.101: nome canônico da edição, usado como âncora de todo link interno que aponta para ela. */
+function tpi_nome_edicao( $pid ) {
+	return trim( 'Informativo ' . tpi_meta( $pid, 'tp_numero' ) . ' do ' . tpi_meta( $pid, 'tp_tribunal' ) );
 }
 
 /* Página de informativo correspondente a um número, se existir. */
@@ -525,6 +531,19 @@ function tpi_nav_vizinhos( $ant, $pro, $rotulo, $tipo ) {
 	return '<nav class="tpi-vizinhos" aria-label="' . esc_attr( $rotulo ) . '">' . $item( $ant, 'ant', $d[0] ) . $item( $pro, 'pro', $d[1] ) . '</nav>';
 }
 
+/* 0.29.101: o julgado aponta para a página da edição com a âncora exata ("Informativo 911 do STJ"). A edição
+   é quem deve ranquear pelo número do informativo; o julgado ranqueia pela tese (title começa pela tese). */
+function tpi_link_edicao( $id, $total ) {
+	$pai = wp_get_post_parent_id( $id );
+	if ( ! $pai || 'periodico' !== tpi_meta( $pai, 'tp_tipo' ) ) {
+		return '';
+	}
+	$data = tpi_data_br( tpi_meta( $pai, 'tp_data_publicacao' ) );
+	$txt  = $total > 1 ? 'Este julgado é um dos ' . (int) $total . ' do ' : 'Este julgado é do ';
+	return '<p class="tpi-link-edicao">' . esc_html( $txt ) . '<a href="' . esc_url( get_permalink( $pai ) ) . '">' . esc_html( tpi_nome_edicao( $pai ) ) . '</a>'
+		. ( $data ? esc_html( ', divulgado em ' . $data ) : '' ) . '. A página da edição reúne todos eles.</p>';
+}
+
 function tpi_resumo_edicao( $id ) {
 	$data  = tpi_data_br( tpi_meta( $id, 'tp_data_publicacao' ) );
 	$fonte = tpi_meta( $id, 'tp_fonte_url' );
@@ -597,6 +616,7 @@ function tpi_wrap_content( $content ) {
 		$pos .= tpi_fonte_julgado( $id );
 		$pos .= tpi_botao_lido( $id );
 		$irmaos = tpi_irmaos( $id );
+		$pos   .= tpi_link_edicao( $id, count( $irmaos ) );
 		$i      = array_search( $id, $irmaos, true );
 		if ( false !== $i ) {
 			$pos .= tpi_nav_vizinhos( $irmaos[ $i - 1 ] ?? 0, $irmaos[ $i + 1 ] ?? 0, 'Outros julgados desta edição', 'julgado' );
@@ -826,7 +846,7 @@ function tpi_ficha_julgado( $id ) {
 	$html = '<dl class="tpi-ficha" aria-label="Dados do julgamento">';
 	foreach ( $linhas as $rotulo => $valor ) {
 		if ( $valor ) {
-			$dd    = ( 'Informativo' === $rotulo && $pai ) ? '<a href="' . esc_url( get_permalink( $pai ) ) . '">' . esc_html( $valor ) . '</a>' : esc_html( $valor );
+			$dd    = ( 'Informativo' === $rotulo && $pai ) ? '<a href="' . esc_url( get_permalink( $pai ) ) . '">' . esc_html( 'periodico' === tpi_meta( $pai, 'tp_tipo' ) ? tpi_nome_edicao( $pai ) : $valor ) . '</a>' : esc_html( $valor );
 			$html .= '<div><dt>' . esc_html( $rotulo ) . '</dt><dd>' . $dd . '</dd></div>';
 		}
 	}
@@ -1512,7 +1532,7 @@ function tpi_schema() {
 	// Breadcrumb: Informativos > ancestrais > atual
 	$itens   = array( array( 'name' => 'Informativos', 'url' => home_url( '/informativos/' ) ) );
 	foreach ( array_reverse( get_post_ancestors( $id ) ) as $anc ) {
-		$itens[] = array( 'name' => get_the_title( $anc ), 'url' => get_permalink( $anc ) );
+		$itens[] = array( 'name' => 'periodico' === tpi_meta( $anc, 'tp_tipo' ) ? tpi_nome_edicao( $anc ) : get_the_title( $anc ), 'url' => get_permalink( $anc ) );
 	}
 	$itens[] = array( 'name' => get_the_title( $id ), 'url' => get_permalink( $id ) );
 	$bc      = array( '@type' => 'BreadcrumbList', 'itemListElement' => array() );
