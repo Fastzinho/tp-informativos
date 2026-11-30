@@ -170,3 +170,21 @@
 /* 0.27.3: 6 passos em 2 colunas no computador (linhas mais curtas, metade da altura) */
 @media (min-width: 900px) { .tpv-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tpv-passo { display: flex; flex-direction: column; } .tpv-passo__guia { margin-top: auto !important; padding-top: .2rem; } }
 @media (max-width: 600px) { .tpv-passo { padding: 3.6rem 1rem 1rem; } .tpv-passo::before { top: 1rem; left: 1rem; } }
+
+/* 0.30.1: hero único no hub /como-estudar/ (H1, introdução, assinatura e etapas no mesmo painel) */
+.tpv-hub main#wp--skip-link--target { margin-top: 0 !important; }
+.tpv-hub main > .wp-block-group:first-child { padding-top: clamp(1rem, 3vw, 2rem) !important; }
+.tpv-hero--hub { padding: clamp(1.5rem, 4vw, 3rem); border-radius: 22px; }
+.tpv .tpv-hero__h1 { margin: 0 !important; max-width: 46rem; font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.9rem) !important; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: #fff !important; text-wrap: balance; }
+.tpv-hero__lede { margin: 1rem 0 0; max-width: 44rem; font-size: clamp(1rem, .95rem + .3vw, 1.15rem); line-height: 1.55; color: rgba(255,255,255,.88); }
+.tpv-hero--hub .tpi-byline { margin: 1.3rem 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.75); }
+.tpv-hero--hub .tpi-byline p { color: rgba(255,255,255,.75) !important; }
+.tpv-hero--hub .tpi-byline a, .tpv-hero--hub .tpi-byline strong { color: #fff !important; }
+.tpv-hero--hub .tpi-byline__av { background: var(--tpv-marca); color: var(--tpv-verde-escuro); }
+.tpv-hero--hub .tpv-pilulas { margin-top: 1.3rem; }
+@media (max-width: 600px) {
+  .tpv-hero--hub { border-radius: 16px; }
+  .tpv-hero--hub .tpv-pilulas { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(-1 * clamp(1.5rem, 4vw, 3rem)); padding: 0 1rem .3rem 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tpv-hero--hub .tpv-pilulas::-webkit-scrollbar { display: none; }
+  .tpv-hero--hub .tpv-pilula { flex: none; }
+}
