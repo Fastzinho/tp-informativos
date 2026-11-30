@@ -147,7 +147,7 @@ add_shortcode( 'tp_como_estudar', function () {
 	foreach ( $grupos as $slug => $g ) {
 		$h .= '<a class="tpv-pilula" href="#' . esc_attr( $slug ) . '">' . esc_html( $g[3] ) . '</a>'; // 0.30.2: nome curto
 	}
-	$concursos = shortcode_exists( 'tp_concursos' ) ? do_shortcode( '[tp_concursos]' ) : '';
+	$concursos = shortcode_exists( 'tp_concursos' ) ? do_shortcode( '[tp_concursos compacto="1"]' ) : '';
 	if ( $concursos ) {
 		$h .= '<a class="tpv-pilula" href="#por-concurso">Concursos</a>';
 	}
@@ -494,7 +494,11 @@ add_filter( 'render_block_core/post-featured-image', function ( $html ) {
  * 0.30.1: hero único no hub /como-estudar/
  * ------------------------------------------------------------------------- */
 function tpv_eh_hub() {
-	return is_page() && has_shortcode( (string) get_post_field( 'post_content', get_queried_object_id() ), 'tp_como_estudar' );
+	if ( ! is_page() ) {
+		return false;
+	}
+	$c = (string) get_post_field( 'post_content', get_queried_object_id() );
+	return has_shortcode( $c, 'tp_como_estudar' ) || has_shortcode( $c, 'tp_concursos' ); // 0.31.0: /concursos/ também
 }
 // O título do tema sai: o H1 é impresso dentro do hero.
 add_filter( 'render_block_core/post-title', function ( $html, $block ) {

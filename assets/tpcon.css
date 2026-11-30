@@ -157,11 +157,23 @@
 
 /* Hub /concursos/ */
 .tpcon-intro { margin: 0 0 1rem; max-width: 48rem; line-height: 1.6; color: var(--tpi-tinta); }
-.tpcon-hub { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.tpcon-hub { list-style: none; margin: 1rem 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
 .tpcon-hub li { margin: 0; }
-.tpcon-hub a { display: grid; gap: .3rem; height: 100%; padding: 1.1rem; background: #fff; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio); text-decoration: none; color: var(--tpi-tinta); }
-.tpcon-hub a:hover { border-color: var(--tpi-verde); }
-.tpcon-hub strong { font-size: 1.05rem; }
-.tpcon-hub span:not(.tpcon-eyebrow) { font-size: .85rem; color: var(--tpi-suave); }
+/* 0.31.0: cartão do concurso com prazo, cobertura do app em barra e chamada */
+.tpcon-cartao a { display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: 1.1rem 1.15rem 1rem; background: #fff; border: 1px solid var(--tpi-linha, #d9e3dc); border-radius: 14px; text-decoration: none !important; color: var(--tpi-tinta, #1d2b24) !important; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.tpcon-cartao a:hover, .tpcon-cartao a:focus-visible { border-color: var(--tpi-verde, #2c5748); box-shadow: 0 6px 18px rgba(31,63,52,.10); transform: translateY(-2px); }
+.tpcon-cartao__topo { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.tpcon-cartao__banca { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tpi-suave, #5b6b62); }
+.tpcon-cartao__prazo { flex: none; padding: .15rem .55rem; border-radius: 999px; background: #f7efdc; color: #8a5f0c; font-size: .75rem; font-weight: 800; white-space: nowrap; }
+.tpcon-cartao__titulo { margin-top: .15rem; font-size: 1.08rem; line-height: 1.3; }
+.tpcon-cartao__titulo strong { font-weight: 800; }
+.tpcon-cartao__data { font-size: .88rem; color: var(--tpi-suave, #5b6b62); }
+.tpcon-cartao__barra { display: block; height: 6px; margin-top: .55rem; border-radius: 999px; background: #e7eee9; overflow: hidden; }
+.tpcon-cartao__barra span { display: block; height: 100%; border-radius: inherit; background: var(--tpi-verde, #2c5748); }
+.tpcon-cartao__cob { font-size: .8rem; color: var(--tpi-suave, #5b6b62); }
+.tpcon-cartao__acao { margin-top: auto; padding-top: .55rem; font-size: .9rem; font-weight: 800; color: var(--tpi-verde, #2c5748); }
+.tpcon-traz { margin: .5rem 0 1.25rem; padding-left: 1.2rem; max-width: 46rem; line-height: 1.6; }
+.tpcon-traz li { margin: 0 0 .55rem; }
+@media (prefers-reduced-motion: reduce) { .tpcon-cartao a, .tpcon-cartao a:hover { transition: none; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tpcon-disc h3::before { transition: none; } }
 .tpcon [hidden] { display: none !important; }
