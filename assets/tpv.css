@@ -184,7 +184,7 @@
 .tpv-hero--hub .tpv-pilulas { margin-top: 1.3rem; }
 @media (max-width: 600px) {
   .tpv-hero--hub { border-radius: 16px; }
-  .tpv-hero--hub .tpv-pilulas { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(-1 * clamp(1.5rem, 4vw, 3rem)); padding: 0 1rem .3rem 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .tpv-hero--hub .tpv-pilulas::-webkit-scrollbar { display: none; }
-  .tpv-hero--hub .tpv-pilula { flex: none; }
+  /* 0.30.2: rolagem lateral parecia texto cortado; pílulas menores que quebram linha */
+  .tpv-hero--hub .tpv-pilulas { gap: .4rem; }
+  .tpv-hero--hub .tpv-pilula { min-height: 34px; padding: .3rem .75rem; font-size: .84rem; }
 }
