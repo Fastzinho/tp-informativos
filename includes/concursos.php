@@ -653,30 +653,102 @@ add_filter( 'the_content', function ( $content ) {
 	return tpcon_pagina( get_the_ID() );
 }, 20 );
 
-/* Hub: [tp_concursos] */
-add_shortcode( 'tp_concursos', function () {
-	$ps = get_posts( array( 'post_type' => 'concurso', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+/* Hub: [tp_concursos]
+ * 0.31.0 (pedido do Jonatan em 30/11): visual igual ao hub /como-estudar/. Na página /concursos/ o shortcode imprime
+ * o hero com o H1 (o título do tema sai, ver tpv_eh_hub em vitrine.php), os guias separados em "com prova marcada"
+ * (prova mais próxima primeiro) e "pelo último edital", e depois o que cada guia traz. Com compacto="1" (usado
+ * dentro de /como-estudar/) sai só a grade de cartões.
+ */
+function tpcon_cartao( $p ) {
+	$c     = tpcon_dados( $p->ID );
+	$plano = tpcon_plano( $c['plano'] ?? '' );
+	list( $com, $total ) = tpcon_cobertura( $plano );
+	$pct   = $total ? (int) round( 100 * $com / $total ) : 0;
+	$prova = ! empty( $c['prova_data'] ) ? tpcon_dias_ate( $c['prova_data'] ) : null;
+	$prazo = ( null !== $prova && $prova >= 0 ) ? ( 0 === $prova ? 'prova hoje' : ( 1 === $prova ? 'falta 1 dia' : 'faltam ' . $prova . ' dias' ) ) : '';
+	$data  = ! empty( $c['prova_data'] ) ? 'Prova em ' . tpi_data_br( $c['prova_data'] ) : 'Pelo último edital (' . ( $c['edital_anterior'] ?? '' ) . ')';
+	return '<li class="tpcon-cartao"><a href="' . esc_url( get_permalink( $p ) ) . '">'
+		. '<span class="tpcon-cartao__topo"><span class="tpcon-cartao__banca">' . esc_html( $c['banca'] ?? '' ) . '</span>'
+		. ( $prazo ? '<span class="tpcon-cartao__prazo">' . esc_html( $prazo ) . '</span>' : '' ) . '</span>'
+		. '<span class="tpcon-cartao__titulo"><strong>' . esc_html( $c['sigla'] ?? '' ) . '</strong> · ' . esc_html( $c['cargo'] ?? '' ) . '</span>'
+		. '<span class="tpcon-cartao__data">' . esc_html( $data ) . '</span>'
+		. ( $total ? '<span class="tpcon-cartao__barra" aria-hidden="true"><span style="width:' . $pct . '%"></span></span>'
+			. '<span class="tpcon-cartao__cob">' . (int) $com . ' de ' . (int) $total . ' tópicos com questões no app</span>' : '' )
+		. '<span class="tpcon-cartao__acao">Ver o guia <span aria-hidden="true">→</span></span>'
+		. '</a></li>';
+}
+/** Separa os concursos: com prova marcada (data mais próxima primeiro) e pelo último edital (ordem do JSON). */
+function tpcon_grupos( $ps ) {
+	$marcada = array();
+	$ultimo  = array();
+	foreach ( $ps as $p ) {
+		$c = tpcon_dados( $p->ID );
+		if ( ! empty( $c['prova_data'] ) && tpcon_dias_ate( $c['prova_data'] ) >= 0 ) {
+			$marcada[] = array( $c['prova_data'], $p );
+		} else {
+			$ultimo[] = $p;
+		}
+	}
+	usort( $marcada, function ( $x, $y ) {
+		return strcmp( $x[0], $y[0] );
+	} );
+	return array( array_column( $marcada, 1 ), $ultimo );
+}
+function tpcon_grade( $ps ) {
+	$h = '';
+	foreach ( $ps as $p ) {
+		$h .= tpcon_cartao( $p );
+	}
+	return '<ul class="tpcon-hub">' . $h . '</ul>';
+}
+
+add_shortcode( 'tp_concursos', function ( $atts ) {
+	$atts = shortcode_atts( array( 'compacto' => '' ), $atts );
+	$ps   = get_posts( array( 'post_type' => 'concurso', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
 	if ( ! $ps ) {
 		return '';
 	}
-	wp_enqueue_style( 'tp-concursos', TPI_URL . 'assets/tpcon.css', array(), TPI_VERSION );
-	tpv_assets(); // 0.28.1: painel de chamada no fim do hub
-	// 0.28.1: abertura do hub (a auditoria contou 42 palavras na página). Descreve o que o guia traz sem repetir
-	// o "como estudar" genérico dos guias de /como-estudar/ nem o "plano de estudo" da home.
-	$h  = '<p class="tpcon-intro">Cada guia parte do edital oficial do concurso. No topo fica a ficha com banca, vagas, inscrições e data da prova, com a data em que conferimos tudo no edital. Logo abaixo vêm o peso de cada disciplina na prova, um roteiro de como estudar para aquela prova e o conteúdo programático tópico por tópico, na redação do próprio edital.</p>';
-	$h .= '<p class="tpcon-intro">Em cada tópico você vê quantas questões o app já tem sobre ele, o link para o tema no caderno quando existe e as marcas de teoria, questões e revisão, que ficam salvas no seu navegador. Quando o concurso ainda não tem edital novo, o guia segue o último publicado e diz isso no cartão.</p>';
-	$h .= '<ul class="tpcon-hub">';
-	foreach ( $ps as $p ) {
-		$c     = tpcon_dados( $p->ID );
-		$plano = tpcon_plano( $c['plano'] ?? '' );
-		list( $com, $total ) = tpcon_cobertura( $plano );
-		$h .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '"><span class="tpcon-eyebrow">' . esc_html( $c['banca'] ?? '' ) . '</span><strong>' . esc_html( ( $c['sigla'] ?? '' ) . ' · ' . ( $c['cargo'] ?? '' ) ) . '</strong>'
-			. '<span>' . ( ! empty( $c['prova_data'] ) ? 'Prova em ' . esc_html( tpi_data_br( $c['prova_data'] ) ) : 'Pelo último edital (' . esc_html( $c['edital_anterior'] ?? '' ) . ')' ) . '</span>'
-			. '<span>' . (int) $total . ' tópicos · ' . (int) $com . ' com questões no app</span></a></li>';
+	wp_enqueue_style( 'tp-informativos', TPI_URL . 'assets/tpi.css', array(), TPI_VERSION );
+	wp_enqueue_style( 'tp-concursos', TPI_URL . 'assets/tpcon.css', array( 'tp-informativos' ), TPI_VERSION );
+	list( $marcada, $ultimo ) = tpcon_grupos( $ps );
+	if ( $atts['compacto'] ) {
+		return tpcon_grade( array_merge( $marcada, $ultimo ) );
 	}
-	$h .= '</ul>';
-	$h .= '<p class="tpcon-intro">Novos guias entram quando o app já tem questões para a maior parte do edital. Para montar o seu próprio checklist de qualquer concurso, veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">Edital verticalizado: o que é e como fazer o seu</a>.</p>';
-	return $h . tpv_cta( 'Seu concurso não está na lista?', 'O app tem planos para outros editais: escolha o seu e estude pelos tópicos dele, com questões e revisões agendadas.', 'Escolher meu concurso' );
+	$conf = '';
+	foreach ( $ps as $p ) {
+		$c    = tpcon_dados( $p->ID );
+		$conf = max( $conf, (string) ( $c['conferido_em'] ?? '' ) );
+	}
+	$assina = function_exists( 'tpi_byline' ) ? tpi_byline( array( array( 'editais conferidos até', $conf ) ) ) : '';
+	$pil    = array();
+	$h      = '<div class="tpv alignwide">';
+	$h     .= '<section class="tpv-hero tpv-hero--hub"><p class="tpv-hero__olho">' . esc_html( count( $ps ) . ' guias · feitos a partir do edital oficial' ) . '</p>'
+		. '<h1 class="tpv-hero__h1">' . esc_html( get_the_title( get_queried_object_id() ) ) . '</h1>'
+		. '<!--tpv-lede-->' . $assina . '<nav class="tpv-pilulas" aria-label="Nesta página">';
+	if ( $marcada ) {
+		$h .= '<a class="tpv-pilula" href="#com-prova">Com prova marcada</a>';
+	}
+	if ( $ultimo ) {
+		$h .= '<a class="tpv-pilula" href="#ultimo-edital">Pelo último edital</a>';
+	}
+	$h .= '<a class="tpv-pilula" href="#o-que-tem">O que tem no guia</a></nav></section>';
+	if ( $marcada ) {
+		$h .= '<h2 class="tpv-secao" id="com-prova">Com prova marcada</h2><p class="tpv-secao__texto">Edital publicado e data de prova definida. A prova mais próxima vem primeiro.</p>' . tpcon_grade( $marcada );
+	}
+	if ( $ultimo ) {
+		$h .= '<h2 class="tpv-secao" id="ultimo-edital">Pelo último edital</h2><p class="tpv-secao__texto">Ainda sem edital novo. O guia segue o último publicado, porque a maior parte do conteúdo costuma se repetir, e é atualizado quando o novo sair.</p>' . tpcon_grade( $ultimo );
+	}
+	// 0.28.1: a auditoria contou 42 palavras na página; o texto que explica o guia fica, agora em lista e depois dos cartões.
+	$h .= '<h2 class="tpv-secao" id="o-que-tem">O que tem em cada guia</h2><ul class="tpcon-traz">'
+		. '<li><strong>Ficha conferida no edital.</strong> Banca, vagas, inscrições e data da prova, com a data em que conferimos e o link oficial.</li>'
+		. '<li><strong>Peso de cada disciplina.</strong> Quanto cada matéria vale na prova, para dividir as horas de estudo.</li>'
+		. '<li><strong>Roteiro de estudo.</strong> Por onde começar e quanto estudar por semana até a prova, com o gerador de cronograma já carregado com o edital.</li>'
+		. '<li><strong>Edital verticalizado em checklist.</strong> O conteúdo programático tópico por tópico, na redação do próprio edital, com as marcas de teoria, questões e revisão salvas no seu navegador.</li>'
+		. '<li><strong>Questões e caderno por tópico.</strong> Quantas questões o app já tem sobre cada tópico e o link para o tema no caderno, quando existe.</li>'
+		. '</ul>';
+	$h .= '<p class="tpv-secao__texto">Novos guias entram quando o app já tem questões para a maior parte do edital. Para montar o seu próprio checklist de qualquer concurso, veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">Edital verticalizado: o que é e como fazer o seu</a>.</p>';
+	$h .= tpv_cta( 'Seu concurso não está na lista?', 'O app tem planos para outros editais: escolha o seu e estude pelos tópicos dele, com questões e revisões agendadas.', 'Escolher meu concurso' );
+	return $h . '</div>';
 } );
 
 /* ---------------------------------------------------------------------------
@@ -778,7 +850,14 @@ add_filter( 'rank_math/frontend/description', function ( $desc ) {
  * 8. Assets
  * ------------------------------------------------------------------------- */
 add_action( 'wp_enqueue_scripts', function () {
-	if ( ! is_singular( 'concurso' ) ) {
+	$hub = is_page() && has_shortcode( (string) get_post_field( 'post_content', get_queried_object_id() ), 'tp_concursos' );
+	if ( ! is_singular( 'concurso' ) && ! $hub ) {
+		return;
+	}
+	if ( $hub ) { // 0.31.0: antes o hub não carregava o tpi.css e os cartões ficavam sem borda (variáveis --tpi-* vazias)
+		wp_enqueue_style( 'tp-informativos', TPI_URL . 'assets/tpi.css', array(), TPI_VERSION );
+		wp_enqueue_style( 'tp-concursos', TPI_URL . 'assets/tpcon.css', array( 'tp-informativos' ), TPI_VERSION );
+		tpv_assets();
 		return;
 	}
 	wp_enqueue_style( 'tp-informativos', TPI_URL . 'assets/tpi.css', array(), TPI_VERSION );
