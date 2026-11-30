@@ -981,7 +981,9 @@
       var p = document.getElementById(b.getAttribute('aria-controls'));
       if (p) p.hidden = !s;
     });
-    if (marca && history.replaceState) history.replaceState(null, '', q === 'resumo' ? '#resumo' : location.pathname + location.search);
+    // 0.29.101: na edição o Resumo é o padrão, então quem escolhe os cards ganha #comentado (o recarregar mantém a escolha).
+    var padrao = document.getElementById('tpr-tab-' + q) && document.getElementById('tpr-tab-' + q) === abas[0];
+    if (marca && history.replaceState) history.replaceState(null, '', padrao ? location.pathname + location.search : (q === 'resumo' ? '#resumo' : '#comentado'));
     if (marca && typeof window.gtag === 'function') window.gtag('event', lista.getAttribute('data-tpr-evento') || 'edicao_formato', { formato: q, origem: location.pathname });
     // 0.21.1: trocou de aba lá embaixo (ex.: "Ler o comentário completo"): volta ao começo do texto, logo abaixo das abas.
     var painel = document.getElementById('tpr-tab-' + q) && document.getElementById(document.getElementById('tpr-tab-' + q).getAttribute('aria-controls'));
@@ -996,6 +998,7 @@
     });
   });
   function peloHash() {
+    if (location.hash === '#comentado') { abre('cards', false); return; }
     if (/^#resumo/.test(location.hash)) {
       abre('resumo', false);
       var alvo = document.getElementById(location.hash.slice(1));
