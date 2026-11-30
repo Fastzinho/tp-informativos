@@ -320,12 +320,18 @@ function tpi_rotulo_curto( $pid ) {
 		case 'tribunal':
 			return tpi_meta( $pid, 'tp_tribunal' );
 		case 'periodico':
-			return 'Informativo ' . tpi_meta( $pid, 'tp_numero' );
+			// 0.29.101: "Informativo 911 do STJ" (a busca real), âncora igual em todos os julgados da edição.
+			return tpi_nome_edicao( $pid );
 		case 'teses':
 			return tpi_meta( $pid, 'tp_numero' ) ? 'Edição ' . tpi_meta( $pid, 'tp_numero' ) : get_the_title( $pid );
 		default:
 			return get_the_title( $pid );
 	}
+}
+
+/* 0.29.101: nome canônico da edição, usado como âncora de todo link interno que aponta para ela. */
+function tpi_nome_edicao( $pid ) {
+	return trim( 'Informativo ' . tpi_meta( $pid, 'tp_numero' ) . ' do ' . tpi_meta( $pid, 'tp_tribunal' ) );
 }
 
 /* Página de informativo correspondente a um número, se existir. */
@@ -525,6 +531,19 @@ function tpi_nav_vizinhos( $ant, $pro, $rotulo, $tipo ) {
 	return '<nav class="tpi-vizinhos" aria-label="' . esc_attr( $rotulo ) . '">' . $item( $ant, 'ant', $d[0] ) . $item( $pro, 'pro', $d[1] ) . '</nav>';
 }
 
+/* 0.29.101: o julgado aponta para a página da edição com a âncora exata ("Informativo 911 do STJ"). A edição
+   é quem deve ranquear pelo número do informativo; o julgado ranqueia pela tese (title começa pela tese). */
+function tpi_link_edicao( $id, $total ) {
+	$pai = wp_get_post_parent_id( $id );
+	if ( ! $pai || 'periodico' !== tpi_meta( $pai, 'tp_tipo' ) ) {
+		return '';
+	}
+	$data = tpi_data_br( tpi_meta( $pai, 'tp_data_publicacao' ) );
+	$txt  = $total > 1 ? 'Este julgado é um dos ' . (int) $total . ' do ' : 'Este julgado é do ';
+	return '<p class="tpi-link-edicao">' . esc_html( $txt ) . '<a href="' . esc_url( get_permalink( $pai ) ) . '">' . esc_html( tpi_nome_edicao( $pai ) ) . '</a>'
+		. ( $data ? esc_html( ', divulgado em ' . $data ) : '' ) . '. A página da edição reúne todos eles.</p>';
+}
+
 function tpi_resumo_edicao( $id ) {
 	$data  = tpi_data_br( tpi_meta( $id, 'tp_data_publicacao' ) );
 	$fonte = tpi_meta( $id, 'tp_fonte_url' );
@@ -597,6 +616,7 @@ function tpi_wrap_content( $content ) {
 		$pos .= tpi_fonte_julgado( $id );
 		$pos .= tpi_botao_lido( $id );
 		$irmaos = tpi_irmaos( $id );
+		$pos   .= tpi_link_edicao( $id, count( $irmaos ) );
 		$i      = array_search( $id, $irmaos, true );
 		if ( false !== $i ) {
 			$pos .= tpi_nav_vizinhos( $irmaos[ $i - 1 ] ?? 0, $irmaos[ $i + 1 ] ?? 0, 'Outros julgados desta edição', 'julgado' );
@@ -826,7 +846,7 @@ function tpi_ficha_julgado( $id ) {
 	$html = '<dl class="tpi-ficha" aria-label="Dados do julgamento">';
 	foreach ( $linhas as $rotulo => $valor ) {
 		if ( $valor ) {
-			$dd    = ( 'Informativo' === $rotulo && $pai ) ? '<a href="' . esc_url( get_permalink( $pai ) ) . '">' . esc_html( $valor ) . '</a>' : esc_html( $valor );
+			$dd    = ( 'Informativo' === $rotulo && $pai ) ? '<a href="' . esc_url( get_permalink( $pai ) ) . '">' . esc_html( 'periodico' === tpi_meta( $pai, 'tp_tipo' ) ? tpi_nome_edicao( $pai ) : $valor ) . '</a>' : esc_html( $valor );
 			$html .= '<div><dt>' . esc_html( $rotulo ) . '</dt><dd>' . $dd . '</dd></div>';
 		}
 	}
@@ -899,12 +919,14 @@ function tpi_lista_julgados( $periodico_id ) {
 	if ( ! $resumo ) {
 		return $html;
 	}
-	// 0.21.0: a mesma URL serve as duas leituras (sem página nova concorrendo no Google). #resumo abre direto no resumo.
+	// 0.21.0: a mesma URL serve as duas leituras (sem página nova concorrendo no Google).
+	// 0.29.101: o Resumo abre por padrão (decisão do Jonatan em 30/11/2026): a página da edição mostra de cara a tese,
+	// o caso e o "em suma" de cada julgado, como as edições comentadas que ranqueiam pelo número. #comentado abre os cards.
 	$alterna = '<div class="tpr-alterna" role="tablist" aria-label="Formato da edição">'
-		. '<button type="button" role="tab" id="tpr-tab-cards" aria-controls="tpr-cards" aria-selected="true">Comentado</button>'
-		. '<button type="button" role="tab" id="tpr-tab-resumo" aria-controls="tpr-resumo" aria-selected="false" tabindex="-1">Resumo</button></div>';
-	$html    = str_replace( '<section class="tpi-julgados" aria-labelledby', '<section class="tpi-julgados" id="tpr-cards" role="tabpanel" aria-labelledby', $html );
-	return $alterna . $html . $resumo;
+		. '<button type="button" role="tab" id="tpr-tab-resumo" aria-controls="tpr-resumo" aria-selected="true">Resumo</button>'
+		. '<button type="button" role="tab" id="tpr-tab-cards" aria-controls="tpr-cards" aria-selected="false" tabindex="-1">Julgados comentados</button></div>';
+	$html    = str_replace( '<section class="tpi-julgados" aria-labelledby', '<section class="tpi-julgados" id="tpr-cards" role="tabpanel" hidden aria-labelledby', $html );
+	return tpi_indice_cards( $filhos ) . $alterna . $resumo . $html;
 }
 
 /* ---------------------------------------------------------------------------
@@ -980,7 +1002,7 @@ function tpi_legenda_marcadores() {
 }
 
 /* Um bloco do resumo (tese, caso, porquê, como cai em prova). Serve à edição e ao painel do app (0.21.1). $mais = rodapé do bloco. */
-function tpi_resumo_bloco( $f, $r, $quem, $rid, $mais ) {
+function tpi_resumo_bloco( $f, $r, $quem, $rid, $mais, $extra = '' ) {
 	$tit  = get_the_title( $f );
 	$rp   = tpi_ramo_principal( $f );
 	$meta = trim( tpi_meta( $f->ID, 'tp_processo' ) . ( tpi_meta( $f->ID, 'tp_orgao' ) ? ' · ' . tpi_meta( $f->ID, 'tp_orgao' ) : '' ) );
@@ -1003,7 +1025,7 @@ function tpi_resumo_bloco( $f, $r, $quem, $rid, $mais ) {
 	} elseif ( $f->post_excerpt ) {
 		$b .= '<p>' . esc_html( $f->post_excerpt ) . '</p>';
 	}
-	return $b . '<p class="tpr-mais">' . $mais . '</p></article>';
+	return $b . '<p class="tpr-mais">' . $mais . '</p>' . $extra . '</article>';
 }
 
 /* 0.21.1: painel "Ver julgado comentado" do app (?tp_embed=1, fora do Google). Julgado com resumo abre em
@@ -1035,6 +1057,26 @@ function tpi_resumo_de( $id ) {
 
 /* Resumo da edição: um bloco por julgado, todo em HTML do servidor (o Google lê o texto das abas).
    Só aparece quando pelo menos um julgado tem tp_resumo; julgado sem resumo vira bloco curto com o excerto. */
+/* 0.29.102: cards dos julgados no topo da edição (pedido do Jonatan em 30/11/2026). Cada card leva ao bloco do
+   Resumo (#resumo-N, que o JS abre mesmo com a outra aba ativa); o link ao julgado fica no fim de cada bloco. */
+function tpi_indice_cards( $filhos ) {
+	$itens = '';
+	foreach ( $filhos as $i => $f ) {
+		$r     = tpi_resumo_de( $f->ID );
+		$rp    = tpi_ramo_principal( $f );
+		$marcas = '';
+		foreach ( tpi_marcadores( $f->ID ) as $k => $v ) {
+			$marcas .= '<span class="tpr-chip tpr-chip--' . esc_attr( $k ) . '">' . tpi_icone( $k ) . esc_html( $v[0] ) . '</span>';
+		}
+		$itens .= '<li><a class="tpr-card" href="#resumo-' . ( $i + 1 ) . '"><span class="tpr-card__topo"><span class="tpr-card__n">' . ( $i + 1 ) . '</span>'
+			. ( $rp ? '<span class="tpr-card__ramo">' . esc_html( $rp->name ) . '</span>' : '' ) . '</span>'
+			. '<span class="tpr-card__tit">' . esc_html( ! empty( $r['rotulo'] ) ? $r['rotulo'] : get_the_title( $f ) ) . '</span>'
+			. ( $marcas ? '<span class="tpr-card__marcas">' . $marcas . '</span>' : '' ) . '</a></li>';
+	}
+	$progresso = '<p class="tpi-progresso" data-tpi-progresso="' . esc_attr( implode( ',', wp_list_pluck( $filhos, 'ID' ) ) ) . '" hidden><span class="tpi-progresso__barra" aria-hidden="true"><span></span></span><span class="tpi-progresso__texto"></span></p>';
+	return '<nav class="tpr-indice-cards" aria-labelledby="tpr-indice-titulo"><h2 id="tpr-indice-titulo" class="tpr-indice-cards__cab">Nesta edição: ' . count( $filhos ) . ' julgados</h2>' . $progresso . '<ol>' . $itens . '</ol></nav>';
+}
+
 function tpi_resumo_blocos( $periodico_id, $filhos ) {
 	$tem = false;
 	foreach ( $filhos as $f ) {
@@ -1051,7 +1093,7 @@ function tpi_resumo_blocos( $periodico_id, $filhos ) {
 	$quem  = 'STF' === $trib ? 'o STF' : 'o STJ';
 	$data  = tpi_data_br( tpi_meta( $periodico_id, 'tp_data_publicacao' ) );
 	$autor = tpi_autor();
-	$html  = '<section class="tpr-resumo" id="tpr-resumo" role="tabpanel" aria-labelledby="tpr-tab-resumo" hidden>';
+	$html  = '<section class="tpr-resumo" id="tpr-resumo" role="tabpanel" aria-labelledby="tpr-tab-resumo">';
 	$html .= '<h2 class="tpr-cab">Resumo do Informativo ' . esc_html( $num . ' do ' . $trib ) . '</h2>';
 	$html .= '<p class="tpr-sub">' . esc_html( trim( ( $data ? 'Divulgado em ' . $data . ' · ' : '' ) . count( $filhos ) . ' julgados · Tchau Pobreza, por ' . ( $autor['nome'] ?? 'Jonatan Ramos' ) ) ) . '</p>';
 	$html .= '<div class="tpr-topo"><p class="tpr-intro">A edição inteira em uma tela: a tese, o caso, o porquê e o que cai em prova. O comentário completo, com questões e flashcards, está no link do fim de cada bloco.</p>'
@@ -1064,9 +1106,10 @@ function tpi_resumo_blocos( $periodico_id, $filhos ) {
 		$rid  = 'resumo-' . ( $i + 1 );
 		$tit  = get_the_title( $f );
 		$nav .= '<li><a href="#' . $rid . '">' . esc_html( ! empty( $r['rotulo'] ) ? $r['rotulo'] : $tit ) . '</a></li>';
-		$blocos .= tpi_resumo_bloco( $f, $r, $quem, $rid, '<a href="' . esc_url( get_permalink( $f ) ) . '">Ler o comentário completo, com questões e flashcards</a>' );
+		// 0.29.103: "Marcar como lido" em cada bloco (pedido do Jonatan em 30/11/2026): quem lê só o resumo também salva no app.
+		$blocos .= tpi_resumo_bloco( $f, $r, $quem, $rid, '<a href="' . esc_url( get_permalink( $f ) ) . '">Ler o comentário completo, com questões e flashcards</a>', tpi_botao_lido( $f->ID, true ) );
 	}
-	$html .= '<nav class="tpr-indice" aria-label="Julgados do resumo"><ol>' . $nav . '</ol></nav>' . $blocos;
+	$html .= $blocos; // 0.29.102: o índice virou cards no topo da edição (tpi_indice_cards), visível nas duas abas.
 	$html .= '<p class="tpr-rodape">Resumo do Informativo ' . esc_html( $num . ' do ' . $trib ) . ' · ' . esc_html( preg_replace( '#^https?://#', '', get_permalink( $periodico_id ) ) ) . '</p>';
 	return $html . '</section>';
 }
@@ -1512,7 +1555,7 @@ function tpi_schema() {
 	// Breadcrumb: Informativos > ancestrais > atual
 	$itens   = array( array( 'name' => 'Informativos', 'url' => home_url( '/informativos/' ) ) );
 	foreach ( array_reverse( get_post_ancestors( $id ) ) as $anc ) {
-		$itens[] = array( 'name' => get_the_title( $anc ), 'url' => get_permalink( $anc ) );
+		$itens[] = array( 'name' => 'periodico' === tpi_meta( $anc, 'tp_tipo' ) ? tpi_nome_edicao( $anc ) : get_the_title( $anc ), 'url' => get_permalink( $anc ) );
 	}
 	$itens[] = array( 'name' => get_the_title( $id ), 'url' => get_permalink( $id ) );
 	$bc      = array( '@type' => 'BreadcrumbList', 'itemListElement' => array() );
