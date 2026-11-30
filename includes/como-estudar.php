@@ -249,3 +249,27 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_add_inline_style( 'tp-como-estudar', '.wp-block-term-description p{margin:0 0 1em}.tp-ler{font-weight:700;color:#2c5748}' );
 	}
 }, 20 );
+
+/*
+ * 0.30.0: as páginas de categoria (/como-estudar/category/<slug>/) saem do índice e do sitemap. O hub /como-estudar/
+ * agora se organiza pelas etapas do método, e as 3 categorias eram listas finas que disputavam com ele.
+ * Seguem acessíveis (noindex, follow) para quem tiver o link.
+ */
+add_filter( 'rank_math/frontend/robots', function ( $r ) {
+	if ( is_category() ) {
+		$r['index']  = 'noindex';
+		$r['follow'] = 'follow';
+	}
+	return $r;
+} );
+add_filter( 'wp_robots', function ( $r ) {
+	if ( is_category() ) {
+		unset( $r['index'] );
+		$r['noindex'] = true;
+		$r['follow']  = true;
+	}
+	return $r;
+} );
+add_filter( 'rank_math/sitemap/exclude_taxonomy', function ( $sair, $tax ) {
+	return 'category' === $tax ? true : $sair;
+}, 10, 2 );
