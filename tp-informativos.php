@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.29.102
+ * Version:           0.29.103
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.29.102' );
+define( 'TPI_VERSION', '0.29.103' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -1002,7 +1002,7 @@ function tpi_legenda_marcadores() {
 }
 
 /* Um bloco do resumo (tese, caso, porquê, como cai em prova). Serve à edição e ao painel do app (0.21.1). $mais = rodapé do bloco. */
-function tpi_resumo_bloco( $f, $r, $quem, $rid, $mais ) {
+function tpi_resumo_bloco( $f, $r, $quem, $rid, $mais, $extra = '' ) {
 	$tit  = get_the_title( $f );
 	$rp   = tpi_ramo_principal( $f );
 	$meta = trim( tpi_meta( $f->ID, 'tp_processo' ) . ( tpi_meta( $f->ID, 'tp_orgao' ) ? ' · ' . tpi_meta( $f->ID, 'tp_orgao' ) : '' ) );
@@ -1025,7 +1025,7 @@ function tpi_resumo_bloco( $f, $r, $quem, $rid, $mais ) {
 	} elseif ( $f->post_excerpt ) {
 		$b .= '<p>' . esc_html( $f->post_excerpt ) . '</p>';
 	}
-	return $b . '<p class="tpr-mais">' . $mais . '</p></article>';
+	return $b . '<p class="tpr-mais">' . $mais . '</p>' . $extra . '</article>';
 }
 
 /* 0.21.1: painel "Ver julgado comentado" do app (?tp_embed=1, fora do Google). Julgado com resumo abre em
@@ -1073,7 +1073,8 @@ function tpi_indice_cards( $filhos ) {
 			. '<span class="tpr-card__tit">' . esc_html( ! empty( $r['rotulo'] ) ? $r['rotulo'] : get_the_title( $f ) ) . '</span>'
 			. ( $marcas ? '<span class="tpr-card__marcas">' . $marcas . '</span>' : '' ) . '</a></li>';
 	}
-	return '<nav class="tpr-indice-cards" aria-labelledby="tpr-indice-titulo"><h2 id="tpr-indice-titulo" class="tpr-indice-cards__cab">Nesta edição: ' . count( $filhos ) . ' julgados</h2><ol>' . $itens . '</ol></nav>';
+	$progresso = '<p class="tpi-progresso" data-tpi-progresso="' . esc_attr( implode( ',', wp_list_pluck( $filhos, 'ID' ) ) ) . '" hidden><span class="tpi-progresso__barra" aria-hidden="true"><span></span></span><span class="tpi-progresso__texto"></span></p>';
+	return '<nav class="tpr-indice-cards" aria-labelledby="tpr-indice-titulo"><h2 id="tpr-indice-titulo" class="tpr-indice-cards__cab">Nesta edição: ' . count( $filhos ) . ' julgados</h2>' . $progresso . '<ol>' . $itens . '</ol></nav>';
 }
 
 function tpi_resumo_blocos( $periodico_id, $filhos ) {
@@ -1105,7 +1106,8 @@ function tpi_resumo_blocos( $periodico_id, $filhos ) {
 		$rid  = 'resumo-' . ( $i + 1 );
 		$tit  = get_the_title( $f );
 		$nav .= '<li><a href="#' . $rid . '">' . esc_html( ! empty( $r['rotulo'] ) ? $r['rotulo'] : $tit ) . '</a></li>';
-		$blocos .= tpi_resumo_bloco( $f, $r, $quem, $rid, '<a href="' . esc_url( get_permalink( $f ) ) . '">Ler o comentário completo, com questões e flashcards</a>' );
+		// 0.29.103: "Marcar como lido" em cada bloco (pedido do Jonatan em 30/11/2026): quem lê só o resumo também salva no app.
+		$blocos .= tpi_resumo_bloco( $f, $r, $quem, $rid, '<a href="' . esc_url( get_permalink( $f ) ) . '">Ler o comentário completo, com questões e flashcards</a>', tpi_botao_lido( $f->ID, true ) );
 	}
 	$html .= $blocos; // 0.29.102: o índice virou cards no topo da edição (tpi_indice_cards), visível nas duas abas.
 	$html .= '<p class="tpr-rodape">Resumo do Informativo ' . esc_html( $num . ' do ' . $trib ) . ' · ' . esc_html( preg_replace( '#^https?://#', '', get_permalink( $periodico_id ) ) ) . '</p>';
