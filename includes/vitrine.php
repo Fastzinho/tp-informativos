@@ -115,9 +115,12 @@ add_shortcode( 'tp_como_estudar', function () {
 		return '';
 	}
 	$h  = '<div class="tpv alignwide">';
-	$h .= '<section class="tpv-hero"><p class="tpv-hero__olho">' . esc_html( count( $guias ) . ' guias · com dados de provas oficiais' ) . '</p>'
-		. '<p class="tpv-hero__titulo">O jeito de estudar, explicado com números</p>'
-		. '<p class="tpv-hero__nota">Cada guia responde uma pergunta e mostra de onde vêm os dados: editais, gabaritos definitivos e provas que nós mesmos contamos. Quando algo é só regra prática, está escrito.</p>'
+	// 0.30.1: um hero só. O H1 e a introdução da página entram no painel verde (antes o título do tema ficava solto
+	// acima e o painel repetia um segundo título). O texto da introdução vem do painel do WP (ver tpv_hub_lede).
+	$assina = function_exists( 'tpi_byline' ) ? tpi_byline( array( array( 'atualizado em', '2026-11-30' ) ) ) : '';
+	$h .= '<section class="tpv-hero tpv-hero--hub"><p class="tpv-hero__olho">' . esc_html( count( $guias ) . ' guias · com dados de provas oficiais' ) . '</p>'
+		. '<h1 class="tpv-hero__h1">' . esc_html( get_the_title( get_queried_object_id() ) ) . '</h1>'
+		. '<!--tpv-lede-->' . $assina
 		. '<nav class="tpv-pilulas" aria-label="Etapas do estudo">';
 	// Guias por etapa, na ordem do mapa; o que não estiver no mapa vai para "Mais guias".
 	$grupos = array();
@@ -195,8 +198,7 @@ function tpv_pilar() {
 	$corte = strpos( $html, '<h2 class="tpv-secao" id="duvidas">' );
 	$metodo  = false === $corte ? $html : substr( $html, 0, $corte );
 	$duvidas = false === $corte ? '' : substr( $html, $corte );
-	$assina  = function_exists( 'tpi_byline' ) ? tpi_byline( array( array( 'atualizado em', '2026-11-30' ) ) ) : '';
-	return array( '<div class="tpv-pilar">' . $assina . $metodo . '</div>', $duvidas );
+	return array( '<div class="tpv-pilar">' . $metodo . '</div>', $duvidas );
 }
 
 /* 0.19.0: título, intro e SEO da página /como-estudar/ mirando "como estudar para concurso" (uma vez; depois vale o painel). */
@@ -385,6 +387,9 @@ add_filter( 'body_class', function ( $c ) {
 	if ( tpv_eh_guia() ) {
 		$c[] = 'tpv-guia';
 	}
+	if ( tpv_eh_hub() ) {
+		$c[] = 'tpv-hub';
+	}
 	return $c;
 } );
 
@@ -484,3 +489,28 @@ add_action( 'init', function () {
 add_filter( 'render_block_core/post-featured-image', function ( $html ) {
 	return ( tpv_eh_guia() && get_the_ID() === get_queried_object_id() ) ? '' : $html;
 } );
+
+/* ---------------------------------------------------------------------------
+ * 0.30.1: hero único no hub /como-estudar/
+ * ------------------------------------------------------------------------- */
+function tpv_eh_hub() {
+	return is_page() && has_shortcode( (string) get_post_field( 'post_content', get_queried_object_id() ), 'tp_como_estudar' );
+}
+// O título do tema sai: o H1 é impresso dentro do hero.
+add_filter( 'render_block_core/post-title', function ( $html, $block ) {
+	if ( ! tpv_eh_hub() || ! empty( $block['attrs']['isLink'] ) || get_the_ID() !== get_queried_object_id() ) {
+		return $html;
+	}
+	return '';
+}, 10, 2 );
+// A introdução (parágrafo antes do shortcode, editável no painel) vira o texto do hero.
+add_filter( 'the_content', function ( $html ) {
+	global $tpv_no_corpo;
+	if ( empty( $tpv_no_corpo ) || ! tpv_eh_hub() || false === strpos( $html, '<!--tpv-lede-->' ) ) {
+		return $html;
+	}
+	$i    = strpos( $html, '<div class="tpv alignwide">' );
+	$lede = false === $i ? '' : trim( wp_strip_all_tags( substr( $html, 0, $i ) ) );
+	$html = false === $i ? $html : substr( $html, $i );
+	return str_replace( '<!--tpv-lede-->', '' !== $lede ? '<p class="tpv-hero__lede">' . esc_html( $lede ) . '</p>' : '', $html );
+}, 99 );
