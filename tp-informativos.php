@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.29.101
+ * Version:           0.29.102
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.29.101' );
+define( 'TPI_VERSION', '0.29.102' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -926,7 +926,7 @@ function tpi_lista_julgados( $periodico_id ) {
 		. '<button type="button" role="tab" id="tpr-tab-resumo" aria-controls="tpr-resumo" aria-selected="true">Resumo</button>'
 		. '<button type="button" role="tab" id="tpr-tab-cards" aria-controls="tpr-cards" aria-selected="false" tabindex="-1">Julgados comentados</button></div>';
 	$html    = str_replace( '<section class="tpi-julgados" aria-labelledby', '<section class="tpi-julgados" id="tpr-cards" role="tabpanel" hidden aria-labelledby', $html );
-	return $alterna . $resumo . $html;
+	return tpi_indice_cards( $filhos ) . $alterna . $resumo . $html;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1057,6 +1057,25 @@ function tpi_resumo_de( $id ) {
 
 /* Resumo da edição: um bloco por julgado, todo em HTML do servidor (o Google lê o texto das abas).
    Só aparece quando pelo menos um julgado tem tp_resumo; julgado sem resumo vira bloco curto com o excerto. */
+/* 0.29.102: cards dos julgados no topo da edição (pedido do Jonatan em 30/11/2026). Cada card leva ao bloco do
+   Resumo (#resumo-N, que o JS abre mesmo com a outra aba ativa); o link ao julgado fica no fim de cada bloco. */
+function tpi_indice_cards( $filhos ) {
+	$itens = '';
+	foreach ( $filhos as $i => $f ) {
+		$r     = tpi_resumo_de( $f->ID );
+		$rp    = tpi_ramo_principal( $f );
+		$marcas = '';
+		foreach ( tpi_marcadores( $f->ID ) as $k => $v ) {
+			$marcas .= '<span class="tpr-chip tpr-chip--' . esc_attr( $k ) . '">' . tpi_icone( $k ) . esc_html( $v[0] ) . '</span>';
+		}
+		$itens .= '<li><a class="tpr-card" href="#resumo-' . ( $i + 1 ) . '"><span class="tpr-card__topo"><span class="tpr-card__n">' . ( $i + 1 ) . '</span>'
+			. ( $rp ? '<span class="tpr-card__ramo">' . esc_html( $rp->name ) . '</span>' : '' ) . '</span>'
+			. '<span class="tpr-card__tit">' . esc_html( ! empty( $r['rotulo'] ) ? $r['rotulo'] : get_the_title( $f ) ) . '</span>'
+			. ( $marcas ? '<span class="tpr-card__marcas">' . $marcas . '</span>' : '' ) . '</a></li>';
+	}
+	return '<nav class="tpr-indice-cards" aria-labelledby="tpr-indice-titulo"><h2 id="tpr-indice-titulo" class="tpr-indice-cards__cab">Nesta edição: ' . count( $filhos ) . ' julgados</h2><ol>' . $itens . '</ol></nav>';
+}
+
 function tpi_resumo_blocos( $periodico_id, $filhos ) {
 	$tem = false;
 	foreach ( $filhos as $f ) {
@@ -1088,7 +1107,7 @@ function tpi_resumo_blocos( $periodico_id, $filhos ) {
 		$nav .= '<li><a href="#' . $rid . '">' . esc_html( ! empty( $r['rotulo'] ) ? $r['rotulo'] : $tit ) . '</a></li>';
 		$blocos .= tpi_resumo_bloco( $f, $r, $quem, $rid, '<a href="' . esc_url( get_permalink( $f ) ) . '">Ler o comentário completo, com questões e flashcards</a>' );
 	}
-	$html .= '<nav class="tpr-indice" aria-label="Julgados do resumo"><ol>' . $nav . '</ol></nav>' . $blocos;
+	$html .= $blocos; // 0.29.102: o índice virou cards no topo da edição (tpi_indice_cards), visível nas duas abas.
 	$html .= '<p class="tpr-rodape">Resumo do Informativo ' . esc_html( $num . ' do ' . $trib ) . ' · ' . esc_html( preg_replace( '#^https?://#', '', get_permalink( $periodico_id ) ) ) . '</p>';
 	return $html . '</section>';
 }
