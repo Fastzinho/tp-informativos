@@ -50,13 +50,39 @@ function tpv_cat( $p ) {
 	return $c ? $c[0] : null;
 }
 
+/*
+ * 0.30.0: o hub /como-estudar/ se organiza pelas etapas do método (pedido do Jonatan em 30/11/2026), e não pelas
+ * 3 categorias do WordPress, que misturavam planejamento com memória e método com banca. As categorias continuam
+ * existindo só por dentro (capa e cor do guia) e as páginas delas saem do índice. Guia novo: inclua o slug numa
+ * etapa abaixo, na ordem de leitura. Guia fora do mapa cai em "Mais guias" no fim, para nunca sumir do hub.
+ */
+function tpv_etapas() {
+	return array(
+		'planejar'    => array( 'Planejar o estudo', 'Antes de abrir o material: transformar o edital numa lista, decidir quanto tempo vai para cada matéria e montar a rotina até a prova.', array( 'edital-verticalizado', 'como-estudar-para-concurso-sem-edital', 'ciclo-de-estudos', 'cronograma-de-estudos-para-concurso' ) ),
+		'estudar'     => array( 'Estudar a teoria e a lei', 'Como ler a lei seca procurando o que a banca troca, por onde começar a Constituição e como encaixar a jurisprudência sem acumular.', array( 'como-estudar-lei-seca', 'como-grifar-lei-seca', 'como-estudar-constituicao-federal', 'como-estudar-jurisprudencia' ) ),
+		'praticar'    => array( 'Praticar com questões', 'Questões logo depois da teoria, o jeito como a banca escreve um item errado e o que os gabaritos oficiais mostram.', array( 'como-estudar-por-questoes', 'como-resolver-questoes-do-cebraspe', 'raio-x-provas-cebraspe' ) ),
+		'revisar'     => array( 'Revisar sem esquecer', 'Revisar pouco antes de esquecer, com intervalos que crescem, e usar flashcards sem perder horas.', array( 'revisao-espacada', 'anki-para-concursos' ) ),
+		'prova'       => array( 'Na hora da prova', 'Quanto vale o acerto, o erro e o item em branco, e quando vale chutar.', array( 'cebraspe-uma-errada-anula-uma-certa', 'deixar-em-branco-ou-chutar-cebraspe' ) ),
+		'ferramentas' => array( 'Escolher as ferramentas', 'Qual banco de questões usar e quando não precisa assinar nenhum.', array( 'qconcursos-ou-tec-concursos' ) ),
+	);
+}
+/** Etapa do guia: array( slug, nome ) ou null. */
+function tpv_etapa( $p ) {
+	foreach ( tpv_etapas() as $slug => $e ) {
+		if ( in_array( $p->post_name, $e[2], true ) ) {
+			return array( $slug, $e[0] );
+		}
+	}
+	return null;
+}
+
 function tpv_card_guia( $p, $num = 0, $capa = false ) {
-	$c   = tpv_cat( $p );
+	$c   = tpv_etapa( $p );
 	$img = $capa ? get_the_post_thumbnail_url( $p, 'medium_large' ) : '';
 	return '<li class="tpv-card' . ( $img ? ' tpv-card--capa' : '' ) . '"><a class="tpv-card__link" href="' . esc_url( get_permalink( $p ) ) . '">'
 		. ( $img ? '<img class="tpv-card__capa" src="' . esc_url( $img ) . '" alt="" width="768" height="403" loading="lazy" decoding="async">' : '' )
 		. '<span class="tpv-card__topo">' . ( $num ? '<span class="tpv-card__num">' . (int) $num . '</span>' : '' )
-		. ( $c ? '<span class="tpv-card__selo">' . esc_html( $c->name ) . '</span>' : '' )
+		. ( $c ? '<span class="tpv-card__selo">' . esc_html( $c[1] ) . '</span>' : '' )
 		. '<span class="tpv-card__tempo">' . esc_html( tpv_minutos( $p ) . ' min' ) . '</span></span>'
 		. '<span class="tpv-card__titulo">' . esc_html( get_the_title( $p ) ) . '</span>'
 		. ( $p->post_excerpt ? '<span class="tpv-card__texto">' . esc_html( $p->post_excerpt ) . '</span>' : '' )
@@ -92,47 +118,59 @@ add_shortcode( 'tp_como_estudar', function () {
 	$h .= '<section class="tpv-hero"><p class="tpv-hero__olho">' . esc_html( count( $guias ) . ' guias · com dados de provas oficiais' ) . '</p>'
 		. '<p class="tpv-hero__titulo">O jeito de estudar, explicado com números</p>'
 		. '<p class="tpv-hero__nota">Cada guia responde uma pergunta e mostra de onde vêm os dados: editais, gabaritos definitivos e provas que nós mesmos contamos. Quando algo é só regra prática, está escrito.</p>'
-		. '<nav class="tpv-pilulas" aria-label="Categorias">';
-	$cats = array();
-	foreach ( $guias as $p ) {
-		$c = tpv_cat( $p );
-		if ( $c && ! isset( $cats[ $c->term_id ] ) ) {
-			$cats[ $c->term_id ] = $c;
+		. '<nav class="tpv-pilulas" aria-label="Etapas do estudo">';
+	// Guias por etapa, na ordem do mapa; o que não estiver no mapa vai para "Mais guias".
+	$grupos = array();
+	$usados = array();
+	foreach ( tpv_etapas() as $slug => $e ) {
+		$itens = array();
+		foreach ( $e[2] as $gs ) {
+			$p = tpv_guia( $gs );
+			if ( $p ) {
+				$itens[]             = $p;
+				$usados[ $p->ID ] = true;
+			}
 		}
+		if ( $itens ) {
+			$grupos[ $slug ] = array( $e[0], $e[1], $itens );
+		}
+	}
+	$resto = array_values( array_filter( $guias, function ( $p ) use ( $usados ) {
+		return ! isset( $usados[ $p->ID ] );
+	} ) );
+	if ( $resto ) {
+		$grupos['mais-guias'] = array( 'Mais guias', '', $resto );
+	}
+	foreach ( $grupos as $slug => $g ) {
+		$h .= '<a class="tpv-pilula" href="#' . esc_attr( $slug ) . '">' . esc_html( $g[0] ) . '</a>';
 	}
 	$concursos = shortcode_exists( 'tp_concursos' ) ? do_shortcode( '[tp_concursos]' ) : '';
 	if ( $concursos ) {
 		$h .= '<a class="tpv-pilula" href="#por-concurso">Por concurso</a>';
 	}
-	foreach ( $cats as $c ) {
-		$h .= '<a class="tpv-pilula" href="#' . esc_attr( $c->slug ) . '">' . esc_html( $c->name ) . '</a>';
-	}
 	$h .= '</nav></section>';
 
-	// 0.19.0: o método em 6 passos (como-estudar/_pilar.html) ocupa o lugar de "Começando do zero? Siga esta ordem".
+	// 0.19.0: o método em 6 passos (como-estudar/_pilar.html) logo abaixo do hero.
 	list( $metodo, $duvidas ) = tpv_pilar();
 	$h .= $metodo;
-	// 0.22.2: guias por concurso dentro de Como estudar (pedido do Jonatan em 22/11). A URL continua /concursos/<slug>/:
-	// só ganha a porta de entrada aqui, sem item novo no menu (com 7 itens o cabeçalho quebra em 2 linhas a 1024 px).
+	$h .= '<h2 class="tpv-secao" id="guias">Todos os guias, etapa por etapa</h2>'
+		. '<p class="tpv-secao__texto">Os guias seguem a ordem do método: primeiro planejar, depois estudar, praticar, revisar e, por fim, a prova.</p>';
+	foreach ( $grupos as $slug => $g ) {
+		$itens = '';
+		foreach ( $g[2] as $p ) {
+			$itens .= tpv_card_guia( $p );
+		}
+		$h .= '<h3 class="tpv-secao tpv-secao--etapa" id="' . esc_attr( $slug ) . '">' . esc_html( $g[0] ) . '</h3>'
+			. ( $g[1] ? '<p class="tpv-secao__texto">' . esc_html( $g[1] ) . '</p>' : '' )
+			. '<ul class="tpv-grade">' . $itens . '</ul>';
+	}
+	// 0.22.2: guias por concurso dentro de Como estudar (pedido do Jonatan em 22/11). A URL continua /concursos/<slug>/.
+	// 0.30.0: vem depois da biblioteca do método, com texto curto.
 	if ( $concursos ) {
-		$h .= '<h2 class="tpv-secao" id="por-concurso">Guia de estudos do seu concurso</h2>'
-			. '<p class="tpv-secao__texto">O método aplicado a um edital: por onde começar, quanto estudar por semana até a prova e o edital verticalizado com o caderno e as questões de cada tópico.</p>'
+		$h .= '<h2 class="tpv-secao" id="por-concurso">O método aplicado ao seu concurso</h2>'
+			. '<p class="tpv-secao__texto">O edital de cada concurso em tópicos, com o peso das matérias, um roteiro até a prova e as questões de cada tópico.</p>'
 			. $concursos
 			. '<p class="tpv-secao__texto"><a href="' . esc_url( home_url( '/concursos/' ) ) . '">Ver todos os concursos →</a></p>';
-	}
-	foreach ( $cats as $c ) {
-		$itens = '';
-		foreach ( $guias as $p ) {
-			$pc = tpv_cat( $p );
-			if ( $pc && $pc->term_id === $c->term_id ) {
-				$itens .= tpv_card_guia( $p );
-			}
-		}
-		$h .= '<h2 class="tpv-secao" id="' . esc_attr( $c->slug ) . '">' . esc_html( $c->name ) . '</h2>';
-		if ( $c->description ) {
-			$h .= '<p class="tpv-secao__texto">' . esc_html( wp_trim_words( wp_strip_all_tags( $c->description ), 34 ) ) . '</p>';
-		}
-		$h .= '<ul class="tpv-grade">' . $itens . '</ul>';
 	}
 	$h .= $duvidas;
 	$h .= '<h2 class="tpv-secao">Quer estudar a matéria?</h2><ul class="tpv-grade tpv-grade--2">'
@@ -157,7 +195,7 @@ function tpv_pilar() {
 	$corte = strpos( $html, '<h2 class="tpv-secao" id="duvidas">' );
 	$metodo  = false === $corte ? $html : substr( $html, 0, $corte );
 	$duvidas = false === $corte ? '' : substr( $html, $corte );
-	$assina  = function_exists( 'tpi_byline' ) ? tpi_byline( array( array( 'atualizado em', '2026-11-19' ) ) ) : '';
+	$assina  = function_exists( 'tpi_byline' ) ? tpi_byline( array( array( 'atualizado em', '2026-11-30' ) ) ) : '';
 	return array( '<div class="tpv-pilar">' . $assina . $metodo . '</div>', $duvidas );
 }
 
@@ -242,14 +280,14 @@ add_filter( 'the_content', function ( $html ) {
 	// Fontes discretas.
 	$html = preg_replace( '#<h2 id="fontes">Fontes</h2>\s*<ul>#', '<h2 id="fontes" class="tpv-fontes__titulo">Fontes</h2><ul class="tpv-fontes">', $html );
 
-	$c     = tpv_cat( $p );
+	$e     = tpv_etapa( $p );
 	$sum   = count( $toc ) >= 3 ? '<details class="tpv-sumario" open><summary>Neste guia</summary><ol>' . implode( '', $toc ) . '</ol></details>' : '';
 
 	// Autor e continue lendo.
 	$autor = '<aside class="tpv-autor"><p class="tpv-autor__nome">' . esc_html( get_the_author_meta( 'display_name', $p->post_author ) ) . '</p>'
 		. '<p class="tpv-autor__texto">Estuda para concurso e constrói o Tchau Pobreza. Os números deste guia vêm de editais, gabaritos definitivos e provas oficiais, contados por nós; as fontes estão acima.</p>'
 		. '<p><a href="' . esc_url( home_url( '/sobre/' ) ) . '">Sobre o projeto <span aria-hidden="true">→</span></a></p></aside>';
-	// 0.29.1: primeiro os guias que o texto cita (são os mais ligados ao assunto), depois os da mesma categoria, depois o resto.
+	// 0.29.1: primeiro os guias que o texto cita (são os mais ligados ao assunto), depois os da mesma etapa (0.30.0), depois o resto.
 	$rel = array();
 	foreach ( tpv_guias() as $g ) {
 		if ( $g->ID !== $p->ID && false !== strpos( $p->post_content, '/como-estudar/' . $g->post_name . '/' ) ) {
@@ -258,8 +296,8 @@ add_filter( 'the_content', function ( $html ) {
 	}
 	foreach ( array( true, false ) as $mesma ) {
 		foreach ( tpv_guias() as $g ) {
-			$gc = tpv_cat( $g );
-			$ok = ! $mesma || ( $c && $gc && $gc->term_id === $c->term_id );
+			$ge = tpv_etapa( $g );
+			$ok = ! $mesma || ( $e && $ge && $ge[0] === $e[0] );
 			if ( $ok && $g->ID !== $p->ID && ! in_array( $g, $rel, true ) ) {
 				$rel[] = $g;
 			}
@@ -305,6 +343,7 @@ add_filter( 'render_block_core/post-title', function ( $html, $block ) {
 	$feito = true;
 	$p     = get_post( get_queried_object_id() );
 	$c     = tpv_cat( $p );
+	$e     = tpv_etapa( $p );
 	$lede  = (string) get_post_meta( $p->ID, 'rank_math_description', true );
 	$lede  = '' !== $lede ? $lede : $p->post_excerpt;
 	$nome  = get_the_author_meta( 'display_name', $p->post_author );
@@ -316,7 +355,7 @@ add_filter( 'render_block_core/post-title', function ( $html, $block ) {
 	return '<header class="tpv-capa tpv-capa--' . esc_attr( $c ? $c->slug : 'geral' ) . '">'
 		. '<div class="tpv-capa__texto">'
 		. '<nav class="tpv-capa__trilha" aria-label="Você está em"><a href="' . esc_url( $hub ) . '">Como estudar</a>'
-		. ( $c ? '<span aria-hidden="true">/</span><a href="' . esc_url( get_category_link( $c ) ) . '">' . esc_html( $c->name ) . '</a>' : '' ) . '</nav>'
+		. ( $e ? '<span aria-hidden="true">/</span><a href="' . esc_url( $hub . '#' . $e[0] ) . '">' . esc_html( $e[1] ) . '</a>' : '' ) . '</nav>'
 		. '<h1 class="wp-block-post-title tpv-capa__titulo">' . esc_html( get_the_title( $p ) ) . '</h1>'
 		. ( '' !== $lede ? '<p class="tpv-capa__lede">' . esc_html( $lede ) . '</p>' : '' )
 		. '<div class="tpv-capa__meta"><span class="tpv-capa__avatar" aria-hidden="true">' . esc_html( mb_strtoupper( $ini ) ) . '</span>'
