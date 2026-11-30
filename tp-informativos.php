@@ -919,12 +919,14 @@ function tpi_lista_julgados( $periodico_id ) {
 	if ( ! $resumo ) {
 		return $html;
 	}
-	// 0.21.0: a mesma URL serve as duas leituras (sem página nova concorrendo no Google). #resumo abre direto no resumo.
+	// 0.21.0: a mesma URL serve as duas leituras (sem página nova concorrendo no Google).
+	// 0.29.101: o Resumo abre por padrão (decisão do Jonatan em 30/11/2026): a página da edição mostra de cara a tese,
+	// o caso e o "em suma" de cada julgado, como as edições comentadas que ranqueiam pelo número. #comentado abre os cards.
 	$alterna = '<div class="tpr-alterna" role="tablist" aria-label="Formato da edição">'
-		. '<button type="button" role="tab" id="tpr-tab-cards" aria-controls="tpr-cards" aria-selected="true">Comentado</button>'
-		. '<button type="button" role="tab" id="tpr-tab-resumo" aria-controls="tpr-resumo" aria-selected="false" tabindex="-1">Resumo</button></div>';
-	$html    = str_replace( '<section class="tpi-julgados" aria-labelledby', '<section class="tpi-julgados" id="tpr-cards" role="tabpanel" aria-labelledby', $html );
-	return $alterna . $html . $resumo;
+		. '<button type="button" role="tab" id="tpr-tab-resumo" aria-controls="tpr-resumo" aria-selected="true">Resumo</button>'
+		. '<button type="button" role="tab" id="tpr-tab-cards" aria-controls="tpr-cards" aria-selected="false" tabindex="-1">Julgados comentados</button></div>';
+	$html    = str_replace( '<section class="tpi-julgados" aria-labelledby', '<section class="tpi-julgados" id="tpr-cards" role="tabpanel" hidden aria-labelledby', $html );
+	return $alterna . $resumo . $html;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1071,7 +1073,7 @@ function tpi_resumo_blocos( $periodico_id, $filhos ) {
 	$quem  = 'STF' === $trib ? 'o STF' : 'o STJ';
 	$data  = tpi_data_br( tpi_meta( $periodico_id, 'tp_data_publicacao' ) );
 	$autor = tpi_autor();
-	$html  = '<section class="tpr-resumo" id="tpr-resumo" role="tabpanel" aria-labelledby="tpr-tab-resumo" hidden>';
+	$html  = '<section class="tpr-resumo" id="tpr-resumo" role="tabpanel" aria-labelledby="tpr-tab-resumo">';
 	$html .= '<h2 class="tpr-cab">Resumo do Informativo ' . esc_html( $num . ' do ' . $trib ) . '</h2>';
 	$html .= '<p class="tpr-sub">' . esc_html( trim( ( $data ? 'Divulgado em ' . $data . ' · ' : '' ) . count( $filhos ) . ' julgados · Tchau Pobreza, por ' . ( $autor['nome'] ?? 'Jonatan Ramos' ) ) ) . '</p>';
 	$html .= '<div class="tpr-topo"><p class="tpr-intro">A edição inteira em uma tela: a tese, o caso, o porquê e o que cai em prova. O comentário completo, com questões e flashcards, está no link do fim de cada bloco.</p>'
