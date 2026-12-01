@@ -14,6 +14,10 @@ Antes da 0.7.21, o site se atualizava pelo próprio WordPress (`includes/atualiz
 - O Git da Hostinger não é usado aqui: ele aceita um repositório por site, e essa vaga é do plugin do app (`Fastzinho/tchaupobreza`, branch `deploy`).
 - Nunca edite arquivos direto no servidor: a próxima atualização sobrescreve.
 
+## Vigia de informativos (01/12/2026)
+
+`.github/workflows/vigia-informativos.yml` roda `ferramentas/informativos/vigia.py` de hora em hora (10h23–21h23 de Recife, seg a qua), sem IA: compara o site com a fonte oficial do STF e do STJ e grava as pendências em `estado.json` no branch `vigia-informativos` (texto extraído das edições novas em `edicoes/`). Uma rotina do Claude lê esse estado 2x por dia e só aciona a produção quando há novidade. Roteiro: `docs/rotinas/vigia-informativos.md`.
+
 ## Cobertura retroativa (0.7)
 
 - `tp_tipo = teses_hub` e `teses`: hub e edições do Jurisprudência em Teses do STJ (`/informativos/stj/jurisprudencia-em-teses/edicao-NNN-tema/`) e grupos de teses de repercussão geral do STF (`/informativos/stf/teses-de-repercussao-geral/<assunto>/`). Uma página por edição.
