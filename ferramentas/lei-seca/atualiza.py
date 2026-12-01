@@ -89,7 +89,7 @@ def limpa_units(units):
 
 
 def revogado(u):
-    return bool(re.match(r"^Art\. [^ ]+ *\(?Revogad", u["text"])) or "(Revogado" in u["text"][:80]
+    return bool(re.match(r"^Art\. [^ ]+ *(?:\(Revogad|Revogad[oa]\b(?!\s+[a-záéíóúâêôãõç]))", u["text"])) or "(Revogado" in u["text"][:80]
 
 
 def numero(rotulo):
