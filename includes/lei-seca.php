@@ -9,8 +9,10 @@
  * - Uma página por artigo comentado, filha da página da lei. Artigo sem "resumo" (esqueleto) ou com
  *   "revisao_pendente" (a lei mudou depois do comentário) não é publicado.
  * - Google (política de scaled content): o artigo só vai ao índice e ao sitemap com 4 ou mais questões no app
- *   (tpl_min_questoes); os demais ficam no ar com noindex,follow e funcionam no painel do app. A página da lei só é
- *   indexável com tpl_min_hub() artigos indexáveis.
+ *   (tpl_min_questoes); os demais ficam no ar com noindex,follow e funcionam no painel do app.
+ * - 0.34.0: estrutura inteira da lei (desenho aprovado): página da lei (números, mais cobrados, partes, comentados) e
+ *   uma página por Título com o texto em vigor de todos os artigos (lei-seca/texto/<lei>.json, gerado do app). A parte
+ *   vai ao Google com média de 1,5 questão por artigo (régua dos ramos); a página da lei, sempre. /lei-seca/ lista as leis.
  * - App: botão "Ver artigo comentado" (simetria com "Ver julgado comentado"). O app lê GET tp/v1/lei-seca-indice
  *   (unidade da lei → endereço e revisão) e abre a página com ?tp_embed=1, que mostra Resumo | Comentado sem cabeçalho
  *   e rodapé do site, fora do índice. Se a revisão do índice não for a mesma do texto que o app tem, o app não mostra
@@ -25,9 +27,6 @@ define( 'TPL_DIR', dirname( __DIR__ ) . '/lei-seca' );
 
 function tpl_min_questoes() {
 	return (int) apply_filters( 'tpl_min_questoes', 4 );
-}
-function tpl_min_hub() {
-	return (int) apply_filters( 'tpl_min_hub', 20 );
 }
 
 /* ---------------------------------------------------------------------------
@@ -67,8 +66,23 @@ function tpl_dados( $id ) {
 function tpl_eh_lei( $id ) {
 	return 'lei' === get_post_meta( $id, 'tpl_tipo', true );
 }
+function tpl_tipo( $id ) {
+	return (string) get_post_meta( $id, 'tpl_tipo', true );
+}
+function tpl_filhos( $lei_id, $tipo ) {
+	return get_posts( array( 'post_type' => 'lei_seca', 'post_parent' => $lei_id, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC', 'meta_key' => 'tpl_tipo', 'meta_value' => $tipo ) );
+}
 function tpl_artigos( $lei_id ) {
-	return get_posts( array( 'post_type' => 'lei_seca', 'post_parent' => $lei_id, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) );
+	return tpl_filhos( $lei_id, 'artigo' );
+}
+function tpl_partes( $lei_id ) {
+	return tpl_filhos( $lei_id, 'parte' );
+}
+/* 0.34.0: texto inteiro da lei, dividido em partes (lei-seca/texto/<lei>.json, gerado pelo atualiza.py). */
+function tpl_texto( $slug ) {
+	$f = TPL_DIR . '/texto/' . sanitize_file_name( $slug ) . '.json';
+	$d = file_exists( $f ) ? json_decode( (string) file_get_contents( $f ), true ) : null;
+	return is_array( $d ) ? $d : array();
 }
 function tpl_indexavel( $id ) {
 	if ( tpl_eh_lei( $id ) ) {
@@ -76,16 +90,15 @@ function tpl_indexavel( $id ) {
 		if ( isset( $d['indexar'] ) && false === $d['indexar'] ) {
 			return false;
 		}
-		$n = 0;
-		foreach ( tpl_artigos( $id ) as $p ) {
-			$n += tpl_indexavel( $p->ID ) ? 1 : 0;
-		}
-		return $n >= tpl_min_hub();
+		return true; // 0.34.0: com o texto inteiro, a página da lei vai ao Google
 	}
 	$d   = tpl_dados( $id );
 	$lei = tpl_dados( wp_get_post_parent_id( $id ) );
 	if ( ( isset( $d['indexar'] ) && false === $d['indexar'] ) || ( isset( $lei['indexar'] ) && false === $lei['indexar'] ) ) {
 		return false;
+	}
+	if ( 'parte' === tpl_tipo( $id ) ) { // mesma régua dos ramos: média de 1,5 questão por artigo
+		return (int) ( $d['n'] ?? 0 ) > 0 && (int) ( $d['questoes'] ?? 0 ) / (int) $d['n'] >= 1.5;
 	}
 	return (int) ( $d['questoes'] ?? 0 ) >= tpl_min_questoes();
 }
@@ -99,7 +112,7 @@ function tpl_arquivos() {
 }
 add_action( 'init', function () {
 	$s = TPI_VERSION;
-	foreach ( tpl_arquivos() as $f ) {
+	foreach ( array_merge( tpl_arquivos(), (array) glob( TPL_DIR . '/texto/*.json' ) ) as $f ) {
 		$s .= '|' . basename( $f ) . ':' . filesize( $f ) . ':' . filemtime( $f );
 	}
 	$sig = md5( $s );
@@ -170,7 +183,20 @@ function tpl_sincroniza( $arquivo ) {
 	$artigos = isset( $c['artigos'] ) && is_array( $c['artigos'] ) ? $c['artigos'] : array();
 	$lei     = $c;
 	unset( $lei['artigos'] );
-	$lei['_versao'] = md5( (string) file_get_contents( $arquivo ) );
+	$texto          = tpl_texto( $c['slug'] );
+	$lei['_versao'] = md5( (string) file_get_contents( $arquivo ) . ( $texto['gerado_em'] ?? '' ) );
+	$lei['totais']  = $texto['totais'] ?? array();
+	$lei['top']     = $texto['top'] ?? array();
+	$lei['mapa']    = array();
+	$lei['partes']  = array();
+	foreach ( (array) ( $texto['partes'] ?? array() ) as $pt ) {
+		$resumo = $pt;
+		unset( $resumo['artigos'] );
+		$lei['partes'][] = $resumo;
+		foreach ( $pt['artigos'] as $a ) {
+			$lei['mapa'][ $a['unit'] ] = $pt['slug'];
+		}
+	}
 	$lei_id         = tpl_upsert( sanitize_title( $c['slug'] ), 0, $c['titulo'], $c['descricao'] ?? '', (int) ( $c['ordem'] ?? 0 ), 'lei', $lei );
 	if ( ! $lei_id ) {
 		return false;
@@ -187,12 +213,27 @@ function tpl_sincroniza( $arquivo ) {
 		}
 		tpl_upsert( $slug, $lei_id, tpl_titulo_artigo( $a, $c ), $a['resumo'] ?? '', $i + 1, 'artigo', $a, $pronto ? 'publish' : 'draft' );
 	}
-	foreach ( tpl_artigos( $lei_id ) as $p ) {
+	foreach ( (array) ( $texto['partes'] ?? array() ) as $i => $pt ) {
+		$pt['lei'] = $c['slug'];
+		$vistos[]  = sanitize_title( $pt['slug'] );
+		tpl_upsert( sanitize_title( $pt['slug'] ), $lei_id, tpl_titulo_parte( $pt, $c ), '', 1000 + $i, 'parte', $pt );
+	}
+	foreach ( array_merge( tpl_artigos( $lei_id ), tpl_partes( $lei_id ) ) as $p ) {
 		if ( ! in_array( $p->post_name, $vistos, true ) ) {
 			wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'draft' ) );
 		}
 	}
 	return true;
+}
+
+function tpl_intervalo( $pt ) {
+	$num = function ( $r ) {
+		return trim( preg_replace( '/^Art\.\s*/u', '', $r ) );
+	};
+	return $pt['de'] === $pt['ate'] ? 'art. ' . $num( $pt['de'] ) : 'arts. ' . $num( $pt['de'] ) . ' a ' . $num( $pt['ate'] );
+}
+function tpl_titulo_parte( $pt, $lei ) {
+	return $lei['lei'] . ': ' . mb_strtolower( mb_substr( $pt['nome'], 0, 1 ) ) . mb_substr( $pt['nome'], 1 ) . ' (' . tpl_intervalo( $pt ) . ')';
 }
 
 /* ---------------------------------------------------------------------------
@@ -254,7 +295,10 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
 	}
 	$id = get_queried_object_id();
 	if ( tpl_eh_lei( $id ) ) {
-		return get_the_title( $id ) . ' artigo por artigo | ' . get_bloginfo( 'name' );
+		return get_the_title( $id ) . ' para concursos | ' . get_bloginfo( 'name' );
+	}
+	if ( 'parte' === tpl_tipo( $id ) ) {
+		return get_the_title( $id ) . ' | ' . get_bloginfo( 'name' );
 	}
 	$d = tpl_dados( $id );
 	return get_the_title( $id ) . ( ! empty( $d['tema'] ) ? ': ' . $d['tema'] : '' );
@@ -263,7 +307,12 @@ add_filter( 'rank_math/frontend/description', function ( $desc ) {
 	if ( '' !== (string) $desc || ! is_singular( 'lei_seca' ) ) {
 		return $desc;
 	}
-	$d = tpl_dados( get_queried_object_id() );
+	$id = get_queried_object_id();
+	$d  = tpl_dados( $id );
+	if ( 'parte' === tpl_tipo( $id ) ) {
+		$d['_lei_nome'] = tpl_dados( wp_get_post_parent_id( $id ) )['lei'] ?? '';
+		return tpl_lede_parte( $d );
+	}
 	return wp_strip_all_tags( (string) ( $d['descricao'] ?? $d['resumo'] ?? '' ) );
 } );
 
@@ -325,7 +374,7 @@ function tpl_lei_html( $texto ) {
 			$nota = $m[1];
 			$p    = trim( substr( $p, 0, -strlen( $m[0] ) ) );
 		}
-		if ( preg_match( '/^(Art\.\s*\d+[º°]?(?:-[A-Z])?\.?|§\s*\d+[º°]?|Parágrafo único\.?|Pena)(.*)$/su', $p, $m ) ) {
+		if ( preg_match( '/^(Art\.\s*\d+[º°]?(?:-[A-Z])?\.?|§\s*\d+[º°]?|Parágrafo único\.?|Pena(?=\s*[-–]))(.*)$/su', $p, $m ) ) {
 			$h .= '<p class="tpl-d"><strong>' . esc_html( $m[1] ) . '</strong>' . esc_html( $m[2] );
 		} elseif ( ! preg_match( '/[.:;,)]$/u', $p ) && mb_strlen( $p ) < 90 && ! preg_match( '/^([IVXLC]+\s*-|[a-z]\))/u', $p ) ) {
 			$h .= '<p class="tpl-rub">' . esc_html( $p );
@@ -459,8 +508,9 @@ function tpl_pagina_artigo( $id ) {
 	$nq  = (int) ( $d['questoes'] ?? 0 );
 
 	$h  = '<div class="tpl">';
+	$parte = $lei['mapa'][ $d['unit'] ?? '' ] ?? '';
 	$h .= '<p class="tpl-trilha"><a href="' . esc_url( get_permalink( $p->post_parent ) ) . '">' . esc_html( get_the_title( $p->post_parent ) ) . '</a>'
-		. ( ! empty( $d['tema'] ) ? ' › ' . esc_html( $d['tema'] ) : '' ) . '</p>';
+		. ( $parte ? ' › <a href="' . esc_url( tpl_url_parte( $p->post_parent, $parte ) . '#' . tpl_ancora( $d['rotulo'] ?? '' ) ) . '">Ver no texto da lei</a>' : '' ) . '</p>';
 	$h .= tpi_byline( array( array( 'atualizado em', get_the_modified_date( 'Y-m-d', $id ) ), array( 'conferido com o texto em vigor em', (string) ( $d['revisado_em'] ?? '' ) ) ) );
 	$h .= '<section class="tpl-lei" aria-label="Texto da lei"><p class="tpl-rot">Texto da lei' . ( ! empty( $d['rubrica'] ) ? ' · ' . esc_html( $d['rubrica'] ) : '' ) . '</p>' . tpl_lei_html( $d['texto'] ?? '' )
 		. '<p class="tpl-fonte">' . esc_html( $lei['norma'] ?? '' ) . ( ! empty( $lei['fonte'] ) ? ' · <a href="' . esc_url( $lei['fonte'] ) . '" rel="noopener" target="_blank">texto oficial no Planalto</a>' : '' ) . '</p></section>';
@@ -476,17 +526,123 @@ function tpl_pagina_artigo( $id ) {
 	return $h . '</div>';
 }
 
+function tpl_link_pratica( $lei, $unit ) {
+	return add_query_arg( array( 'lei' => $lei['id_app'] ?? '', 'art' => $unit, 'visitante' => 1 ), home_url( '/estudar/' ) );
+}
+function tpl_ancora( $rotulo ) {
+	return sanitize_title( str_replace( 'º', '', $rotulo ) );
+}
+function tpl_url_parte( $lei_id, $slug ) {
+	return trailingslashit( get_permalink( $lei_id ) ) . $slug . '/';
+}
+function tpl_n( $n, $um, $varios ) {
+	return number_format_i18n( (int) $n ) . ' ' . ( 1 === (int) $n ? $um : $varios );
+}
+function tpl_lede_parte( $pt ) {
+	return 'Texto em vigor dos ' . tpl_intervalo( $pt ) . ' do ' . ( $pt['_lei_nome'] ?? 'Código Penal' ) . ' (' . $pt['parte'] . ', ' . $pt['titulo'] . '), com o número de questões e a jurisprudência de cada artigo e o link para praticar no app.';
+}
+
 function tpl_pagina_lei( $id ) {
-	$d  = tpl_dados( $id );
-	$h  = '<div class="tpl"><p class="tpl-lede">' . esc_html( $d['descricao'] ?? '' ) . '</p>';
-	$h .= tpi_byline( array( array( 'atualizado em', get_the_modified_date( 'Y-m-d', $id ) ) ) );
-	$arts = tpl_artigos( $id );
-	$h   .= '<p class="tpl-cont">' . esc_html( sprintf( _n( '%d artigo comentado até agora', '%d artigos comentados até agora', count( $arts ) ), count( $arts ) ) ) . '. Os comentários entram em ordem, do art. 1º ao fim.</p><ol class="tpl-lista">';
-	foreach ( $arts as $p ) {
-		$a  = tpl_dados( $p->ID );
-		$h .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '"><strong>' . esc_html( $a['rotulo'] ?? '' ) . '</strong> <span>' . esc_html( $a['tema'] ?? '' ) . '</span></a></li>';
+	$d   = tpl_dados( $id );
+	$tot = (array) ( $d['totais'] ?? array() );
+	$h   = '<div class="tpl tpl-lei-pg"><p class="tpl-lede">' . esc_html( $d['descricao'] ?? '' ) . '</p>';
+	$h  .= tpi_byline( array( array( 'atualizado em', get_the_modified_date( 'Y-m-d', $id ) ) ) );
+	if ( $tot ) {
+		$h .= '<div class="tpl-stats">';
+		foreach ( array( array( 'artigos', 'artigos em vigor' ), array( 'questoes', 'questões no app' ), array( 'com_julgado', 'artigos com jurisprudência' ), array( 'comentados', 'artigos comentados' ) ) as $k ) {
+			$h .= '<div><b>' . esc_html( number_format_i18n( (int) ( $tot[ $k[0] ] ?? 0 ) ) ) . '</b><span>' . esc_html( $k[1] ) . '</span></div>';
+		}
+		$h .= '</div>';
 	}
-	return $h . '</ol>' . ( ! empty( $d['fonte'] ) ? '<p class="tpl-fonte">' . esc_html( $d['norma'] ?? '' ) . ' · <a href="' . esc_url( $d['fonte'] ) . '" rel="noopener" target="_blank">texto oficial no Planalto</a></p>' : '' ) . '</div>';
+	if ( ! empty( $d['top'] ) ) {
+		$max = max( 1, (int) $d['top'][0]['questoes'] );
+		$h  .= '<h2 class="tpl-h2">Os artigos com mais questões</h2><ol class="tpl-top">';
+		foreach ( $d['top'] as $t ) {
+			$url = $t['comentado'] ? trailingslashit( get_permalink( $id ) ) . $t['comentado'] . '/' : tpl_url_parte( $id, $t['parte'] ) . '#' . tpl_ancora( $t['rotulo'] );
+			$h  .= '<li><a href="' . esc_url( $url ) . '"><span>' . esc_html( $t['rotulo'] . ( $t['rubrica'] ? ' · ' . $t['rubrica'] : '' ) ) . '</span><i style="width:' . (int) round( $t['questoes'] / $max * 100 ) . '%"></i><b>' . esc_html( tpl_n( $t['questoes'], 'questão', 'questões' ) ) . '</b></a></li>';
+		}
+		$h .= '</ol>';
+	}
+	if ( ! empty( $d['partes'] ) ) {
+		$h    .= '<h2 class="tpl-h2">Leia por parte</h2>';
+		$grupo = '';
+		foreach ( $d['partes'] as $pt ) {
+			if ( $pt['parte'] !== $grupo ) {
+				$h    .= ( $grupo ? '</ol>' : '' ) . '<p class="tpl-rot tpl-grupo">' . esc_html( $pt['parte'] ) . '</p><ol class="tpl-lista">';
+				$grupo = $pt['parte'];
+			}
+			$h .= '<li><a href="' . esc_url( tpl_url_parte( $id, $pt['slug'] ) ) . '"><strong>' . esc_html( $pt['titulo'] ) . '</strong> <span>' . esc_html( $pt['nome'] ) . '<small>' . esc_html( tpl_intervalo( $pt ) . ' · ' . tpl_n( $pt['questoes'], 'questão', 'questões' ) ) . '</small></span></a></li>';
+		}
+		$h .= '</ol>';
+	}
+	$arts = tpl_artigos( $id );
+	if ( $arts ) {
+		$h .= '<h2 class="tpl-h2">Artigos comentados</h2><p class="tpl-cont">' . esc_html( tpl_n( count( $arts ), 'artigo comentado', 'artigos comentados' ) ) . ' até agora. Os comentários entram em ordem, do art. 1º ao fim.</p><ol class="tpl-lista tpl-lista--com">';
+		foreach ( $arts as $p ) {
+			$a  = tpl_dados( $p->ID );
+			$h .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '"><strong>' . esc_html( $a['rotulo'] ?? '' ) . '</strong> <span>' . esc_html( $a['tema'] ?? '' ) . '</span></a></li>';
+		}
+		$h .= '</ol>';
+	}
+	$h .= '<aside class="tpl-cta"><p class="tpl-cta__t">Estude a lei seca no app</p><p>Grife, anote, responda às questões de cada artigo e deixe o Estudo inteligente montar as revisões.</p><p><a class="tpi-btn" href="' . esc_url( tpl_link_app() ) . '" rel="nofollow">Abrir o app</a></p></aside>';
+	return $h . ( ! empty( $d['fonte'] ) ? '<p class="tpl-fonte">' . esc_html( $d['norma'] ?? '' ) . ' · <a href="' . esc_url( $d['fonte'] ) . '" rel="noopener" target="_blank">texto oficial no Planalto</a></p>' : '' ) . '</div>';
+}
+
+function tpl_pagina_parte( $id ) {
+	$p      = get_post( $id );
+	$pt     = tpl_dados( $id );
+	$lei    = tpl_dados( $p->post_parent );
+	$lei_id = $p->post_parent;
+	$pt['_lei_nome'] = $lei['lei'] ?? '';
+	$caps   = array();
+	foreach ( $pt['artigos'] as $a ) {
+		if ( $a['capitulo'] ) {
+			$caps[] = array( $a['capitulo'], tpl_ancora( $a['rotulo'] ) );
+		}
+	}
+	$h  = '<div class="tpl tpl-parte">';
+	$h .= '<p class="tpl-trilha"><a href="' . esc_url( get_permalink( $lei_id ) ) . '">' . esc_html( get_the_title( $lei_id ) ) . '</a> › ' . esc_html( $pt['parte'] . ' › ' . $pt['titulo'] ) . '</p>';
+	$h .= '<p class="tpl-lede">' . esc_html( tpl_lede_parte( $pt ) ) . '</p>';
+	$h .= '<p class="tpl-cont">' . esc_html( tpl_n( $pt['n'], 'artigo', 'artigos' ) . ' · ' . tpl_n( $pt['questoes'], 'questão no app', 'questões no app' ) ) . ' · texto conferido toda semana com o Planalto</p>';
+	if ( count( $caps ) > 1 ) {
+		$h .= '<details class="tpl-sumario"><summary>Capítulos deste título</summary><ol>';
+		foreach ( $caps as $c ) {
+			$h .= '<li><a href="#' . esc_attr( $c[1] ) . '">' . esc_html( $c[0] ) . '</a></li>';
+		}
+		$h .= '</ol></details>';
+	}
+	foreach ( $pt['artigos'] as $a ) {
+		if ( $a['capitulo'] ) {
+			$h .= '<h2 class="tpl-cap">' . esc_html( $a['capitulo'] ) . '</h2>';
+		}
+		$anc = tpl_ancora( $a['rotulo'] );
+		if ( $a['revogado'] ) {
+			$h .= '<p class="tpl-revog" id="' . esc_attr( $anc ) . '">' . esc_html( $a['rotulo'] ) . ' · revogado</p>';
+			continue;
+		}
+		$chips = ( $a['questoes'] ? '<span>' . esc_html( tpl_n( $a['questoes'], 'questão no app', 'questões no app' ) ) . '</span>' : '' )
+			. ( $a['julgados'] ? '<span>' . esc_html( tpl_n( $a['julgados'], 'julgado', 'julgados' ) ) . '</span>' : '' );
+		$acoes = ( $a['comentado'] ? '<a class="tpl-com-link" href="' . esc_url( trailingslashit( get_permalink( $lei_id ) ) . $a['comentado'] . '/' ) . '">Ver artigo comentado</a>' : '' )
+			. ( $a['questoes'] ? '<a href="' . esc_url( tpl_link_pratica( $lei, $a['unit'] ) ) . '" rel="nofollow" data-tpl-app="' . esc_attr( $a['unit'] ) . '">' . esc_html( 1 === (int) $a['questoes'] ? 'Praticar a questão no app' : 'Praticar as ' . $a['questoes'] . ' questões no app' ) . '</a>' : '' );
+		$h .= '<article class="tpl-art" id="' . esc_attr( $anc ) . '"><header><h3>' . esc_html( $a['rotulo'] . ( $a['rubrica'] ? ' · ' . $a['rubrica'] : '' ) ) . '</h3>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . '</header>'
+			. '<div class="tpl-lei tpl-lei--card">' . tpl_lei_html( $a['texto'] ) . '</div>'
+			. ( $acoes ? '<p class="tpl-acoes">' . $acoes . '</p>' : '' ) . '</article>';
+	}
+	$irmas = $lei['partes'] ?? array();
+	$pos   = 0;
+	foreach ( $irmas as $i => $x ) {
+		if ( $x['slug'] === $p->post_name ) {
+			$pos = $i;
+		}
+	}
+	$ant = $pos > 0 ? $irmas[ $pos - 1 ] : null;
+	$prx = $pos < count( $irmas ) - 1 ? $irmas[ $pos + 1 ] : null;
+	$h  .= '<aside class="tpl-cta"><p class="tpl-cta__t">Treine este título no app</p><p>Na Lei seca do app, escolha este título no sumário e responda às questões na ordem da lei, com revisão programada do que você errar.</p><p><a class="tpi-btn" href="' . esc_url( tpl_link_app() ) . '" rel="nofollow">Abrir o app</a></p></aside>';
+	$h  .= '<nav class="tpl-nav" aria-label="Partes vizinhas">'
+		. ( $ant ? '<a rel="prev" href="' . esc_url( tpl_url_parte( $lei_id, $ant['slug'] ) ) . '"><small>Anterior</small>' . esc_html( $ant['titulo'] . ' · ' . $ant['nome'] ) . '</a>' : '<span></span>' )
+		. ( $prx ? '<a rel="next" href="' . esc_url( tpl_url_parte( $lei_id, $prx['slug'] ) ) . '"><small>Próximo</small>' . esc_html( $prx['titulo'] . ' · ' . $prx['nome'] ) . '</a>' : '<span></span>' )
+		. '</nav>';
+	return $h . ( ! empty( $lei['fonte'] ) ? '<p class="tpl-fonte">' . esc_html( $lei['norma'] ?? '' ) . ' · <a href="' . esc_url( $lei['fonte'] ) . '" rel="noopener" target="_blank">texto oficial no Planalto</a></p>' : '' ) . '</div>';
 }
 
 add_filter( 'the_content', function ( $content ) {
@@ -494,7 +650,8 @@ add_filter( 'the_content', function ( $content ) {
 		return $content;
 	}
 	$id = get_the_ID();
-	return tpl_eh_lei( $id ) ? tpl_pagina_lei( $id ) : tpl_pagina_artigo( $id );
+	$t  = tpl_tipo( $id );
+	return 'lei' === $t ? tpl_pagina_lei( $id ) : ( 'parte' === $t ? tpl_pagina_parte( $id ) : tpl_pagina_artigo( $id ) );
 }, 20 );
 
 /* ---------------------------------------------------------------------------
@@ -599,3 +756,57 @@ add_action( 'rest_api_init', function () {
 		},
 	) );
 } );
+
+/* ---------------------------------------------------------------------------
+ * 7. Página /lei-seca/ ([tp_lei_seca]): lista das leis. Criada uma vez, como o hub dos cadernos.
+ * ------------------------------------------------------------------------- */
+add_shortcode( 'tp_lei_seca', function () {
+	$leis = get_posts( array( 'post_type' => 'lei_seca', 'post_parent' => 0, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) );
+	wp_enqueue_style( 'tp-informativos', TPI_URL . 'assets/tpi.css', array(), TPI_VERSION );
+	wp_enqueue_style( 'tp-lei-seca', TPI_URL . 'assets/tpl.css', array( 'tp-informativos' ), TPI_VERSION );
+	$h = '<div class="tpl"><ol class="tpl-lista">';
+	foreach ( $leis as $p ) {
+		$d  = tpl_dados( $p->ID );
+		$t  = (array) ( $d['totais'] ?? array() );
+		$h .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '"><strong>' . esc_html( $d['sigla'] ?? '' ) . '</strong> <span>' . esc_html( get_the_title( $p ) )
+			. '<small>' . esc_html( tpl_n( $t['artigos'] ?? 0, 'artigo', 'artigos' ) . ' · ' . tpl_n( $t['comentados'] ?? 0, 'comentado', 'comentados' ) ) . '</small></span></a></li>';
+	}
+	return $h . '</ol></div>';
+} );
+add_action( 'init', function () {
+	if ( get_option( 'tpl_hub_criado' ) || ! tpl_arquivos() ) {
+		return;
+	}
+	if ( ! get_page_by_path( 'lei-seca' ) ) {
+		wp_insert_post( array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_title'   => 'Lei seca atualizada e comentada',
+			'post_name'    => 'lei-seca',
+			'post_content' => "<!-- wp:paragraph -->\n<p>As leis mais cobradas em concursos com o texto em vigor, o número de questões e a jurisprudência de cada artigo, e o comentário artigo por artigo.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:shortcode -->\n[tp_lei_seca]\n<!-- /wp:shortcode -->",
+			'post_author'  => 1,
+		) );
+	}
+	update_option( 'tpl_hub_criado', 1, false );
+}, 40 );
+
+/* Item "Lei seca" no menu do cabeçalho, depois de "Cadernos" (mesma técnica do tpv_menu_v1: roda uma vez). */
+add_action( 'init', function () {
+	if ( get_option( 'tpl_menu_v1' ) ) {
+		return;
+	}
+	global $wpdb;
+	$ancora = '<a href="/cadernos/" class="tp-nav-link">Cadernos</a>';
+	$novo   = '<a href="/lei-seca/codigo-penal/" class="tp-nav-link tp-nav-hide" style="white-space:nowrap">Lei seca</a>';
+	$feito  = false;
+	foreach ( get_posts( array( 'post_type' => 'wp_template_part', 'post_status' => 'any', 'numberposts' => 20, 'suppress_filters' => true ) ) as $p ) {
+		$c = $p->post_content;
+		if ( false === strpos( $c, $ancora ) || false !== strpos( $c, 'href="/lei-seca/' ) ) {
+			continue;
+		}
+		$wpdb->update( $wpdb->posts, array( 'post_content' => str_replace( $ancora, $ancora . $novo, $c ) ), array( 'ID' => $p->ID ) );
+		clean_post_cache( $p->ID );
+		$feito = true;
+	}
+	update_option( 'tpl_menu_v1', $feito ? 'inserido' : 'nao-achou', false );
+}, 61 );

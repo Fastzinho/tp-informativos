@@ -17,6 +17,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 NOTA = re.compile(r"\s*\((?:Artigo|Par[áa]grafo|Inciso|Al[íi]nea|Reda[çc][ãa]o|Inclu[íi]d|Acrescid|Nome jur[íi]dico|Vide|Revogad)[^()]*(?:\([^()]*\)[^()]*)*\)\s*$")
@@ -31,12 +32,13 @@ def carrega_app(app: Path, lei_id: str):
     man = ler("public/questions/manifest.json")
     qs = [q for f in man["files"] for q in ler("public/questions/" + f["file"])]
     prec = {p["key"]: p for r in man.get("reading", []) for p in ler("public/questions/" + r["file"]) if "key" in p}
+    jl = ler("public/juris-links.json") if (app / "public/juris-links.json").exists() else {}
     por = {}
     for q in qs:
         u = (q.get("basis") or {}).get("unit")
         if u:
             por.setdefault(u, {})[q["id"]] = 1
-    return lei, por, prec
+    return lei, por, prec, jl
 
 
 def rubrica_de(u):
@@ -81,6 +83,83 @@ def julgado(k, prec):
     return {"k": k, "quem": quem, "texto": (p.get("text") or "").strip(), "url": p.get("url", "")}
 
 
+ROMANO = re.compile(r"^(PARTE|T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|LIVRO)\s*([IVXLC]+(?:-[A-Z])?|[ÚU]NICO|GERAL|ESPECIAL)?$")
+
+
+def frase(t):
+    t = t.strip().lower()
+    for m in ("da ", "do ", "das ", "dos "):
+        if t.startswith(m):
+            t = t[len(m):]
+            break
+    return t[:1].upper() + t[1:]
+
+
+def estrutura(units):
+    """Divide a lei em partes navegáveis (um Título por página) a partir dos cabeçalhos em CAIXA ALTA."""
+    partes, atual, parte_nome = [], None, "Parte Geral"
+    for u in units:
+        h = [x for x in (u.get("heading") or []) if x.strip()]
+        blocos, i = [], 0
+        while i < len(h):
+            m = ROMANO.match(h[i].strip())
+            if m:
+                nome = []
+                i += 1
+                while i < len(h) and h[i].isupper() and not ROMANO.match(h[i].strip()):
+                    nome.append(h[i].strip()); i += 1
+                blocos.append((m.group(1), m.group(2) or "", " ".join(nome)))
+            else:
+                i += 1
+        cap = None
+        for tipo, num, nome in blocos:
+            t = tipo.upper()
+            if t == "PARTE":
+                parte_nome = "Parte " + num.capitalize()
+            elif t.startswith("T"):
+                atual = {"parte": parte_nome, "titulo": "Título " + num, "nome": frase(nome) if nome else "", "arts": []}
+                partes.append(atual)
+            elif t.startswith("CAP"):
+                cap = ("Capítulo " + num + (" · " + frase(nome) if nome else "")).strip()
+        if atual is None:
+            atual = {"parte": parte_nome, "titulo": "Título I", "nome": "", "arts": []}
+            partes.append(atual)
+        atual["arts"].append((u, cap))
+    return partes
+
+
+def gera_texto(doc, units, por, jl, destino):
+    comentados = {x["unit"]: x["slug"] for x in doc.get("artigos", []) if x.get("resumo") and not x.get("revisao_pendente")}
+    nomes = doc.get("titulos", {})  # nome dos títulos que a lei não traz no texto (ex.: Título I da Parte Geral do CP)
+    out, mapa = [], {}
+    for p in estrutura(units):
+        chave = p["parte"] + " " + p["titulo"]
+        nome = nomes.get(chave) or p["nome"]
+        arts = []
+        for u, cap in p["arts"]:
+            arts.append({"unit": u["id"], "rotulo": u["label"].rstrip("."), "rubrica": rubrica_de(u), "capitulo": cap or "",
+                         "texto": u["text"], "revogado": revogado(u), "questoes": len(por.get(u["id"], {})),
+                         "julgados": len(jl.get(u["id"], [])), "comentado": comentados.get(u["id"], "")})
+        vivos = [a for a in arts if not a["revogado"]]
+        slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", (p["parte"] + " " + p["titulo"] + " " + nome).lower()).encode("ascii", "ignore").decode()).strip("-")
+        for a in arts:
+            mapa[a["unit"]] = slug
+        out.append({"slug": slug, "parte": p["parte"], "titulo": p["titulo"], "nome": nome,
+                    "de": arts[0]["rotulo"], "ate": arts[-1]["rotulo"], "n": len(vivos),
+                    "questoes": sum(a["questoes"] for a in vivos), "artigos": arts})
+    vivos = [a for p in out for a in p["artigos"] if not a["revogado"]]
+    top = sorted(vivos, key=lambda a: -a["questoes"])[:10]
+    texto = {"lei": doc["slug"], "gerado_em": __import__("datetime").date.today().isoformat(),
+             "totais": {"artigos": len(vivos), "questoes": sum(a["questoes"] for a in vivos),
+                        "com_questao": sum(1 for a in vivos if a["questoes"]), "com_julgado": sum(1 for a in vivos if a["julgados"]),
+                        "comentados": len(comentados)},
+             "top": [{"unit": a["unit"], "rotulo": a["rotulo"], "rubrica": a["rubrica"], "questoes": a["questoes"], "parte": mapa[a["unit"]], "comentado": a["comentado"]} for a in top],
+             "partes": out}
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(json.dumps(texto, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    return len(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("arquivo")
@@ -89,7 +168,7 @@ def main():
     a = ap.parse_args()
     arq = Path(a.arquivo)
     doc = json.loads(arq.read_text(encoding="utf-8"))
-    lei, por, prec = carrega_app(Path(a.app), doc["id_app"])
+    lei, por, prec, jl = carrega_app(Path(a.app), doc["id_app"])
     doc.setdefault("fonte", lei.get("sourceUrl", ""))
     units = limpa_units(lei["units"])
     por_id = {u["id"]: u for u in units}
@@ -119,7 +198,8 @@ def main():
         x["questoes_ids"] = ids
         x["juris"] = [j for j in (julgado(j["k"] if isinstance(j, dict) else j, prec) for j in x.get("juris", [])) if j]
     arq.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(arts)} artigos, {sum(1 for x in arts if x.get('resumo'))} comentados, {avisos} avisos")
+    n = gera_texto(doc, units, por, jl, arq.parent / "texto" / arq.name)
+    print(f"{len(arts)} artigos, {sum(1 for x in arts if x.get('resumo'))} comentados, {n} partes no texto, {avisos} avisos")
 
 
 if __name__ == "__main__":

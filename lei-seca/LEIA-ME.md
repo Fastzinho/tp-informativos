@@ -13,6 +13,8 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 
 ## 3. Onde fica (uma fonte só)
 - Um arquivo por lei nesta pasta: `lei-seca/<slug-da-lei>.json` (ex.: `codigo-penal.json`). Vira `/lei-seca/<slug>/` (página da lei) e `/lei-seca/<slug>/art-N-comentado/` (um por artigo).
+- O texto inteiro da lei fica em `lei-seca/texto/<slug>.json`, gerado pelo `atualiza.py` (nunca editar à mão). Vira uma página por Título (`/lei-seca/<slug>/parte-geral-titulo-ii-crime/`), com todos os artigos, questões, julgados e os links "Ver artigo comentado" e "Praticar no app". Nome de Título que a lei não traz vai em `titulos` no JSON da lei.
+- Google: página da lei sempre; página de Título com média de 1,5 questão por artigo; artigo comentado com 4 ou mais questões.
 - O app não guarda cópia: o botão "Ver artigo comentado" lê `GET /wp-json/tp/v1/lei-seca-indice` e abre a página com `?tp_embed=1` (abas Resumo | Comentado, fora do Google).
 - Texto da lei, revisão, número e ids das questões e julgados vêm do app por script; só o comentário é escrito à mão.
 
