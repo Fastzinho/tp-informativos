@@ -153,6 +153,7 @@ def rodar(pasta, forcar=False):
         # Só consulta o tribunal a partir da data prevista na pré-página (sem pré-página, consulta sempre).
         if prev and prev["data"] and prev["data"] > hoje and not forcar:
             log.append(f"{trib} {alvo}: previsto para {prev['data']}, não consultado")
+            info["falhas_seguidas"], info["ultimo_erro"] = 0, ""  # edição ainda não devida: falha antiga não vale mais
         else:
             try:
                 saiu, url, corpo = checar(alvo)
@@ -175,10 +176,11 @@ def rodar(pasta, forcar=False):
                 info["ultimo_erro"] = str(e)[:200]
                 log.append(f"{trib} {alvo}: FALHA ({e}); {info['falhas_seguidas']} seguida(s)")
                 if info["falhas_seguidas"] >= FALHAS_PARA_AVISAR:
-                    abrir(estado, {"id": f"falha-{trib.lower()}", "tipo": "falha_acesso", "tribunal": trib,
+                    abrir(estado, {"id": f"falha-{trib.lower()}-{alvo}", "tipo": "falha_acesso", "tribunal": trib,
                                    "numero": alvo, "detectada_em": agora().isoformat(), "erro": info["ultimo_erro"]})
         if info["falhas_seguidas"] == 0:
-            estado["pendentes"] = [p for p in estado["pendentes"] if p["id"] != f"falha-{trib.lower()}"]
+            estado["pendentes"] = [p for p in estado["pendentes"]
+                                   if not (p["tipo"] == "falha_acesso" and p.get("tribunal") == trib)]
 
         # Última edição publicada no site sem pré-página da seguinte.
         prox = publicada + 1
