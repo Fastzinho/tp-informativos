@@ -1,0 +1,16 @@
+# Conferência da Lei seca comentada, só nos PRs que mexem em lei-seca/*.json, sem instalar nada (~10 s).
+name: Lei seca
+
+on:
+  pull_request:
+    paths:
+      - 'lei-seca/*.json'
+      - 'ferramentas/lei-seca/confere.py'
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ferramentas/lei-seca/confere.py
