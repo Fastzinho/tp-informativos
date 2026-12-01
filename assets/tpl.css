@@ -159,3 +159,8 @@
 .tpl-lei--card header h4 { font-size: .85rem; font-weight: 700; color: var(--tpi-suave); }
 .tpl-lei--card header h4.tpl-h-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tpl-lei--card header p.tpl-chips { font-family: inherit; font-size: inherit; line-height: normal; margin: 0; }
+/* 0.37.1: Praticar igual ao do app: verde claro, alvo e número de questões. */
+.tpl-art header .tpl-praticar { gap: .35rem; min-height: 34px; padding: .25rem .75rem; border: 1px solid var(--tpi-linha); border-radius: 8px; background: #eaf3ec; color: var(--tpi-verde); font-weight: 600; }
+.tpl-art header .tpl-praticar svg { flex: none; }
+.tpl-art header .tpl-praticar:hover, .tpl-art header .tpl-praticar:focus-visible { filter: none; background: #dcecdf; color: var(--tpi-verde); }
+.tpl-art header .tpl-lido { border-radius: 8px; min-height: 34px; }
