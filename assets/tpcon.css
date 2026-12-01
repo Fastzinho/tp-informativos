@@ -47,6 +47,11 @@
 .tpcon-pill--alerta { background: var(--tpcon-alerta-fundo); color: var(--tpcon-alerta); }
 .tpcon-ficha footer { background: var(--tpi-nevoa); padding: .65rem 1rem; font-size: .78rem; color: var(--tpi-suave); }
 .tpcon-anterior { margin: 0; background: var(--tpcon-falta-fundo); color: var(--tpcon-falta); font-size: .82rem; font-weight: 600; padding: .6rem 1rem; border-bottom: 1px solid var(--tpi-linha); }
+.tpcon-proximo { border-bottom: 1px solid var(--tpi-linha); padding: .75rem 1rem; font-size: .84rem; line-height: 1.45; }
+.tpcon-ficha .tpcon-proximo-t { margin: 0 0 .45rem; font-weight: 700; font-size: .9rem; }
+.tpcon-proximo-t span { display: block; font-weight: 400; font-size: .76rem; color: var(--tpi-suave); }
+.tpcon-ficha .tpcon-proximo ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+.tpcon-ficha .tpcon-proximo li { margin: 0; padding: 0; }
 
 /* Resumo */
 .tpcon-resumo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-bottom: 1.6rem; }

@@ -19,6 +19,7 @@ Guia de estudos + edital verticalizado por concurso. Código em `includes/concur
 | `banca`, `vagas`, `inscricoes_ate`, `prova_data`, `prova`, `edital`, `retificacao`, `url_banca` | ficha do edital (datas AAAA-MM-DD; os dias que faltam são calculados no navegador) |
 | `conferido_em` | data em que conferimos o edital (ficha, assinatura e `lastReviewed`) |
 | `palavra_chave`, `secundarias`, `descricao` | Rank Math (foco, secundárias e descrição). Foco = "edital verticalizado <sigla como se digita>" (ex.: pmpe, sem hífen), que é o que tem busca; "guia de estudos" vai nas secundárias |
+| `proximo` | opcional: caixa "Situação do próximo concurso" na ficha, quando há anúncio sem edital. `atualizado_em` (AAAA-MM-DD) e `itens` ([rótulo, texto]). Só fatos confirmados; previsão de data só como fala atribuída. Tirar quando o edital sair |
 | `banca_texto` | parágrafo escrito à mão sobre como a banca cobra (HTML simples) |
 
 ## Regras
