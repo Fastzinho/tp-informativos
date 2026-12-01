@@ -15,8 +15,8 @@
  *   card por artigo. As páginas por Título (0.34) saíram e redirecionam para a âncora. A página da lei vai ao Google só
  *   quando tem artigo comentado.
  * - App: botão "Ver artigo comentado" (simetria com "Ver julgado comentado"). O app lê GET tp/v1/lei-seca-indice
- *   (unidade da lei → endereço e revisão) e abre a página com ?tp_embed=1, que mostra Resumo | Comentado sem cabeçalho
- *   e rodapé do site, fora do índice. Se a revisão do índice não for a mesma do texto que o app tem, o app não mostra
+ *   (unidade da lei → endereço e revisão) e abre a página com ?tp_embed=1, que mostra o comentário (tela única desde a 0.39.0)
+ *   sem cabeçalho e rodapé do site, fora do índice. Se a revisão do índice não for a mesma do texto que o app tem, o app não mostra
  *   o botão (trava quando a lei muda).
  */
 
@@ -450,44 +450,44 @@ function tpl_bloco( $b ) {
 	return '';
 }
 
+/* 0.39.0 (Jonatan, 01/12/2026): um ponto, um lugar. O julgado já explicado num bloco não é transcrito de novo:
+   vira só o link da fonte. A lista inteira fica para os que nenhum bloco citou. */
+function tpl_juris_citado( $d, $j ) {
+	$chave = trim( preg_replace( '/^(STF|STJ|TST|TSE|TNU)\s*,\s*/u', '', (string) ( $j['quem'] ?? '' ) ) );
+	if ( '' === $chave ) {
+		return false;
+	}
+	$txt = '';
+	foreach ( (array) ( $d['blocos'] ?? array() ) as $b ) {
+		$txt .= ' ' . ( $b['titulo'] ?? '' ) . ' ' . ( $b['texto'] ?? '' );
+		foreach ( (array) ( $b['linhas'] ?? array() ) as $l ) {
+			$txt .= ' ' . implode( ' ', (array) $l );
+		}
+		foreach ( (array) ( $b['itens'] ?? array() ) as $i ) {
+			$txt .= ' ' . ( $i['texto'] ?? '' );
+		}
+	}
+	return false !== mb_stripos( $txt, $chave );
+}
+
 function tpl_juris( $d ) {
 	if ( empty( $d['juris'] ) ) {
 		return '';
 	}
-	$h = '<section class="tpl-sec tpl-juris"><h2>Jurisprudência sobre o artigo</h2><ul>';
+	$lista  = '';
+	$fontes = array();
 	foreach ( $d['juris'] as $j ) {
-		$h .= '<li><p class="tpl-quem">' . esc_html( $j['quem'] ?? '' ) . '</p><p>' . esc_html( $j['texto'] ?? '' ) . '</p>'
+		if ( tpl_juris_citado( $d, $j ) ) {
+			if ( ! empty( $j['url'] ) ) {
+				$fontes[] = '<a href="' . esc_url( $j['url'] ) . '" rel="noopener" target="_blank">' . esc_html( $j['quem'] ?? '' ) . '</a>';
+			}
+			continue;
+		}
+		$lista .= '<li><p class="tpl-quem">' . esc_html( $j['quem'] ?? '' ) . '</p><p>' . esc_html( $j['texto'] ?? '' ) . '</p>'
 			. ( ! empty( $j['url'] ) ? '<a href="' . esc_url( $j['url'] ) . '" rel="noopener" target="_blank">Fonte oficial</a>' : '' ) . '</li>';
 	}
-	return $h . '</ul></section>';
-}
-
-function tpl_bloco_tipo( $d, $tipo ) {
-	foreach ( (array) ( $d['blocos'] ?? array() ) as $b ) {
-		if ( ( $b['tipo'] ?? '' ) === $tipo ) {
-			return $b;
-		}
-	}
-	return null;
-}
-
-/* Na página pública o resumo é só a frase (memorizar e pegadinha vêm no fim do comentário, sem repetir);
-   no painel do app ($completo) a aba Resumo traz os três. */
-function tpl_resumo( $d, $mais = '', $completo = false ) {
-	$h   = '<div class="tpl-resumo"><p class="tpl-rot">Em resumo</p><p>' . esc_html( $d['resumo'] ?? '' ) . '</p>';
-	$mem = $completo ? tpl_bloco_tipo( $d, 'memorizar' ) : null;
-	$peg = $completo ? tpl_bloco_tipo( $d, 'pegadinha' ) : null;
-	if ( $mem ) {
-		$h .= '<p class="tpl-rot">Para memorizar</p><ul>';
-		foreach ( (array) $mem['itens'] as $i ) {
-			$h .= '<li>' . esc_html( $i['texto'] ?? '' ) . '</li>';
-		}
-		$h .= '</ul>';
-	}
-	if ( $peg ) {
-		$h .= '<p class="tpl-peg"><strong>Pegadinha:</strong> ' . esc_html( $peg['texto'] ) . '</p>';
-	}
-	return $h . $mais . '</div>';
+	$h = $lista ? '<section class="tpl-sec tpl-juris"><h2>Jurisprudência sobre o artigo</h2><ul>' . $lista . '</ul></section>' : '';
+	return $h . ( $fontes ? '<p class="tpl-fontes">Fonte oficial: ' . implode( ' · ', $fontes ) . '</p>' : '' );
 }
 
 function tpl_comentado( $d ) {
@@ -507,13 +507,11 @@ function tpl_pagina_artigo( $id ) {
 	$d   = tpl_dados( $id );
 	$lei = tpl_dados( $p->post_parent );
 	if ( tpl_eh_embed() ) {
-		$alterna = '<div class="tpr-alterna" role="tablist" aria-label="Formato do comentário" data-tpr-evento="artigo_formato">'
-			. '<button type="button" role="tab" id="tpr-tab-resumo" aria-controls="tpr-resumo" aria-selected="true">Resumo</button>'
-			. '<button type="button" role="tab" id="tpr-tab-cards" aria-controls="tpr-cards" aria-selected="false" tabindex="-1">Comentado</button></div>';
+		// 0.39.0 (Jonatan, 01/12/2026): tela única. Saíram as abas Resumo | Comentado, o "Ler o comentário completo"
+		// e o "Em resumo", que repetiam a lei e o próprio comentário. O texto da lei fica recolhido no topo.
 		return '<div class="tpl tpl-embed-wrap"><p class="tpl-kicker">Artigo comentado</p><h1 class="tpl-h1">' . esc_html( $d['rotulo'] . ' ' . tpl_prep( $lei ) . $lei['sigla'] ) . ( ! empty( $d['tema'] ) ? ' · ' . esc_html( $d['tema'] ) : '' ) . '</h1>'
-			. $alterna
-			. '<section id="tpr-resumo" role="tabpanel" aria-labelledby="tpr-tab-resumo">' . tpl_resumo( $d, '<p class="tpr-mais"><button type="button" class="tpr-ir" data-tpr-ir="cards">Ler o comentário completo</button></p>', true ) . '</section>'
-			. '<div id="tpr-cards" role="tabpanel" aria-labelledby="tpr-tab-cards" hidden>' . tpl_comentado( $d ) . '</div></div>';
+			. '<details class="tpl-lei tpl-lei--dobra"><summary>Texto da lei' . ( ! empty( $d['rubrica'] ) ? ' · ' . esc_html( $d['rubrica'] ) : '' ) . '</summary>' . tpl_lei_html( $d['texto'] ?? '' ) . '</details>'
+			. '<div class="tpl-com">' . tpl_comentado( $d ) . '</div></div>';
 	}
 	$irmaos = tpl_artigos( $p->post_parent );
 	$pos    = 0;
@@ -533,7 +531,6 @@ function tpl_pagina_artigo( $id ) {
 	$h .= tpi_byline( array( array( 'atualizado em', get_the_modified_date( 'Y-m-d', $id ) ), array( 'conferido com o texto em vigor em', (string) ( $d['revisado_em'] ?? '' ) ) ) );
 	$h .= '<section class="tpl-lei" aria-label="Texto da lei"><p class="tpl-rot">Texto da lei' . ( ! empty( $d['rubrica'] ) ? ' · ' . esc_html( $d['rubrica'] ) : '' ) . '</p>' . tpl_lei_html( $d['texto'] ?? '' )
 		. tpl_fonte( $lei ) . '</section>';
-	$h .= tpl_resumo( $d );
 	$h .= '<div class="tpl-com"><h2 class="tpl-h2">Comentário</h2>' . tpl_comentado( $d ) . '</div>';
 	$h .= '<aside class="tpl-cta"><p class="tpl-cta__t">' . ( $nq ? esc_html( sprintf( _n( '%d questão no app sobre este artigo', '%d questões no app sobre este artigo', $nq ), $nq ) ) : 'Estude este artigo no app' ) . '</p>'
 		. '<p>No app do Tchau Pobreza você lê a lei seca com este comentário ao lado, responde às questões de cada artigo e revisa no momento certo.</p>'

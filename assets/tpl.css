@@ -21,10 +21,6 @@
 .tpl-fonte a { color: var(--tpi-verde); }
 
 /* Resumo */
-.tpl-resumo { margin: 1.25rem 0; padding: 1.1rem 1.25rem; border-radius: var(--tpi-raio); background: var(--tpi-nevoa); border: 1px solid var(--tpi-linha); }
-.tpl-resumo > p:not(.tpl-rot) { margin: 0 0 .9rem; line-height: 1.6; }
-.tpl-resumo ul { margin: 0 0 .9rem; padding-left: 1.2rem; }
-.tpl-resumo li { margin: .25rem 0; line-height: 1.5; }
 .tpl-peg { margin: 1rem 0; padding: .75rem 1rem; border-left: 4px solid var(--tpi-areia); border-radius: var(--tpi-raio-p); background: #fbf4e4; line-height: 1.55; }
 
 /* Comentado */
@@ -66,8 +62,11 @@
 /* Painel do app (?tp_embed=1) */
 .tpl-kicker { margin: 0; font-size: .8rem; font-weight: 800; color: #8a6a35; }
 .tpl-h1 { font-size: 1.25rem; line-height: 1.3; margin: .2rem 0 0; }
-.tpl-embed-wrap .tpr-alterna { margin-top: 1rem; }
-.tpl-embed-wrap .tpl-resumo { margin-top: .5rem; }
+.tpl-lei--dobra { margin: 1rem 0 .5rem; padding: .7rem 1rem; }
+.tpl-lei--dobra summary { cursor: pointer; font-weight: 700; color: var(--tpi-verde); min-height: 28px; }
+.tpl-lei--dobra[open] summary { margin-bottom: .6rem; }
+.tpl-fontes { font-size: .85rem; color: var(--tpi-suave); margin: 1rem 0 0; }
+.tpl-fontes a { color: var(--tpi-verde); font-weight: 700; }
 .tpl-lei .tpl-rot { font-family: inherit; font-size: .75rem; }
 .tpl-h2 { font-size: 1.45rem; margin: 2rem 0 0; }
 .tpl-com .tpl-lede { margin-top: .75rem; }

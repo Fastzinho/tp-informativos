@@ -10,11 +10,32 @@ from pathlib import Path
 
 TIPOS = {"contexto", "exemplo", "tabela", "texto", "nao_confunda", "memorizar", "pegadinha"}
 ORDEM = ["contexto", "exemplo", "tabela", "texto", "nao_confunda", "memorizar", "pegadinha"]
+STOP = set("a o e é de da do das dos que em no na nos nas um uma para por com se não ao à as os ou mais mas como só já ser foi sua seu lei art artigo pelo pela isso esse essa este esta quando ele ela há também mesmo".split())
 PROIBIDO = re.compile(r"\b(C/E|itens?|grátis|gratuito|QConcursos|TEC Concursos|como pode cair na)\b", re.I)
 
 
 def palavras(t):
     return len(re.findall(r"\w+", t or ""))
+
+
+def termos(t):
+    return {w for w in re.findall(r"[a-zà-ú0-9]+", (t or "").lower()) if w not in STOP and len(w) > 2}
+
+
+def repete(frase, base):
+    """Teste da novidade (seção 5, regra 9): 70% das palavras já estão na lei ou no corpo, sem número novo."""
+    t = termos(frase)
+    novos = set(re.findall(r"\d+", frase)) - set(re.findall(r"\d+", base))
+    return bool(t) and len(t & termos(base)) / len(t) >= 0.7 and not novos
+
+
+def corpo(a):
+    out = []
+    for b in a.get("blocos", []):
+        if b.get("tipo") in ("memorizar", "pegadinha"):
+            continue
+        out += [b.get("titulo", ""), b.get("texto", "")] + [c for l in b.get("linhas", []) for c in l]
+    return " ".join(out)
 
 
 def texto_blocos(a):
@@ -50,22 +71,26 @@ def confere(arq):
         for t in tipos:
             if t not in TIPOS:
                 e(f"bloco de tipo desconhecido: {t}")
-        for t in ("contexto", "memorizar", "pegadinha"):
+        for t in ("pegadinha",):
             if t not in tipos:
                 e(f"falta o bloco obrigatório '{t}'")
         pos = [ORDEM.index(t) for t in tipos if t in ORDEM]
         if pos != sorted(pos):
             e("blocos fora da ordem: contexto, exemplo, tabela, texto, nao_confunda, memorizar, pegadinha")
-        mem = next((b for b in a["blocos"] if b.get("tipo") == "memorizar"), {"itens": []})
-        if not 3 <= len(mem.get("itens", [])) <= 6:
-            e("'memorizar' precisa de 3 a 6 itens")
+        mem = next((b for b in a["blocos"] if b.get("tipo") == "memorizar"), None)
+        if mem is not None and not 1 <= len(mem.get("itens", [])) <= 3:
+            e("'memorizar' é opcional, mas quando existe tem de 1 a 3 itens")
+        base = a.get("texto", "") + " " + corpo(a)
+        for i in (mem or {}).get("itens", []):
+            if repete(i.get("texto", ""), base):
+                e(f"'memorizar' repete a lei ou o comentário: {i.get('texto')}")
         if palavras(a["resumo"]) > 80:
             e(f"resumo com {palavras(a['resumo'])} palavras (máximo 80)")
         n = palavras(texto_blocos(a))
         grande = sum(1 for b in a["blocos"] if b.get("tipo") == "texto") >= 3
         teto = 1200 if grande else 450
-        if not 100 <= n <= teto:
-            e(f"comentário com {n} palavras (de 100 a {teto})")
+        if not 60 <= n <= teto:
+            e(f"comentário com {n} palavras (de 60 a {teto})")
         if grande:
             for b in a["blocos"]:
                 if b.get("tipo") == "texto" and palavras(b.get("texto")) > 150:

@@ -1,6 +1,6 @@
 # Lei seca comentada
 
-Versão 2, 01/12/2026 (lei inteira numa página, vitrine com 10 leis). Aprovada pelo Jonatan em 01/12/2026. Esta é a regra em vigor: mudou a regra, muda este arquivo no PR.
+Versão 3, 01/12/2026 (tela única e teste da novidade). Aprovada pelo Jonatan em 01/12/2026. Esta é a regra em vigor: mudou a regra, muda este arquivo no PR.
 
 ## 1. O que é
 Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo comentado" no app e publicado no site. Ajuda a entender e a não errar questão. Não substitui o caderno sistematizado (que organiza o tema todo).
@@ -17,7 +17,7 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 - Cabeçalhos que a base do app não traz (os de antes do art. 1º e alguns no meio da lei) vão em `cabecalhos` no JSON da lei (`{"Art. 1º": ["PARTE GERAL", "TÍTULO I", "DA APLICAÇÃO DA LEI PENAL"]}`). Nome de Título que a lei não traz vai em `titulos` (chave "<grupo> <Título N>"). `prep` é "do" ou "da" (Art. 5º da CF).
 - Leis no site (escolha do Jonatan em 01/12/2026): CP e as 9 leis com mais questões no app (CF, CC, CPC, CPP, Lei 14.133, ECA, LEP, CDC, CTN). Lei nova entra pela ordem do número de questões no app; a vitrine `/lei-seca/` lista as próximas.
 - Google: a página da lei só vai ao índice quando tem ao menos um artigo comentado (o texto puro é cópia do oficial); artigo comentado com 4 ou mais questões.
-- O app não guarda cópia: o botão "Ver artigo comentado" lê `GET /wp-json/tp/v1/lei-seca-indice` e abre a página com `?tp_embed=1` (abas Resumo | Comentado, fora do Google).
+- O app não guarda cópia: o botão "Ver artigo comentado" lê `GET /wp-json/tp/v1/lei-seca-indice` e abre a página com `?tp_embed=1` (tela única com a lei recolhida no topo, fora do Google).
 - Texto da lei, revisão, número e ids das questões e julgados vêm do app por script; só o comentário é escrito à mão.
 
 ## 4. Fluxo de uma leva
@@ -32,7 +32,7 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 | `unit`, `slug`, `rotulo` | atualiza.py | id da unidade no app, endereço (`art-N-comentado`, nunca renomear), "Art. 7º" |
 | `texto`, `revisao`, `rubrica`, `questoes`, `questoes_ids` | atualiza.py | texto em vigor, hash da revisão, rubrica oficial, contagem para a régua de indexação |
 | `tema` | à mão | nome curto do assunto (entra no title) |
-| `resumo` | à mão | até 80 palavras; vazio = não publica |
+| `resumo` | à mão | até 80 palavras; vazio = não publica. Desde a v3 não aparece na tela: é a description do Google |
 | `blocos` | à mão | lista de blocos (abaixo) |
 | `juris` | à mão (chaves) + atualiza.py (texto, rótulo, link) | julgados vigentes sobre o artigo |
 | `revisado_em` | à mão | AAAA-MM-DD da conferência com o texto em vigor |
@@ -40,10 +40,10 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 | `revisao_pendente` | atualiza.py | a lei mudou depois do comentário: sai do site e do app até ser revisto (apague o campo ao rever) |
 
 ### Blocos
-`{"tipo": ...}` com `tipo` em: `contexto` (texto), `exemplo` (texto), `tabela` (titulo, colunas, linhas), `texto` (titulo, texto), `nao_confunda` (colunas, linhas), `memorizar` (itens: [{texto}]), `pegadinha` (texto). Campo opcional `ref` (lista de dispositivos: "caput", "§ 1º", "inciso II") para a fase 2 (trecho na justificativa da questão).
+`{"tipo": ...}` com `tipo` em: `contexto` (texto), `exemplo` (texto), `tabela` (titulo, colunas, linhas), `texto` (titulo, texto), `nao_confunda` (colunas, linhas), `memorizar` (itens: [{texto}]), `pegadinha` (texto). Obrigatório só `pegadinha`; os demais entram quando dizem algo que a lei não diz (regra 9). Campo opcional `ref` (lista de dispositivos: "caput", "§ 1º", "inciso II") para a fase 2 (trecho na justificativa da questão).
 
 ## 5. Regras de escrita (objetivas)
-1. Tamanho do Comentado: artigo comum 100 a 450 palavras. Artigo grande (3 ou mais grupos de parágrafos/incisos com assuntos diferentes, ex.: art. 121 e 129 do CP, art. 5º da CF): um bloco por grupo, com título e âncora, até 150 palavras por bloco, teto de 1.200 palavras no total. Passou disso, corta exemplo antes de cortar regra. Resumo: sempre até 80 palavras + 3 a 6 itens de "para memorizar", qualquer que seja o artigo.
+1. Tamanho do comentário: artigo comum 60 a 450 palavras. Artigo grande (3 ou mais grupos de parágrafos/incisos com assuntos diferentes, ex.: art. 121 e 129 do CP, art. 5º da CF): um bloco por grupo, com título e âncora, até 150 palavras por bloco, teto de 1.200 palavras no total. Passou disso, corta exemplo antes de cortar regra. Resumo: até 80 palavras (só description). "Para memorizar": opcional, de 1 a 3 itens.
 2. Toda frase rastreável a: texto da lei em vigor, julgado de `juris-links.json`, súmula/tese com número, ou justificativa de questão do app. Sem fonte, sai.
 3. Exemplo com personagens de nome comum e situação do dia a dia; uma situação por modalidade no máximo.
 4. Tabela só quando compara 2+ coisas (modalidades, artigo vizinho). Máximo 4 colunas, 5 linhas.
@@ -51,6 +51,10 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 6. Proibido: "como pode cair na FGV/Cebraspe" com questão inventada; atribuir cobrança a banca sem questão real do app; opinião doutrinária sem autor; repetir o caderno (linkar).
 7. Vocabulário público: "questões"; nunca "C/E", "itens", "grátis"; "sites de questões" em vez de nomes de concorrentes.
 8. Jurisprudência: citar tribunal, número e ano (ex.: "Súmula 599 do STJ"). Superada não entra.
+
+9. **Teste da novidade (v3, 01/12/2026).** O leitor já tem o texto da lei. Cada bloco precisa dizer algo que o dispositivo não diz: alcance de uma palavra, exceção de julgado, exemplo, distinção com artigo vizinho, pegadinha de questão real. O `contexto` não reescreve o artigo; se só faria isso, não existe. O `memorizar` não copia inciso nem pena: item com 70% das palavras já na lei ou no corpo, e sem número novo, é barrado pelo `confere.py`. Mesmo erro e mesma correção dos cadernos (docs/conteudo/11-13-cadernos.md, seção 12.1, do app). Medição de 01/12/2026: 86% dos itens de memorizar do CP repetiam a lei ou o comentário; 1.291 foram cortados por script.
+10. **Um ponto, um lugar.** O julgado aparece uma vez. Se um bloco o explica, a tela mostra só o link da fonte no fim; a lista "Jurisprudência sobre o artigo" mostra o texto inteiro apenas dos julgados que nenhum bloco citou.
+11. **Só o que é do artigo.** Súmula ou tema que pertence a outro artigo (ex.: Súmula 610 do STF é do art. 157, não do art. 14) não entra: vira link para o artigo dele ou para o caderno.
 
 ## 6. Trava quando a lei muda
 - `atualiza.py` compara a `revisao` guardada com a do app. Se mudou num artigo já comentado, marca `revisao_pendente: true`: o artigo sai do site (rascunho) e do índice do app até ser revisto.
@@ -60,10 +64,10 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 ## 7. Como aparece (simetria com o julgado comentado)
 - Botão "Ver artigo comentado", igual ao "Ver julgado comentado": só aparece se o artigo tiver comentário.
 - Onde: barra do artigo na Lei seca e no IE (ao lado de Jurisprudência), justificativa da questão (junto de "Rever teoria") e janela da lei.
-- Abre o mesmo painel por cima do estudo, com abas Resumo (abre primeiro: uma linha, para memorizar, pegadinha) e Comentado (texto completo). O painel mostra a página do site "Art. X comentado" (?tp_embed=1), como faz com o informativo.
+- Abre o mesmo painel por cima do estudo, em tela única (v3, pedido do Jonatan em 01/12/2026: as abas Resumo | Comentado repetiam o conteúdo). Topo: título e texto da lei recolhido; depois o comentário. O painel mostra a página do site "Art. X comentado" (?tp_embed=1). Na página pública, o texto da lei vem aberto e não há "Em resumo".
 - Texto da lei fica limpo; grifo/nota/card só nele; abrir não marca lido.
 - Fase 2 (só se o botão for usado): trecho por parágrafo dentro da justificativa, usando `ref`.
 - Site: todo artigo comentado tem página; só vai ao Google com 4+ questões no app (seção 2). A página da lei só vai ao Google com 20 artigos indexáveis.
 
 ## 8. Checagem antes do PR (script, não IA)
-`python3 ferramentas/lei-seca/confere.py` (roda no PR pelo workflow Lei seca): slug no padrão e sem repetição; texto e revisão presentes; blocos conhecidos, na ordem e com os obrigatórios; 3 a 6 itens em memorizar; resumo até 80 palavras; comentário de 100 a 450 palavras (artigo grande: até 1.200, blocos de até 150); tabelas até 4 colunas e 5 linhas; vocabulário proibido; `revisado_em`; julgados com rótulo, texto e link oficial.
+`python3 ferramentas/lei-seca/confere.py` (roda no PR pelo workflow Lei seca): slug no padrão e sem repetição; texto e revisão presentes; blocos conhecidos, na ordem e com a pegadinha; memorizar opcional com 1 a 3 itens e sem repetir a lei ou o corpo (regra 9); resumo até 80 palavras; comentário de 60 a 450 palavras (artigo grande: até 1.200, blocos de até 150); tabelas até 4 colunas e 5 linhas; vocabulário proibido; `revisado_em`; julgados com rótulo, texto e link oficial.
