@@ -13832,9 +13832,101 @@
    "slug": "art-184-comentado",
    "rotulo": "Art. 184",
    "tema": "Violação de direito autoral",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "resumo": "Violar direitos de autor e conexos: detenção de 3 meses a 1 ano, ou multa. Com intuito de lucro direto ou indireto, a reprodução (§ 1º), a distribuição, venda, aluguel, aquisição ou depósito de cópias piratas (§ 2º) e o oferecimento ao público sob demanda (§ 3º) têm reclusão de 2 a 4 anos e multa. Exceções da Lei 9.610/1998 e a cópia única para uso privado, sem lucro, ficam fora (§ 4º).",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 184 tem uma forma simples, de ação privada, e três formas qualificadas com a mesma pena, todas exigindo intuito de lucro direto ou indireto. As questões cortam o \"indireto\", trocam a pena do § 3º pela do caput ou ampliam a exceção do § 4º. Para o STJ, expor à venda CDs e DVDs piratas é crime (Súmula 502), sem espaço para adequação social nem para a insignificância (tese 220.8)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um camelô expõe à venda DVDs piratas: responde pelo § 2º, com reclusão de 2 a 4 anos, e a perícia por amostragem, nos aspectos externos do material, basta para provar a materialidade (Súmula 574 do STJ). Um estudante que copia um livro inteiro, num só exemplar e para uso próprio, não está nos §§ 1º a 3º."
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Formas do art. 184",
+     "colunas": [
+      "Forma",
+      "Pena",
+      "Ação penal (art. 186)"
+     ],
+     "linhas": [
+      [
+       "Simples (caput)",
+       "Detenção, 3 meses a 1 ano, ou multa",
+       "Queixa"
+      ],
+      [
+       "Reprodução com lucro (§ 1º)",
+       "Reclusão, 2 a 4 anos, e multa",
+       "Pública incondicionada"
+      ],
+      [
+       "Distribuir, vender, alugar, adquirir, ter em depósito cópia pirata (§ 2º)",
+       "Reclusão, 2 a 4 anos, e multa",
+       "Pública incondicionada"
+      ],
+      [
+       "Oferecimento ao público sob demanda (§ 3º)",
+       "Reclusão, 2 a 4 anos, e multa",
+       "Condicionada à representação"
+      ]
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Lucro DIRETO OU INDIRETO nos §§ 1º, 2º e 3º."
+      },
+      {
+       "texto": "§ 2º inclui quem ADQUIRE, oculta ou tem em depósito."
+      },
+      {
+       "texto": "§ 3º: sob demanda (streaming), também 2 a 4 anos."
+      },
+      {
+       "texto": "Cópia única, uso privado, SEM lucro direto ou indireto: fora dos §§ 1º a 3º."
+      },
+      {
+       "texto": "Pirataria: sem insignificância nem adequação social."
+      },
+      {
+       "texto": "Caráter transnacional: Justiça Federal (Tema 580 do STF)."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Exigir só o lucro direto, aplicar ao § 3º a pena do caput, ou admitir a cópia única com intuito de lucro indireto."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stj-sum-502",
+     "quem": "Súmula 502 do STJ",
+     "texto": "Presentes a materialidade e a autoria, afigura-se típica, em relação ao crime previsto no art. 184, § 2º, do CP, a conduta de expor à venda CDs e DVDs piratas.",
+     "url": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=@NUM='502'&b=SUMU&thesaurus=JURIDICO&p=true"
+    },
+    {
+     "k": "stj-sum-574",
+     "quem": "Súmula 574 do STJ",
+     "texto": "Para a configuração do delito de violação de direito autoral e a comprovação de sua materialidade, é suficiente a perícia realizada por amostragem do produto apreendido, nos aspectos externos do material, e é desnecessária a identificação dos titulares dos direitos autorais violados ou daqueles que os representem.",
+     "url": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=@NUM='574'&b=SUMU&thesaurus=JURIDICO&p=true"
+    },
+    {
+     "k": "stj-jt-220-08",
+     "quem": "STJ, Jurisprudência em Teses 220.8",
+     "texto": "É inaplicável o princípio da insignificância ao delito de violação de direito autoral.",
+     "url": "https://scon.stj.jus.br/SCON/jt/doc.jsp?livre=%27220%27+INPATH%28TIT%29"
+    },
+    {
+     "k": "stf-rg-580",
+     "quem": "STF 580",
+     "texto": "Compete à Justiça Federal processar e julgar o crime de violação de direito autoral de caráter transnacional.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=580"
+    }
+   ],
    "revisao": "50d788966d99",
    "rubrica": "Violação de direito autoral",
    "texto": "Art. 184. Violar direitos de autor e os que lhe são conexos:\n\nPena - detenção, de 3 (três) meses a 1 (um) ano, ou multa. (“Caput” do artigo com redação dada pela Lei nº 10.695, de 1º/7/2003, publicada no DOU de 2/7/2003, em vigor 30 dias após a publicação)\n\n§ 1º Se a violação consistir em reprodução total ou parcial, com intuito de lucro direto ou indireto, por qualquer meio ou processo, de obra intelectual, interpretação, execução ou fonograma, sem autorização expressa do autor, do artista intérprete ou executante, do produtor, conforme o caso, ou de quem os represente:\n\nPena - reclusão, de 2 (dois) a 4 (quatro) anos, e multa. (Parágrafo único transformado em § 1º pela Lei nº 8.635, de 16/3/1993, e com redação dada pela Lei nº 10.695, de 1º/7/2003, publicada no DOU de 2/7/2003, em vigor 30 dias após a publicação)\n\n§ 2º Na mesma pena do § 1º incorre quem, com o intuito de lucro direto ou indireto, distribui, vende, expõe à venda, aluga, introduz no País, adquire, oculta, tem em depósito, original ou cópia de obra intelectual ou fonograma reproduzido com violação do direito de autor, do direito de artista intérprete ou executante ou do direito do produtor de fonograma, ou, ainda, aluga original ou cópia de obra intelectual ou fonograma, sem a expressa autorização dos titulares dos direitos ou de quem os represente. (Parágrafo acrescido pela Lei nº 8.635, de 16/3/1993, e com redação dada pela Lei nº 10.695, de 1º/7/2003, publicada no DOU de 2/7/2003, em vigor 30 dias após a publicação)\n\n§ 3º Se a violação consistir no oferecimento ao público, mediante cabo, fibra ótica, satélite, ondas ou qualquer outro sistema que permita ao usuário realizar a seleção da obra ou produção para recebê-la em um tempo e lugar previamente determinados por quem formula a demanda, com intuito de lucro, direto ou indireto, sem autorização expressa, conforme o caso, do autor, do artista intérprete ou executante, do produtor de fonograma, ou de quem os represente:\n\nPena - reclusão, de 2 (dois) a 4 (quatro) anos, e multa. (Parágrafo acrescido pela Lei nº 8.635, de 16/3/1993, e com redação dada pela Lei nº 10.695, de 1º/7/2003, publicada no DOU de 2/7/2003, em vigor 30 dias após a publicação)\n\n§ 4º O disposto nos §§ 1º, 2º e 3º não se aplica quando se tratar de exceção ou limitação ao direito de autor ou os que lhe são conexos, em conformidade com o previsto na Lei nº 9.610, de 19 de fevereiro de 1998, nem a cópia de obra intelectual ou fonograma, em um só exemplar, para uso privado do copista, sem intuito de lucro direto ou indireto. (Parágrafo acrescido pela Lei nº 10.695, de 1º/7/2003, publicada no DOU de 2/7/2003, em vigor 30 dias após a publicação)",
@@ -13849,15 +13941,72 @@
     "q-ls-26595",
     "q-ls-26596",
     "q-prat-0483"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-186",
    "slug": "art-186-comentado",
    "rotulo": "Art. 186",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Ação penal nos crimes contra a propriedade intelectual",
+   "resumo": "Procede-se mediante queixa no caput do art. 184; por ação pública incondicionada nos §§ 1º e 2º e nos crimes contra entidades de direito público, autarquia, empresa pública, sociedade de economia mista ou fundação pública; e por ação pública condicionada à representação no § 3º.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 186 tem quatro incisos e três espécies de ação. A pegadinha mais comum é o § 3º (oferecimento sob demanda): embora tenha a mesma pena dos §§ 1º e 2º, a ação é condicionada à representação. E qualquer forma, inclusive a simples, passa a ser incondicionada quando a vítima é ente público ou da administração indireta."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Alguém viola, na forma simples, direito autoral de uma autarquia federal: a ação é pública incondicionada (inciso III), e não privada, como seria contra um particular."
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Ação penal no art. 184",
+     "colunas": [
+      "Crime",
+      "Ação"
+     ],
+     "linhas": [
+      [
+       "Caput",
+       "Queixa"
+      ],
+      [
+       "§§ 1º e 2º",
+       "Pública incondicionada"
+      ],
+      [
+       "Contra ente público, autarquia, empresa pública, sociedade de economia mista ou fundação pública",
+       "Pública incondicionada"
+      ],
+      [
+       "§ 3º",
+       "Pública condicionada à representação"
+      ]
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Caput: QUEIXA."
+      },
+      {
+       "texto": "§§ 1º e 2º: INCONDICIONADA."
+      },
+      {
+       "texto": "§ 3º: REPRESENTAÇÃO."
+      },
+      {
+       "texto": "Vítima pública ou da indireta: INCONDICIONADA."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Estender ao § 3º a ação incondicionada dos §§ 1º e 2º, ou exigir representação quando a vítima é empresa pública."
+    }
+   ],
    "juris": [],
    "revisao": "bbdf72aa0ce8",
    "rubrica": "",
@@ -13870,15 +14019,43 @@
     "q-ls-26600",
     "q-prat-0484",
     "q-prat-0485"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-197",
    "slug": "art-197-comentado",
    "rotulo": "Art. 197",
    "tema": "Atentado contra a liberdade de trabalho",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Constranger alguém, com violência ou grave ameaça, a exercer ou não profissão, ou a trabalhar ou não em certo período ou dias: detenção de um mês a um ano e multa. Constranger a abrir ou fechar estabelecimento ou a participar de paralisação: detenção de três meses a um ano e multa. Nos dois casos, soma-se a pena da violência.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os crimes contra a organização do trabalho (arts. 197 a 207) protegem a liberdade de trabalhar e de não trabalhar. No art. 197, o meio é sempre violência ou grave ameaça: convencer com argumentos não é crime. Os dois incisos têm penas mínimas diferentes, e a pena da violência é somada."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Grevistas ameaçam quebrar a loja se o dono não fechar as portas durante a paralisação: crime do inciso II. Se o líder sindical só convence os colegas, com argumentos, a não trabalhar, não há crime."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Exige VIOLÊNCIA ou GRAVE AMEAÇA."
+      },
+      {
+       "texto": "Inciso I: um mês a um ano; inciso II: TRÊS meses a um ano."
+      },
+      {
+       "texto": "Soma-se a pena da violência."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Considerar crime a persuasão sem violência ou grave ameaça."
+    }
+   ],
    "juris": [],
    "revisao": "5e1a21bc9cae",
    "rubrica": "Atentado contra a liberdade de trabalho",
@@ -13887,15 +14064,43 @@
    "questoes_ids": [
     "q-penalcomp-34-035",
     "q-penalcomp-34-036"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-198",
    "slug": "art-198-comentado",
    "rotulo": "Art. 198",
    "tema": "Atentado contra a liberdade de contrato de trabalho e boicotagem violenta",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Constranger alguém, com violência ou grave ameaça, a celebrar contrato de trabalho, ou a não fornecer ou não adquirir de outrem matéria-prima ou produto industrial ou agrícola: detenção de um mês a um ano e multa, além da pena da violência.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo reúne dois crimes: o atentado contra a liberdade de contrato de trabalho (forçar a celebração do contrato) e a boicotagem violenta (forçar alguém a não fornecer ou não comprar de outrem). Nos dois, o meio é violência ou grave ameaça, e a pena da violência é somada."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um atacadista ameaça de morte um produtor rural para que ele deixe de vender leite a um concorrente: boicotagem violenta."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Celebrar contrato de trabalho OU boicotar fornecimento ou compra."
+      },
+      {
+       "texto": "Violência ou grave ameaça."
+      },
+      {
+       "texto": "Detenção de um mês a um ano e multa, mais a pena da violência."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que forçar alguém a assinar contrato de trabalho é só ilícito trabalhista."
+    }
+   ],
    "juris": [],
    "revisao": "c2183c0b7df9",
    "rubrica": "Atentado contra a liberdade de contrato de trabalho e boicotagem violenta",
@@ -13904,15 +14109,43 @@
    "questoes_ids": [
     "q-penalcomp-34-037",
     "q-penalcomp-34-038"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-199",
    "slug": "art-199-comentado",
    "rotulo": "Art. 199",
    "tema": "Atentado contra a liberdade de associação",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Constranger alguém, mediante violência ou grave ameaça, a participar ou deixar de participar de determinado sindicato ou associação profissional: detenção de um mês a um ano e multa, além da pena da violência.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Protege a liberdade sindical nos dois sentidos: ninguém pode ser forçado a entrar nem a sair de sindicato ou associação profissional. Como nos artigos vizinhos, o meio é violência ou grave ameaça, e a pena dela é somada. Não importa se o sindicato existe ou não de forma regular: o tipo protege a escolha individual de participar ou não."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um dirigente ameaça um trabalhador de agressão se ele não se filiar ao sindicato: atentado contra a liberdade de associação."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Participar OU deixar de participar."
+      },
+      {
+       "texto": "Sindicato ou associação PROFISSIONAL."
+      },
+      {
+       "texto": "Detenção de um mês a um ano e multa, mais a pena da violência."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Tratar o constrangimento violento a se filiar como matéria só trabalhista."
+    }
+   ],
    "juris": [],
    "revisao": "f67cfd004d5c",
    "rubrica": "Atentado contra a liberdade de associação",
@@ -13920,15 +14153,43 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prat-0503"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-200",
    "slug": "art-200-comentado",
    "rotulo": "Art. 200",
-   "tema": "Paralisação de trabalho, seguida de violência ou perturbação da ordem",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Paralisação de trabalho seguida de violência ou perturbação da ordem",
+   "resumo": "Participar de suspensão ou abandono coletivo de trabalho, praticando violência contra pessoa ou coisa: detenção de um mês a um ano e multa, além da pena da violência. O abandono só é coletivo com o concurso de pelo menos três empregados.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A greve em si não é crime: o art. 200 pune quem participa da paralisação praticando violência contra pessoa ou contra coisa. O parágrafo único define o abandono coletivo pelo número mínimo: pelo menos três empregados. Sem violência, a simples participação na paralisação não se enquadra aqui; com violência, a pena dela é somada à do art. 200."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Na paralisação de uma fábrica com dezenas de empregados, um deles quebra as máquinas: responde pelo art. 200, além da pena da violência."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Violência contra PESSOA ou contra COISA."
+      },
+      {
+       "texto": "Coletivo: pelo menos TRÊS empregados."
+      },
+      {
+       "texto": "Detenção de um mês a um ano e multa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Trocar o mínimo de três empregados por dois."
+    }
+   ],
    "juris": [],
    "revisao": "893045a03514",
    "rubrica": "Paralisação de trabalho, seguida de violência ou perturbação da ordem",
@@ -13936,15 +14197,43 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prat-0500"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-201",
    "slug": "art-201-comentado",
    "rotulo": "Art. 201",
    "tema": "Paralisação de trabalho de interesse coletivo",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Participar de suspensão ou abandono coletivo de trabalho, provocando a interrupção de obra pública ou serviço de interesse coletivo: detenção de seis meses a dois anos e multa.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Aqui o crime não depende de violência: o que importa é o resultado, a interrupção de obra pública ou de serviço de interesse coletivo. A pena é maior que a do art. 200. Basta participar da suspensão ou do abandono coletivo que provoque essa interrupção. Compare com o art. 200, em que o centro do tipo é a violência contra pessoa ou coisa e a pena é menor (detenção de um mês a um ano)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Os operários de uma obra pública abandonam coletivamente o trabalho e a obra para: o fato se enquadra no art. 201."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Abandono COLETIVO de trabalho."
+      },
+      {
+       "texto": "Interrompe OBRA PÚBLICA ou serviço de interesse coletivo."
+      },
+      {
+       "texto": "Detenção de seis meses a dois anos e multa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Exigir violência para o crime do art. 201."
+    }
+   ],
    "juris": [],
    "revisao": "fe22fd5c65b2",
    "rubrica": "Paralisação de trabalho de interesse coletivo",
@@ -13952,15 +14241,46 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prat-0779"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-202",
    "slug": "art-202-comentado",
    "rotulo": "Art. 202",
-   "tema": "Invasão de estabelecimento industrial, comercial ou agrícola. Sabotagem",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Invasão de estabelecimento industrial, comercial ou agrícola e sabotagem",
+   "resumo": "Invadir ou ocupar estabelecimento industrial, comercial ou agrícola para impedir ou embaraçar o curso normal do trabalho, ou, com o mesmo fim, danificar o estabelecimento ou as coisas nele existentes ou delas dispor: reclusão de um a três anos e multa.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "É o crime mais grave do Título IV, com reclusão. Tem duas partes: a invasão ou ocupação com o fim de impedir ou embaraçar o trabalho e a sabotagem, que é danificar o estabelecimento ou as coisas nele, ou delas dispor, com o mesmo fim. O fim especial (impedir ou embaraçar o curso normal do trabalho) é o que separa este crime do simples esbulho ou do dano comum."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um grupo ocupa uma fábrica para impedir que os empregados trabalhem: crime do art. 202."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Invadir ou OCUPAR estabelecimento."
+      },
+      {
+       "texto": "Fim: impedir ou embaraçar o TRABALHO."
+      },
+      {
+       "texto": "Sabotagem: danificar ou dispor das coisas."
+      },
+      {
+       "texto": "RECLUSÃO de um a três anos e multa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dar ao art. 202 a pena de detenção de um mês a um ano."
+    }
+   ],
    "juris": [],
    "revisao": "21fb2a21402e",
    "rubrica": "Invasão de estabelecimento industrial, comercial ou agrícola. Sabotagem",
@@ -13969,15 +14289,49 @@
    "questoes_ids": [
     "q-penalcomp-34-039",
     "q-penalcomp-34-040"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-203",
    "slug": "art-203-comentado",
    "rotulo": "Art. 203",
    "tema": "Frustração de direito assegurado por lei trabalhista",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Frustrar, mediante fraude ou violência, direito assegurado pela legislação do trabalho: detenção de um a dois anos e multa, além da pena da violência. Na mesma pena incorre quem obriga a usar mercadorias de certo estabelecimento para prender o trabalhador por dívida, ou impede o desligamento por coação ou retenção de documentos. Aumento de um sexto a um terço para vítima vulnerável.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O § 1º descreve práticas ligadas ao trabalho análogo ao de escravo: o sistema de barracão (dívida no armazém do patrão) e a retenção de documentos para impedir a saída. O § 2º traz aumento de um sexto a um terço para vítima menor de dezoito anos, idosa, gestante, indígena ou com deficiência física ou mental."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um empregador retém a carteira de trabalho de uma empregada para que ela não deixe o serviço: incorre na pena do art. 203, § 1º, II. Se ela for gestante, a pena aumenta de um sexto a um terço."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Fraude OU violência."
+      },
+      {
+       "texto": "Detenção de um a dois anos e multa (mesma pena no § 1º)."
+      },
+      {
+       "texto": "Barracão: dívida no armazém para impedir o desligamento."
+      },
+      {
+       "texto": "Retenção de DOCUMENTOS basta; não exige violência física."
+      },
+      {
+       "texto": "Aumento de 1/6 a 1/3: menor de 18, idosa, gestante, indígena, deficiência."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Trocar o aumento por metade, ou exigir violência física no § 1º, II."
+    }
+   ],
    "juris": [],
    "revisao": "beb9e7abcac0",
    "rubrica": "Frustração de direito assegurado por lei trabalhista",
@@ -13991,15 +14345,43 @@
     "q-ls-40352",
     "q-ls-40415",
     "q-prat-0499"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-204",
    "slug": "art-204-comentado",
    "rotulo": "Art. 204",
    "tema": "Frustração de lei sobre a nacionalização do trabalho",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Frustrar, mediante fraude ou violência, obrigação legal relativa à nacionalização do trabalho: detenção de um mês a um ano e multa, além da pena da violência.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O crime exige que a obrigação seja frustrada por fraude ou violência; sem esses meios, o descumprimento não se enquadra no art. 204. A pena da violência, quando houver, é somada. A pena é igual à dos arts. 197, I, 198 e 199: detenção de um mês a um ano e multa."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma empresa frauda a folha de pagamento para burlar a obrigação legal de nacionalização do trabalho: comete o crime do art. 204."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Obrigação legal de NACIONALIZAÇÃO do trabalho."
+      },
+      {
+       "texto": "Exige FRAUDE ou VIOLÊNCIA."
+      },
+      {
+       "texto": "Detenção de um mês a um ano e multa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o crime dispensa fraude ou violência."
+    }
+   ],
    "juris": [],
    "revisao": "f46e80e45ca1",
    "rubrica": "Frustração de lei sobre a nacionalização do trabalho",
@@ -14008,15 +14390,43 @@
    "questoes_ids": [
     "q-penalcomp-34-041",
     "q-penalcomp-34-042"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-205",
    "slug": "art-205-comentado",
    "rotulo": "Art. 205",
    "tema": "Exercício de atividade com infração de decisão administrativa",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Exercer atividade de que está impedido por decisão administrativa: detenção de três meses a dois anos, ou multa.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O impedimento precisa vir de decisão administrativa, como a suspensão aplicada por um conselho profissional. Se o impedimento vier de decisão judicial, o enquadramento é outro (desobediência a decisão judicial sobre perda ou suspensão de direito, art. 359). A pena do art. 205 é alternativa: detenção ou multa. O crime pressupõe que o agente efetivamente exerça a atividade de que está impedido."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um corretor suspenso pelo conselho profissional continua intermediando vendas: comete o crime do art. 205."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Impedimento por decisão ADMINISTRATIVA."
+      },
+      {
+       "texto": "Decisão judicial: art. 359."
+      },
+      {
+       "texto": "Detenção de três meses a dois anos, OU multa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Exigir que o impedimento venha de decisão judicial."
+    }
+   ],
    "juris": [],
    "revisao": "568bc5b2c035",
    "rubrica": "Exercício de atividade com infração de decisão administrativa",
@@ -14025,15 +14435,43 @@
    "questoes_ids": [
     "q-penalcomp-34-043",
     "q-penalcomp-34-044"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-206",
    "slug": "art-206-comentado",
    "rotulo": "Art. 206",
    "tema": "Aliciamento para o fim de emigração",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Recrutar trabalhadores, mediante fraude, com o fim de levá-los para território estrangeiro: detenção de um a três anos e multa.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 206 trata do recrutamento para o exterior e exige fraude. O aliciamento para outra localidade dentro do Brasil está no art. 207, que no caput nem exige fraude. Compare: no art. 206, o verbo é recrutar e o meio é a fraude; no art. 207, caput, o verbo é aliciar e o meio é livre. As duas penas são iguais: detenção de um a três anos e multa."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um agenciador promete emprego falso num país vizinho e recruta trabalhadores para levá-los até lá: aliciamento para o fim de emigração."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "RECRUTAR mediante FRAUDE."
+      },
+      {
+       "texto": "Destino: território ESTRANGEIRO."
+      },
+      {
+       "texto": "Detenção de um a três anos e multa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Confundir o art. 206 (exterior, com fraude) com o art. 207 (dentro do país)."
+    }
+   ],
    "juris": [],
    "revisao": "06f0676bec2b",
    "rubrica": "Aliciamento para o fim de emigração",
@@ -14041,15 +14479,46 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prat-0502"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-207",
    "slug": "art-207-comentado",
    "rotulo": "Art. 207",
    "tema": "Aliciamento de trabalhadores de um local para outro do território nacional",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Aliciar trabalhadores para levá-los de uma para outra localidade do território nacional: detenção de um a três anos e multa. Na mesma pena incorre quem recruta fora da localidade do trabalho mediante fraude ou cobrança de qualquer quantia, ou não assegura o retorno. Aumento de um sexto a um terço para vítima vulnerável.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O § 1º tem três hipóteses alternativas: fraude, cobrança de qualquer quantia do trabalhador ou falta de condições de retorno ao local de origem. O § 2º repete o aumento do art. 203, § 2º: de um sexto a um terço para vítima menor de dezoito anos, idosa, gestante, indígena ou com deficiência."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um agenciador recruta trabalhadores em outro Estado para uma colheita e cobra de cada um uma taxa de inscrição: incorre no § 1º, mesmo sem fraude."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Caput: levar de uma localidade a OUTRA do território nacional."
+      },
+      {
+       "texto": "§ 1º: fraude, COBRANÇA de quantia ou falta de RETORNO."
+      },
+      {
+       "texto": "Aumento de 1/6 a 1/3; idade: menor de DEZOITO."
+      },
+      {
+       "texto": "Detenção de um a três anos e multa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Exigir fraude em todas as hipóteses do § 1º, ou trocar menor de dezoito por menor de quatorze anos."
+    }
+   ],
    "juris": [],
    "revisao": "3744f9493aef",
    "rubrica": "Aliciamento de trabalhadores de um local para outro do território nacional",
@@ -14061,15 +14530,46 @@
     "q-ls-40355",
     "q-ls-40356",
     "q-prat-0501"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-208",
    "slug": "art-208-comentado",
    "rotulo": "Art. 208",
    "tema": "Ultraje a culto e impedimento ou perturbação de ato a ele relativo",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Escarnecer publicamente de alguém por motivo de crença ou função religiosa, impedir ou perturbar cerimônia ou culto, ou vilipendiar publicamente ato ou objeto de culto: detenção de um mês a um ano, ou multa. Com violência, a pena aumenta de um terço, sem prejuízo da pena da violência.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 208 reúne três condutas. O escárnio e o vilipêndio exigem publicidade; o impedimento ou a perturbação de cerimônia, não. Com violência, há dupla consequência: aumento de um terço e soma da pena correspondente à violência, sem absorção."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Durante uma missa, um homem empurra o padre e interrompe a cerimônia: perturbação de culto com aumento de um terço, e responde também pela violência."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Escarnecer, impedir ou perturbar, VILIPENDIAR."
+      },
+      {
+       "texto": "Escárnio e vilipêndio: PUBLICAMENTE."
+      },
+      {
+       "texto": "Violência: aumento de UM TERÇO + pena da violência."
+      },
+      {
+       "texto": "Detenção de um mês a um ano, OU multa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, com violência, a pena dobra ou que a violência fica absorvida."
+    }
+   ],
    "juris": [],
    "revisao": "ca86b8579213",
    "rubrica": "Ultraje a culto e impedimento ou perturbação de ato a ele relativo",
@@ -14080,15 +14580,43 @@
     "q-ls-40358",
     "q-prat-0504",
     "q-prat-0780"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-209",
    "slug": "art-209-comentado",
    "rotulo": "Art. 209",
    "tema": "Impedimento ou perturbação de cerimônia funerária",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Impedir ou perturbar enterro ou cerimônia funerária: detenção de um mês a um ano, ou multa. Com violência, a pena aumenta de um terço, sem prejuízo da pena da violência.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Abre os crimes contra o respeito aos mortos e repete a estrutura do art. 208: mesma pena e mesmo aumento de um terço com violência, somado à pena da violência. O objeto é o enterro ou a cerimônia funerária. O crime não exige publicidade nem motivação religiosa: basta impedir ou perturbar o ato. A pena é alternativa: detenção ou multa."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um credor invade o velório e impede o enterro, agredindo um parente: pena aumentada de um terço, mais a pena da lesão."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Enterro ou cerimônia FUNERÁRIA."
+      },
+      {
+       "texto": "Violência: aumento de UM TERÇO, sem absorção."
+      },
+      {
+       "texto": "Detenção de um mês a um ano, OU multa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a violência fica absorvida pelo aumento."
+    }
+   ],
    "juris": [],
    "revisao": "565c7d95508e",
    "rubrica": "Impedimento ou perturbação de cerimônia funerária",
@@ -14098,15 +14626,43 @@
     "q-ls-40359",
     "q-ls-40360",
     "q-prat-0505"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-210",
    "slug": "art-210-comentado",
    "rotulo": "Art. 210",
    "tema": "Violação de sepultura",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Violar ou profanar sepultura ou urna funerária: reclusão de um a três anos e multa.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Violar é abrir ou devassar; profanar é tratar com desrespeito. O objeto é a sepultura ou a urna funerária. A pena é de reclusão, a mesma da destruição ou ocultação de cadáver (art. 211). O vilipêndio do próprio cadáver, sem violar a sepultura, está no art. 212, com pena de detenção. Os crimes contra o respeito aos mortos (arts. 209 a 212) protegem o sentimento de respeito que a sociedade tem pelos mortos."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Alguém abre um túmulo à noite para procurar objetos enterrados com o morto: violação de sepultura."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "VIOLAR ou PROFANAR."
+      },
+      {
+       "texto": "Sepultura ou URNA funerária."
+      },
+      {
+       "texto": "RECLUSÃO de um a três anos e multa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dar à violação de sepultura pena de detenção."
+    }
+   ],
    "juris": [],
    "revisao": "7c856ac18c61",
    "rubrica": "Violação de sepultura",
@@ -14114,15 +14670,43 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prat-0508"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-211",
    "slug": "art-211-comentado",
    "rotulo": "Art. 211",
    "tema": "Destruição, subtração ou ocultação de cadáver",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Destruir, subtrair ou ocultar cadáver ou parte dele: reclusão de um a três anos e multa.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "É crime do Código Penal, e não contravenção. Alcança o cadáver inteiro ou parte dele. É comum aparecer junto com o homicídio, quando o autor esconde o corpo da vítima: os dois crimes são autônomos. A pena é de reclusão, igual à da violação de sepultura (art. 210). Os três verbos são alternativos: basta destruir, subtrair ou ocultar."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Depois de matar a vítima, o autor enterra o corpo num terreno baldio: responde pelo homicídio e pela ocultação de cadáver."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Destruir, SUBTRAIR ou OCULTAR."
+      },
+      {
+       "texto": "Cadáver ou PARTE dele."
+      },
+      {
+       "texto": "Reclusão de um a três anos e multa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que ocultar cadáver é contravenção penal."
+    }
+   ],
    "juris": [],
    "revisao": "a00f30bdb9fb",
    "rubrica": "Destruição, subtração ou ocultação de cadáver",
@@ -14130,15 +14714,43 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prat-0506"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-212",
    "slug": "art-212-comentado",
    "rotulo": "Art. 212",
    "tema": "Vilipêndio a cadáver",
-   "resumo": "",
-   "blocos": [],
+   "resumo": "Vilipendiar cadáver ou suas cinzas: detenção de um a três anos e multa.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Vilipendiar é ultrajar, tratar com desprezo. O objeto inclui as cinzas. Repare na espécie de pena: é detenção, enquanto os arts. 210 e 211, com a mesma quantidade, têm reclusão. Se o agente viola a sepultura para depois ultrajar o cadáver, as condutas dos arts. 210 e 212 se encontram, e as questões costumam cobrar a espécie de pena de cada uma."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Alguém espalha, em tom de deboche, as cinzas de um morto durante uma festa: vilipêndio a cadáver."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Cadáver ou suas CINZAS."
+      },
+      {
+       "texto": "DETENÇÃO de um a três anos e multa."
+      },
+      {
+       "texto": "Arts. 210 e 211: reclusão; art. 212: detenção."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Trocar a detenção do art. 212 por reclusão."
+    }
+   ],
    "juris": [],
    "revisao": "c81281422ebc",
    "rubrica": "Vilipêndio a cadáver",
@@ -14146,7 +14758,8 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prat-0507"
-   ]
+   ],
+   "revisado_em": "2026-12-01"
   },
   {
    "unit": "n2848-1940-art-213",
