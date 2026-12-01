@@ -6,6 +6,8 @@ Plugin WordPress do Tchau Pobreza: informativos do STJ e do STF comentados (trib
 
 **Deploy (desde a 0.7.21):** todo merge no `main` dispara `.github/workflows/deploy.yml`, que envia o plugin ao servidor da Hostinger por SSH (rsync), limpa o cache do LiteSpeed e mostra a versão instalada. Segredos em Settings → Secrets and variables → Actions (`HOSTINGER_HOST`, `HOSTINGER_PORT`, `HOSTINGER_USER`, `HOSTINGER_PASSWORD` ou `HOSTINGER_SSH_KEY`, e opcional `HOSTINGER_WP_PATH`). Sem os segredos, o deploy é pulado com aviso. O arquivo `.deploy-actions` gravado no servidor desliga o atualizador antigo.
 
+**PRs (desde 01/12/2026):** auto-merge ligado. Quem abre o PR ativa o auto-merge (método merge) logo depois de abrir. O GitHub só aceita o auto-merge se o `main` tiver check obrigatório (o `conferir`, em Settings → Rules → Rulesets); sem isso, a ativação volta com "clean status" e o PR fica para merge manual.
+
 Antes da 0.7.21, o site se atualizava pelo próprio WordPress (`includes/atualizador.php`), lendo o `Version:` do branch `estavel`. Esse caminho continua no código como reserva.
 
 - `main` é o branch de trabalho; para publicar, aumente o `Version:` (cabeçalho e `TPI_VERSION`) e envie o `main` para o `estavel`.
