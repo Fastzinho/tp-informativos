@@ -24,8 +24,8 @@ Claude e vai para o GitHub; o Claude só acorda quando há o que fazer.
 
 1. Anexe `Fastzinho/tp-informativos` (add_repo, acesso push). Não clone.
 2. Leia, com a API REST (`gh api`; GraphQL não funciona):
-   - `repos/Fastzinho/tp-informativos/contents/estado.json?ref=vigia-informativos` e `.../contents/avisos.json?ref=vigia-informativos`
-     (conteúdo em base64; `avisos.json` pode não existir ainda).
+   - `repos/Fastzinho/tp-informativos/contents/estado.json?ref=vigia-informativos` (conteúdo em base64).
+   - `/mnt/project-files/informativos/vigia/avisos.json` (pasta do projeto; pode não existir ainda).
    - `repos/Fastzinho/tp-informativos/actions/workflows/vigia-informativos.yml/runs?per_page=3`.
 3. Decida:
    - **Robô parado:** a última execução falhou, ou, num dia de seg a qua depois das 11h, a última tem mais de 3 horas.
@@ -40,9 +40,10 @@ Claude e vai para o GitHub; o Claude só acorda quando há o que fazer.
    Comece com: "Despertador (robô do GitHub). Pendências:". Para `falha_acesso`, peça que ela confira o tribunal
    pelas vias dela (Playwright) e siga o roteiro normal. (Até 01/12/2026 era `fire_trigger`; trocado porque a
    sessão nova do despertador não tem a pasta do projeto nem o WordPress, e a thread tem.)
-5. Registre o aviso em `avisos.json` (objeto `{ "<id da pendência>": "<data e hora ISO, Recife>" }`), com
-   `gh api -X PUT repos/Fastzinho/tp-informativos/contents/avisos.json -f branch=vigia-informativos -f message="Vigia: aviso" -f content=<base64> [-f sha=<sha atual>]`.
-   Não mexa em `estado.json`: ele é só do workflow.
+5. Registre o aviso em `/mnt/project-files/informativos/vigia/avisos.json` (objeto
+   `{ "<id da pendência>": "<data e hora ISO, Recife>" }`; crie a pasta se faltar, releia o arquivo ~10 s depois de gravar).
+   Fica na pasta do projeto, e não no branch `vigia-informativos`, porque a sessão do despertador não tem permissão
+   de escrita nesse branch (teste de 01/12/2026). Não mexa em `estado.json`: ele é só do workflow.
 6. Termine em uma linha: o que foi acionado. Quem fala com o Jonatan é a thread de produção.
 
 ## Nunca
