@@ -89,7 +89,15 @@ def limpa_units(units):
 
 
 def revogado(u):
+    if so_nota_de_revogacao(u):
+        return True
     return bool(re.match(r"^Art\. [^ ]+ *(?:\(Revogad|Revogad[oa]\b(?!\s+[a-záéíóúâêôãõç]))", u["text"])) or "(Revogado" in u["text"][:80]
+
+
+def so_nota_de_revogacao(u):
+    """Artigo cujo texto é só a nota entre parênteses de revogação ou veto, ex.: "Art. 231-A. (Artigo acrescido ... e revogado ...)"."""
+    m = re.match(r"^Art\. [^ ]+\s*\(([^()]*)\)\s*$", u["text"].strip())
+    return bool(m and re.search(r"revogad|vetad", m.group(1), re.I))
 
 
 def numero(rotulo):
