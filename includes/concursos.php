@@ -553,6 +553,14 @@ function tpcon_pagina( $id ) {
 	if ( ! empty( $c['edital_anterior'] ) ) {
 		$h .= '<p class="tpcon-anterior">Ainda não há edital novo. Esta página segue o último edital (' . esc_html( $c['edital_anterior'] ) . '), que costuma servir de base para o próximo.</p>';
 	}
+	if ( ! empty( $c['proximo']['itens'] ) && is_array( $c['proximo']['itens'] ) ) {
+		$pr = $c['proximo'];
+		$h .= '<div class="tpcon-proximo"><p class="tpcon-proximo-t"><strong>Situação do próximo concurso</strong> <span>atualizada em ' . esc_html( tpi_data_br( (string) ( $pr['atualizado_em'] ?? '' ) ) ) . '</span></p><ul>';
+		foreach ( $pr['itens'] as $it ) {
+			$h .= '<li><b>' . esc_html( $it[0] ?? '' ) . ':</b> ' . wp_kses_post( $it[1] ?? '' ) . '</li>';
+		}
+		$h .= '</ul></div>';
+	}
 	$h .= '<dl>';
 	$h .= '<div><dt>Banca</dt><dd>' . esc_html( $c['banca'] ) . '</dd></div>';
 	$h .= '<div><dt>Vagas</dt><dd>' . ( ! empty( $c['vagas'] ) ? esc_html( $c['vagas'] ) : '<span class="tpcon-fraco">Ver no edital</span>' ) . '</dd></div>';
