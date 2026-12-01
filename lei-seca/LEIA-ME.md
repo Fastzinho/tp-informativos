@@ -1,6 +1,6 @@
 # Lei seca comentada
 
-Versão 1, 01/12/2026. Aprovada pelo Jonatan em 01/12/2026. Esta é a regra em vigor: mudou a regra, muda este arquivo no PR.
+Versão 2, 01/12/2026 (lei inteira numa página, vitrine com 10 leis). Aprovada pelo Jonatan em 01/12/2026. Esta é a regra em vigor: mudou a regra, muda este arquivo no PR.
 
 ## 1. O que é
 Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo comentado" no app e publicado no site. Ajuda a entender e a não errar questão. Não substitui o caderno sistematizado (que organiza o tema todo).
@@ -13,8 +13,10 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 
 ## 3. Onde fica (uma fonte só)
 - Um arquivo por lei nesta pasta: `lei-seca/<slug-da-lei>.json` (ex.: `codigo-penal.json`). Vira `/lei-seca/<slug>/` (página da lei) e `/lei-seca/<slug>/art-N-comentado/` (um por artigo).
-- O texto inteiro da lei fica em `lei-seca/texto/<slug>.json`, gerado pelo `atualiza.py` (nunca editar à mão). Vira uma página por Título (`/lei-seca/<slug>/parte-geral-titulo-ii-crime/`), com todos os artigos, questões, julgados e os links "Ver artigo comentado" e "Praticar no app". Nome de Título que a lei não traz vai em `titulos` no JSON da lei.
-- Google: página da lei sempre; página de Título com média de 1,5 questão por artigo; artigo comentado com 4 ou mais questões.
+- O texto inteiro da lei fica em `lei-seca/texto/<slug>.json`, gerado pelo `atualiza.py` (nunca editar à mão). Desde a 0.36.0 (pedido do Jonatan em 01/12/2026) a lei inteira fica numa página só, no formato do caderno: sumário lateral com busca (por Título, agrupado por Parte e Livro; acha número e rubrica de artigo; Enter com o número leva ao artigo) e um card por artigo com o texto em vigor, questões, julgados, "Ver artigo comentado" e "Praticar no app". As antigas páginas por Título redirecionam (301) para a âncora do Título (`slugs_antigos` no JSON do CP).
+- Cabeçalhos que a base do app não traz (os de antes do art. 1º e alguns no meio da lei) vão em `cabecalhos` no JSON da lei (`{"Art. 1º": ["PARTE GERAL", "TÍTULO I", "DA APLICAÇÃO DA LEI PENAL"]}`). Nome de Título que a lei não traz vai em `titulos` (chave "<grupo> <Título N>"). `prep` é "do" ou "da" (Art. 5º da CF).
+- Leis no site (escolha do Jonatan em 01/12/2026): CP e as 9 leis com mais questões no app (CF, CC, CPC, CPP, Lei 14.133, ECA, LEP, CDC, CTN). Lei nova entra pela ordem do número de questões no app; a vitrine `/lei-seca/` lista as próximas.
+- Google: a página da lei só vai ao índice quando tem ao menos um artigo comentado (o texto puro é cópia do oficial); artigo comentado com 4 ou mais questões.
 - O app não guarda cópia: o botão "Ver artigo comentado" lê `GET /wp-json/tp/v1/lei-seca-indice` e abre a página com `?tp_embed=1` (abas Resumo | Comentado, fora do Google).
 - Texto da lei, revisão, número e ids das questões e julgados vêm do app por script; só o comentário é escrito à mão.
 

@@ -30,7 +30,7 @@ def confere(arq):
     erros = []
     d = json.loads(Path(arq).read_text(encoding="utf-8"))
     for k in ("slug", "titulo", "lei", "sigla", "id_app", "artigos"):
-        if not d.get(k):
+        if not d.get(k) and not (k == "artigos" and isinstance(d.get(k), list)):
             erros.append(f"falta '{k}' na lei")
     vistos = set()
     for a in d.get("artigos", []):
