@@ -12,7 +12,9 @@ Claude e vai para o GitHub; o Claude só acorda quando há o que fazer.
    da data prevista na pré-página, e grava `estado.json` no branch `vigia-informativos`:
    - `edicao_nova`: saiu edição que o site ainda não publicou. O texto extraído fica em `edicoes/<tribunal>-<N>.txt` no mesmo branch.
    - `falta_pre_pagina`: a última edição está publicada e a próxima não tem pré-página.
-   - `falha_acesso`: 3 consultas seguidas ao tribunal falharam (firewall, fora do ar).
+   - `falha_acesso`: 3 consultas seguidas ao tribunal falharam (firewall, fora do ar), só no dia previsto ou depois.
+     Desde 01/12/2026 o STJ recusa (HTTP 403) as máquinas do GitHub; então, no dia previsto da edição do STJ,
+     a detecção dele volta a ser feita pela tarefa de produção (2x por dia), e o robô cuida do STF.
    As pendências somem sozinhas quando o site mostra a edição publicada ou a pré-página criada.
 2. Esta rotina lê o estado, e só havendo pendência nova aciona a tarefa de produção dos informativos
    (a mesma que fazia a checagem horária; o roteiro de produção dela continua igual).
@@ -28,7 +30,8 @@ Claude e vai para o GitHub; o Claude só acorda quando há o que fazer.
    - **Robô parado:** a última execução falhou, ou, num dia de seg a qua depois das 11h, a última tem mais de 3 horas.
      Trate como `falha_acesso` dos dois tribunais (passo 4) e diga o motivo no texto.
    - **Pendência a acionar:** item de `pendentes` sem registro em `avisos.json`, ou com aviso de mais de 24 horas
-     (a produção travou; acione de novo e diga que é repetição).
+     (a produção travou; acione de novo e diga que é repetição). Exceção: `falha_acesso` é acionada em TODA rodada
+     enquanto existir, porque aí quem detecta a edição é a tarefa de produção.
    - **Nada disso:** termine com no_reply_needed (ou só "Nada novo."). Não leia mais nada.
 4. Acione a tarefa de produção com `fire_trigger` (id no prompt da tarefa agendada), passando em `text`,
    uma linha por pendência: tipo, tribunal, número, hora da detecção, link da fonte oficial e, para
