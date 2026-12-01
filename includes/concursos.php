@@ -571,19 +571,22 @@ function tpcon_pagina( $id ) {
 	$h .= '<p class="tpcon-lede">Por onde começar, quanto estudar por semana até a prova e os <b>' . (int) $total . '</b> tópicos do edital em checklist, para marcar o que você já estudou, praticou e revisou. Cada tópico mostra quantas questões o app tem e qual caderno explica o assunto.</p>';
 	$h .= tpi_byline( array( array( 'conferido no edital em', $conf ) ) );
 	$h .= '<p class="tpcon-ctas"><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="topo" href="' . esc_url( $app ) . '">Estudar por este edital</a><a class="tpcon-btn" href="#como-estudar">Como estudar</a><a class="tpcon-btn" href="#edital">Edital verticalizado</a></p>';
-	$h .= '</div>';
+	// 0.38.1: a situação do próximo concurso fica na coluna da esquerda, embaixo dos botões. Na ficha, ela
+	// deixava a coluna da direita muito mais alta e abria um buraco branco ao lado do título (PC-MG, 01/12).
+	$prox = '';
+	if ( ! empty( $c['proximo']['itens'] ) && is_array( $c['proximo']['itens'] ) ) {
+		$pr = $c['proximo'];
+		$prox .= '<div class="tpcon-proximo tpcon-proximo--intro"><p class="tpcon-proximo-t"><strong>Situação do próximo concurso</strong> <span>atualizada em ' . esc_html( tpi_data_br( (string) ( $pr['atualizado_em'] ?? '' ) ) ) . '</span></p><ul>';
+		foreach ( $pr['itens'] as $it ) {
+			$prox .= '<li><b>' . esc_html( $it[0] ?? '' ) . ':</b> ' . wp_kses_post( $it[1] ?? '' ) . '</li>';
+		}
+		$prox .= '</ul></div>';
+	}
+	$h .= $prox . '</div>';
 	// Ficha
 	$h .= '<aside class="tpcon-ficha" aria-label="Dados do edital"><header><h2>Ficha do edital</h2><span>conferida em ' . esc_html( tpi_data_br( $conf ) ) . '</span></header>';
 	if ( ! empty( $c['edital_anterior'] ) ) {
 		$h .= '<p class="tpcon-anterior">Ainda não há edital novo. Esta página segue o último edital (' . esc_html( $c['edital_anterior'] ) . '), que costuma servir de base para o próximo.</p>';
-	}
-	if ( ! empty( $c['proximo']['itens'] ) && is_array( $c['proximo']['itens'] ) ) {
-		$pr = $c['proximo'];
-		$h .= '<div class="tpcon-proximo"><p class="tpcon-proximo-t"><strong>Situação do próximo concurso</strong> <span>atualizada em ' . esc_html( tpi_data_br( (string) ( $pr['atualizado_em'] ?? '' ) ) ) . '</span></p><ul>';
-		foreach ( $pr['itens'] as $it ) {
-			$h .= '<li><b>' . esc_html( $it[0] ?? '' ) . ':</b> ' . wp_kses_post( $it[1] ?? '' ) . '</li>';
-		}
-		$h .= '</ul></div>';
 	}
 	$h .= '<dl>';
 	$h .= '<div><dt>Banca</dt><dd>' . esc_html( $c['banca'] ) . '</dd></div>';
