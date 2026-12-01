@@ -254,3 +254,7 @@ dialog.tpc-gaveta::backdrop { background: rgba(20,32,28,.35); }
 .tpc-tema--curto .tpc-tema__ir-link { padding: .55rem 1.1rem; border-radius: 999px; background: var(--tpi-verde-escuro, #1f5f45); color: #fff; text-decoration: none; }
 .tpc-tema--curto .tpc-tema__ir-link:hover, .tpc-tema--curto .tpc-tema__ir-link:focus-visible { background: var(--tpi-verde, #2a7a58); color: #fff; }
 .tpc-sumario__pagina { font-size: .85em; opacity: .7; margin-left: .15rem; }
+
+/* 0.36.2: gaveta do artigo comentado na página da lei; mais larga, porque o comentário tem tabelas. */
+dialog.tpc-gaveta.tpl-gaveta { width: min(720px, 100vw); }
+dialog.tpl-gaveta .tpc-gaveta__corpo .tpl-com > .tpl-h2 { margin-top: 1.25rem; }
