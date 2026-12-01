@@ -526,6 +526,30 @@ function tpcon_cores() {
 	return array( '#2c5748', '#b9955b', '#4f7fa0', '#a8432f', '#6b8f3c', '#8a5f0c', '#6b4fa0', '#3f8f86', '#c06c84', '#5f6f7a', '#9c7a3c', '#2f5f8a', '#7a4f3c', '#4c8a5a', '#a05f8a' );
 }
 
+/* 0.38.0 (2026-12-01, thread "Facilitar a escolha do edital"): página por cargo, com links entre os cargos do mesmo
+ * órgão (mesma sigla) e o atalho para ver todos os cargos do órgão no app (/estudar/?orgao=<sigla>). O app tem mais
+ * cargos que o site: página no site só sai onde há procura (ficha de pesquisa). O app aceita a sigla com ou sem hífen. */
+function tpcon_slug_orgao( $sigla ) {
+	return trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( remove_accents( (string) $sigla ) ) ), '-' );
+}
+function tpcon_outros_cargos( $id, $c ) {
+	$sigla = (string) ( $c['sigla'] ?? '' );
+	if ( '' === $sigla ) {
+		return '';
+	}
+	$irmaos = array();
+	foreach ( get_posts( array( 'post_type' => 'concurso', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC', 'exclude' => array( (int) $id ) ) ) as $p ) {
+		$d = tpcon_dados( $p->ID );
+		if ( ( $d['sigla'] ?? '' ) === $sigla ) {
+			$irmaos[] = '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( 'Guia de estudos ' . $sigla . ': ' . ( $d['cargo'] ?? '' ) ) . '</a></li>';
+		}
+	}
+	$app = add_query_arg( array( 'orgao' => tpcon_slug_orgao( $sigla ), 'visitante' => 1 ), home_url( '/estudar/' ) );
+	return '<section class="tpcon-outros" aria-labelledby="outros-cargos"><h2 id="outros-cargos">Outros cargos · ' . esc_html( $sigla ) . '</h2>'
+		. ( $irmaos ? '<ul>' . implode( '', $irmaos ) . '</ul>' : '' )
+		. '<p><a class="tpcon-btn" data-tpcon-cta="orgao" href="' . esc_url( $app ) . '">Ver todos os cargos (' . esc_html( $sigla ) . ') no app <span aria-hidden="true">→</span></a></p></section>';
+}
+
 function tpcon_pagina( $id ) {
 	$c     = tpcon_dados( $id );
 	$plano = tpcon_plano( $c['plano'] ?? '' );
@@ -644,6 +668,7 @@ function tpcon_pagina( $id ) {
 	}
 	$h .= '<p class="tpcon-nada" hidden>Nenhum tópico com esse filtro.</p></div></section>';
 
+	$h .= tpcon_outros_cargos( $id, $c );
 	// Chamada final + fontes
 	$h .= '<section class="tpcon-final"><div><h2>Estude por este edital no app</h2><p>O plano de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ' é gratuito: já monta o cronograma pelo peso de cada disciplina, traz a lei seca de cada tópico e marca as revisões do dia.</p></div><a class="tpcon-btn" data-tpcon-cta="final" href="' . esc_url( tpcon_link_app( $c, 'final' ) ) . '">Começar o plano</a></section>';
 	$gerado = ! empty( $plano['gerado'] ) ? tpi_data_br( substr( $plano['gerado'], 0, 10 ) ) : '';
@@ -755,7 +780,7 @@ add_shortcode( 'tp_concursos', function ( $atts ) {
 		. '<li><strong>Questões e caderno por tópico.</strong> Quantas questões o app já tem sobre cada tópico e o link para o tema no caderno, quando existe.</li>'
 		. '</ul>';
 	$h .= '<p class="tpv-secao__texto">Novos guias entram quando o app já tem questões para a maior parte do edital. Para montar o seu próprio checklist de qualquer concurso, veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">Edital verticalizado: o que é e como fazer o seu</a>.</p>';
-	$h .= tpv_cta( 'Seu concurso não está na lista?', 'O app tem planos para outros editais: escolha o seu e estude pelos tópicos dele, com questões e revisões agendadas.', 'Escolher meu concurso' );
+	$h .= tpv_cta( 'Seu concurso não está na lista?', 'O app tem planos para outros editais: escolha o seu e estude pelos tópicos dele, com questões e revisões agendadas.', 'Escolher meu concurso', add_query_arg( array( 'pagina' => 'concursos', 'visitante' => 1 ), tpv_app_url() ) );
 	return $h . '</div>';
 } );
 

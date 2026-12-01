@@ -182,3 +182,9 @@
 @media (prefers-reduced-motion: reduce) { .tpcon-cartao a, .tpcon-cartao a:hover { transition: none; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tpcon-disc h3::before { transition: none; } }
 .tpcon [hidden] { display: none !important; }
+/* 0.38.0: outros cargos do mesmo órgão */
+.tpcon-outros{margin:2.2em 0 0;padding:1.1em 1.2em;border:1px solid #e0e6dc;border-radius:14px;background:#fff}
+.tpcon-outros h2{font-size:1.15em;margin:0 0 .5em}
+.tpcon-outros ul{margin:0 0 .8em;padding-left:1.2em}
+.tpcon-outros li{margin:.3em 0}
+.tpcon-outros p{margin:0}

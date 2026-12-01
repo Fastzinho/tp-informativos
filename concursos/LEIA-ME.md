@@ -23,6 +23,7 @@ Guia de estudos + edital verticalizado por concurso. Código em `includes/concur
 | `banca_texto` | parágrafo escrito à mão sobre como a banca cobra (HTML simples) |
 
 ## Regras
+- Página por cargo (decisão de 01/12/2026), só onde há procura (ficha de pesquisa em /mnt/project-files/seo/fichas/). Cargos da mesma `sigla` se ligam sozinhos no bloco "Outros cargos", que também leva ao app com todos os cargos do órgão (`/estudar/?orgao=<sigla>`).
 - Página de estudo, não de notícia: nada de salário, requisitos ou cronograma completo.
 - Vocabulário: "questões" (nunca Certo/Errado ou C/E) e sem "grátis".
 - Indexa só com 60% ou mais dos tópicos com questões no app (`tpcon_min_index`); abaixo disso, noindex e fora do sitemap.
