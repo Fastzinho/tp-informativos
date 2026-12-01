@@ -16,7 +16,7 @@ Antes da 0.7.21, o site se atualizava pelo próprio WordPress (`includes/atualiz
 
 ## Vigia de informativos (01/12/2026)
 
-`.github/workflows/vigia-informativos.yml` roda `ferramentas/informativos/vigia.py` de hora em hora (10h23–21h23 de Recife, seg a qua), sem IA: compara o site com a fonte oficial do STF e do STJ e grava as pendências em `estado.json` no branch `vigia-informativos` (texto extraído das edições novas em `edicoes/`). Uma rotina do Claude lê esse estado 2x por dia e só aciona a produção quando há novidade. Roteiro: `docs/rotinas/vigia-informativos.md`.
+`.github/workflows/vigia-informativos.yml` roda `ferramentas/informativos/vigia.py` de hora em hora (10h23–21h23 de Recife, seg a qua), sem IA: compara o site com a fonte oficial do STF e do STJ e grava as pendências em `estado.json` no branch `vigia-informativos` (texto extraído das edições novas em `edicoes/`). Uma rotina do Claude lê esse estado 3x por dia e só acorda a produção quando há novidade. Roteiro: `docs/rotinas/vigia-informativos.md`.
 
 ## Cobertura retroativa (0.7)
 
