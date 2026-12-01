@@ -583,6 +583,8 @@ h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800;
 .tpi-conta-status.is-fora, .tpi-conta-status.is-visitante { background: #fbf3e2; }
 .tpi-conta-status.is-fora .tpi-conta-status__ponto, .tpi-conta-status.is-visitante .tpi-conta-status__ponto { color: #b07a1c; }
 .tpi-conta-status > span:not(.tpi-conta-status__ponto) { flex: 1 1 14rem; min-width: 0; }
+/* Na página da lei, o aviso de conta cai dentro da grade (antes do sumário): ocupa a largura toda, senão empurra o texto da lei para a coluna estreita. */
+.tpc-grade > .tpi-conta-status { grid-column: 1 / -1; margin: 0; }
 .tpi-pagina .entry-content .tpi-conta-status a, .tpi-conta-status a { font-weight: 700; color: var(--tpi-verde); }
 
 /* 0.19.2: ponte dos informativos para os guias de como estudar */
