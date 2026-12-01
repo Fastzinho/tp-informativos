@@ -46,17 +46,39 @@ def rubrica_de(u):
     return NOTA.sub("", h[-1]).strip() if h else ""
 
 
+def cabecalho(t):
+    t = t.strip()
+    return bool(t) and len(t) < 200 and t.upper() == t and t[:1] not in "\"“'" and "VETADO" not in t and not t.startswith("§") and (
+        bool(ROMANO.match(t)) or bool(PRELIM.match(t)) or bool(re.match(r"^(D[OA]S?|E) [A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2}", t)))
+
+
 def limpa_units(units):
     """Rubrica do artigo seguinte às vezes vem colada no fim do texto do anterior (ex.: fim do art. 7º do CP)."""
     out = []
     for i, u in enumerate(units):
         u = dict(u)
         partes = u["text"].split("\n\n")
+        # Cabeçalhos do artigo seguinte (TÍTULO VIII, DO JUIZ...) às vezes vêm colados no fim do texto: voltam para o seguinte.
+        cola = []
+        while len(partes) > 1 and cabecalho(partes[-1]):
+            cola.insert(0, partes.pop().strip())
+        if cola:
+            u["text"] = "\n\n".join(partes)
+            if i + 1 < len(units):
+                units[i + 1] = dict(units[i + 1], heading=cola + list(units[i + 1].get("heading") or []))
         sobra = partes[-1].strip() if len(partes) > 1 else ""
-        if sobra and len(sobra) < 90 and not FIM_FRASE.search(sobra) and not re.match(r"^(§|[IVXL]+ -|[a-z]\)|Pena\s*[-–]|Parágrafo)", sobra):
+        if sobra and len(sobra) < 90 and not FIM_FRASE.search(sobra) and not re.match(r"^(§|[IVXL]+ -|[a-z]\)|Pena\s*[-–]|Parágrafo|[\"“'])", sobra):
             u["text"] = "\n\n".join(partes[:-1])
-            if i + 1 < len(units) and not rubrica_de(units[i + 1]):
-                units[i + 1] = dict(units[i + 1], heading=(units[i + 1].get("heading") or []) + [sobra])
+            if sobra[:1].islower():
+                pass  # pedaço do nome de uma seção (ex.: "de Não Fazer e de Entregar Coisa"): só sai do texto
+            elif i + 1 < len(units):
+                h = list(units[i + 1].get("heading") or [])
+                if not rubrica_de(units[i + 1]):
+                    h.append(sobra)
+                elif sobra.endswith(","):  # nome partido em duas linhas: "Do Imposto ... entre Estados," + "Distrito Federal e Municípios"
+                    j = max(k for k, x in enumerate(h) if x and not x.isupper() and not x.startswith("("))
+                    h[j] = sobra + " " + h[j]
+                units[i + 1] = dict(units[i + 1], heading=h)
         out.append(u)
     return out
 
@@ -83,56 +105,79 @@ def julgado(k, prec):
     return {"k": k, "quem": quem, "texto": (p.get("text") or "").strip(), "url": p.get("url", "")}
 
 
-ROMANO = re.compile(r"^(PARTE|T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|LIVRO)\s*([IVXLC]+(?:-[A-Z])?|[ÚU]NICO|GERAL|ESPECIAL)?$")
+ROMANO = re.compile(r"^(PARTE|SUBT[ÍI]TULO|T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|LIVRO)\s*([IVXLC]+(?:-[A-Z])?|[ÚU]NICO|GERAL|ESPECIAL|PRIMEIRO|SEGUNDO|COMPLEMENTAR)?$")
+
+PRELIM = re.compile(r"^DISPOSI[ÇC](?:[ÃA]O|[ÕO]ES) PRELIMINAR(?:ES)?$")
 
 
 def frase(t):
+    """Nome do título em caixa de frase, com o artigo do original ("DA PRESCRIÇÃO E DA DECADÊNCIA" → "Da prescrição e da decadência")."""
     t = t.strip().lower()
-    for m in ("da ", "do ", "das ", "dos "):
-        if t.startswith(m):
-            t = t[len(m):]
-            break
     return t[:1].upper() + t[1:]
 
 
-def estrutura(units):
-    """Divide a lei em partes navegáveis (um Título por página) a partir dos cabeçalhos em CAIXA ALTA."""
-    partes, atual, parte_nome = [], None, "Parte Geral"
+def estrutura(units, doc=None):
+    """Divide a lei em partes navegáveis (um Título por seção) a partir dos cabeçalhos em CAIXA ALTA.
+
+    A base do app não traz os cabeçalhos que vêm antes do art. 1º (nem alguns no meio da lei): o JSON da lei os
+    repõe em "cabecalhos" ({"Art. 1º": ["PARTE GERAL", "TÍTULO I", "DA APLICAÇÃO DA LEI PENAL"]}).
+    Grupo = Parte e Livro, quando a lei tem."""
+    doc = doc or {}
+    extra = doc.get("cabecalhos", {})
+    tem_parte = any(ROMANO.match(x.strip()) and x.strip().startswith("PARTE") for u in units for x in (u.get("heading") or []))
+    partes, atual, parte, livro = [], None, ("Parte Geral" if tem_parte and not extra else ""), ""
     for u in units:
-        h = [x for x in (u.get("heading") or []) if x.strip()]
+        h = list(extra.get(u["label"].rstrip("."), [])) + [x for x in (u.get("heading") or []) if x.strip()]
         blocos, i = [], 0
         while i < len(h):
             m = ROMANO.match(h[i].strip())
-            if m:
+            if PRELIM.match(h[i].strip()):
+                blocos.append(("PRELIMINAR", "", frase(h[i].strip())))
+                i += 1
+            elif m:
                 nome = []
                 i += 1
                 while i < len(h) and h[i].isupper() and not ROMANO.match(h[i].strip()):
                     nome.append(h[i].strip()); i += 1
-                blocos.append((m.group(1), m.group(2) or "", " ".join(nome)))
+                blocos.append((m.group(1).upper(), m.group(2) or "", " ".join(nome)))
             else:
                 i += 1
-        cap = None
+        caps, ant = [], ""
         for tipo, num, nome in blocos:
-            t = tipo.upper()
-            if t == "PARTE":
-                parte_nome = "Parte " + num.capitalize()
-            elif t.startswith("T"):
-                atual = {"parte": parte_nome, "titulo": "Título " + num, "nome": frase(nome) if nome else "", "arts": []}
+            if tipo == "PARTE":
+                parte = "Parte " + num.capitalize()
+                if ant != "LIVRO":
+                    livro = ""
+            elif tipo == "LIVRO":
+                livro = ("Livro " + {"PRIMEIRO": "I", "SEGUNDO": "II"}.get(num, num.capitalize() if num.isalpha() and not re.fullmatch(r"[IVXLC]+", num) else num)
+                         + (" · " + frase(nome) if nome else "")).strip()
+            elif tipo == "PRELIMINAR":
+                atual = {"parte": "", "titulo": nome, "nome": "", "arts": []}
                 partes.append(atual)
-            elif t.startswith("CAP"):
-                cap = ("Capítulo " + num + (" · " + frase(nome) if nome else "")).strip()
+            elif tipo.startswith("T"):
+                atual = {"parte": " · ".join(x for x in (parte, livro) if x), "titulo": "Título " + num.capitalize() if num in ("ÚNICO", "UNICO") else "Título " + num,
+                         "nome": frase(nome) if nome else "", "arts": []}
+                partes.append(atual)
+            elif tipo.startswith("SUB") or tipo.startswith("CAP"):
+                rot = ("Subtítulo " if tipo.startswith("SUB") else "Capítulo ") + (num.capitalize() if num in ("ÚNICO", "UNICO") else num)
+                if tipo.startswith("CAP"):
+                    caps = [c for c in caps if c.startswith("Subtítulo")]
+                else:
+                    caps = []
+                caps.append((rot + (" · " + frase(nome) if nome else "")).strip())
+            ant = tipo
         if atual is None:
-            atual = {"parte": parte_nome, "titulo": "Título I", "nome": "", "arts": []}
+            atual = {"parte": " · ".join(x for x in (parte, livro) if x), "titulo": "Título I", "nome": "", "arts": []}
             partes.append(atual)
-        atual["arts"].append((u, cap))
+        atual["arts"].append((u, " › ".join(caps) if caps else None))
     return partes
 
 
 def gera_texto(doc, units, por, jl, destino):
     comentados = {x["unit"]: x["slug"] for x in doc.get("artigos", []) if x.get("resumo") and not x.get("revisao_pendente")}
     nomes = doc.get("titulos", {})  # nome dos títulos que a lei não traz no texto (ex.: Título I da Parte Geral do CP)
-    out, mapa = [], {}
-    for p in estrutura(units):
+    out, mapa, usados = [], {}, set()
+    for p in estrutura(units, doc):
         chave = p["parte"] + " " + p["titulo"]
         nome = nomes.get(chave) or p["nome"]
         arts = []
@@ -141,7 +186,11 @@ def gera_texto(doc, units, por, jl, destino):
                          "texto": u["text"], "revogado": revogado(u), "questoes": len(por.get(u["id"], {})),
                          "julgados": len(jl.get(u["id"], [])), "comentado": comentados.get(u["id"], "")})
         vivos = [a for a in arts if not a["revogado"]]
-        slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", (p["parte"] + " " + p["titulo"] + " " + nome).lower()).encode("ascii", "ignore").decode()).strip("-")
+        base = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", (p["titulo"] + " " + nome).lower()).encode("ascii", "ignore").decode()).strip("-")
+        slug, k = base, 2
+        while slug in usados:
+            slug, k = f"{base}-{k}", k + 1
+        usados.add(slug)
         for a in arts:
             mapa[a["unit"]] = slug
         out.append({"slug": slug, "parte": p["parte"], "titulo": p["titulo"], "nome": nome,
