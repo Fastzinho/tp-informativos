@@ -53,32 +53,37 @@ def cabecalho(t):
 
 
 def limpa_units(units):
-    """Rubrica do artigo seguinte às vezes vem colada no fim do texto do anterior (ex.: fim do art. 7º do CP)."""
+    """Cabeçalhos e rubrica do artigo seguinte às vezes vêm colados no fim do texto do anterior (ex.: fim do art. 7º
+    e do art. 52 do CP, art. 250 do CPP). Saem do texto e vão para o cabeçalho do artigo seguinte."""
+    rot = lambda t: bool(ROMANO.match(t.strip().upper()))
     out = []
     for i, u in enumerate(units):
         u = dict(u)
         partes = u["text"].split("\n\n")
-        # Cabeçalhos do artigo seguinte (TÍTULO VIII, DO JUIZ...) às vezes vêm colados no fim do texto: voltam para o seguinte.
-        cola = []
-        while len(partes) > 1 and cabecalho(partes[-1]):
-            cola.insert(0, partes.pop().strip())
-        if cola:
+        cola, rubrica = [], ""
+        while len(partes) > 1:
+            last = partes[-1].strip()
+            if cabecalho(last) or rot(last):
+                cola.insert(0, partes.pop().strip())
+            elif len(partes) > 2 and rot(partes[-2]) and len(last) < 120 and not FIM_FRASE.search(last) and last[:1] not in "\"“'§":
+                cola[0:0] = [partes[-2].strip(), last]
+                partes = partes[:-2]
+            elif not cola and not rubrica and len(last) < 90 and not FIM_FRASE.search(last) and not re.match(r"^(§|[IVXL]+ -|[a-z]\)|Pena\s*[-–]|Parágrafo|[\"“'])", last):
+                partes.pop()
+                rubrica = last
+            else:
+                break
+        if cola or rubrica:
             u["text"] = "\n\n".join(partes)
-            if i + 1 < len(units):
-                units[i + 1] = dict(units[i + 1], heading=cola + list(units[i + 1].get("heading") or []))
-        sobra = partes[-1].strip() if len(partes) > 1 else ""
-        if sobra and len(sobra) < 90 and not FIM_FRASE.search(sobra) and not re.match(r"^(§|[IVXL]+ -|[a-z]\)|Pena\s*[-–]|Parágrafo|[\"“'])", sobra):
-            u["text"] = "\n\n".join(partes[:-1])
-            if sobra[:1].islower():
-                pass  # pedaço do nome de uma seção (ex.: "de Não Fazer e de Entregar Coisa"): só sai do texto
-            elif i + 1 < len(units):
-                h = list(units[i + 1].get("heading") or [])
+        if i + 1 < len(units) and (cola or (rubrica and not rubrica[:1].islower())):
+            h = cola + list(units[i + 1].get("heading") or [])
+            if rubrica and not rubrica[:1].islower():
                 if not rubrica_de(units[i + 1]):
-                    h.append(sobra)
-                elif sobra.endswith(","):  # nome partido em duas linhas: "Do Imposto ... entre Estados," + "Distrito Federal e Municípios"
+                    h.append(rubrica)
+                elif rubrica.endswith(","):  # nome partido em duas linhas: "Do Imposto ... entre Estados," + "Distrito Federal e Municípios"
                     j = max(k for k, x in enumerate(h) if x and not x.isupper() and not x.startswith("("))
-                    h[j] = sobra + " " + h[j]
-                units[i + 1] = dict(units[i + 1], heading=h)
+                    h[j] = rubrica + " " + h[j]
+            units[i + 1] = dict(units[i + 1], heading=h)
         out.append(u)
     return out
 
@@ -93,8 +98,8 @@ def numero(rotulo):
 
 
 def slug_de(rotulo):
-    m = re.match(r"Art\. (\d+)(?:º)?(?:-([A-Z]))?", rotulo)
-    return f"art-{m.group(1)}{('-' + m.group(2).lower()) if m.group(2) else ''}-comentado"
+    m = re.match(r"Art\. (\d+)(?:º)?((?:-[A-Z])*)", rotulo)
+    return f"art-{m.group(1)}{m.group(2).lower()}-comentado"
 
 
 def julgado(k, prec):

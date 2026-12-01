@@ -36,7 +36,7 @@ def confere(arq):
     for a in d.get("artigos", []):
         r = a.get("rotulo", "?")
         e = lambda m: erros.append(f"{r}: {m}")
-        if not re.fullmatch(r"art-\d+(-[a-z])?-comentado", a.get("slug", "")):
+        if not re.fullmatch(r"art-\d+(-[a-z])*-comentado", a.get("slug", "")):
             e("slug fora do padrão art-N-comentado")
         if a.get("slug") in vistos:
             e("slug repetido")
