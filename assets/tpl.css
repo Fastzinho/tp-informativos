@@ -153,3 +153,9 @@
 .tpl-art[aria-busy="true"] .tpl-lido { cursor: progress; opacity: .75; }
 @media (max-width: 600px) { .tpl-art header .tpl-lido { min-width: 44px; min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .tpl-art header .tpl-lido { transition: none; } }
+
+/* 0.37.1: cabeçalho dentro do card. Só a rubrica aparece; o rótulo já abre o texto da lei. */
+.tpl-lei--card header { margin: 0 0 .65rem; }
+.tpl-lei--card header h4 { font-size: .85rem; font-weight: 700; color: var(--tpi-suave); }
+.tpl-lei--card header h4.tpl-h-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tpl-lei--card header p.tpl-chips { font-family: inherit; font-size: inherit; line-height: normal; margin: 0; }
