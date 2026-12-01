@@ -513,6 +513,7 @@ add_action( 'wp_enqueue_scripts', function () {
 add_filter( 'body_class', function ( $c ) {
 	if ( is_singular( 'lei_seca' ) ) {
 		$c[] = 'tpl-pagina';
+		$c[] = 'tpi-pagina'; // esconde o "Escrito por" do tema se o modelo acima não estiver ativo
 		if ( tpl_eh_embed() ) {
 			$c[] = 'tp-embed';
 		}
@@ -531,6 +532,34 @@ add_action( 'wp_head', function () {
 	echo '<base target="_blank">' . "\n";
 	echo '<style id="tpl-embed">body.tp-embed header.wp-block-template-part,body.tp-embed footer.wp-block-template-part,body.tp-embed .wp-block-post-title,#wpadminbar{display:none!important}html{margin-top:0!important}body.tp-embed main{margin-top:0!important;padding-top:16px!important}</style>' . "\n";
 }, 1 );
+
+/* 0.33.1: modelo próprio, como nos cadernos. O "single" do tema traz "Escrito por <usuário> em" (sem data neste
+   tipo), tags e "Mais posts"; a assinatura, a trilha e os vizinhos já vêm do plugin. */
+add_action( 'init', function () {
+	if ( ! function_exists( 'register_block_template' ) ) {
+		return;
+	}
+	register_block_template(
+		'tp-informativos//single-lei_seca',
+		array(
+			'title'       => 'Lei seca comentada',
+			'description' => 'Páginas da lei e do artigo comentado.',
+			'post_types'  => array( 'lei_seca' ),
+			'content'     => '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="margin-top:var(--wp--preset--spacing--50)">
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:post-title {"level":1} /-->
+<!-- wp:post-content {"align":"full","layout":{"type":"constrained"}} /-->
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->',
+		)
+	);
+} );
 
 /* ---------------------------------------------------------------------------
  * 6. Índice para o app: unidade da lei → página (botão "Ver artigo comentado")
