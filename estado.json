@@ -8,7 +8,7 @@
     },
     "STJ": {
       "ultima_detectada": 911,
-      "falhas_seguidas": 2,
+      "falhas_seguidas": 3,
       "ultimo_erro": "STJ 912: HTTP 403"
     }
   },
@@ -23,7 +23,16 @@
       "texto": "edicoes/stf-1239.txt",
       "pre_pagina": "https://tchaupobreza.com.br/informativos/stf/informativo-1239/",
       "avisado_em": null
+    },
+    {
+      "id": "falha-stj-912",
+      "tipo": "falha_acesso",
+      "tribunal": "STJ",
+      "numero": 912,
+      "detectada_em": "2026-12-01T17:22:13-03:00",
+      "erro": "STJ 912: HTTP 403",
+      "avisado_em": null
     }
   ],
-  "atualizado_em": "2026-12-01T16:43:22-03:00"
+  "atualizado_em": "2026-12-01T17:22:13-03:00"
 }
