@@ -573,15 +573,20 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
 	if ( $a['revogado'] ) {
 		return '<p class="tpl-revog" id="' . esc_attr( $anc ) . '">' . esc_html( $a['rotulo'] ) . ' · revogado</p>';
 	}
-	$chips = ( $a['questoes'] ? '<span>' . esc_html( tpl_n( $a['questoes'], 'questão no app', 'questões no app' ) ) . '</span>' : '' )
-		. ( $a['julgados'] ? '<span>' . esc_html( tpl_n( $a['julgados'], 'julgado', 'julgados' ) ) . '</span>' : '' )
+	// 0.37.1: o número de questões vai no botão Praticar (como no app), não num chip.
+	$chips = ( $a['julgados'] ? '<span>' . esc_html( tpl_n( $a['julgados'], 'julgado', 'julgados' ) ) . '</span>' : '' )
 		. ( $a['comentado'] ? '<span class="tpl-chip-com">comentado</span>' : '' );
 	$acoes = ( $a['comentado'] ? '<a class="tpl-com-link" href="' . esc_url( trailingslashit( get_permalink( $lei_id ) ) . $a['comentado'] . '/' ) . '" data-tpl-modal data-tpl-praticar="' . esc_url( $a['questoes'] ? tpl_link_pratica( $lei, $a['unit'] ) : '' ) . '">Ver artigo comentado</a>' : '' );
 	// 0.36.3: "Praticar" vira botãozinho no canto direito do card, como no app (pedido do Jonatan em 01/12/2026).
-	$praticar = $a['questoes'] ? '<a class="tpl-praticar" href="' . esc_url( tpl_link_pratica( $lei, $a['unit'] ) ) . '" rel="nofollow" data-tpl-app="' . esc_attr( $a['unit'] ) . '" aria-label="' . esc_attr( 1 === (int) $a['questoes'] ? 'Praticar a questão deste artigo no app' : 'Praticar as ' . $a['questoes'] . ' questões deste artigo no app' ) . '">Praticar</a>' : '';
+	$praticar = $a['questoes'] ? '<a class="tpl-praticar" href="' . esc_url( tpl_link_pratica( $lei, $a['unit'] ) ) . '" rel="nofollow" data-tpl-app="' . esc_attr( $a['unit'] ) . '" aria-label="' . esc_attr( 1 === (int) $a['questoes'] ? 'Praticar a questão deste artigo no app' : 'Praticar as ' . $a['questoes'] . ' questões deste artigo no app' ) . '"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Praticar ' . (int) $a['questoes'] . '</a>' : '';
 	// 0.37.0: unidade e redação do artigo para o botão de lido (tpi.js), o mesmo registro "law" do app.
-	return '<article class="tpl-art" id="' . esc_attr( $anc ) . '" data-tpl-unit="' . esc_attr( $a['unit'] ) . '" data-tpl-rev="' . esc_attr( $a['revisao'] ?? '' ) . '"><header><h4>' . esc_html( $a['rotulo'] . ( $a['rubrica'] ? ' · ' . $a['rubrica'] : '' ) ) . '</h4>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . $praticar . '</header>'
-		. '<div class="tpl-lei tpl-lei--card">' . tpl_lei_html( $a['texto'] ) . '</div>'
+	// 0.37.1: a linha de cima (chips, lido e Praticar) vai para dentro do card, e o rótulo "Art. 1º" não se repete
+	// (o texto da lei já começa com ele). O h4 continua no HTML para leitor de tela e sumário: o rótulo fica oculto
+	// e só a rubrica aparece (pedido do Jonatan em 01/12/2026).
+	$titulo = '<span class="tpi-sr">' . esc_html( $a['rotulo'] . ( $a['rubrica'] ? ' · ' : '' ) ) . '</span>' . esc_html( $a['rubrica'] );
+	return '<article class="tpl-art" id="' . esc_attr( $anc ) . '" data-tpl-unit="' . esc_attr( $a['unit'] ) . '" data-tpl-rev="' . esc_attr( $a['revisao'] ?? '' ) . '">'
+		. '<div class="tpl-lei tpl-lei--card"><header><h4' . ( $a['rubrica'] ? '' : ' class="tpl-h-sr"' ) . '>' . $titulo . '</h4>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . $praticar . '</header>'
+		. tpl_lei_html( $a['texto'] ) . '</div>'
 		. ( $acoes ? '<p class="tpl-acoes">' . $acoes . '</p>' : '' ) . '</article>';
 }
 
