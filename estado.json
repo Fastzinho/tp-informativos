@@ -2,16 +2,28 @@
   "versao": 1,
   "tribunais": {
     "STF": {
-      "ultima_detectada": 1238,
+      "ultima_detectada": 1239,
       "falhas_seguidas": 0,
       "ultimo_erro": ""
     },
     "STJ": {
       "ultima_detectada": 911,
-      "falhas_seguidas": 1,
+      "falhas_seguidas": 2,
       "ultimo_erro": "STJ 912: HTTP 403"
     }
   },
-  "pendentes": [],
-  "atualizado_em": "2026-12-01T13:18:44-03:00"
+  "pendentes": [
+    {
+      "id": "edicao-stf-1239",
+      "tipo": "edicao_nova",
+      "tribunal": "STF",
+      "numero": 1239,
+      "detectada_em": "2026-12-01T16:43:22-03:00",
+      "fonte": "https://www.stf.jus.br/arquivo/cms/informativoSTF/anexo/Informativo_PDF/Informativo_stf_1239.pdf",
+      "texto": "edicoes/stf-1239.txt",
+      "pre_pagina": "https://tchaupobreza.com.br/informativos/stf/informativo-1239/",
+      "avisado_em": null
+    }
+  ],
+  "atualizado_em": "2026-12-01T16:43:22-03:00"
 }
