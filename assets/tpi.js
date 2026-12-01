@@ -246,9 +246,116 @@
     mostraApp();
     document.querySelectorAll('.tpi-lido[data-tpi-id]').forEach(function (box) { box.hidden = false; pintaControle(box, false); });
     pintaCards();
+    pintaLei();
   }
 
+  /* 0.37.0: lido da lei seca, no card do artigo da página da lei (pedido do Jonatan em 01/12/2026). É o MESMO
+     registro do app (tp_records kind "law", id "law:<unit>", data {law, revision, read, star, note, marks?, ie?}):
+     marcar aqui aparece na Lei seca do app e vice-versa. O lido só vale na redação atual (revision igual à do card,
+     data-tpl-rev, a mesma regra de lawState no app). A gravação relê o registro e mantém grifos, nota, estrela e o
+     lido do Estudo inteligente (ie); só read e revision mudam. Sem conta, o clique abre o convite para entrar. */
+  var LEI = { lidos: {}, pendente: '' };
+  function cardsLei() { return document.querySelectorAll('article.tpl-art[data-tpl-unit]'); }
+  function leiLido(art) {
+    var r = LEI.lidos[art.getAttribute('data-tpl-unit')];
+    return !semSessao && !!r && !!r.read && r.revision === art.getAttribute('data-tpl-rev');
+  }
+  function pintaLei() {
+    cardsLei().forEach(function (art) {
+      var lido = leiLido(art);
+      var r = LEI.lidos[art.getAttribute('data-tpl-unit')];
+      var mudou = !semSessao && !!r && !!r.read && !lido; /* leu numa redação anterior do artigo */
+      art.classList.toggle('is-lido', lido);
+      var b = art.querySelector('.tpl-lido');
+      if (!b) {
+        var cab = art.querySelector('header');
+        if (!cab) return;
+        var h = cab.querySelector('h4');
+        b = document.createElement('button'); b.type = 'button'; b.className = 'tpl-lido';
+        b.setAttribute('aria-label', 'Lido: ' + String((h && h.textContent) || 'artigo').trim());
+        b.innerHTML = ICONE_UM + ICONE_DOIS;
+        cab.insertBefore(b, cab.querySelector('.tpl-praticar'));
+      }
+      b.setAttribute('aria-pressed', String(lido));
+      b.title = semSessao ? 'Marcar como lido: entre na sua conta para salvar o que já leu'
+        : lido ? 'Lido. Clique para desmarcar'
+        : mudou ? 'A redação deste artigo mudou depois da sua leitura. Clique para marcar como lido de novo'
+        : 'Marcar como lido';
+    });
+  }
+  function carregarLei(s) {
+    var cards = cardsLei();
+    if (!cards.length) return;
+    var pref = {};
+    cards.forEach(function (a) { pref[a.getAttribute('data-tpl-unit').split('-art-')[0]] = 1; });
+    var ler = function (s) {
+      return Promise.all(Object.keys(pref).map(function (p) {
+        return api(s, 'tp_records?select=id,read:data->read,rev:data->>revision&kind=eq.law&id=like.' + encodeURIComponent('law:' + p + '-*') + '&limit=5000');
+      }));
+    };
+    ler(s).catch(function (err) {
+      if (String(err && err.message) !== 'jwt') throw err;
+      sessaoP = renovar(s).catch(function () { return null; });
+      return sessaoP.then(function (n) { if (!n) throw err; return ler(n); });
+    }).then(function (grupos) {
+      grupos.forEach(function (linhas) {
+        (linhas || []).forEach(function (l) { LEI.lidos[l.id.replace(/^law:/, '')] = { read: l.read === true, revision: l.rev || '' }; });
+      });
+      pintaLei();
+      if (LEI.pendente) { /* entrou pelo convite do lido: conclui o clique que a pessoa já tinha dado */
+        var art = document.querySelector('article.tpl-art[data-tpl-unit="' + LEI.pendente.replace(/[^\w.-]/g, '') + '"]');
+        LEI.pendente = '';
+        if (art && !leiLido(art)) { var b = art.querySelector('.tpl-lido'); if (b) b.click(); }
+      }
+    }).catch(function (err) { if (window.console) console.error('[tp-informativos] lido da lei:', err && err.message); pintaLei(); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.tpl-lido');
+    if (!b) return;
+    var art = b.closest('article.tpl-art[data-tpl-unit]');
+    if (!art || art.getAttribute('aria-busy') === 'true') return;
+    var unit = art.getAttribute('data-tpl-unit'), rev = art.getAttribute('data-tpl-rev') || '';
+    if (semSessao) {
+      LEI.pendente = unit;
+      if (!abreLogin(b)) location.href = linkAppDeVolta();
+      return;
+    }
+    var antes = LEI.lidos[unit];
+    var novo = !leiLido(art);
+    LEI.lidos[unit] = { read: novo, revision: rev }; pintaLei(); /* resposta imediata; desfaz se falhar */
+    art.setAttribute('aria-busy', 'true');
+    var rid = encodeURIComponent('law:' + unit);
+    function gravar(s) {
+      if (!s) throw new Error('sessao');
+      return api(s, 'tp_records?select=data&kind=eq.law&id=eq.' + rid).then(function (linhas) {
+        var d = Object.assign({ star: false, note: '' }, (linhas && linhas[0] && linhas[0].data) || {});
+        d.law = unit; d.revision = rev; d.read = novo;
+        return api(s, 'tp_records?on_conflict=user_id,id', {
+          method: 'POST',
+          headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify({ user_id: s.user.id, id: 'law:' + unit, kind: 'law', data: d })
+        }).then(function () { return s; });
+      });
+    }
+    sessao().then(function (s) {
+      return Promise.resolve(gravar(s)).catch(function (err) {
+        if (String(err && err.message) !== 'jwt' || !s) throw err;
+        sessaoP = renovar(s).catch(function () { return null; });
+        return sessaoP.then(gravar);
+      });
+    }).then(function (s) {
+      /* O app aberto em outra aba relê os registros (mesmo aviso que o app usa entre abas). */
+      try { localStorage.setItem('tchau-records-changed:' + s.user.id, String(Date.now())); } catch (e) {}
+      if (typeof window.gtag === 'function') window.gtag('event', 'lei_lido', { unit: unit, lido: novo ? 1 : 0 });
+    }).catch(function (err) {
+      if (window.console) console.error('[tp-informativos] falha ao salvar o lido da lei:', err && err.message);
+      LEI.lidos[unit] = antes; pintaLei();
+      alert(String(err && err.message) === 'sessao' || String(err && err.message) === 'jwt' ? 'Sua sessão expirou. Entre de novo e tente outra vez.' : 'Não foi possível salvar. Tente de novo.' + detalhe(err));
+    }).finally(function () { art.removeAttribute('aria-busy'); });
+  });
+
   function carregar(s) {
+    carregarLei(s);
     /* 0.16.0: traz também quando foi lido (data.readAt; sem ele, a criação do registro), para o selo "Atualizado". */
     var ler = function (s) { return api(s, 'tp_records?select=id,r:data->>readAt,c:created_at&kind=eq.' + KIND + '&limit=5000'); };
     return ler(s).catch(function (err) {

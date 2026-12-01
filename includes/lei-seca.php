@@ -318,7 +318,7 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
 	}
 	$id = get_queried_object_id();
 	if ( tpl_eh_lei( $id ) ) {
-		return get_the_title( $id ) . ' para concursos | ' . get_bloginfo( 'name' );
+		return get_the_title( $id ) . ' com questões e jurisprudência por artigo';
 	}
 	$d = tpl_dados( $id );
 	return get_the_title( $id ) . ( ! empty( $d['tema'] ) ? ': ' . $d['tema'] : '' );
@@ -329,6 +329,9 @@ add_filter( 'rank_math/frontend/description', function ( $desc ) {
 	}
 	$id = get_queried_object_id();
 	$d  = tpl_dados( $id );
+	if ( tpl_eh_lei( $id ) ) {
+		return tpl_descricao_lei( $d );
+	}
 	return wp_strip_all_tags( (string) ( $d['descricao'] ?? $d['resumo'] ?? '' ) );
 } );
 
@@ -350,7 +353,7 @@ add_action( 'wp_head', function () {
 		'@type'               => 'Article',
 		'@id'                 => $url . '#article',
 		'headline'            => wp_strip_all_tags( get_the_title( $id ) ),
-		'description'         => wp_strip_all_tags( (string) ( $d['descricao'] ?? $d['resumo'] ?? '' ) ),
+		'description'         => tpl_eh_lei( $id ) ? tpl_descricao_lei( $d ) : wp_strip_all_tags( (string) ( $d['descricao'] ?? $d['resumo'] ?? '' ) ),
 		'datePublished'       => get_post_time( 'c', true, $id ),
 		'dateModified'        => get_post_modified_time( 'c', true, $id ),
 		'author'              => $pessoa,
@@ -573,9 +576,11 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
 	$chips = ( $a['questoes'] ? '<span>' . esc_html( tpl_n( $a['questoes'], 'questão no app', 'questões no app' ) ) . '</span>' : '' )
 		. ( $a['julgados'] ? '<span>' . esc_html( tpl_n( $a['julgados'], 'julgado', 'julgados' ) ) . '</span>' : '' )
 		. ( $a['comentado'] ? '<span class="tpl-chip-com">comentado</span>' : '' );
-	$acoes = ( $a['comentado'] ? '<a class="tpl-com-link" href="' . esc_url( trailingslashit( get_permalink( $lei_id ) ) . $a['comentado'] . '/' ) . '" data-tpl-modal data-tpl-praticar="' . esc_url( $a['questoes'] ? tpl_link_pratica( $lei, $a['unit'] ) : '' ) . '">Ver artigo comentado</a>' : '' )
-		. ( $a['questoes'] ? '<a href="' . esc_url( tpl_link_pratica( $lei, $a['unit'] ) ) . '" rel="nofollow" data-tpl-app="' . esc_attr( $a['unit'] ) . '">' . esc_html( 1 === (int) $a['questoes'] ? 'Praticar a questão no app' : 'Praticar as ' . $a['questoes'] . ' questões no app' ) . '</a>' : '' );
-	return '<article class="tpl-art" id="' . esc_attr( $anc ) . '"><header><h4>' . esc_html( $a['rotulo'] . ( $a['rubrica'] ? ' · ' . $a['rubrica'] : '' ) ) . '</h4>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . '</header>'
+	$acoes = ( $a['comentado'] ? '<a class="tpl-com-link" href="' . esc_url( trailingslashit( get_permalink( $lei_id ) ) . $a['comentado'] . '/' ) . '" data-tpl-modal data-tpl-praticar="' . esc_url( $a['questoes'] ? tpl_link_pratica( $lei, $a['unit'] ) : '' ) . '">Ver artigo comentado</a>' : '' );
+	// 0.36.3: "Praticar" vira botãozinho no canto direito do card, como no app (pedido do Jonatan em 01/12/2026).
+	$praticar = $a['questoes'] ? '<a class="tpl-praticar" href="' . esc_url( tpl_link_pratica( $lei, $a['unit'] ) ) . '" rel="nofollow" data-tpl-app="' . esc_attr( $a['unit'] ) . '" aria-label="' . esc_attr( 1 === (int) $a['questoes'] ? 'Praticar a questão deste artigo no app' : 'Praticar as ' . $a['questoes'] . ' questões deste artigo no app' ) . '">Praticar</a>' : '';
+	// 0.37.0: unidade e redação do artigo para o botão de lido (tpi.js), o mesmo registro "law" do app.
+	return '<article class="tpl-art" id="' . esc_attr( $anc ) . '" data-tpl-unit="' . esc_attr( $a['unit'] ) . '" data-tpl-rev="' . esc_attr( $a['revisao'] ?? '' ) . '"><header><h4>' . esc_html( $a['rotulo'] . ( $a['rubrica'] ? ' · ' . $a['rubrica'] : '' ) ) . '</h4>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . $praticar . '</header>'
 		. '<div class="tpl-lei tpl-lei--card">' . tpl_lei_html( $a['texto'] ) . '</div>'
 		. ( $acoes ? '<p class="tpl-acoes">' . $acoes . '</p>' : '' ) . '</article>';
 }
@@ -592,14 +597,18 @@ function tpl_pagina_lei( $id ) {
 	$pts = (array) ( $tx['partes'] ?? array() );
 	$h   = '<div class="tpc alignwide tpl-lei-pg">';
 	$h  .= tpi_byline( array( array( 'atualizado em', (string) ( $tx['gerado_em'] ?? get_the_modified_date( 'Y-m-d', $id ) ) ) ) );
-	$h  .= '<p class="tpc-lede">' . esc_html( $d['descricao'] ?? '' ) . '</p>';
+	$h  .= '<p class="tpc-lede">' . esc_html( tpl_descricao_lei( $d, $tx ) ) . '</p>';
 	if ( $tot ) {
 		$h .= '<div class="tpl-stats">';
 		foreach ( array( array( 'artigos', 'artigos em vigor' ), array( 'questoes', 'questões no app' ), array( 'com_julgado', 'artigos com jurisprudência' ), array( 'comentados', 'artigos comentados' ) ) as $k ) {
+			if ( ! (int) ( $tot[ $k[0] ] ?? 0 ) ) {
+				continue; // 0.36.3: caixa zerada ("0 artigos comentados") passa a ideia de página vazia
+			}
 			$h .= '<div><b>' . esc_html( number_format_i18n( (int) ( $tot[ $k[0] ] ?? 0 ) ) ) . '</b><span>' . esc_html( $k[1] ) . '</span></div>';
 		}
 		$h .= '</div>';
 	}
+	$h .= tpl_mais_cobrados( $tx, $id );
 	if ( ! $pts ) {
 		return $h . '</div>';
 	}
@@ -623,15 +632,6 @@ function tpl_pagina_lei( $id ) {
 	$h .= '</ol><p class="tpc-sumario__vazio" hidden>Nada com esse termo. Para ir a um artigo, digite o número e tecle Enter.</p></nav>';
 
 	$h .= '<div class="tpc-temas tpl-texto">';
-	if ( ! empty( $tx['top'] ) ) {
-		$max = max( 1, (int) $tx['top'][0]['questoes'] );
-		$h  .= '<details class="tpl-sumario tpl-top-box"><summary>Os 10 artigos com mais questões no app</summary><ol class="tpl-top">';
-		foreach ( $tx['top'] as $t ) {
-			$url = $t['comentado'] ? trailingslashit( get_permalink( $id ) ) . $t['comentado'] . '/' : '#' . tpl_ancora( $t['rotulo'] );
-			$h  .= '<li><a href="' . esc_url( $url ) . '"><span>' . esc_html( $t['rotulo'] . ( $t['rubrica'] ? ' · ' . $t['rubrica'] : '' ) ) . '</span><i style="width:' . (int) round( $t['questoes'] / $max * 100 ) . '%"></i><b>' . esc_html( tpl_n( $t['questoes'], 'questão', 'questões' ) ) . '</b></a></li>';
-		}
-		$h .= '</ol></details>';
-	}
 	$grupo = null;
 	foreach ( $pts as $pt ) {
 		if ( $pt['parte'] !== $grupo && '' !== $pt['parte'] ) {
@@ -653,6 +653,57 @@ function tpl_pagina_lei( $id ) {
 	return $h . '<footer class="tpc-rodape">' . tpl_fonte( $d ) . '<p><strong>A lei muda.</strong> O texto é conferido toda semana com a fonte oficial, e a data de atualização aparece no topo.</p><p>Achou algo errado ou desatualizado? Avise em contato@tchaupobreza.com.br.</p></footer>'
 		. '<script>(function(){var b=document.querySelector("[data-tpl-busca]");if(!b)return;b.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var m=b.value.trim().toLowerCase().replace(/^art(igo)?\.?\s*/,"").match(/^(\d[\d.]*)(?:º|o)?(?:\s*-?\s*([a-z]))?$/);if(!m)return;e.preventDefault();var n=parseInt(m[1].replace(/\./g,""),10);var id="art-"+(n>=1000?Math.floor(n/1000)+"-"+String(n%1000).padStart(3,"0"):n)+(m[2]?"-"+m[2]:"");var el=document.getElementById(id);if(el){location.hash=id;}else{var v=document.querySelector(".tpc-sumario__vazio");if(v){v.hidden=false;}}});})();</script>'
 		. '</div>';
+}
+
+/*
+ * 0.36.3 (pedido do Jonatan em 01/12/2026, "título e hero não estão otimizados"): o texto de abertura e a meta
+ * description dizem o que só esta página tem (questões e jurisprudência por artigo, comentário quando houver) e a data
+ * de conferência com o texto oficial, com os números reais. O busca "constituição federal" é do Planalto; o diferencial
+ * é o que entra no título e no snippet.
+ */
+function tpl_descricao_lei( $d, $tx = null ) {
+	$tx  = $tx ?? tpl_texto( $d['slug'] ?? '' );
+	$tot = (array) ( $tx['totais'] ?? $d['totais'] ?? array() );
+	$lei = (string) ( $d['lei'] ?? '' );
+	if ( ! $tot || '' === $lei ) {
+		return (string) ( $d['descricao'] ?? '' );
+	}
+	$fem  = 'a' === substr( (string) ( $d['prep'] ?? 'do' ), -1 );
+	$data = ! empty( $tx['gerado_em'] ) ? mysql2date( 'd/m/Y', $tx['gerado_em'] ) : '';
+	$q    = (int) ( $tot['questoes'] ?? 0 );
+	$j    = (int) ( $tot['com_julgado'] ?? 0 );
+	$c    = (int) ( $tot['comentados'] ?? 0 );
+	$f    = $lei . ' em vigor' . ( $data ? ', ' . ( $fem ? 'conferida' : 'conferido' ) . ' com o texto oficial em ' . $data : '' );
+	$mais = array();
+	if ( $q ) {
+		$mais[] = tpl_n( $q, 'questão', 'questões' ) . ' ligadas aos artigos';
+	}
+	if ( $j ) {
+		$mais[] = 'a jurisprudência ligada a eles';
+	}
+	if ( $c ) {
+		$mais[] = 'o comentário de ' . tpl_n( $c, 'artigo', 'artigos' );
+	}
+	if ( $mais ) {
+		$ult = array_pop( $mais );
+		$f  .= ', com ' . ( $mais ? implode( ', ', $mais ) . ' e ' : '' ) . $ult;
+	}
+	return $f . '.';
+}
+
+/* Os artigos mais cobrados, à vista no topo (antes ficavam num <details> fechado que ninguém abria). */
+function tpl_mais_cobrados( $tx, $lei_id ) {
+	$top = array_slice( (array) ( $tx['top'] ?? array() ), 0, 8 );
+	if ( ! $top ) {
+		return '';
+	}
+	$h = '<nav class="tpl-cobrados" aria-label="Artigos mais cobrados"><p class="tpl-cobrados__rot">Mais cobrados nas questões</p><ul>';
+	foreach ( $top as $t ) {
+		$com = ! empty( $t['comentado'] );
+		$url = $com ? trailingslashit( get_permalink( $lei_id ) ) . $t['comentado'] . '/' : '#' . tpl_ancora( $t['rotulo'] );
+		$h  .= '<li><a href="' . esc_url( $url ) . '"' . ( $com ? ' data-tpl-modal' : '' ) . ' title="' . esc_attr( $t['rubrica'] ?? '' ) . '"><b>' . esc_html( $t['rotulo'] ) . '</b><span>' . esc_html( tpl_n( $t['questoes'], 'questão', 'questões' ) ) . '</span></a></li>';
+	}
+	return $h . '</ul></nav>';
 }
 
 function tpv_cta_lei() {
