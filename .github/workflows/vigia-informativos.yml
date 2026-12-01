@@ -1,0 +1,61 @@
+# Vigia de informativos STF/STJ (sem IA). Substitui a checagem horária que rodava como rotina do Claude.
+# De hora em hora, das 10h23 às 21h23 de Recife, de segunda a quarta (cron do GitHub é em UTC: Recife = UTC-3).
+# Compara o site com a fonte oficial e grava pendências em estado.json no branch `vigia-informativos`
+# (fora do main: não dispara deploy nem polui o histórico). Quem lê: docs/rotinas/vigia-informativos.md.
+# Repositório público: minutos do Actions sem custo. Também roda à mão (Run workflow), com opção de forçar.
+name: Vigia de informativos
+
+on:
+  schedule:
+    - cron: "23 13-23 * * 1-3"   # 10h23 a 20h23 Recife, seg a qua
+    - cron: "23 0 * * 2-4"       # 21h23 Recife de seg a qua (já é o dia seguinte em UTC)
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Consultar os tribunais mesmo antes da data prevista"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vigia-informativos
+  cancel-in-progress: false
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ferramentas/informativos
+          path: codigo
+      - name: Branch de estado
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/${GITHUB_REPOSITORY}.git" vigia-informativos >/dev/null; then
+            git clone --depth 1 --branch vigia-informativos "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" estado
+          else
+            mkdir estado && cd estado && git init -q -b vigia-informativos
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git"
+            printf '%s\n' "# Estado do vigia de informativos" "" "Gravado pelo workflow vigia-informativos.yml. Não edite à mão; veja docs/rotinas/vigia-informativos.md no main." > README.md
+          fi
+      - name: Ferramenta de PDF
+        run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null)
+      - name: Vigiar
+        run: python3 -I codigo/ferramentas/informativos/vigia.py --estado estado ${{ inputs.forcar && '--forcar' || '' }}
+      - name: Gravar estado
+        working-directory: estado
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Sem mudança no estado."; exit 0; fi
+          git config user.name "vigia-informativos[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Vigia: $(date -u +%Y-%m-%dT%H:%MZ)"
+          # A rotina do Claude grava só avisos.json no mesmo branch; se ela gravou no meio, rebase limpo e nova tentativa.
+          for i in 1 2 3; do
+            git push -q origin HEAD:vigia-informativos && exit 0
+            git pull -q --rebase origin vigia-informativos || true
+          done
+          exit 1
