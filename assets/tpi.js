@@ -1017,3 +1017,58 @@
     window.print();
   });
 })();
+
+/* 0.36.2: na página da lei, "Ver artigo comentado" abre o comentário numa gaveta, sem trocar de página (pedido do
+   Jonatan em 01/12/2026). O link continua real (href para a página do artigo, que segue indexável); o clique simples
+   busca essa página e mostra o resumo e o comentário. Ctrl/Cmd/botão do meio, ou falha na busca, seguem o link. */
+(function () {
+  var dlg = null, cache = {};
+  function monta() {
+    dlg = document.createElement('dialog');
+    dlg.className = 'tpc-gaveta tpl-gaveta';
+    dlg.setAttribute('aria-labelledby', 'tpl-gaveta-titulo');
+    dlg.innerHTML = '<div class="tpc-gaveta__alca" aria-hidden="true"></div>'
+      + '<header class="tpc-gaveta__topo"><p><span>Artigo comentado</span><strong id="tpl-gaveta-titulo"></strong></p>'
+      + '<button type="button" class="tpc-gaveta__fechar" aria-label="Fechar comentário">×</button></header>'
+      + '<div class="tpc-gaveta__corpo tpl" tabindex="-1"></div>'
+      + '<footer class="tpc-gaveta__pe"><a class="tpc-gaveta__ver" href="#">Abrir a página do artigo</a><a class="tpc-gaveta__praticar" href="#" rel="nofollow">Praticar no app</a></footer>';
+    document.body.appendChild(dlg);
+    dlg.querySelector('.tpc-gaveta__fechar').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { document.documentElement.classList.remove('tpc-sem-rolagem'); });
+  }
+  function extrai(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var com = doc.querySelector('.tpl-com');
+    if (!com) throw new Error('sem comentário');
+    var res = doc.querySelector('.tpl-resumo');
+    var h1 = doc.querySelector('h1');
+    return { titulo: h1 ? h1.textContent.trim() : '', html: (res ? res.outerHTML : '') + com.outerHTML };
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-tpl-modal]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (typeof HTMLDialogElement !== 'function' || !window.fetch || !window.DOMParser) return;
+    e.preventDefault();
+    if (!dlg) monta();
+    var url = a.href;
+    var art = a.closest('.tpl-art');
+    var rot = art && art.querySelector('h4');
+    dlg.querySelector('#tpl-gaveta-titulo').textContent = rot ? rot.textContent : '';
+    dlg.querySelector('.tpc-gaveta__corpo').innerHTML = '<p class="tpc-gaveta__carregando">Carregando…</p>';
+    dlg.querySelector('.tpc-gaveta__ver').href = url;
+    var pr = dlg.querySelector('.tpc-gaveta__praticar');
+    var link = a.getAttribute('data-tpl-praticar') || '';
+    pr.hidden = !link; if (link) pr.href = link;
+    if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('tpc-sem-rolagem'); }
+    if (typeof window.gtag === 'function') window.gtag('event', 'lei_comentario_modal', { url: url, origem: location.pathname });
+    (cache[url] ? Promise.resolve(cache[url]) : fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(extrai))
+      .then(function (d) {
+        cache[url] = d;
+        if (d.titulo) dlg.querySelector('#tpl-gaveta-titulo').textContent = d.titulo;
+        var corpo = dlg.querySelector('.tpc-gaveta__corpo');
+        corpo.innerHTML = d.html; corpo.scrollTop = 0; corpo.focus();
+      })
+      .catch(function () { dlg.close(); location.href = url; });
+  });
+})();

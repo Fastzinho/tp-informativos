@@ -573,7 +573,7 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
 	$chips = ( $a['questoes'] ? '<span>' . esc_html( tpl_n( $a['questoes'], 'questão no app', 'questões no app' ) ) . '</span>' : '' )
 		. ( $a['julgados'] ? '<span>' . esc_html( tpl_n( $a['julgados'], 'julgado', 'julgados' ) ) . '</span>' : '' )
 		. ( $a['comentado'] ? '<span class="tpl-chip-com">comentado</span>' : '' );
-	$acoes = ( $a['comentado'] ? '<a class="tpl-com-link" href="' . esc_url( trailingslashit( get_permalink( $lei_id ) ) . $a['comentado'] . '/' ) . '">Ver artigo comentado</a>' : '' )
+	$acoes = ( $a['comentado'] ? '<a class="tpl-com-link" href="' . esc_url( trailingslashit( get_permalink( $lei_id ) ) . $a['comentado'] . '/' ) . '" data-tpl-modal data-tpl-praticar="' . esc_url( $a['questoes'] ? tpl_link_pratica( $lei, $a['unit'] ) : '' ) . '">Ver artigo comentado</a>' : '' )
 		. ( $a['questoes'] ? '<a href="' . esc_url( tpl_link_pratica( $lei, $a['unit'] ) ) . '" rel="nofollow" data-tpl-app="' . esc_attr( $a['unit'] ) . '">' . esc_html( 1 === (int) $a['questoes'] ? 'Praticar a questão no app' : 'Praticar as ' . $a['questoes'] . ' questões no app' ) . '</a>' : '' );
 	return '<article class="tpl-art" id="' . esc_attr( $anc ) . '"><header><h4>' . esc_html( $a['rotulo'] . ( $a['rubrica'] ? ' · ' . $a['rubrica'] : '' ) ) . '</h4>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . '</header>'
 		. '<div class="tpl-lei tpl-lei--card">' . tpl_lei_html( $a['texto'] ) . '</div>'
