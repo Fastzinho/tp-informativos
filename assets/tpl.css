@@ -139,3 +139,17 @@
 .tpl-art header { align-items: center; }
 .tpl-art header .tpl-praticar { margin-left: auto; display: inline-flex; align-items: center; min-height: 36px; padding: .3rem .85rem; border-radius: 999px; background: var(--tpi-verde); color: #fff; font-size: .82rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .tpl-art header .tpl-praticar:hover, .tpl-art header .tpl-praticar:focus-visible { filter: brightness(1.12); color: #fff; }
+
+/* 0.37.0: lido do artigo (✓ / ✓✓, os mesmos ícones do app), à esquerda do Praticar. Criado pelo tpi.js. */
+.tpl-art header .tpl-lido { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 36px; min-height: 36px; padding: 0 8px; border: 1px solid #e0e6dc; border-radius: 999px; background: #fff; color: #8a978f; font: inherit; line-height: 1; cursor: pointer; transition: background .15s, color .15s; }
+.tpl-art header .tpl-lido + .tpl-praticar { margin-left: 0; }
+.tpl-art header .tpl-lido:hover { background: #eff5f0; color: #2c5748; }
+.tpl-art header .tpl-lido:focus-visible { outline: 3px solid #a9bca4; outline-offset: 2px; }
+.tpl-art header .tpl-lido svg { display: block; width: 17px; height: 17px; }
+.tpl-art header .tpl-lido .i-dois { display: none; }
+.tpl-art header .tpl-lido[aria-pressed="true"] { border-color: #c5d8cb; background: #eff5f0; color: #2c5748; }
+.tpl-art header .tpl-lido[aria-pressed="true"] .i-um { display: none; }
+.tpl-art header .tpl-lido[aria-pressed="true"] .i-dois { display: block; }
+.tpl-art[aria-busy="true"] .tpl-lido { cursor: progress; opacity: .75; }
+@media (max-width: 600px) { .tpl-art header .tpl-lido { min-width: 44px; min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .tpl-art header .tpl-lido { transition: none; } }

@@ -579,7 +579,8 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
 	$acoes = ( $a['comentado'] ? '<a class="tpl-com-link" href="' . esc_url( trailingslashit( get_permalink( $lei_id ) ) . $a['comentado'] . '/' ) . '" data-tpl-modal data-tpl-praticar="' . esc_url( $a['questoes'] ? tpl_link_pratica( $lei, $a['unit'] ) : '' ) . '">Ver artigo comentado</a>' : '' );
 	// 0.36.3: "Praticar" vira botãozinho no canto direito do card, como no app (pedido do Jonatan em 01/12/2026).
 	$praticar = $a['questoes'] ? '<a class="tpl-praticar" href="' . esc_url( tpl_link_pratica( $lei, $a['unit'] ) ) . '" rel="nofollow" data-tpl-app="' . esc_attr( $a['unit'] ) . '" aria-label="' . esc_attr( 1 === (int) $a['questoes'] ? 'Praticar a questão deste artigo no app' : 'Praticar as ' . $a['questoes'] . ' questões deste artigo no app' ) . '">Praticar</a>' : '';
-	return '<article class="tpl-art" id="' . esc_attr( $anc ) . '"><header><h4>' . esc_html( $a['rotulo'] . ( $a['rubrica'] ? ' · ' . $a['rubrica'] : '' ) ) . '</h4>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . $praticar . '</header>'
+	// 0.37.0: unidade e redação do artigo para o botão de lido (tpi.js), o mesmo registro "law" do app.
+	return '<article class="tpl-art" id="' . esc_attr( $anc ) . '" data-tpl-unit="' . esc_attr( $a['unit'] ) . '" data-tpl-rev="' . esc_attr( $a['revisao'] ?? '' ) . '"><header><h4>' . esc_html( $a['rotulo'] . ( $a['rubrica'] ? ' · ' . $a['rubrica'] : '' ) ) . '</h4>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . $praticar . '</header>'
 		. '<div class="tpl-lei tpl-lei--card">' . tpl_lei_html( $a['texto'] ) . '</div>'
 		. ( $acoes ? '<p class="tpl-acoes">' . $acoes . '</p>' : '' ) . '</article>';
 }

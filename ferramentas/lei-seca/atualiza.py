@@ -195,7 +195,7 @@ def gera_texto(doc, units, por, jl, destino):
         nome = nomes.get(chave) or p["nome"]
         arts = []
         for u, cap in p["arts"]:
-            arts.append({"unit": u["id"], "rotulo": u["label"].rstrip("."), "rubrica": rubrica_de(u), "capitulo": cap or "",
+            arts.append({"unit": u["id"], "revisao": u.get("revision", ""), "rotulo": u["label"].rstrip("."), "rubrica": rubrica_de(u), "capitulo": cap or "",
                          "texto": u["text"], "revogado": revogado(u), "questoes": len(por.get(u["id"], {})),
                          "julgados": len(jl.get(u["id"], [])), "comentado": comentados.get(u["id"], "")})
         vivos = [a for a in arts if not a["revogado"]]
