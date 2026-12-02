@@ -24,7 +24,7 @@ SITE = "https://tchaupobreza.com.br/wp-json/wp/v2/informativos"
 STF_PDF = "https://www.stf.jus.br/arquivo/cms/informativoSTF/anexo/Informativo_PDF/Informativo_stf_{n}.pdf"
 STJ_PAGINA = "https://scon.stj.jus.br/jurisprudencia/externo/informativo/?acao=pesquisarumaedicao&livre={n:04d}.cod."
 UA = "TchauPobrezaVigia/1.0 (+https://tchaupobreza.com.br; robô de checagem horária, 1 requisição por tribunal)"
-FALHAS_PARA_AVISAR = 3  # falhas seguidas de acesso a um tribunal antes de virar pendência
+FALHAS_PARA_AVISAR = 1  # o despertador dispara o robô 3x/dia; uma falha no dia previsto já vira pendência
 FUSO = dt.timezone(dt.timedelta(hours=-3))  # Recife/Brasília, sem horário de verão
 
 

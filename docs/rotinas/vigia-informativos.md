@@ -12,7 +12,7 @@ Claude e vai para o GitHub; o Claude só acorda quando há o que fazer.
    da data prevista na pré-página, e grava `estado.json` no branch `vigia-informativos`:
    - `edicao_nova`: saiu edição que o site ainda não publicou. O texto extraído fica em `edicoes/<tribunal>-<N>.txt` no mesmo branch.
    - `falta_pre_pagina`: a última edição está publicada e a próxima não tem pré-página.
-   - `falha_acesso`: 3 consultas seguidas ao tribunal falharam (firewall, fora do ar), só no dia previsto ou depois.
+   - `falha_acesso`: a consulta ao tribunal falhou (firewall, fora do ar), só no dia previsto ou depois.
      Desde 01/12/2026 o STJ recusa (HTTP 403) as máquinas do GitHub; então, no dia previsto da edição do STJ,
      a detecção dele volta a ser feita pela thread de produção (a cada rodada do despertador), e o robô cuida do STF.
    As pendências somem sozinhas quando o site mostra a edição publicada ou a pré-página criada.
@@ -22,13 +22,17 @@ Claude e vai para o GitHub; o Claude só acorda quando há o que fazer.
 
 ## Passo a passo (seja breve: na maioria das rodadas termina no passo 3)
 
-1. Anexe `Fastzinho/tp-informativos` (add_repo, acesso push). Não clone.
+1. Anexe `Fastzinho/tp-informativos` (add_repo, acesso push). Não clone. Dispare o robô na hora e espere ele
+   terminar (cerca de 1 minuto), para ler o estado fresco mesmo que o agendamento do GitHub atrase ou falhe:
+   `gh api -X POST repos/Fastzinho/tp-informativos/actions/workflows/vigia-informativos.yml/dispatches -f ref=main`,
+   depois consulte `.../runs?per_page=1` até `status` = `completed` (no máximo 3 minutos; se não terminar, siga com o
+   estado que houver). Em 01/12/2026 o cron do GitHub passou o dia sem disparar; esta chamada é a garantia.
 2. Leia, com a API REST (`gh api`; GraphQL não funciona):
    - `repos/Fastzinho/tp-informativos/contents/estado.json?ref=vigia-informativos` e `.../contents/avisos.json?ref=vigia-informativos`
      (conteúdo em base64; `avisos.json` pode não existir ainda).
    - `repos/Fastzinho/tp-informativos/actions/workflows/vigia-informativos.yml/runs?per_page=3`.
 3. Decida:
-   - **Robô parado:** a última execução falhou, ou, num dia de seg a qua depois das 11h, a última tem mais de 3 horas.
+   - **Robô parado:** a execução que você disparou (ou a última) falhou.
      Trate como `falha_acesso` dos dois tribunais (passo 4) e diga o motivo no texto.
    - **Pendência a acionar:** item de `pendentes` sem registro em `avisos.json`, ou com aviso de mais de 24 horas
      (a produção travou; acione de novo e diga que é repetição). Exceção: `falha_acesso` é acionada em TODA rodada
