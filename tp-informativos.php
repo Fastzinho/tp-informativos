@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.39.0
+ * Version:           0.39.1
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.39.0' );
+define( 'TPI_VERSION', '0.39.1' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -1391,7 +1391,7 @@ add_shortcode( 'tp_proximo', function ( $atts ) {
 	$html .= '<h2 id="' . $hid . '" class="tpi-proximo__titulo">' . $titulo . '</h2>';
 	$html .= '<p class="tpi-proximo__data">' . ( empty( $prox['estimada'] )
 		? 'Divulgação prevista para ' . esc_html( tpi_data_extenso( $prox['data'] ) ) . ', segundo o calendário oficial do tribunal.'
-		: 'Data estimada: ' . esc_html( tpi_data_extenso( $prox['data'] ) ) . '. O tribunal ainda não publicou o calendário desta edição.' ) . ' Os julgados entram comentados aqui no dia da divulgação.</p></section>';
+		: 'Data estimada: ' . esc_html( tpi_data_extenso( $prox['data'] ) ) . '. O tribunal ainda não publicou o calendário desta edição.' ) . ' Os julgados entram comentados aqui logo depois da divulgação.</p></section>';
 	return $html;
 } );
 
@@ -1430,9 +1430,52 @@ add_shortcode( 'tp_edicoes', function ( $atts ) {
 			}
 			$html .= '</ul>';
 		}
+		// 0.39.1: o hub geral não linkava os hubs de tribunal, que são as páginas que miram "informativo stj/stf".
+		$hub = tpi_hub_tribunal( $trib );
+		if ( $hub && get_queried_object_id() !== $hub->ID ) {
+			$html .= '<p class="tpi-edicoes__mais"><a href="' . esc_url( get_permalink( $hub ) ) . '">Todas as edições do Informativo ' . $trib . ' comentado</a></p>';
+		}
 		$html .= '</section>';
 	}
 	return $html . $prox . '</div>';
+} );
+
+/* 0.39.1: hub do tribunal (/informativos/stj/, tp_tipo = tribunal) e última edição já comentada. */
+function tpi_hub_tribunal( $trib ) {
+	$p = get_page_by_path( strtolower( $trib ), OBJECT, 'informativo' );
+	return ( $p && 'publish' === $p->post_status && 'tribunal' === tpi_meta( $p->ID, 'tp_tipo' ) ) ? $p : null;
+}
+function tpi_ultimo_periodico( $trib ) {
+	$q = get_posts( array( 'post_type' => 'informativo', 'post_status' => 'publish', 'numberposts' => 5, 'meta_key' => 'tp_numero', 'orderby' => 'meta_value_num', 'order' => 'DESC', 'meta_query' => array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ), array( 'key' => 'tp_tribunal', 'value' => strtoupper( $trib ) ) ) ) );
+	foreach ( $q as $p ) {
+		if ( 'previsto' !== tpi_meta( $p->ID, 'tp_status' ) ) {
+			return $p;
+		}
+	}
+	return null;
+}
+
+/* 0.39.1: title e description dos hubs de tribunal na grafia buscada ("informativo stj": 12,1 mil/mês;
+   "informativo stf": 8,1 mil/mês, Ubersuggest 02/12/2026). O número da edição fica só na description,
+   para o hub não disputar "informativo 912 stj" com a página da edição. */
+add_filter( 'rank_math/frontend/title', function ( $title ) {
+	if ( ! is_singular( 'informativo' ) || 'tribunal' !== tpi_meta( get_queried_object_id(), 'tp_tipo' ) ) {
+		return $title;
+	}
+	$trib = strtoupper( (string) ( tpi_meta( get_queried_object_id(), 'tp_tribunal' ) ?: get_post_field( 'post_name', get_queried_object_id() ) ) );
+	return in_array( $trib, array( 'STJ', 'STF' ), true ) ? 'Informativo ' . $trib . ' comentado: o último e todas as edições | Tchau Pobreza' : $title;
+} );
+add_filter( 'rank_math/frontend/description', function ( $desc ) {
+	if ( ! is_singular( 'informativo' ) || 'tribunal' !== tpi_meta( get_queried_object_id(), 'tp_tipo' ) ) {
+		return $desc;
+	}
+	$trib = strtoupper( (string) ( tpi_meta( get_queried_object_id(), 'tp_tribunal' ) ?: get_post_field( 'post_name', get_queried_object_id() ) ) );
+	$ult  = in_array( $trib, array( 'STJ', 'STF' ), true ) ? tpi_ultimo_periodico( $trib ) : null;
+	if ( ! $ult ) {
+		return $desc;
+	}
+	$data = tpi_meta( $ult->ID, 'tp_data_publicacao' );
+	return 'Último Informativo do ' . $trib . ': edição ' . tpi_meta( $ult->ID, 'tp_numero' ) . ( $data ? ', divulgada em ' . tpi_data_br( $data ) : '' ) . ', comentada para concursos. Todas as edições com a tese, questões FGV e CEBRASPE e flashcards.';
 } );
 
 /* 0.25.1: terceira coluna do hub, "Próximas edições": só o que ainda vai sair (o calendário sem as edições já
