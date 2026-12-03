@@ -9,7 +9,7 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 - Ordem: progressiva, do art. 1º ao fim da lei (decisão do Jonatan, 01/12/2026). Uma thread por lei.
 - Pula: artigo revogado e artigo sem texto normativo próprio (só rubrica). Artigo sem nenhuma questão no app recebe comentário curto (perto de 100 palavras).
 - Levas de 20 a 30 artigos seguidos por PR (regra de lote de Actions).
-- Indexação separada da produção: a página "Art. X comentado" só vai ao Google (index + sitemap) se o artigo tiver 4 ou mais questões no app (basis.unit, contado por script). As demais ficam no ar com noindex,follow e funcionam normalmente no painel do app.
+- Indexação separada da produção: a página "Art. X comentado" só vai ao Google (index + sitemap) se o artigo tiver 4 ou mais questões no app (contadas por script: as de lei com `basis.unit` no artigo mais as de jurisprudência ligadas a ele pelo `juris-links.json`, como o Praticar do app; regra de 03/12/2026). As demais ficam no ar com noindex,follow e funcionam normalmente no painel do app.
 
 ## 3. Onde fica (uma fonte só)
 - Um arquivo por lei nesta pasta: `lei-seca/<slug-da-lei>.json` (ex.: `codigo-penal.json`). Vira `/lei-seca/<slug>/` (página da lei) e `/lei-seca/<slug>/art-N-comentado/` (um por artigo).
