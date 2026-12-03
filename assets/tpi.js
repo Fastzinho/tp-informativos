@@ -1563,6 +1563,8 @@
 (function () {
   var C = window.TPI || {};
   if (!document.querySelector('details.tpl-jj')) return;
+  // 0.42.0: com JS, o chip com o martelinho abre a lista e o <summary> dentro do card some (sem JS, ele fica).
+  document.documentElement.classList.add('tpl-js');
   var feito = {};
   function carrega(d) {
     if (feito[d.id] || !window.fetch || !C.rest) return;
@@ -1606,7 +1608,7 @@
     var d = document.getElementById(b.getAttribute('aria-controls'));
     if (!d) return;
     d.open = !d.open;
-    if (d.open) { var s = d.querySelector('summary'); if (s) s.focus({ preventScroll: true }); d.scrollIntoView({ block: 'nearest' }); }
+    if (d.open) { var s = d.querySelector('ul'); if (s) s.focus({ preventScroll: true }); d.scrollIntoView({ block: 'nearest' }); }
     if (typeof window.gtag === 'function' && d.open) window.gtag('event', 'lei_julgados_abrir', { origem: location.pathname });
   });
 })();

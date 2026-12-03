@@ -222,3 +222,17 @@ mark.tpl-mk.u { background: none; border-radius: 0; text-decoration-style: solid
 .tpl-nota-form button.tpl-nota-salvar { background: var(--tpi-verde, #2c5748); border-color: var(--tpi-verde, #2c5748); color: #fff; }
 .tpl-grifo-aviso { margin: .3rem 0 0; font-family: system-ui, sans-serif; font-size: .8rem; color: #8a6a35; }
 .tpl-grifo-aviso:empty { display: none; }
+
+/* 0.42.0: tudo dentro do card (pedido do Jonatan em 03/12/2026). Chip dos julgados com martelinho, "Comentado"
+   abre o modal, lista dos julgados abaixo do texto, dentro do card. */
+.tpl-chips .tpl-chip-jj, .tpl-chips .tpl-chip-jjs, .tpl-chips .tpl-chip-com { display: inline-flex; align-items: center; gap: .3rem; min-height: 28px; }
+.tpl-chips .tpl-chip-jj svg, .tpl-chips .tpl-chip-jjs svg, .tpl-chips .tpl-chip-com svg { flex: none; }
+.tpl-chips .tpl-chip-com { font-size: .75rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; background: #f6ecd8; color: #8a6a35; text-decoration: none; }
+.tpl-chips .tpl-chip-com:hover { background: #efdfbf; color: #6f5428; }
+.tpl-chips .tpl-chip-com:focus-visible { outline: 3px solid #a9bca4; outline-offset: 2px; }
+.tpl-lei--card .tpl-jj { margin: .6rem 0 0; padding: .1rem 0 0; border-left: 0; border-top: 1px solid var(--tpi-linha); font-family: inherit; }
+.tpl-js .tpl-lei--card .tpl-jj > summary { display: none; }
+.tpl-lei--card .tpl-jj ul:focus { outline: none; }
+.tpl-lei--card .tpl-jj p { font-family: inherit; font-size: .9rem; line-height: 1.5; margin: 0; }
+.tpl-lei--card .tpl-jj .tpl-jj__aviso, .tpl-lei--card .tpl-jj .tpl-jj__estado { font-size: .82rem; }
+.tpl-chips .tpl-chip-jj span, .tpl-chips .tpl-chip-com span { padding: 0; background: none; border-radius: 0; color: inherit; font-size: inherit; }

@@ -658,7 +658,7 @@ function tpl_julgados_card( $jj, $anc, $lei_slug ) {
 			. '<p class="tpl-jj__links">' . implode( ' ', $links ) . '</p></li>';
 	}
 	return '<details class="tpl-jj" id="jj-' . esc_attr( $anc ) . '" data-tpl-lei="' . esc_attr( $lei_slug ) . '"><summary>Jurisprudência sobre o artigo (' . count( $jj ) . ')</summary>'
-		. '<p class="tpl-jj__estado" role="status"></p><ul>' . $li . '</ul></details>';
+		. '<p class="tpl-jj__estado" role="status"></p><ul tabindex="-1">' . $li . '</ul></details>';
 }
 
 /* Teses dos julgados da lei (lei-seca/juris/<lei>.json, gerado pelo atualiza.py). */
@@ -703,10 +703,15 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
 	}
 	// 0.37.1: o número de questões vai no botão Praticar (como no app), não num chip.
 	// 0.40.0: com a lista dos julgados no card, o chip vira o botão que a abre (a lista funciona sem JS pelo <details>).
-	$jj    = (array) ( $a['jj'] ?? array() );
-	$chips = ( $a['julgados'] ? ( $jj ? '<button type="button" class="tpl-chip-jj" aria-controls="jj-' . esc_attr( $anc ) . '" aria-expanded="false">' . esc_html( tpl_n( $a['julgados'], 'julgado', 'julgados' ) ) . '</button>' : '<span>' . esc_html( tpl_n( $a['julgados'], 'julgado', 'julgados' ) ) . '</span>' ) : '' )
-		. ( $a['comentado'] ? '<span class="tpl-chip-com">comentado</span>' : '' );
-	$acoes = ( $a['comentado'] ? '<a class="tpl-com-link" href="' . esc_url( trailingslashit( get_permalink( $lei_id ) ) . $a['comentado'] . '/' ) . '" data-tpl-modal data-tpl-praticar="' . esc_url( $a['questoes'] ? tpl_link_pratica( $lei, $a['unit'] ) : '' ) . '">Ver artigo comentado</a>' : '' );
+	// 0.42.0 (pedido do Jonatan em 03/12/2026): tudo dentro do card. O chip dos julgados ganha o martelinho e o
+	// "comentado" vira o link que abre o artigo comentado no modal (a[data-tpl-modal]); a lista dos julgados fica
+	// dentro do card, abaixo do texto, e a linha "Ver artigo comentado" de fora do card sai.
+	$jj     = (array) ( $a['jj'] ?? array() );
+	$nj     = tpl_n( $a['julgados'], 'julgado', 'julgados' );
+	$martelo = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>';
+	$livro   = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></svg>';
+	$chips = ( $a['julgados'] ? ( $jj ? '<button type="button" class="tpl-chip-jj" aria-controls="jj-' . esc_attr( $anc ) . '" aria-expanded="false" title="Jurisprudência sobre o artigo">' . $martelo . '<span>' . esc_html( $nj ) . '</span></button>' : '<span class="tpl-chip-jjs" title="Jurisprudência sobre o artigo">' . $martelo . esc_html( $nj ) . '</span>' ) : '' )
+		. ( $a['comentado'] ? '<a class="tpl-chip-com" href="' . esc_url( trailingslashit( get_permalink( $lei_id ) ) . $a['comentado'] . '/' ) . '" data-tpl-modal data-tpl-praticar="' . esc_url( $a['questoes'] ? tpl_link_pratica( $lei, $a['unit'] ) : '' ) . '" title="Ver artigo comentado">' . $livro . '<span>Comentado</span><span class="tpi-sr"> · ' . esc_html( $a['rotulo'] ) . ' comentado</span></a>' : '' );
 	// 0.36.3: "Praticar" vira botãozinho no canto direito do card, como no app (pedido do Jonatan em 01/12/2026).
 	$praticar = $a['questoes'] ? '<a class="tpl-praticar" href="' . esc_url( tpl_link_pratica( $lei, $a['unit'] ) ) . '" rel="nofollow" data-tpl-app="' . esc_attr( $a['unit'] ) . '" aria-label="' . esc_attr( 1 === (int) $a['questoes'] ? 'Praticar a questão deste artigo no app' : 'Praticar as ' . $a['questoes'] . ' questões deste artigo no app' ) . '"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Praticar ' . (int) $a['questoes'] . '</a>' : '';
 	// 0.37.0: unidade e redação do artigo para o botão de lido (tpi.js), o mesmo registro "law" do app.
@@ -716,9 +721,8 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
 	$titulo = '<span class="tpi-sr">' . esc_html( $a['rotulo'] . ( $a['rubrica'] ? ' · ' : '' ) ) . '</span>' . esc_html( $a['rubrica'] );
 	return '<article class="tpl-art" id="' . esc_attr( $anc ) . '" data-tpl-unit="' . esc_attr( $a['unit'] ) . '" data-tpl-rev="' . esc_attr( $a['revisao'] ?? '' ) . '">'
 		. '<div class="tpl-lei tpl-lei--card"><header><h4' . ( $a['rubrica'] ? '' : ' class="tpl-h-sr"' ) . '>' . $titulo . '</h4>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . $praticar . '</header>'
-		. '<div class="tpl-linhas">' . tpl_linhas_lei( $a['texto'] ) . '</div></div>'
-		. tpl_julgados_card( $jj, $anc, $lei['slug'] ?? '' )
-		. ( $acoes ? '<p class="tpl-acoes">' . $acoes . '</p>' : '' ) . '</article>';
+		. '<div class="tpl-linhas">' . tpl_linhas_lei( $a['texto'] ) . '</div>'
+		. tpl_julgados_card( $jj, $anc, $lei['slug'] ?? '' ) . '</div></article>';
 }
 
 /*
