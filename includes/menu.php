@@ -1,0 +1,92 @@
+<?php
+/**
+ * Menu do cabeçalho (0.41.0, pedido do Jonatan em 03/12/2026).
+ *
+ * O cabeçalho é a parte de modelo "header" salva no banco. Em vez de editar o banco de novo (tpv_menu_v1/v2,
+ * tpl_menu_v1/v2), o <nav class="tp-nav"> e o <style> logo depois dele são trocados na hora de montar a página.
+ * Assim o menu fica versionado aqui e volta ao que está no banco se este arquivo sair.
+ *
+ * - "Concursos" (/concursos/) é o primeiro item: é a porta de entrada dos planos (regra de 01/12).
+ * - Os itens somem por prioridade conforme a tela encolhe e vão para o botão "Menu" (details/summary: abre por
+ *   teclado e leitor de tela sem JS). Nenhum item fica inalcançável no celular, como acontecia com Lei seca,
+ *   Como estudar e Como funciona.
+ * - Corrige a rolagem lateral entre 721 e 1023 px (o menu antigo passava da largura da tela).
+ * - Fonte dos itens em 15 px em todas as larguras.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+function tpi_menu_itens() {
+	// [ endereço, rótulo, prioridade ] — prioridade 1 nunca some; 2, 3 e 4 vão para o "Menu" nessa ordem.
+	return array(
+		array( '/concursos/', 'Concursos', 1 ),
+		array( '/informativos/', 'Informativos', 2 ),
+		array( '/cadernos/', 'Cadernos', 2 ),
+		array( '/lei-seca/', 'Lei seca', 3 ),
+		array( '/como-estudar/', 'Como estudar', 3 ),
+		array( '/estudo-inteligente/', 'Como funciona', 4 ),
+	);
+}
+
+function tpi_menu_html() {
+	$seta  = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+	$barra = '';
+	$mais  = '';
+	foreach ( tpi_menu_itens() as $i ) {
+		list( $url, $rotulo, $prio ) = $i;
+		$secao  = '/estudo-inteligente/' === $url ? '' : ' data-secao="1"';
+		$barra .= '<a href="' . esc_attr( $url ) . '" class="tp-nav-link tp-n' . $prio . '"' . $secao . '>' . esc_html( $rotulo ) . '</a>';
+		if ( $prio > 1 ) {
+			$mais .= '<a href="' . esc_attr( $url ) . '" class="tp-nav-link tp-m' . $prio . '"' . $secao . '>' . esc_html( $rotulo ) . '</a>';
+		}
+	}
+	$menu = '<details class="tp-nav-mais"><summary><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>'
+		. '<div class="tp-nav-painel">' . $mais . '</div></details>';
+	$js = '<script>(function(){var d=document.querySelector(".tp-nav-mais");if(!d)return;'
+		. 'document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});'
+		. 'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})();</script>';
+	return '<nav class="tp-nav" aria-label="Principal" data-tpi="1">' . $barra . $menu
+		. '<a href="/?tp_app=1" class="tp-nav-cta">Estudar' . $seta . '</a></nav>' . tpi_menu_css() . $js;
+}
+
+function tpi_menu_css() {
+	return '<style>'
+		. 'header.wp-block-template-part{border-bottom:1px solid #e2e8e1;background:#fff}'
+		. '.tp-nav{display:flex;align-items:center;gap:4px;font-family:Manrope,system-ui,sans-serif}'
+		. '.tp-nav-link,.tp-nav-mais summary{font-size:15px;font-weight:600;letter-spacing:-.1px;color:#4c5d55;text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap;transition:color .15s,background .15s}'
+		. '.tp-nav-link:hover,.tp-nav-mais summary:hover,.tp-nav-mais[open] summary{color:#2c5748;background:#edf3ed}'
+		. '.tp-nav-link[aria-current]{color:#2c5748;box-shadow:inset 0 -2px 0 #b9955b}'
+		. '.tp-nav-mais{position:relative;display:none}'
+		. '.tp-nav-mais summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;user-select:none}'
+		. '.tp-nav-mais summary::-webkit-details-marker{display:none}'
+		. '.tp-nav-mais summary svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}'
+		. '.tp-nav-painel{position:absolute;right:0;top:calc(100% + 8px);z-index:50;min-width:220px;display:flex;flex-direction:column;padding:6px;background:#fff;border:1px solid #e2e8e1;border-radius:14px;box-shadow:0 18px 40px -18px #263c3555}'
+		. '.tp-nav-painel .tp-nav-link{padding:12px 14px;box-shadow:none}'
+		. '.tp-nav-painel .tp-nav-link[aria-current]{background:#edf3ed}'
+		. '.tp-m2,.tp-m3,.tp-m4{display:none}'
+		. '.tp-nav-cta{display:inline-flex;align-items:center;gap:8px;margin-left:6px;font-size:15px;font-weight:700;letter-spacing:-.1px;color:#fff;background:#2c5748;text-decoration:none;padding:11px 18px 11px 20px;border-radius:12px;box-shadow:0 6px 16px -8px #2c574899;white-space:nowrap;transition:background .15s,transform .15s}'
+		. '.tp-nav-cta:hover{background:#1f4135;transform:translateY(-1px)}'
+		. '.tp-nav-cta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}'
+		. '.tp-nav-cta:hover svg{transform:translateX(2px)}'
+		. '.tp-nav a:focus-visible,.tp-nav-mais summary:focus-visible{outline:3px solid #b9955b;outline-offset:3px}'
+		// Prioridade 4 (Como funciona) vai para o Menu.
+		. '@media (max-width:1099px){.tp-n4{display:none}.tp-m4{display:block}.tp-nav-mais{display:block}}'
+		// Prioridade 3 (Lei seca, Como estudar).
+		. '@media (max-width:1023px){.tp-n3{display:none}.tp-m3{display:block}}'
+		// Celular: só Concursos, Menu e Estudar.
+		. '@media (max-width:767px){.tp-n2{display:none}.tp-m2{display:block}.tp-nav{gap:0;position:relative}.tp-nav-mais{position:static}.tp-nav-painel{max-width:calc(100vw - 24px)}.tp-nav-link,.tp-nav-mais summary{padding:10px 9px}.tp-nav-cta{margin-left:4px;padding:10px 14px}.tp-nav-cta svg{display:none}}'
+		. '@media (max-width:480px){header.wp-block-template-part .has-global-padding{padding-left:16px;padding-right:16px}header .tp-logo{gap:6px}header .tp-logo-name>span{font-size:12px}header .tp-logo-name strong{font-size:18px}.tp-nav-mais summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.tp-nav-mais summary{padding:10px}}'
+		. '@media (max-width:400px){header .tp-logo-mark{display:none}}'
+		. '@media (max-width:359px){header.wp-block-template-part .has-global-padding{padding-left:12px;padding-right:12px}.tp-nav-link{padding:10px 6px}.tp-nav-cta{padding:9px 11px}header .tp-logo-name strong{font-size:17px}}'
+		. '@media (prefers-reduced-motion:reduce){.tp-nav *{transition:none}}'
+		. '</style>';
+}
+
+/* Troca o menu salvo no banco (nav + o <style> logo depois dele) pelo menu daqui. Só mexe no bloco que tem o nav. */
+add_filter( 'render_block', function ( $html, $block ) {
+	if ( is_admin() || false === strpos( $html, '<nav class="tp-nav"' ) || false !== strpos( $html, 'data-tpi="1"' ) ) {
+		return $html;
+	}
+	$novo = preg_replace( '#<nav class="tp-nav"[^>]*>.*?</nav>\s*(<style>header\.wp-block-template-part.*?</style>)?#s', tpi_menu_html(), $html, 1 );
+	return is_string( $novo ) ? $novo : $html;
+}, 20, 2 );
