@@ -163,3 +163,31 @@
 .tpl-art header .tpl-praticar svg { flex: none; }
 .tpl-art header .tpl-praticar:hover, .tpl-art header .tpl-praticar:focus-visible { filter: none; background: #dcecdf; color: var(--tpi-verde); }
 .tpl-art header .tpl-lido { border-radius: 8px; min-height: 34px; }
+
+/* 0.40.0: julgados do artigo na página da lei. O chip "3 julgados" abre a lista (details); a tese vem sob demanda. */
+.tpl-chips .tpl-chip-jj { font: inherit; font-size: .75rem; font-weight: 700; padding: .15rem .55rem; min-height: 24px; border: 0; border-radius: 999px; background: var(--tpi-nevoa); color: var(--tpi-verde); cursor: pointer; }
+.tpl-chips .tpl-chip-jj:hover, .tpl-chips .tpl-chip-jj[aria-expanded="true"] { background: #dcecdf; }
+.tpl-chips .tpl-chip-jj:focus-visible { outline: 3px solid #a9bca4; outline-offset: 2px; }
+.tpl-jj { margin: 0 0 .5rem; padding: 0 1rem; border-left: 3px solid var(--tpi-linha); }
+.tpl-jj summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; font-size: .88rem; font-weight: 700; color: var(--tpi-verde); }
+.tpl-jj summary:focus-visible { outline: 3px solid #a9bca4; outline-offset: 2px; }
+.tpl-jj ul { list-style: none; margin: .25rem 0 .5rem; padding: 0; }
+.tpl-jj li { margin: 0; padding: .6rem 0; border-top: 1px solid var(--tpi-linha); }
+.tpl-jj li:first-child { border-top: 0; }
+.tpl-jj p { margin: 0; font-size: .9rem; line-height: 1.5; }
+.tpl-jj__quem span { color: var(--tpi-suave); font-size: .82rem; }
+.tpl-jj__quem span::before { content: "· "; }
+.tpl-jj__aviso { color: #8a6a35; font-size: .82rem !important; }
+.tpl-jj__tese { margin-top: .3rem !important; }
+.tpl-jj__links:empty { display: none; }
+.tpl-jj__links { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-top: .25rem !important; }
+.tpl-jj__links a { font-size: .85rem; font-weight: 700; color: var(--tpi-verde); min-height: 32px; display: inline-flex; align-items: center; }
+.tpl-jj__estado { font-size: .82rem !important; color: var(--tpi-suave); }
+.tpl-jj__estado:empty { display: none; }
+
+/* 0.40.0: filtro Todos / Não lidos / Lidos da página da lei (mesmo botão do caderno, .tpc-filtro, criado pelo tpi.js). */
+.tpl-filtro { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin: 0 0 1rem; }
+.tpl-filtro .tpc-filtro { margin: 0; }
+.tpl-filtro__rot { font-size: .82rem; font-weight: 700; color: var(--tpi-suave); }
+.tpl-filtro__conta { margin: 0; font-size: .82rem; color: var(--tpi-suave); }
+.tpl-texto [hidden] { display: none !important; }

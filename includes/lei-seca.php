@@ -564,6 +564,68 @@ function tpl_url_lei_art( $lei_id, $rotulo ) {
 	return get_permalink( $lei_id ) . '#' . tpl_ancora( $rotulo );
 }
 
+/*
+ * 0.40.0: julgados do artigo na página da lei (pedido do Jonatan em 03/12/2026, como o "3 julgados" do app). No HTML
+ * vai só a lista leve (rótulo, dispositivo, alerta de redação e link para o julgado comentado do site): é o que
+ * diferencia a página e leva aos hubs de informativos sem copiar texto oficial. A tese e o link da fonte oficial são
+ * lidos sob demanda (tp/v1/lei-seca-juris) ao abrir, para a página da CF (775 vínculos) não pesar no celular.
+ */
+function tpl_julgados_card( $jj, $anc, $lei_slug ) {
+	if ( ! $jj ) {
+		return '';
+	}
+	$li = '';
+	foreach ( $jj as $j ) {
+		$aviso = '';
+		if ( ! empty( $j['w'] ) ) {
+			$aviso = 0 === strpos( $j['w'], 'rev:' ) ? 'Dispositivo revogado depois (' . substr( $j['w'], 4 ) . ').' : 'Redação alterada depois do julgado (' . $j['w'] . ').';
+		}
+		$links = array();
+		if ( ! empty( $j['c'] ) ) {
+			$links[] = '<a href="' . esc_url( $j['c'] ) . '">Julgado comentado</a>';
+		}
+		$li .= '<li data-k="' . esc_attr( $j['k'] ) . '"><p class="tpl-jj__quem"><b>' . esc_html( $j['q'] ?? '' ) . '</b>' . ( ! empty( $j['p'] ) ? ' <span>' . esc_html( $j['p'] ) . '</span>' : '' ) . '</p>'
+			. ( $aviso ? '<p class="tpl-jj__aviso">' . esc_html( $aviso ) . '</p>' : '' )
+			. '<p class="tpl-jj__links">' . implode( ' ', $links ) . '</p></li>';
+	}
+	return '<details class="tpl-jj" id="jj-' . esc_attr( $anc ) . '" data-tpl-lei="' . esc_attr( $lei_slug ) . '"><summary>Jurisprudência sobre o artigo (' . count( $jj ) . ')</summary>'
+		. '<p class="tpl-jj__estado" role="status"></p><ul>' . $li . '</ul></details>';
+}
+
+/* Teses dos julgados da lei (lei-seca/juris/<lei>.json, gerado pelo atualiza.py). */
+function tpl_teses( $slug ) {
+	static $cache = array();
+	$slug = sanitize_file_name( $slug );
+	if ( ! isset( $cache[ $slug ] ) ) {
+		$f              = TPL_DIR . '/juris/' . $slug . '.json';
+		$d              = ( '' !== $slug && file_exists( $f ) ) ? json_decode( (string) file_get_contents( $f ), true ) : null;
+		$cache[ $slug ] = is_array( $d ) ? $d : array();
+	}
+	return $cache[ $slug ];
+}
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'tp/v1', '/lei-seca-juris', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true', // teses públicas (as mesmas do app e das fontes oficiais)
+		'args'                => array(
+			'lei' => array( 'required' => true, 'sanitize_callback' => 'sanitize_title' ),
+			'k'   => array( 'required' => true, 'sanitize_callback' => 'sanitize_text_field' ),
+		),
+		'callback'            => function ( $req ) {
+			$todas = tpl_teses( (string) $req['lei'] );
+			$out   = array();
+			foreach ( array_slice( array_filter( explode( ',', (string) $req['k'] ) ), 0, 200 ) as $k ) {
+				if ( isset( $todas[ $k ] ) ) {
+					$out[ $k ] = array( 't' => (string) ( $todas[ $k ]['t'] ?? '' ), 'u' => esc_url_raw( (string) ( $todas[ $k ]['u'] ?? '' ) ) );
+				}
+			}
+			$res = rest_ensure_response( array( 'v' => 1, 'teses' => (object) $out ) );
+			$res->header( 'Cache-Control', 'public, max-age=86400' );
+			return $res;
+		},
+	) );
+} );
+
 /* Card de um artigo no texto da lei: texto em vigor, números do app e as ações. */
 function tpl_card_artigo( $a, $lei, $lei_id ) {
 	$anc = tpl_ancora( $a['rotulo'] );
@@ -571,7 +633,9 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
 		return '<p class="tpl-revog" id="' . esc_attr( $anc ) . '">' . esc_html( $a['rotulo'] ) . ' · revogado</p>';
 	}
 	// 0.37.1: o número de questões vai no botão Praticar (como no app), não num chip.
-	$chips = ( $a['julgados'] ? '<span>' . esc_html( tpl_n( $a['julgados'], 'julgado', 'julgados' ) ) . '</span>' : '' )
+	// 0.40.0: com a lista dos julgados no card, o chip vira o botão que a abre (a lista funciona sem JS pelo <details>).
+	$jj    = (array) ( $a['jj'] ?? array() );
+	$chips = ( $a['julgados'] ? ( $jj ? '<button type="button" class="tpl-chip-jj" aria-controls="jj-' . esc_attr( $anc ) . '" aria-expanded="false">' . esc_html( tpl_n( $a['julgados'], 'julgado', 'julgados' ) ) . '</button>' : '<span>' . esc_html( tpl_n( $a['julgados'], 'julgado', 'julgados' ) ) . '</span>' ) : '' )
 		. ( $a['comentado'] ? '<span class="tpl-chip-com">comentado</span>' : '' );
 	$acoes = ( $a['comentado'] ? '<a class="tpl-com-link" href="' . esc_url( trailingslashit( get_permalink( $lei_id ) ) . $a['comentado'] . '/' ) . '" data-tpl-modal data-tpl-praticar="' . esc_url( $a['questoes'] ? tpl_link_pratica( $lei, $a['unit'] ) : '' ) . '">Ver artigo comentado</a>' : '' );
 	// 0.36.3: "Praticar" vira botãozinho no canto direito do card, como no app (pedido do Jonatan em 01/12/2026).
@@ -584,6 +648,7 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
 	return '<article class="tpl-art" id="' . esc_attr( $anc ) . '" data-tpl-unit="' . esc_attr( $a['unit'] ) . '" data-tpl-rev="' . esc_attr( $a['revisao'] ?? '' ) . '">'
 		. '<div class="tpl-lei tpl-lei--card"><header><h4' . ( $a['rubrica'] ? '' : ' class="tpl-h-sr"' ) . '>' . $titulo . '</h4>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . $praticar . '</header>'
 		. tpl_lei_html( $a['texto'] ) . '</div>'
+		. tpl_julgados_card( $jj, $anc, $lei['slug'] ?? '' )
 		. ( $acoes ? '<p class="tpl-acoes">' . $acoes . '</p>' : '' ) . '</article>';
 }
 

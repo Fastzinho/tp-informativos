@@ -282,7 +282,102 @@
         : mudou ? 'A redação deste artigo mudou depois da sua leitura. Clique para marcar como lido de novo'
         : 'Marcar como lido';
     });
+    pintaFiltroLei();
   }
+  /* 0.40.0: filtro Todos / Não lidos / Lidos na página da lei (pedido do Jonatan em 03/12/2026), no desenho do
+     filtro do caderno e do app. É só visual: o HTML (o que o Google vê) segue com a lei inteira. Some também o
+     capítulo, o Título, o rótulo de Parte e o item do sumário que ficarem sem artigo. Visitante vê o filtro; tocar
+     em Não lidos ou Lidos abre o convite para entrar (o lido mora na conta, como no app). */
+  var CH_FILTRO_LEI = 'tpl-filtro-leitura';
+  var filtroLei = 'all';
+  try { filtroLei = localStorage.getItem(CH_FILTRO_LEI) || 'all'; } catch (e) {}
+  function pintaFiltroLei() {
+    var texto = document.querySelector('.tpl-lei-pg .tpl-texto');
+    if (!texto) return;
+    var cards = texto.querySelectorAll('article.tpl-art[data-tpl-unit]');
+    if (cards.length < 2) return;
+    var n = 0;
+    cards.forEach(function (a) { if (leiLido(a)) n++; });
+    var conta = { all: cards.length, unread: cards.length - n, read: n };
+    var caixa = document.querySelector('.tpl-filtro');
+    if (!caixa) {
+      caixa = document.createElement('div'); caixa.className = 'tpl-filtro';
+      caixa.innerHTML = '<span class="tpl-filtro__rot" id="tpl-filtro-rot">Mostrar</span><div class="tpc-filtro" role="radiogroup" aria-labelledby="tpl-filtro-rot"></div><p class="tpl-filtro__conta" role="status" aria-live="polite"></p>';
+      var grupo = caixa.querySelector('.tpc-filtro');
+      [['all', 'Todos', ''], ['unread', 'Não lidos', ICONE_UM], ['read', 'Lidos', ICONE_DOIS]].forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('data-f', o[0]);
+        b.className = 'tpc-filtro__botao' + (o[2] ? '' : ' tpc-filtro__todos');
+        b.innerHTML = o[2] || '<span>' + o[1] + '</span>';
+        b.setAttribute('data-rotulo', o[1]);
+        b.addEventListener('click', function () {
+          if (semSessao && o[0] !== 'all') { if (!abreLogin(b, { geral: true })) location.href = linkAppDeVolta(); return; }
+          filtroLei = filtroLei === o[0] ? 'all' : o[0]; /* tocar de novo no ativo volta para Todos, como no app */
+          try { localStorage.setItem(CH_FILTRO_LEI, filtroLei); } catch (e) {}
+          pintaFiltroLei();
+        });
+        grupo.appendChild(b);
+      });
+      /* Setas trocam a opção, como num grupo de rádio. */
+      grupo.addEventListener('keydown', function (e) {
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
+        var bs = [].slice.call(grupo.querySelectorAll('button')), i = bs.indexOf(document.activeElement);
+        if (i < 0) return;
+        e.preventDefault();
+        bs[(i + (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? bs.length - 1 : 1)) % bs.length].focus();
+      });
+      var grade = document.querySelector('.tpl-lei-pg .tpc-grade');
+      if (!grade) return;
+      grade.parentNode.insertBefore(caixa, grade);
+    }
+    var f = !semSessao && conta[filtroLei] ? filtroLei : 'all'; /* filtro vazio mostra todos */
+    caixa.querySelectorAll('button').forEach(function (b) {
+      var k = b.getAttribute('data-f'), on = f === k, q = conta[k];
+      b.classList.toggle('on', on); b.classList.toggle('zero', !semSessao && !q && k !== 'all');
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on ? 0 : -1;
+      b.setAttribute('aria-label', b.getAttribute('data-rotulo') + (semSessao ? '' : ' (' + q + ')'));
+      b.title = semSessao && k !== 'all' ? b.getAttribute('data-rotulo') + ': entre na sua conta para filtrar pelo que já leu'
+        : b.getAttribute('data-rotulo') + (semSessao ? '' : ' · ' + q + (q === 1 ? ' artigo' : ' artigos')) + (on && k !== 'all' ? '. Toque de novo para ver todos' : '');
+    });
+    var vis = 0;
+    cards.forEach(function (a) {
+      var some = f !== 'all' && ((f === 'read') !== leiLido(a));
+      if (a.hidden !== some) a.hidden = some;
+      if (!some) vis++;
+    });
+    /* Capítulos, Títulos e rótulos de Parte sem artigo visível somem junto (e o item do sumário do Título). */
+    texto.querySelectorAll('p.tpl-revog').forEach(function (p) { p.hidden = f !== 'all'; });
+    texto.querySelectorAll('section.tpl-tit').forEach(function (sec) {
+      var cap = null, capTem = false, tem = false;
+      [].forEach.call(sec.children, function (el) {
+        if (el.matches('h3.tpl-cap')) { if (cap) cap.hidden = !capTem; cap = el; capTem = false; }
+        else if (el.matches('article.tpl-art') && !el.hidden) { capTem = true; tem = true; }
+      });
+      if (cap) cap.hidden = !capTem;
+      sec.hidden = !tem;
+      var li = document.querySelector('.tpc-sumario a[href="#' + sec.id + '"]');
+      if (li && li.parentNode) li.parentNode.classList.toggle('tpc-filtrado', !tem);
+    });
+    texto.querySelectorAll('p.tpl-grupo-rot').forEach(function (rot) {
+      var el = rot.nextElementSibling, tem = false;
+      while (el && !el.matches('p.tpl-grupo-rot')) { if (el.matches('section.tpl-tit') && !el.hidden) { tem = true; break; } el = el.nextElementSibling; }
+      rot.hidden = !tem;
+    });
+    var msg = f === 'all' ? '' : 'Mostrando ' + vis + ' de ' + cards.length + ' artigos (' + (f === 'read' ? 'lidos' : 'não lidos') + ').';
+    var st = caixa.querySelector('.tpl-filtro__conta');
+    if (st.textContent !== msg) st.textContent = msg;
+    mostraAlvoLei();
+  }
+  /* Link para um artigo ou Título escondido pelo filtro (sumário, busca, Google): volta para Todos. */
+  function mostraAlvoLei() {
+    var alvo = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!alvo || !alvo.closest('.tpl-texto')) return;
+    if (alvo.hidden || (alvo.closest('[hidden]'))) {
+      filtroLei = 'all'; try { localStorage.setItem(CH_FILTRO_LEI, filtroLei); } catch (e) {}
+      pintaFiltroLei(); alvo.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', mostraAlvoLei);
   function carregarLei(s) {
     var cards = cardsLei();
     if (!cards.length) return;
@@ -1177,5 +1272,58 @@
         corpo.innerHTML = d.html; corpo.scrollTop = 0; corpo.focus();
       })
       .catch(function () { dlg.close(); location.href = url; });
+  });
+})();
+
+/* 0.40.0: julgados do artigo na página da lei. O chip "N julgados" do card abre a lista (<details>, que já funciona
+   sem JS); ao abrir, as teses vêm de tp/v1/lei-seca-juris (só as daquele artigo), fora do HTML da página. */
+(function () {
+  var C = window.TPI || {};
+  if (!document.querySelector('details.tpl-jj')) return;
+  var feito = {};
+  function carrega(d) {
+    if (feito[d.id] || !window.fetch || !C.rest) return;
+    feito[d.id] = 1;
+    var lis = d.querySelectorAll('li[data-k]');
+    var ks = [].map.call(lis, function (li) { return li.getAttribute('data-k'); });
+    var est = d.querySelector('.tpl-jj__estado');
+    est.textContent = 'Carregando as teses…';
+    var url = C.rest + 'tp/v1/lei-seca-juris' + (C.rest.indexOf('?') < 0 ? '?' : '&') + 'lei=' + encodeURIComponent(d.getAttribute('data-tpl-lei') || '') + '&k=' + encodeURIComponent(ks.join(','));
+    fetch(url, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      var t = (j && j.teses) || {};
+      lis.forEach(function (li) {
+        var x = t[li.getAttribute('data-k')];
+        if (!x) return;
+        if (x.t) {
+          var p = document.createElement('p'); p.className = 'tpl-jj__tese'; p.textContent = x.t;
+          li.insertBefore(p, li.querySelector('.tpl-jj__links'));
+        }
+        if (/^https:\/\//.test(x.u || '')) {
+          var a = document.createElement('a'); a.href = x.u; a.rel = 'noopener nofollow'; a.target = '_blank';
+          a.innerHTML = 'Fonte oficial<span class="tpi-sr"> (abre em nova aba)</span>';
+          li.querySelector('.tpl-jj__links').appendChild(a);
+        }
+      });
+      est.textContent = '';
+    }).catch(function () {
+      feito[d.id] = 0;
+      est.textContent = 'Não deu para carregar o texto das teses agora. Feche e abra de novo para tentar outra vez.';
+    });
+  }
+  document.querySelectorAll('details.tpl-jj').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      var b = document.querySelector('.tpl-chip-jj[aria-controls="' + d.id + '"]');
+      if (b) b.setAttribute('aria-expanded', String(d.open));
+      if (d.open) carrega(d);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.tpl-chip-jj');
+    if (!b) return;
+    var d = document.getElementById(b.getAttribute('aria-controls'));
+    if (!d) return;
+    d.open = !d.open;
+    if (d.open) { var s = d.querySelector('summary'); if (s) s.focus({ preventScroll: true }); d.scrollIntoView({ block: 'nearest' }); }
+    if (typeof window.gtag === 'function' && d.open) window.gtag('event', 'lei_julgados_abrir', { origem: location.pathname });
   });
 })();
