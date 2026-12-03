@@ -6,6 +6,8 @@ on:
     paths:
       - 'lei-seca/*.json'
       - 'ferramentas/lei-seca/confere.py'
+      - 'ferramentas/lei-seca/testa-grifos.js'
+      - 'assets/tplg.js'
 
 jobs:
   conferir:
@@ -14,3 +16,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 ferramentas/lei-seca/confere.py
+      - run: node ferramentas/lei-seca/testa-grifos.js

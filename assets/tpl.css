@@ -191,3 +191,34 @@
 .tpl-filtro__rot { font-size: .82rem; font-weight: 700; color: var(--tpi-suave); }
 .tpl-filtro__conta { margin: 0; font-size: .82rem; color: var(--tpi-suave); }
 .tpl-texto [hidden] { display: none !important; }
+
+/* 0.41.0: grifo (3 cores), sublinhado e anotação no card do artigo, no mesmo registro e com o mesmo visual do app. */
+mark.tpl-mk { display: inline; color: inherit; border-radius: 2px; padding: 0; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+mark.tpl-mk.c0 { background: #fde68a; text-decoration-style: solid; text-decoration-color: #b7791f; }
+mark.tpl-mk.c1 { background: #bbf7d0; text-decoration-style: dashed; text-decoration-color: #2f855a; }
+mark.tpl-mk.c2 { background: #bfdbfe; text-decoration-style: dotted; text-decoration-color: #2b6cb0; text-decoration-thickness: 3px; }
+mark.tpl-mk.u { background: none; border-radius: 0; text-decoration-style: solid; text-decoration-color: #b3261e; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
+.tpl-gbar { position: fixed; z-index: 1000; display: flex; align-items: center; gap: 4px; padding: 5px; background: #fff; border: 1px solid var(--tpi-linha, #dfe6dc); border-radius: 12px; box-shadow: 0 8px 28px #1e321e2e; user-select: none; -webkit-user-select: none; font-family: system-ui, sans-serif; }
+.tpl-gbar[hidden] { display: none; }
+.tpl-gbar button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 40px; min-height: 40px; border: 0; border-radius: 9px; background: transparent; color: var(--tpi-verde, #2c5748); font: inherit; font-size: 12px; font-weight: 600; padding: 0 9px; cursor: pointer; }
+.tpl-gbar button:hover { background: #eff5f0; }
+.tpl-gbar button:focus-visible { outline: 3px solid #a9bca4; outline-offset: 1px; }
+.tpl-gbar__rot { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px 0 6px; color: var(--tpi-suave, #5c6b62); font-size: 12px; font-weight: 600; }
+.tpl-gbar__cor i { display: block; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #b9c4bb; }
+.tpl-gbar__cor.c0 i { background: #fde68a; } .tpl-gbar__cor.c1 i { background: #bbf7d0; } .tpl-gbar__cor.c2 i { background: #bfdbfe; }
+.tpl-gbar__cor.on i { box-shadow: 0 0 0 2px var(--tpi-verde, #2c5748); }
+.tpl-gbar button.tpl-gbar__sub { color: #b3261e; text-decoration: underline 2px; text-underline-offset: 3px; font-size: 15px; font-weight: 700; }
+.tpl-gbar button.tpl-gbar__sub.on { background: #fbe9e7; box-shadow: inset 0 0 0 1px #e8b4ae; }
+.tpl-gbar__sep { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--tpi-linha, #dfe6dc); }
+@media (max-width: 760px) { .tpl-gbar__rot em, .tpl-gbar button span { display: none; } .tpl-gbar button { min-width: 44px; min-height: 44px; } }
+.tpl-minha-nota { font-family: system-ui, sans-serif; font-size: .82rem; line-height: 1.5; background: #faf7f0; border-left: 3px solid #c9a227; padding: 8px 12px; border-radius: 0 6px 6px 0; color: #5f5440; white-space: pre-wrap; cursor: text; margin: .2em 0 .7em; }
+.tpl-minha-nota:focus-visible { outline: 2px solid #c9a227; outline-offset: 2px; }
+.tpl-minha-nota q { font-style: italic; opacity: .75; quotes: "«" "»"; }
+.tpl-nota-form { margin: .3em 0 .8em; font-family: system-ui, sans-serif; }
+.tpl-nota-form p { margin: 0 0 4px; font-size: .8rem; color: #5f5440; font-style: italic; }
+.tpl-nota-form textarea { display: block; width: 100%; box-sizing: border-box; min-height: 5.5em; padding: 8px 10px; border: 1px solid #c9a227; border-radius: 8px; font: inherit; font-size: .9rem; }
+.tpl-nota-form div { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.tpl-nota-form button { min-height: 36px; padding: 0 .9rem; border-radius: 8px; border: 1px solid var(--tpi-linha, #dfe6dc); background: #fff; color: var(--tpi-verde, #2c5748); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.tpl-nota-form button.tpl-nota-salvar { background: var(--tpi-verde, #2c5748); border-color: var(--tpi-verde, #2c5748); color: #fff; }
+.tpl-grifo-aviso { margin: .3rem 0 0; font-family: system-ui, sans-serif; font-size: .8rem; color: #8a6a35; }
+.tpl-grifo-aviso:empty { display: none; }
