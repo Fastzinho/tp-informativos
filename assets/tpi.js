@@ -385,7 +385,7 @@
     cards.forEach(function (a) { pref[a.getAttribute('data-tpl-unit').split('-art-')[0]] = 1; });
     var ler = function (s) {
       return Promise.all(Object.keys(pref).map(function (p) {
-        return api(s, 'tp_records?select=id,read:data->read,rev:data->>revision&kind=eq.law&id=like.' + encodeURIComponent('law:' + p + '-*') + '&limit=5000');
+        return api(s, 'tp_records?select=id,read:data->read,rev:data->>revision,marks:data->marks,note:data->>note&kind=eq.law&id=like.' + encodeURIComponent('law:' + p + '-*') + '&limit=5000');
       }));
     };
     ler(s).catch(function (err) {
@@ -394,9 +394,10 @@
       return sessaoP.then(function (n) { if (!n) throw err; return ler(n); });
     }).then(function (grupos) {
       grupos.forEach(function (linhas) {
-        (linhas || []).forEach(function (l) { LEI.lidos[l.id.replace(/^law:/, '')] = { read: l.read === true, revision: l.rev || '' }; });
+        (linhas || []).forEach(function (l) { LEI.lidos[l.id.replace(/^law:/, '')] = { read: l.read === true, revision: l.rev || '', marks: l.marks || [], note: l.note || '' }; });
       });
       pintaLei();
+      pintaGrifosTodos();
       if (LEI.pendente) { /* entrou pelo convite do lido: conclui o clique que a pessoa já tinha dado */
         var art = document.querySelector('article.tpl-art[data-tpl-unit="' + LEI.pendente.replace(/[^\w.-]/g, '') + '"]');
         LEI.pendente = '';
@@ -417,7 +418,7 @@
     }
     var antes = LEI.lidos[unit];
     var novo = !leiLido(art);
-    LEI.lidos[unit] = { read: novo, revision: rev }; pintaLei(); /* resposta imediata; desfaz se falhar */
+    LEI.lidos[unit] = Object.assign({}, antes || {}, { read: novo, revision: rev }); pintaLei(); /* resposta imediata; desfaz se falhar */
     art.setAttribute('aria-busy', 'true');
     var rid = encodeURIComponent('law:' + unit);
     function gravar(s) {
@@ -448,6 +449,288 @@
       alert(String(err && err.message) === 'sessao' || String(err && err.message) === 'jwt' ? 'Sua sessão expirou. Entre de novo e tente outra vez.' : 'Não foi possível salvar. Tente de novo.' + detalhe(err));
     }).finally(function () { art.removeAttribute('aria-busy'); });
   });
+
+  /* 0.41.0: grifo (3 cores), sublinhado e anotação no card do artigo (pedido do Jonatan em 03/12/2026), no MESMO
+     registro do app (law:<unit>, data.marks e data.note) e com as regras dele (tplg.js). Cada <p> do card traz o
+     texto canônico do dispositivo (tpl_linhas_lei no PHP), então posição na tela = posição gravada.
+     Segurança dos dados: cada gravação relê o registro na hora, aplica a operação sobre o que está no banco (um
+     grifo feito no app depois que a página abriu não se perde), valida (sanitizeMarks) e só troca marks/note.
+     Se a leitura falhar, não grava. Grifo que a redação nova não tem mais fica guardado, só não aparece. */
+  var G = window.TPLG;
+  var ORIGINAL = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function linhasDe(art) { return [].slice.call(art.querySelectorAll('.tpl-linhas > p:not(.tpl-minha-nota)')); }
+  function textosDe(art) {
+    return linhasDe(art).map(function (p) { return ORIGINAL && ORIGINAL.has(p) ? ORIGINAL.get(p).t : p.textContent; });
+  }
+  function registroLei(unit) { return LEI.lidos[unit] || {}; }
+  function marksDe(unit) { var r = registroLei(unit); return G ? G.sanitizeMarks(Array.isArray(r.marks) ? r.marks : []) : []; }
+  /* Envolve o trecho [s, e) da linha num <mark>, atravessando os nós de texto (rótulo em <strong>, notas em <small>). */
+  function pintaTrecho(p, s, e, cria) {
+    var andou = 0, w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nos = [], n;
+    while ((n = w.nextNode())) nos.push(n);
+    nos.forEach(function (t) {
+      var a = andou, b = andou + t.data.length; andou = b;
+      if (b <= s || a >= e) return;
+      var ini = Math.max(s, a) - a, fim = Math.min(e, b) - a, alvo = t;
+      if (fim < alvo.data.length) alvo.splitText(fim);
+      if (ini > 0) alvo = alvo.splitText(ini);
+      var m = cria(); alvo.parentNode.insertBefore(m, alvo); m.appendChild(alvo);
+    });
+  }
+  function pintaGrifos(art) {
+    if (!G || !ORIGINAL) return;
+    var unit = art.getAttribute('data-tpl-unit'), ps = linhasDe(art);
+    if (!ps.length) return;
+    ps.forEach(function (p) {
+      if (ORIGINAL.has(p)) p.innerHTML = ORIGINAL.get(p).h;
+      else ORIGINAL.set(p, { h: p.innerHTML, t: p.textContent });
+    });
+    [].forEach.call(art.querySelectorAll('.tpl-minha-nota, .tpl-nota-form'), function (el) { el.parentNode.removeChild(el); });
+    if (semSessao) return;
+    var textos = textosDe(art), r = registroLei(unit);
+    var ok = G.anchor(marksDe(unit), textos).placed;
+    /* Grifo por fora, sublinhado por dentro (mesma ordem do app). */
+    ok.filter(G.isUnderline).forEach(function (m) {
+      pintaTrecho(ps[m.l], m.s, m.e, function () { var el = document.createElement('mark'); el.className = 'tpl-mk u'; el.setAttribute('data-mark', m.i); el.title = 'Sublinhado. Toque para remover'; return el; });
+    });
+    ok.filter(function (m) { return !G.isUnderline(m); }).forEach(function (m) {
+      pintaTrecho(ps[m.l], m.s, m.e, function () { var el = document.createElement('mark'); el.className = 'tpl-mk c' + m.c; el.setAttribute('data-mark', m.i); el.title = 'Grifo ' + G.MARK_COLORS[m.c].toLowerCase() + '. Toque para trocar a cor ou remover'; return el; });
+    });
+    /* Anotação: cada «citação» abaixo do dispositivo de onde saiu; o resto no fim do artigo. */
+    var caixa = art.querySelector('.tpl-linhas');
+    G.placeNote(r.note || '', textos).forEach(function (g, k) {
+      if (!g.text.trim()) return;
+      var x = G.splitSeg(g.text), q = x.quote && g.line >= 0 && x.rest && G.coversLine(x.quote, textos[g.line]) ? '' : x.quote;
+      var el = document.createElement('div'); el.className = 'tpl-minha-nota'; el.tabIndex = 0; el.setAttribute('role', 'button');
+      el.setAttribute('data-seg', String(k)); el.title = 'Editar anotação';
+      if (q) { var qq = document.createElement('q'); qq.textContent = q.length > 90 ? q.slice(0, 87) + '…' : q; el.appendChild(qq); el.appendChild(document.createTextNode(x.rest ? ' ' : '')); }
+      el.appendChild(document.createTextNode(x.rest));
+      el.setAttribute('aria-label', 'Sua anotação' + (q ? ' sobre «' + q + '»' : '') + ': ' + x.rest + '. Editar');
+      var ref = g.line >= 0 ? ps[g.line] : null;
+      if (ref) ref.parentNode.insertBefore(el, ref.nextSibling); else caixa.appendChild(el);
+    });
+  }
+  function pintaGrifosTodos() {
+    if (!G) return;
+    cardsLei().forEach(function (art) {
+      var r = LEI.lidos[art.getAttribute('data-tpl-unit')];
+      if ((r && ((r.marks && r.marks.length) || r.note)) || art.querySelector('mark.tpl-mk, .tpl-minha-nota')) pintaGrifos(art);
+    });
+  }
+
+  /* Gravação: relê o registro, aplica a operação no que está no banco e grava só marks e note. */
+  function avisoGrifo(art, txt) {
+    var a = art.querySelector('.tpl-grifo-aviso');
+    if (!a) { a = document.createElement('p'); a.className = 'tpl-grifo-aviso'; a.setAttribute('role', 'status'); art.appendChild(a); }
+    a.textContent = txt || '';
+  }
+  function salvaGrifo(art, op) {
+    var unit = art.getAttribute('data-tpl-unit'), rev = art.getAttribute('data-tpl-rev') || '', textos = textosDe(art);
+    var antes = Object.assign({}, registroLei(unit));
+    var depois = op(G.sanitizeMarks(antes.marks || []), antes.note || '', textos);
+    if (!depois) return;
+    LEI.lidos[unit] = Object.assign({}, antes, depois); pintaGrifos(art); avisoGrifo(art, '');
+    var rid = encodeURIComponent('law:' + unit);
+    function gravar(s) {
+      if (!s) throw new Error('sessao');
+      return api(s, 'tp_records?select=data&kind=eq.law&id=eq.' + rid).then(function (linhas) {
+        if (!Array.isArray(linhas)) throw new Error('leitura');
+        var atual = (linhas[0] && linhas[0].data) || null;
+        var d = atual ? Object.assign({}, atual) : { law: unit, revision: rev, read: false, star: false, note: '' };
+        var novo = op(G.sanitizeMarks(d.marks || []), typeof d.note === 'string' ? d.note : '', textos);
+        if (!novo) throw new Error('mudou');
+        d.marks = G.sanitizeMarks(novo.marks);
+        d.note = String(novo.note || '');
+        if (!d.law) d.law = unit;
+        return api(s, 'tp_records?on_conflict=user_id,id', {
+          method: 'POST',
+          headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify({ user_id: s.user.id, id: 'law:' + unit, kind: 'law', data: d })
+        }).then(function () { LEI.lidos[unit] = Object.assign({}, LEI.lidos[unit] || {}, { marks: d.marks, note: d.note }); pintaGrifos(art); return s; });
+      });
+    }
+    return sessao().then(function (s) {
+      return gravar(s).catch(function (err) {
+        if (String(err && err.message) !== 'jwt') throw err;
+        sessaoP = renovar(s).catch(function () { return null; });
+        return sessaoP.then(gravar);
+      });
+    }).then(function (s) {
+      try { localStorage.setItem('tchau-records-changed:' + s.user.id, String(Date.now())); } catch (e) {}
+      if (typeof window.gtag === 'function') window.gtag('event', 'lei_grifo', { unit: unit });
+    }).catch(function (err) {
+      if (window.console) console.error('[tp-informativos] falha ao salvar grifo/nota:', err && err.message);
+      LEI.lidos[unit] = antes; pintaGrifos(art);
+      var m = String(err && err.message);
+      avisoGrifo(art, m === 'sessao' || m === 'jwt' ? 'Sua sessão expirou. Entre de novo e tente outra vez.'
+        : m === 'mudou' ? 'Esta anotação mudou em outro aparelho. Recarregue a página e tente de novo.'
+        : 'Não foi possível salvar. Tente de novo.' + detalhe(err));
+    });
+  }
+  /* Operações: recebem o que está no banco e devolvem {marks, note}; null = nada a fazer. */
+  function limpa(m) { return { i: m.i, l: m.l, s: m.s, e: m.e, q: m.q, c: m.c }; }
+  function opAdd(ranges, c) {
+    return function (marks, note, textos) {
+      var add = G.rangesToMarks(textos, ranges, c); if (!add.length) return null;
+      var a = G.anchor(marks, textos);
+      return { marks: G.addMarks(a.placed.map(limpa), add).concat(a.lost), note: note };
+    };
+  }
+  function opMarks(fn) {
+    return function (marks, note, textos) { var a = G.anchor(marks, textos); return { marks: fn(a.placed.map(limpa)).concat(a.lost), note: note }; };
+  }
+  /* Troca o trecho igual a `velho` (vazio = acrescenta). Se ele não existe mais no banco, não grava por cima. */
+  function opNota(velho, novo) {
+    return function (marks, note) {
+      var segs = G.splitNote(note), i = -1;
+      if (velho) { i = segs.indexOf(velho); if (i < 0) return null; }
+      return { marks: marks, note: G.replaceSeg(note, i, novo) };
+    };
+  }
+
+  /* Barra única de grifo: aparece ao selecionar texto de um artigo ou ao tocar num grifo. Visitante vê a barra e,
+     ao escolher, recebe o convite para entrar (o grifo mora na conta, como no app). */
+  var BAR = null, barEstado = null, COR_CH = 'tp-law:markColor';
+  function ultimaCor() { try { var c = Number(localStorage.getItem(COR_CH)); return c >= 0 && c < 3 ? c : 0; } catch (e) { return 0; } }
+  function grosso() { return typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches; }
+  function montaBarra() {
+    BAR = document.createElement('div'); BAR.className = 'tpl-gbar'; BAR.setAttribute('role', 'toolbar'); BAR.hidden = true;
+    BAR.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    BAR.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaBarra(true); });
+    document.body.appendChild(BAR);
+    BAR.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || !barEstado) return;
+      var st = barEstado, acao = b.getAttribute('data-a'), art = st.art;
+      if (semSessao) { if (!abreLogin(b, { geral: true })) location.href = linkAppDeVolta(); return; }
+      if (acao === 'cor') {
+        var c = Number(b.getAttribute('data-c'));
+        try { localStorage.setItem(COR_CH, String(c)); } catch (er) {}
+        if (st.modo === 'sel') salvaGrifo(art, opAdd(st.ranges, c));
+        else if (st.hl) salvaGrifo(art, opMarks(function (ms) { return G.recolorMark(ms, st.hl.id, c); }));
+        else if (st.ul) salvaGrifo(art, opMarks(function (ms) { return G.copyMark(ms, st.ul, c); }));
+      } else if (acao === 'sub') {
+        if (st.modo === 'sel') salvaGrifo(art, opAdd(st.ranges, G.UNDERLINE));
+        else if (st.ul) salvaGrifo(art, opMarks(function (ms) { return G.removeMark(ms, st.ul); }));
+        else if (st.hl) salvaGrifo(art, opMarks(function (ms) { return G.copyMark(ms, st.hl.id, G.UNDERLINE); }));
+      } else if (acao === 'rem') {
+        salvaGrifo(art, opMarks(function (ms) { if (st.hl) ms = G.removeMark(ms, st.hl.id); if (st.ul) ms = G.removeMark(ms, st.ul); return ms; }));
+      } else if (acao === 'nota') {
+        var q = st.texto.trim().replace(/\s+/g, ' ');
+        fechaBarra(true);
+        abreNota(art, '', q, G.findLine(q, textosDe(art)));
+        return;
+      }
+      fechaBarra(true);
+    });
+  }
+  function fechaBarra(limpaSel) {
+    if (BAR) BAR.hidden = true;
+    barEstado = null;
+    if (limpaSel) { var s = window.getSelection && window.getSelection(); if (s) s.removeAllRanges(); }
+  }
+  function mostraBarra(st, rect) {
+    if (!BAR) montaBarra();
+    barEstado = st;
+    var cor = st.modo === 'mark' ? (st.hl ? st.hl.c : -1) : ultimaCor(), subOn = st.modo === 'mark' && !!st.ul;
+    var h = '<span class="tpl-gbar__rot" aria-hidden="true">✎<em>Grifar</em></span>';
+    G.MARK_COLORS.forEach(function (n, c) {
+      var rot = (st.modo === 'sel' || !st.hl ? 'Grifar em ' : 'Trocar para ') + n.toLowerCase();
+      h += '<button type="button" class="tpl-gbar__cor c' + c + (c === cor ? ' on' : '') + '" data-a="cor" data-c="' + c + '" aria-label="' + rot + '" title="' + rot + '"' + (st.modo === 'mark' ? ' aria-pressed="' + (c === cor) + '"' : '') + '><i aria-hidden="true"></i></button>';
+    });
+    var rs = subOn ? 'Tirar sublinhado' : 'Sublinhar';
+    h += '<button type="button" class="tpl-gbar__sub' + (subOn ? ' on' : '') + '" data-a="sub" aria-label="' + rs + '" title="' + rs + '"' + (st.modo === 'mark' ? ' aria-pressed="' + subOn + '"' : '') + '>S</button><span class="tpl-gbar__sep" aria-hidden="true"></span>';
+    h += st.modo === 'sel'
+      ? '<button type="button" data-a="nota" aria-label="Anotar sobre o trecho" title="Anotar sobre o trecho">✍<span>Nota</span></button>'
+      : '<button type="button" data-a="rem" aria-label="Remover destaque" title="Remover destaque">✕<span>Remover</span></button>';
+    BAR.innerHTML = h;
+    BAR.setAttribute('aria-label', st.modo === 'sel' ? 'Grifar o trecho selecionado' : 'Destaque');
+    BAR.hidden = false; BAR.style.visibility = 'hidden'; BAR.style.left = '0px'; BAR.style.top = '0px';
+    var w = BAR.offsetWidth, hh = BAR.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    /* No toque, a barra vai abaixo do trecho para não brigar com o menu do sistema (copiar, selecionar tudo). */
+    var baixo = grosso() || rect.top - hh - 10 < 70, y = baixo ? rect.bottom + 10 : rect.top - hh - 10;
+    if (baixo && y + hh > vh - 8) y = Math.max(8, rect.top - hh - 10);
+    BAR.style.left = Math.min(vw - w - 8, Math.max(8, rect.left + rect.width / 2 - w / 2)) + 'px';
+    BAR.style.top = y + 'px'; BAR.style.visibility = '';
+  }
+  function posicao(p, node, off) { var r = document.createRange(); r.setStart(p, 0); r.setEnd(node, off); return r.toString().length; }
+  function leSelecao() {
+    var sel = window.getSelection && window.getSelection();
+    var fora = function () { if (barEstado && barEstado.modo === 'sel') fechaBarra(false); };
+    if (!sel || !sel.rangeCount || sel.isCollapsed) return fora();
+    var r = sel.getRangeAt(0), ini = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement;
+    var caixa = ini && ini.closest && ini.closest('.tpl-linhas'), art = caixa && caixa.closest('article.tpl-art[data-tpl-unit]');
+    if (!caixa || !art || !caixa.contains(r.endContainer)) return fora();
+    var ranges = [];
+    linhasDe(art).forEach(function (p, l) {
+      if (!r.intersectsNode(p)) return;
+      var len = p.textContent.length;
+      var s = p.contains(r.startContainer) ? posicao(p, r.startContainer, r.startOffset) : 0;
+      var e = p.contains(r.endContainer) ? posicao(p, r.endContainer, r.endOffset) : len;
+      if (e > s) ranges.push({ l: l, s: s, e: e });
+    });
+    if (!ranges.length) return fora();
+    mostraBarra({ modo: 'sel', art: art, ranges: ranges, texto: sel.toString() }, r.getBoundingClientRect());
+  }
+  /* Formulário da anotação: no lugar do trecho (editar) ou abaixo do dispositivo da citação (nova). */
+  function editaNota(el) {
+    var art = el.closest('article.tpl-art[data-tpl-unit]'); if (!art) return;
+    var segs = G.splitNote(registroLei(art.getAttribute('data-tpl-unit')).note || ''), velho = segs[Number(el.getAttribute('data-seg'))];
+    if (velho === undefined) return;
+    var x = G.splitSeg(velho);
+    abreNota(art, velho, x.quote, -2, el, x.rest);
+  }
+  function abreNota(art, velho, quote, linha, noLugar, semente) {
+    [].forEach.call(art.querySelectorAll('.tpl-nota-form'), function (f) { f.parentNode.removeChild(f); });
+    var f = document.createElement('form'); f.className = 'tpl-nota-form';
+    var id = 'tpl-nota-' + Math.random().toString(36).slice(2, 8);
+    f.innerHTML = (quote ? '<p></p>' : '') + '<label class="tpi-sr" for="' + id + '">Sua anotação</label><textarea id="' + id + '" maxlength="4000"></textarea>'
+      + '<div><button type="submit" class="tpl-nota-salvar">Salvar nota</button><button type="button" data-a="cancelar">Cancelar</button>' + (velho ? '<button type="button" data-a="apagar">Apagar</button>' : '') + '</div>';
+    if (quote) f.querySelector('p').textContent = 'Sobre «' + (quote.length > 120 ? quote.slice(0, 117) + '…' : quote) + '»';
+    var ta = f.querySelector('textarea'); ta.value = semente || '';
+    ta.placeholder = quote ? 'Sua anotação sobre este trecho' : 'Sua anotação sobre este artigo';
+    if (noLugar) noLugar.parentNode.replaceChild(f, noLugar);
+    else { var ps = linhasDe(art), ref = linha >= 0 ? ps[linha] : null; if (ref) ref.parentNode.insertBefore(f, ref.nextSibling); else art.querySelector('.tpl-linhas').appendChild(f); }
+    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    function fecha() { pintaGrifos(art); }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (semSessao) { if (!abreLogin(ta, { geral: true })) location.href = linkAppDeVolta(); return; }
+      var novo = G.joinSeg(quote || '', ta.value);
+      if (!velho && !novo) { fecha(); return; }
+      salvaGrifo(art, opNota(velho, novo));
+    });
+    f.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-a]'); if (!b) return;
+      if (b.getAttribute('data-a') === 'apagar') salvaGrifo(art, opNota(velho, '')); else fecha();
+    });
+    f.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); fecha(); } });
+  }
+  if (G && ORIGINAL && document.querySelector('.tpl-linhas')) {
+    var tSel = 0;
+    document.addEventListener('selectionchange', function () { clearTimeout(tSel); tSel = setTimeout(leSelecao, grosso() ? 250 : 60); });
+    document.addEventListener('click', function (e) {
+      if (BAR && BAR.contains(e.target)) return;
+      var m = e.target.closest && e.target.closest('mark.tpl-mk');
+      var sel = window.getSelection && window.getSelection();
+      if (m && (!sel || sel.isCollapsed) && !semSessao) {
+        var art = m.closest('article.tpl-art[data-tpl-unit]');
+        var hl = e.target.closest('mark.tpl-mk:not(.u)'), ul = e.target.closest('mark.tpl-mk.u');
+        if (art) {
+          mostraBarra({ modo: 'mark', art: art, hl: hl ? { id: hl.getAttribute('data-mark'), c: Number((hl.className.match(/c(\d)/) || [0, 0])[1]) } : null, ul: ul ? ul.getAttribute('data-mark') : null }, m.getBoundingClientRect());
+          return;
+        }
+      }
+      var n = e.target.closest && e.target.closest('.tpl-minha-nota');
+      if (n) { editaNota(n); return; }
+      if (barEstado && barEstado.modo === 'mark') fechaBarra(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && barEstado) fechaBarra(false);
+      var n = e.target.closest && e.target.closest('.tpl-minha-nota');
+      if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); editaNota(n); }
+    });
+    window.addEventListener('scroll', function () { if (barEstado) { if (barEstado.modo === 'mark') fechaBarra(false); else leSelecao(); } }, { passive: true });
+  }
 
   function carregar(s) {
     carregarLei(s);

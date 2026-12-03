@@ -405,6 +405,75 @@ function tpl_lei_html( $texto ) {
 	return $h;
 }
 
+/*
+ * 0.41.0: texto do artigo no card da página da lei, dividido em dispositivos EXATAMENTE como o app divide
+ * (lines() e lineText() em src/components/study/legal-library.tsx): o texto de cada <p> é o "texto canônico" do
+ * dispositivo (rótulo + espaço + texto com as notas). É nele que o grifo do app guarda a posição, então o grifo
+ * feito aqui aparece no mesmo lugar no app e vice-versa (tplg.js). Mudou a divisão no app, muda aqui; o teste
+ * ferramentas/lei-seca/testa-grifos.mjs compara as duas com o texto de todas as leis.
+ */
+function tpl_trim_js( $s ) {
+	return preg_replace( '/^[\s\x{00A0}\x{FEFF}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]+|[\s\x{00A0}\x{FEFF}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]+$/u', '', (string) $s );
+}
+function tpl_linhas_dados( $texto ) {
+	$t   = preg_replace( '/(\d)o(?![\p{L}\d])/u', '$1º', (string) $texto ); // ordinals() do app
+	$out = array();
+	foreach ( explode( "\n\n", $t ) as $l ) {
+		if ( '' === $l ) {
+			continue;
+		}
+		$t2   = tpl_trim_js( $l );
+		$kind = 'p';
+		$rot  = '';
+		$m    = null;
+		$S    = '[\s\x{00A0}\x{FEFF}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]';
+		if ( preg_match( '/^(Art(?:igo)?\.?' . $S . '*\d[\d.]*' . $S . '*[º°o]?(?:' . $S . '*[-–]' . $S . '*[A-Z]+)?\.?)' . $S . '*[-–]?' . $S . '*/u', $t2, $m ) ) {
+			$kind = 'caput';
+		} elseif ( preg_match( '/^(§' . $S . '*\d+[º°o]?(?:' . $S . '*[-–]' . $S . '*[A-Z]+)?\.?|Par[áa]grafo [úu]nico\.?)' . $S . '*[-–]?' . $S . '*/iu', $t2, $m ) ) {
+			$kind = 'par';
+		} elseif ( preg_match( '/^([IVXLCDM]+(?:' . $S . '*[-–]' . $S . '*[A-Z]+)?' . $S . '*[-–—])' . $S . '*/u', $t2, $m ) ) {
+			$kind = 'inc';
+		} elseif ( preg_match( '/^([a-z]\))' . $S . '*/u', $t2, $m ) ) {
+			$kind = 'ali';
+		} elseif ( preg_match( '/^(\d+[.)])' . $S . '+/u', $t2, $m ) ) {
+			$kind = 'item';
+		} elseif ( preg_match( '/^(Pena' . $S . '*[-–—:])' . $S . '*/u', $t2, $m ) ) {
+			$kind = 'pena';
+		} else {
+			$m    = null;
+			$core = tpl_trim_js( preg_replace( '/' . $S . '*\([^()]*\)' . $S . '*$/u', '', $t2 ) );
+			if ( preg_match( '/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/u', $core ) && tpl_len_js( $core ) <= 160 && ! preg_match( '/[.;:,–"”-]$/u', $core ) ) {
+				$kind = 'sub';
+			}
+		}
+		if ( $m ) {
+			$rot  = $m[1];
+			$body = substr( $t2, strlen( $m[0] ) );
+		} else {
+			$body = $t2;
+		}
+		$parts = preg_split( '/(\((?:[^()]|\([^()]*\))*\))/u', $body, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+		$out[] = array( 'kind' => $kind, 'rot' => $rot, 'parts' => $parts ? $parts : array() );
+	}
+	return $out;
+}
+/* Tamanho como o JavaScript conta (unidades UTF-16), para a regra "até 160" do app. */
+function tpl_len_js( $s ) {
+	return (int) ( strlen( (string) mb_convert_encoding( (string) $s, 'UTF-16LE', 'UTF-8' ) ) / 2 );
+}
+function tpl_linhas_lei( $texto ) {
+	$classe = array( 'inc' => 'tpl-d tpl-inc', 'ali' => 'tpl-d tpl-ali', 'sub' => 'tpl-rub' );
+	$h      = '';
+	foreach ( tpl_linhas_dados( $texto ) as $x ) {
+		$h .= '<p class="' . ( $classe[ $x['kind'] ] ?? 'tpl-d' ) . '">' . ( '' !== $x['rot'] ? '<strong>' . esc_html( $x['rot'] ) . '</strong> ' : '' );
+		foreach ( $x['parts'] as $pt ) {
+			$h .= preg_match( '/^\((?=[^)]*(reda[çc][ãa]o|inclu[íi]d|acrescid|acrescentad|transformad|revogad|vide|vig[êe]ncia|nome jur[íi]dico|regulamento|vetad|renumerad|promulga|execu[çc][ãa]o suspensa|declara|convers[ãa]o|alterad|cancelad|suprimid|publicad|em vigor))/iu', $pt ) ? '<small class="tpl-nota">' . esc_html( $pt ) . '</small>' : esc_html( $pt );
+		}
+		$h .= '</p>';
+	}
+	return $h;
+}
+
 function tpl_tabela( $b ) {
 	$h = '<div class="tpl-tab"><table>';
 	if ( ! empty( $b['colunas'] ) ) {
@@ -647,7 +716,7 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
 	$titulo = '<span class="tpi-sr">' . esc_html( $a['rotulo'] . ( $a['rubrica'] ? ' · ' : '' ) ) . '</span>' . esc_html( $a['rubrica'] );
 	return '<article class="tpl-art" id="' . esc_attr( $anc ) . '" data-tpl-unit="' . esc_attr( $a['unit'] ) . '" data-tpl-rev="' . esc_attr( $a['revisao'] ?? '' ) . '">'
 		. '<div class="tpl-lei tpl-lei--card"><header><h4' . ( $a['rubrica'] ? '' : ' class="tpl-h-sr"' ) . '>' . $titulo . '</h4>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . $praticar . '</header>'
-		. tpl_lei_html( $a['texto'] ) . '</div>'
+		. '<div class="tpl-linhas">' . tpl_linhas_lei( $a['texto'] ) . '</div></div>'
 		. tpl_julgados_card( $jj, $anc, $lei['slug'] ?? '' )
 		. ( $acoes ? '<p class="tpl-acoes">' . $acoes . '</p>' : '' ) . '</article>';
 }
@@ -798,7 +867,13 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	wp_enqueue_style( 'tp-lei-seca', TPI_URL . 'assets/tpl.css', array( 'tp-informativos' ), TPI_VERSION );
 	$cfg = tpi_supabase();
-	wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', array(), TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	// 0.41.0: regras de grifo e anotação do app (tplg.js) só na página da lei, antes do tpi.js.
+	$dep = array();
+	if ( tpl_eh_lei( get_queried_object_id() ) && ! tpl_eh_embed() ) {
+		wp_enqueue_script( 'tp-lei-grifos', TPI_URL . 'assets/tplg.js', array(), TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		$dep = array( 'tp-lei-grifos' );
+	}
+	wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', $dep, TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ) ) );
 }, 11 );
 add_filter( 'body_class', function ( $c ) {
