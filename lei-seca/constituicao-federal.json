@@ -1492,10 +1492,63 @@
    "unit": "nCF-1988-art-18",
    "slug": "art-18-comentado",
    "rotulo": "Art. 18",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Organização político-administrativa e criação de entes",
+   "resumo": "União, Estados, Distrito Federal e Municípios são autônomos. Territórios integram a União. Estados se fundem ou se dividem com plebiscito e lei complementar; Municípios são criados por lei estadual, no período de lei complementar federal, com plebiscito e estudo de viabilidade.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os entes federativos são quatro, e todos autônomos. Território Federal não é ente: é parte da União, uma autarquia territorial. Autonomia não é soberania, que é da República Federativa como um todo."
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Mudar o mapa",
+     "colunas": [
+      "",
+      "Estados (§ 3º)",
+      "Municípios (§ 4º)"
+     ],
+     "linhas": [
+      [
+       "Quem decide",
+       "Congresso, por lei complementar",
+       "Assembleia, por lei estadual"
+      ],
+      [
+       "Consulta",
+       "Plebiscito da população diretamente interessada",
+       "Plebiscito das populações dos Municípios envolvidos"
+      ],
+      [
+       "Requisito extra",
+       "Nenhum além desses",
+       "Período fixado em lei complementar federal e estudo de viabilidade"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Plebiscito não se dispensa",
+     "texto": "O STF decidiu que o art. 96 do ADCT, que convalidou Municípios criados até 2006, não afastou a exigência do plebiscito (Tema 400 de repercussão geral). E a EC 57/2008 não validou desmembramento feito sem consulta (Tema 559)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Chamar o Território de ente autônomo ou dizer que Município se cria por lei complementar estadual sem plebiscito."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-rg-400",
+     "quem": "STF, Tema 400 de repercussão geral",
+     "texto": "A exigência da realização de plebiscito, conforme se determina no § 4º do art. 18 da Constituição da República, não foi afastada pelo art. 96, inserido no Ato das Disposições Constitucionais Transitórias da Constituição da República pela Emenda Constitucional n. 57/2008, sendo ilegítimo o município ocupante para cobrar o Imposto sobre a Propriedade Predial e Territorial Urbana - IPTU nos territórios indevidamente incorporados.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=400"
+    },
+    {
+     "k": "stf-rg-559",
+     "quem": "STF, Tema 559 de repercussão geral",
+     "texto": "A EC nº 57/08 não convalidou desmembramento municipal realizado sem consulta plebiscitária e, nesse contexto, não retirou o vício de ilegitimidade ativa existente nas execuções fiscais que haviam sido propostas por município ao qual fora acrescida, sem tal consulta, área de outro para a cobrança do IPTU quanto a imóveis nela localizados.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=559"
+    }
+   ],
    "revisao": "46c3aca32dd9",
    "rubrica": "",
    "texto": "Art. 18. A organização político-administrativa da República Federativa do Brasil compreende a União, os Estados, o Distrito Federal e os Municípios, todos autônomos, nos termos desta Constituição.\n\n§ 1º Brasília é a Capital Federal.\n\n§ 2º Os Territórios Federais integram a União, e sua criação, transformação em Estado ou reintegração ao Estado de origem serão reguladas em lei complementar.\n\n§ 3º Os Estados podem incorporar-se entre si, subdividir-se ou desmembrar-se para se anexarem a outros, ou formarem novos Estados ou Territórios Federais, mediante aprovação da população diretamente interessada, através de plebiscito, e do Congresso Nacional, por lei complementar.\n\n§ 4º A criação, a incorporação, a fusão e o desmembramento de Municípios, far-se-ão por lei estadual, dentro do período determinado por lei complementar federal, e dependerão de consulta prévia, mediante plebiscito, às populações dos Municípios envolvidos, após divulgação dos Estudos de Viabilidade Municipal, apresentados e publicados na forma da lei. (Parágrafo com redação dada pela Emenda Constitucional nº 15, de 1996)",
@@ -1509,16 +1562,43 @@
     "q-const-0354",
     "q-const-0367",
     "q-prof-0307"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-19",
    "slug": "art-19-comentado",
    "rotulo": "Art. 19",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Vedações aos entes: Estado laico, fé pública e isonomia federativa",
+   "resumo": "Nenhum ente pode criar ou financiar culto, atrapalhar seu funcionamento ou se aliar a igreja, ressalvada a colaboração de interesse público na forma da lei. Também não pode recusar fé a documentos públicos nem criar distinções entre brasileiros ou preferências entre entes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O inciso I faz do Brasil um Estado laico, mas não hostil à religião: proíbe aliança e dependência, não a cooperação de interesse público prevista em lei, como convênios de assistência social com entidades religiosas."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Crucifixo na repartição",
+     "texto": "Símbolo religioso em prédio público é válido quando expressa a tradição cultural da sociedade, sem violar a laicidade (Tema 1086 de repercussão geral)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Documento vale em todo o país",
+     "texto": "O inciso II impede que um Estado se recuse a aceitar certidão ou registro emitido por outro ente. O inciso III proíbe, por exemplo, que um Estado dê preferência a empresas ou pessoas só por serem dele."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o Estado laico veda qualquer colaboração com entidades religiosas, inclusive a de interesse público."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-rg-1086",
+     "quem": "STF, Tema 1086 de repercussão geral",
+     "texto": "A presença de símbolos religiosos em prédios públicos, pertencentes a qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios, desde que tenha o objetivo de manifestar a tradição cultural da sociedade brasileira, não viola os princípios da não discriminação, da laicidade estatal e da impessoalidade.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1086"
+    }
+   ],
    "revisao": "c255dfd4c094",
    "rubrica": "",
    "texto": "Art. 19. É vedado à União, aos Estados, ao Distrito Federal e aos Municípios:\n\nI - estabelecer cultos religiosos ou igrejas, subvencioná-los, embaraçar-lhes o funcionamento ou manter com eles ou seus representantes relações de dependência ou aliança, ressalvada, na forma da lei, a colaboração de interesse público;\n\nII - recusar fé aos documentos públicos;\n\nIII - criar distinções entre brasileiros ou preferências entre si.",
@@ -1527,16 +1607,66 @@
     "q-const-0250",
     "q-const-0366",
     "q-prof-1074"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-20",
    "slug": "art-20-comentado",
    "rotulo": "Art. 20",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Bens da União",
+   "resumo": "O art. 20 lista os bens da União: certas terras devolutas, rios que banham mais de um Estado ou fazem fronteira, praias marítimas, ilhas oceânicas e costeiras (salvo as sedes de Município), mar territorial, terrenos de marinha, potenciais hidráulicos, recursos minerais, cavidades e sítios arqueológicos e terras indígenas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "As questões testam as palavras que restringem. Não são todas as terras devolutas, só as indispensáveis à defesa das fronteiras, a obras militares, a vias federais e à preservação ambiental. As demais são dos Estados (art. 26). Ilhas costeiras com sede de Município saem da lista, salvo áreas afetadas ao serviço público federal."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Faixa de fronteira não é toda da União",
+     "texto": "A faixa de até 150 km é considerada fundamental para a defesa, e a lei regula seu uso. Isso não faz de todo terreno ali um bem da União. Quando o Estado concede terra devoluta da faixa, transfere só o uso, e o domínio fica com a União (Súmula 477 do STF)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Terrenos de marinha",
+     "texto": "São da União, e o registro de propriedade particular sobre eles não vale contra ela (Súmula 496 do STJ). A EC 46/2005, que tirou da União as ilhas costeiras com sede de Município, não alcançou os terrenos de marinha nessas ilhas (Tema 676 de repercussão geral)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Terras indígenas",
+     "texto": "São as tradicionalmente ocupadas. Aldeamentos extintos, ocupados por indígenas em passado remoto, não entram (Súmula 650 do STF)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que todas as terras devolutas, ou todas as terras da faixa de fronteira, são da União, ou que terreno de marinha é do Município."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-sum-477",
+     "quem": "Súmula 477 do STF",
+     "texto": "As concessões de terras devolutas situadas na faixa de fronteira, feitas pelos Estados, autorizam, apenas, o uso, permanecendo o domínio com a União, ainda que se mantenha inerte ou tolerante, em relação aos possuidores.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&sumula=4033"
+    },
+    {
+     "k": "stj-sum-496",
+     "quem": "Súmula 496 do STJ",
+     "texto": "Os registros de propriedade particular de imóveis situados em terrenos de marinha não são oponíveis à União.",
+     "url": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=@NUM='496'&b=SUMU&thesaurus=JURIDICO&p=true"
+    },
+    {
+     "k": "stf-rg-676",
+     "quem": "STF, Tema 676 de repercussão geral",
+     "texto": "A Emenda Constitucional nº 46/2005 não interferiu na propriedade da União, nos moldes do art. 20, VII, da Constituição da República, sobre os terrenos de marinha e seus acrescidos situados em ilhas costeiras sede de Municípios.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=676"
+    },
+    {
+     "k": "stf-sum-650",
+     "quem": "Súmula 650 do STF",
+     "texto": "Os incisos I e XI do art. 20 da Constituição Federal não alcançam terras de aldeamentos extintos, ainda que ocupadas por indígenas em passado remoto.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&sumula=1634"
+    }
+   ],
    "revisao": "02c02ed51089",
    "rubrica": "",
    "texto": "Art. 20. São bens da União:\n\nI - os que atualmente lhe pertencem e os que lhe vierem a ser atribuídos;\n\nII - as terras devolutas indispensáveis à defesa das fronteiras, das fortificações e construções militares, das vias federais de comunicação e à preservação ambiental, definidas em lei;\n\nIII - os lagos, rios e quaisquer correntes de água em terrenos de seu domínio, ou que banhem mais de um Estado, sirvam de limites com outros países, ou se estendam a território estrangeiro ou dele provenham, bem como os terrenos marginais e as praias fluviais;\n\nIV - as ilhas fluviais e lacustres nas zonas limítrofes com outros países; as praias marítimas; as ilhas oceânicas e as costeiras, excluídas, destas, as que contenham a sede de Municípios, exceto aquelas áreas afetadas ao serviço público e a unidade ambiental federal, e as referidas no art. 26, II; (Inciso com redação dada pela Emenda Constitucional nº 46, de 2005)\n\nV - os recursos naturais da plataforma continental e da zona econômica exclusiva;\n\nVI - o mar territorial;\n\nVII - os terrenos de marinha e seus acrescidos;\n\nVIII - os potenciais de energia hidráulica;\n\nIX - os recursos minerais, inclusive os do subsolo;\n\nX - as cavidades naturais subterrâneas e os sítios arqueológicos e pré-históricos;\n\nXI - as terras tradicionalmente ocupadas pelos índios.\n\n§ 1º É assegurada, nos termos da lei, à União, aos Estados, ao Distrito Federal e aos Municípios a participação no resultado da exploração de petróleo ou gás natural, de recursos hídricos para fins de geração de energia elétrica e de outros recursos minerais no respectivo território, plataforma continental, mar territorial ou zona econômica exclusiva, ou compensação financeira por essa exploração. (Parágrafo com redação dada pela Emenda Constitucional nº 102, de 2019, publicada no DOU de 27/9/2019, produzindo efeitos a partir da execução orçamentária do exercício financeiro subsequente)\n\n§ 2º A faixa de até cento e cinqüenta quilômetros de largura, ao longo das fronteiras terrestres, designada como faixa de fronteira, é considerada fundamental para defesa do território nacional, e sua ocupação e utilização serão reguladas em lei.",
@@ -1561,16 +1691,60 @@
     "q-ls-2895",
     "q-ls-2896",
     "q-ls-2897"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-21",
    "slug": "art-21-comentado",
    "rotulo": "Art. 21",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Competências materiais exclusivas da União",
+   "resumo": "O art. 21 lista o que só a União executa: relações exteriores, guerra e paz, defesa, estado de sítio e de defesa, intervenção federal, moeda, serviço postal, telecomunicações, energia, polícias e bombeiros do Distrito Federal, polícia marítima, aeroportuária e de fronteiras, entre outros.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 21 é de fazer (competência material). O art. 22 é de legislar. Exclusiva quer dizer indelegável: nenhum outro ente faz, nem por convênio. As questões gostam de levar um inciso daqui para a competência comum do art. 23."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Polícias do Distrito Federal",
+     "texto": "Quem organiza e mantém a polícia civil, a polícia penal, a polícia militar e o corpo de bombeiros do Distrito Federal é a União (inciso XIV). Por isso legislar sobre vencimentos desses policiais é tarefa da União (Súmula Vinculante 39)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Armas e finanças",
+     "texto": "Autorizar e fiscalizar material bélico é da União (VI), e Estado não pode legislar sobre porte de arma (STF, Informativo 1227). Fiscalizar operações financeiras também é da União (VIII), e norma local sobre o tema é inconstitucional (STF, Informativo 1218)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Exploração direta ou delegada",
+     "texto": "Telecomunicações, radiodifusão, energia elétrica, navegação aérea e portos podem ser explorados pela União diretamente ou por autorização, concessão ou permissão. Já o monopólio nuclear tem regras próprias no inciso XXIII."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o Distrito Federal mantém com recursos próprios suas polícias e bombeiros, ou que defesa nacional é competência comum."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-sv-39",
+     "quem": "Súmula Vinculante 39",
+     "texto": "Compete privativamente à União legislar sobre vencimentos dos membros das polícias civil e militar e do corpo de bombeiros militar do Distrito Federal.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=2197"
+    },
+    {
+     "k": "stf-inf-1227-1",
+     "quem": "STF, Informativo 1227",
+     "texto": "Os Estados-membros não podem editar normas sobre porte de arma de fogo, por se tratar de matéria submetida à competência privativa da União (CF/1988, arts. 21, VI, e 22, XXI); contudo, os peritos oficiais de natureza criminal fazem jus ao porte funcional com fundamento na legislação federal (Lei nº 10.826/2003, art. 6º), ainda que integrem órgão autônomo de perícia.",
+     "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo1227.htm"
+    },
+    {
+     "k": "stf-inf-1218-1",
+     "quem": "STF, Informativo 1218",
+     "texto": "É formalmente inconstitucional — por invadir a competência privativa da União para legislar sobre direito comercial ou empresarial e para fiscalizar operações de natureza financeira (CF/1988, arts. 21, VIII, e 22, I) — norma local que institui certificação oficial (Selo Multinível Legal) destinada a atestar a regularidade de empresas de vendas diretas e marketing multinível.",
+     "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo1218.htm"
+    }
+   ],
    "revisao": "bff72c9615a8",
    "rubrica": "",
    "texto": "Art. 21. Compete à União:\n\nI - manter relações com Estados estrangeiros e participar de organizações internacionais;\n\nII - declarar a guerra e celebrar a paz;\n\nIII - assegurar a defesa nacional;\n\nIV - permitir, nos casos previstos em lei complementar, que forças estrangeiras transitem pelo território nacional ou nele permaneçam temporariamente;\n\nV - decretar o estado de sítio, o estado de defesa e a intervenção federal;\n\nVI - autorizar e fiscalizar a produção e o comércio de material bélico;\n\nVII - emitir moeda;\n\nVIII - administrar as reservas cambiais do País e fiscalizar as operações de natureza financeira, especialmente as de crédito, câmbio e capitalização, bem como as de seguros e de previdência privada;\n\nIX - elaborar e executar planos nacionais e regionais de ordenação do território e de desenvolvimento econômico e social;\n\nX - manter o serviço postal e o correio aéreo nacional;\n\nXI - explorar, diretamente ou mediante autorização, concessão ou permissão, os serviços de telecomunicações, nos termos da lei, que disporá sobre a organização dos serviços, a criação de um órgão regulador e outros aspectos institucionais; (Inciso com redação dada pela Emenda Constitucional nº 8, de 1995)\n\nXII - explorar, diretamente ou mediante autorização, concessão ou permissão:\n\na) os serviços de radiodifusão sonora e de sons e imagens; (Alínea com redação dada pela Emenda Constitucional nº 8, de 1995)\n\nb) os serviços e instalações de energia elétrica e o aproveitamento energético dos cursos de água, em articulação com os Estados onde se situam os potenciais hidroenergéticos;\n\nc) a navegação aérea, aeroespacial e a infra-estrutura aeroportuária;\n\nd) os serviços de transporte ferroviário e aquaviário entre portos brasileiros e fronteiras nacionais, ou que transponham os limites de Estado ou Território;\n\ne) os serviços de transporte rodoviário interestadual e internacional de passageiros;\n\nf) os portos marítimos, fluviais e lacustres;\n\nXIII - organizar e manter o Poder Judiciário, o Ministério Público do Distrito Federal e dos Territórios e a Defensoria Pública dos Territórios; (Inciso com redação dada pela Emenda Constitucional nº 69, de 2012, publicada no DOU de 30/3/2012, produzindo efeitos 120 dias após a publicação)\n\nXIV - organizar e manter a polícia civil, a polícia penal, a polícia militar e o corpo de bombeiros militar do Distrito Federal, bem como prestar assistência financeira ao Distrito Federal para a execução de serviços públicos, por meio de fundo próprio; (Inciso com redação dada pela Emenda Constitucional nº 104, de 2019)\n\nXV - organizar e manter os serviços oficiais de estatística, geografia, geologia e cartografia de âmbito nacional;\n\nXVI - exercer a classificação, para efeito indicativo, de diversões públicas e de programas de rádio e televisão;\n\nXVII - conceder anistia;\n\nXVIII - planejar e promover a defesa permanente contra as calamidades públicas, especialmente as secas e as inundações;\n\nXIX - instituir sistema nacional de gerenciamento de recursos hídricos e definir critérios de outorga de direitos de seu uso;\n\nXX - instituir diretrizes para o desenvolvimento urbano, inclusive habitação, saneamento básico e transportes urbanos;\n\nXXI - estabelecer princípios e diretrizes para o sistema nacional de viação;\n\nXXII - executar os serviços de polícia marítima, aeroportuária e de fronteiras; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nXXIII - explorar os serviços e instalações nucleares de qualquer natureza e exercer monopólio estatal sobre a pesquisa, a lavra, o enriquecimento e reprocessamento, a industrialização e o comércio de minérios nucleares e seus derivados, atendidos os seguintes princípios e condições:\n\na) toda atividade nuclear em território nacional somente será admitida para fins pacíficos e mediante aprovação do Congresso Nacional;\n\nb) sob regime de permissão, são autorizadas a comercialização e a utilização de radioisótopos para pesquisa e uso agrícolas e industriais; (Alínea com redação dada pela Emenda Constitucional nº 118, de 2022)\n\nc) sob regime de permissão, são autorizadas a produção, a comercialização e a utilização de radioisótopos para pesquisa e uso médicos; (Alínea acrescida pela Emenda Constitucional nº 49, de 2006, com redação dada pela Emenda Constitucional nº 118, de 2022)\n\nd) a responsabilidade civil por danos nucleares independe da existência de culpa; (Primitiva alínea c renomeada pela Emenda Constitucional nº 49, de 2006)\n\nXXIV - organizar, manter e executar a inspeção do trabalho;\n\nXXV - estabelecer as áreas e as condições para o exercício da atividade de garimpagem, em forma associativa.\n\nXXVI - organizar e fiscalizar a proteção e o tratamento de dados pessoais, nos termos da lei. (Inciso acrescido pela Emenda Constitucional nº 115, de 2022)",
@@ -1614,16 +1788,72 @@
     "q-prof-1094",
     "q-prof-19305",
     "q-prof-4714"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-22",
    "slug": "art-22-comentado",
    "rotulo": "Art. 22",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Competência legislativa privativa da União",
+   "resumo": "Só a União legisla sobre direito civil, penal, processual, eleitoral, do trabalho, desapropriação, águas, energia, telecomunicações, trânsito, nacionalidade, consórcios e sorteios, normas gerais de licitação, entre outros. Lei complementar pode autorizar os Estados a legislar sobre questões específicas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Privativa é diferente de exclusiva: pode ser delegada. O parágrafo único permite que lei complementar autorize os Estados a legislar sobre questões específicas dessas matérias. Na prática, o artigo serve para derrubar leis estaduais e municipais que invadem esses temas."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Loterias e bingos",
+     "texto": "Lei estadual ou distrital sobre consórcios e sorteios, inclusive bingos e loterias, é inconstitucional (Súmula Vinculante 2). Os Estados podem explorar loteria como serviço público, mas não legislar sobre ela."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Exemplos de invasão",
+     "texto": "Município não pode criar taxa de fiscalização de antenas de telefonia (Tema 919 de repercussão geral) nem legislar sobre telecomunicações (Tema 1235). Lei municipal que pune mais do que o Código de Trânsito é inconstitucional (Tema 430)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Licitação: normas gerais",
+     "texto": "A União fixa as normas gerais (inciso XXVII). Os demais entes podem disciplinar o procedimento, como inverter as fases de proposta e habilitação (Tema 1036)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que consórcios e sorteios são matéria concorrente, ou que as requisições do inciso III são em tempo de paz (são em iminente perigo e em tempo de guerra)."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-sv-2",
+     "quem": "Súmula Vinculante 2",
+     "texto": "É inconstitucional a lei ou ato normativo Estadual ou Distrital que disponha sobre sistemas de consórcios e sorteios, inclusive bingos e loterias.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=1188"
+    },
+    {
+     "k": "stf-rg-919",
+     "quem": "STF, Tema 919 de repercussão geral",
+     "texto": "A instituição de taxa de fiscalização do funcionamento de torres e antenas de transmissão e recepção de dados e voz é de competência privativa da União, nos termos do art. 22, IV, da Constituição Federal, não competindo aos Municípios instituir referida taxa.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=919"
+    },
+    {
+     "k": "stf-rg-1235",
+     "quem": "STF, Tema 1235 de repercussão geral",
+     "texto": "É inconstitucional a Lei 13.756/2004 do Município de São Paulo, por configurar invasão à competência privativa da União para legislar sobre telecomunicações e radiodifusão (artigo 22, IV, da Constituição Federal).",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1235"
+    },
+    {
+     "k": "stf-rg-430",
+     "quem": "STF, Tema 430 de repercussão geral",
+     "texto": "É incompatível com a Constituição lei municipal que impõe sanção mais gravosa que a prevista no Código de Trânsito Brasileiro, por extrapolar a competência legislativa do município.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=430"
+    },
+    {
+     "k": "stf-rg-1036",
+     "quem": "STF, Tema 1036 de repercussão geral",
+     "texto": "São constitucionais as leis dos Estados, Distrito Federal e Municípios que, no procedimento licitatório, antecipam a fase da apresentação das propostas à da habilitação dos licitantes, em razão da competência dos demais entes federativos de legislar sobre procedimento administrativo.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1036"
+    }
+   ],
    "revisao": "d036abcba7fd",
    "rubrica": "",
    "texto": "Art. 22. Compete privativamente à União legislar sobre:\n\nI - direito civil, comercial, penal, processual, eleitoral, agrário, marítimo, aeronáutico, espacial e do trabalho;\n\nII - desapropriação;\n\nIII - requisições civis e militares, em caso de iminente perigo e em tempo de guerra;\n\nIV - águas, energia, informática, telecomunicações e radiodifusão;\n\nV - serviço postal;\n\nVI - sistema monetário e de medidas, títulos e garantias dos metais;\n\nVII - política de crédito, câmbio, seguros e transferência de valores;\n\nVIII - comércio exterior e interestadual;\n\nIX - diretrizes da política nacional de transportes;\n\nX - regime dos portos, navegação lacustre, fluvial, marítima, aérea e aeroespacial;\n\nXI - trânsito e transporte;\n\nXII - jazidas, minas, outros recursos minerais e metalurgia;\n\nXIII - nacionalidade, cidadania e naturalização;\n\nXIV - populações indígenas;\n\nXV - emigração e imigração, entrada, extradição e expulsão de estrangeiros;\n\nXVI - organização do sistema nacional de emprego e condições para o exercício de profissões;\n\nXVII - organização judiciária, do Ministério Público do Distrito Federal e dos Territórios e da Defensoria Pública dos Territórios, bem como organização administrativa destes; (Inciso com redação dada pela Emenda Constitucional nº 69, de 2012, publicada no DOU de 30/3/2012, produzindo efeitos 120 dias após a publicação)\n\nXVIII - sistema estatístico, sistema cartográfico e de geologia nacionais;\n\nXIX - sistemas de poupança, captação e garantia da poupança popular;\n\nXX - sistemas de consórcios e sorteios;\n\nXXI - normas gerais de organização, efetivos, material bélico, garantias, convocação, mobilização, inatividades e pensões das polícias militares e dos corpos de bombeiros militares; (Inciso com redação dada pela Emenda Constitucional nº 103, de 2019)\n\nXXII - competência da polícia federal e das polícias rodoviária e ferroviária federais;\n\nXXIII - seguridade social;\n\nXXIV - diretrizes e bases da educação nacional;\n\nXXV - registros públicos;\n\nXXVI - atividades nucleares de qualquer natureza;\n\nXXVII - normas gerais de licitação e contratação, em todas as modalidades, para as administrações públicas diretas, autárquicas e fundacionais da União, Estados, Distrito Federal e Municípios, obedecido o disposto no art. 37, XXI, e para as empresas públicas e sociedades de economia mista, nos termos do art. 173, § 1º, III; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nXXVIII - defesa territorial, defesa aeroespacial, defesa marítima, defesa civil e mobilização nacional;\n\nXXIX - propaganda comercial.\n\nXXX - proteção e tratamento de dados pessoais. (Inciso acrescido pela Emenda Constitucional nº 115, de 2022)\n\nParágrafo único. Lei complementar poderá autorizar os Estados a legislar sobre questões específicas das matérias relacionadas neste artigo.",
@@ -1664,16 +1894,42 @@
     "q-sefadm-0094",
     "q-sim-0003",
     "q-sim-0004"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-23",
    "slug": "art-23-comentado",
    "rotulo": "Art. 23",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Competência comum",
+   "resumo": "União, Estados, Distrito Federal e Municípios cuidam juntos de saúde, proteção do patrimônio cultural e do meio ambiente, florestas, moradia e saneamento, combate à pobreza, educação para o trânsito, entre outras tarefas. Leis complementares fixam a cooperação entre eles.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Competência comum é material: todos os entes executam ao mesmo tempo, sem hierarquia. A cooperação é organizada por leis complementares (parágrafo único), como a LC 140/2011 no meio ambiente."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um sítio arqueológico é bem da União (art. 20, X), mas fica no território de um Município. O Município pode adotar medidas para protegê-lo, porque proteger sítios arqueológicos é tarefa comum (inciso III)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Saúde: responsabilidade solidária",
+     "texto": "Por ser competência comum, os entes respondem solidariamente nas ações que pedem prestações de saúde. Cabe ao juiz direcionar o cumprimento conforme a divisão de tarefas do SUS (Tema 793 de repercussão geral)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que saúde, assistência pública ou combate à pobreza são competência exclusiva da União."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-rg-793",
+     "quem": "STF, Tema 793 de repercussão geral",
+     "texto": "Os entes da federação, em decorrência da competência comum, são solidariamente responsáveis nas demandas prestacionais na área da saúde, e diante dos critérios constitucionais de descentralização e hierarquização, compete à autoridade judicial direcionar o cumprimento conforme as regras de repartição de competências e determinar o ressarcimento a quem suportou o ônus financeiro.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=793"
+    }
+   ],
    "revisao": "a1e5743125b4",
    "rubrica": "",
    "texto": "Art. 23. É competência comum da União, dos Estados, do Distrito Federal e dos Municípios:\n\nI - zelar pela guarda da Constituição, das leis e das instituições democráticas e conservar o patrimônio público;\n\nII - cuidar da saúde e assistência pública, da proteção e garantia das pessoas portadoras de deficiência;\n\nIII - proteger os documentos, as obras e outros bens de valor histórico, artístico e cultural, os monumentos, as paisagens naturais notáveis e os sítios arqueológicos;\n\nIV - impedir a evasão, a destruição e a descaracterização de obras de arte e de outros bens de valor histórico, artístico ou cultural;\n\nV - proporcionar os meios de acesso à cultura, à educação, à ciência, à tecnologia, à pesquisa e à inovação; (Inciso com redação dada pela Emenda Constitucional nº 85, de 2015, republicada no DOU de 3/3/2015)\n\nVI - proteger o meio ambiente e combater a poluição em qualquer de suas formas;\n\nVII - preservar as florestas, a fauna e a flora;\n\nVIII - fomentar a produção agropecuária e organizar o abastecimento alimentar;\n\nIX - promover programas de construção de moradias e a melhoria das condições habitacionais e de saneamento básico;\n\nX - combater as causas da pobreza e os fatores de marginalização, promovendo a integração social dos setores desfavorecidos;\n\nXI - registrar, acompanhar e fiscalizar as concessões de direitos de pesquisa e exploração de recursos hídricos e minerais em seus territórios;\n\nXII - estabelecer e implantar política de educação para a segurança do trânsito.\n\nParágrafo único. Leis complementares fixarão normas para a cooperação entre a União e os Estados, o Distrito Federal e os Municípios, tendo em vista o equilíbrio do desenvolvimento e do bem-estar em âmbito nacional. (Parágrafo único com redação dada pela Emenda Constitucional nº 53, de 2006)",
@@ -1693,16 +1949,75 @@
     "q-ls-2965",
     "q-prof-1085",
     "q-prof-19307"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-24",
    "slug": "art-24-comentado",
    "rotulo": "Art. 24",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Competência legislativa concorrente",
+   "resumo": "União, Estados e Distrito Federal legislam juntos sobre direito tributário, financeiro, penitenciário, econômico e urbanístico, orçamento, meio ambiente, consumo, educação, saúde, previdência, defensoria, polícias civis e outros temas. A União faz normas gerais; os Estados suplementam e, sem lei federal, legislam de forma plena.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os §§ 1º a 4º são o coração do artigo e caem mais que os incisos. A União fica nas normas gerais. O Estado completa. Se a União não fez a norma geral, o Estado legisla de forma plena para atender às suas peculiaridades. Se depois vier a lei federal, ela suspende a eficácia da estadual naquilo que for contrário, sem revogá-la."
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Concorrente ou privativa?",
+     "colunas": [
+      "Concorrente (art. 24)",
+      "Privativa da União (art. 22)"
+     ],
+     "linhas": [
+      [
+       "Procedimentos em matéria processual",
+       "Direito processual"
+      ],
+      [
+       "Direito penitenciário",
+       "Direito penal"
+      ],
+      [
+       "Juntas comerciais",
+       "Direito comercial"
+      ],
+      [
+       "Proteção do meio ambiente",
+       "Águas e energia"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "E o Município?",
+     "texto": "Ele não está no caput, mas pode suplementar a legislação federal e estadual no que couber (art. 30, II). O STF admite lei municipal sobre meio ambiente no limite do interesse local, em harmonia com as normas da União e do Estado (Tema 145 de repercussão geral)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quando o Estado passa do ponto",
+     "texto": "Lei estadual que contraria norma geral federal é inconstitucional. Foi o caso de lei que exigiu formação superior que a norma geral de educação não exige (STF, Informativo 1194)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a lei federal superveniente revoga a estadual (ela suspende a eficácia) ou que meio ambiente e polícia civil são matéria privativa da União."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-rg-145",
+     "quem": "STF, Tema 145 de repercussão geral",
+     "texto": "O município é competente para legislar sobre o meio ambiente com a União e o Estado, no limite do seu interesse local e desde que tal regramento seja harmônico com a disciplina estabelecida pelos demais entes federados (art. 24, VI, c/c 30, I e II, da Constituição Federal).",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=145"
+    },
+    {
+     "k": "stf-inf-1194-3",
+     "quem": "STF, Informativo 1194",
+     "texto": "É inconstitucional — por extrapolar a competência suplementar dos estados-membros para legislar sobre educação (CF/1988, art. 24, IX, §§ 1º ao 3º) — lei estadual que exige formação mínima em nível superior para o exercício do magistério na educação infantil e nas primeiras séries do ensino fundamental.",
+     "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo1194.htm"
+    }
+   ],
    "revisao": "ec401fcf54cf",
    "rubrica": "",
    "texto": "Art. 24. Compete à União, aos Estados e ao Distrito Federal legislar concorrentemente sobre:\n\nI - direito tributário, financeiro, penitenciário, econômico e urbanístico;\n\nII - orçamento;\n\nIII - juntas comerciais;\n\nIV - custas dos serviços forenses;\n\nV - produção e consumo;\n\nVI - florestas, caça, pesca, fauna, conservação da natureza, defesa do solo e dos recursos naturais, proteção do meio ambiente e controle da poluição;\n\nVII - proteção ao patrimônio histórico, cultural, artístico, turístico e paisagístico;\n\nVIII - responsabilidade por dano ao meio ambiente, ao consumidor, a bens e direitos de valor artístico, estético, histórico, turístico e paisagístico;\n\nIX - educação, cultura, ensino, desporto, ciência, tecnologia, pesquisa, desenvolvimento e inovação; (Inciso com redação dada pela Emenda Constitucional nº 85, de 2015, republicada no DOU de 3/3/2015)\n\nX - criação, funcionamento e processo do juizado de pequenas causas;\n\nXI - procedimentos em matéria processual;\n\nXII - previdência social, proteção e defesa da saúde;\n\nXIII - assistência jurídica e defensoria pública;\n\nXIV - proteção e integração social das pessoas portadoras de deficiência;\n\nXV - proteção à infância e à juventude;\n\nXVI - organização, garantias, direitos e deveres das polícias civis.\n\n§ 1º No âmbito da legislação concorrente, a competência da União limitar-se-á a estabelecer normas gerais.\n\n§ 2º A competência da União para legislar sobre normas gerais não exclui a competência suplementar dos Estados.\n\n§ 3º Inexistindo lei federal sobre normas gerais, os Estados exercerão a competência legislativa plena, para atender a suas peculiaridades.\n\n§ 4º A superveniência de lei federal sobre normas gerais suspende a eficácia da lei estadual, no que lhe for contrário.",
@@ -1738,16 +2053,43 @@
     "q-prof-2625",
     "q-sim-0001",
     "q-sim-0002"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-25",
    "slug": "art-25-comentado",
    "rotulo": "Art. 25",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Auto-organização e competência remanescente dos Estados",
+   "resumo": "Os Estados se organizam por suas Constituições e leis, observados os princípios da Constituição Federal. Ficam com tudo o que não lhes for vedado, exploram o gás canalizado local e podem criar regiões metropolitanas, aglomerações urbanas e microrregiões por lei complementar estadual.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A União e os Municípios têm competências enumeradas. Ao Estado sobra o resto: é a competência remanescente ou residual do § 1º. Já a auto-organização do caput tem limite nos princípios da Constituição Federal, que o Estado não pode contrariar."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Gás canalizado sem medida provisória",
+     "texto": "O serviço local de gás canalizado é do Estado, explorado diretamente ou por concessão. A regulamentação não pode ser feita por medida provisória (§ 2º)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Regiões metropolitanas",
+     "texto": "Quem cria é o Estado, por lei complementar estadual, juntando Municípios limítrofes para funções de interesse comum. O STF validou microrregião única de saneamento, desde que nenhum ente tenha predomínio absoluto nas decisões (Informativo 1220)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que região metropolitana é criada por lei complementar federal ou que o gás canalizado pode ser regulamentado por medida provisória."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-inf-1220-3",
+     "quem": "STF, Informativo 1220",
+     "texto": "É constitucional a instituição, mediante lei complementar estadual, de uma única microrregião de saneamento básico, vedado o predomínio absoluto de um dos entes políticos sobre as deliberações.",
+     "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo1220.htm"
+    }
+   ],
    "revisao": "2fb8a66ebfb7",
    "rubrica": "",
    "texto": "Art. 25. Os Estados organizam-se e regem-se pelas Constituições e leis que adotarem, observados os princípios desta Constituição.\n\n§ 1º São reservadas aos Estados as competências que não lhes sejam vedadas por esta Constituição.\n\n§ 2º Cabe aos Estados explorar diretamente, ou mediante concessão, os serviços locais de gás canalizado, na forma da lei, vedada a edição de medida provisória para a sua regulamentação. (Parágrafo com redação dada pela Emenda Constitucional nº 5, de 1995)\n\n§ 3º Os Estados poderão, mediante lei complementar, instituir regiões metropolitanas, aglomerações urbanas e microrregiões, constituídas por agrupamentos de Municípios limítrofes, para integrar a organização, o planejamento e a execução de funções públicas de interesse comum.",
@@ -1759,15 +2101,34 @@
     "q-const-0264",
     "q-constcomp-32-042",
     "q-constcomp-33-059"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-26",
    "slug": "art-26-comentado",
    "rotulo": "Art. 26",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Bens dos Estados",
+   "resumo": "São bens dos Estados as águas superficiais ou subterrâneas (salvo as de obras da União), as áreas de ilhas oceânicas e costeiras em seu domínio, as ilhas fluviais e lacustres que não forem da União e as terras devolutas que não forem da União.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 26 funciona como o espelho do art. 20. O que não é da União entra aqui: as terras devolutas que não servem à defesa, às obras militares, às vias federais ou à preservação ambiental são do Estado. O mesmo vale para as ilhas fluviais e lacustres fora das zonas de fronteira."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um aquífero subterrâneo dentro de um Estado é bem estadual. Se a água estiver represada por obra da União, a lei pode ressalvá-la."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Ilhas: só o que estiver no domínio do Estado",
+     "texto": "O inciso II não dá ao Estado todas as áreas das ilhas oceânicas e costeiras. Saem as que estão sob domínio da União, dos Municípios ou de particulares."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que todas as terras devolutas são da União ou que todas as áreas de ilhas costeiras são do Estado."
+    }
+   ],
    "juris": [],
    "revisao": "b12f1ac1cf18",
    "rubrica": "",
@@ -1779,16 +2140,54 @@
     "q-prof-1087",
     "q-prof-1088",
     "q-prof-1089"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-27",
    "slug": "art-27-comentado",
    "rotulo": "Art. 27",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Assembleia Legislativa e Deputados Estaduais",
+   "resumo": "O número de Deputados Estaduais é o triplo dos Federais do Estado até 36; daí em diante, soma-se um por Deputado Federal acima de 12. O mandato é de quatro anos, com as mesmas regras e imunidades dos federais, e o subsídio é fixado por lei de iniciativa da Assembleia, até 75% do federal.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A conta do caput: Estado com 8 Deputados Federais tem 24 estaduais (triplo). Estado com 20 federais passa do teto de 36 pelo triplo, então são 36 mais 8 (os federais acima de 12), total 44."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Imunidades iguais às dos federais",
+     "texto": "O § 1º manda aplicar ao Deputado Estadual as regras dos federais sobre inviolabilidade e imunidades. Ele tem imunidade material e formal, e a Assembleia pode sustar ação penal por crime posterior à diplomação. A imunidade material também afasta a responsabilidade civil do Estado pelas palavras do parlamentar (STF, Informativo 1192)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Subsídio por lei",
+     "texto": "É lei, não resolução, de iniciativa da Assembleia, e passa por sanção do Governador. O teto é 75% do subsídio do Deputado Federal."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Mesa diretora",
+     "texto": "Eleição antecipada da mesa para o segundo biênio, muito antes do fim do primeiro, viola os princípios republicano e democrático (STF, Informativo 1212)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o subsídio é fixado por resolução, que o teto é 90% ou que o Deputado Estadual só tem imunidade material."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-inf-1192-10",
+     "quem": "STF, Informativo 1192",
+     "texto": "1. A imunidade material parlamentar (art. 53, caput, c/c art. 27, § 1º, e art. 29, VIII, CF/1988) configura excludente da responsabilidade civil objetiva do Estado (art. 37, § 6º, CF/1988), afastando qualquer pretensão indenizatória em face do ente público por opiniões, palavras e votos cobertos por essa garantia. 2. Nas hipóteses em que a conduta do parlamentar extrapolar os limites da imunidade material, eventual responsabilização recairá de forma pessoal, direta e exclusiva sobre o próprio parlamentar, sob o regime de responsabilidade civil subjetiva.",
+     "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo1192.htm"
+    },
+    {
+     "k": "stf-inf-1212-1",
+     "quem": "STF, Informativo 1212",
+     "texto": "É inconstitucional – por violar os princípios republicano e democrático – interpretação de norma regimental que permite a eleição antecipada da mesa diretora de assembleia legislativa estadual para o segundo biênio da legislatura em momento afastado do efetivo início do mandato, ao possibilitar a realização do sufrágio a qualquer tempo do primeiro biênio.",
+     "url": "https://www.stf.jus.br/arquivo/informativo/documento/informativo1212.htm"
+    }
+   ],
    "revisao": "3f888a67b0f8",
    "rubrica": "",
    "texto": "Art. 27. O número de Deputados à Assembléia Legislativa corresponderá ao triplo da representação do Estado na Câmara dos Deputados e, atingido o número de trinta e seis, será acrescido de tantos quantos forem os Deputados Federais acima de doze.\n\n§ 1º Será de quatro anos o mandato dos Deputados Estaduais, aplicando-se-lhes as regras desta Constituição sobre sistema eleitoral, inviolabilidade, imunidades, remuneração, perda de mandato, licença, impedimentos e incorporação às Forças Armadas.\n\n§ 2º O subsídio dos Deputados Estaduais será fixado por lei de iniciativa da Assembléia Legislativa, na razão de, no máximo, setenta e cinco por cento daquele estabelecido, em espécie, para os Deputados Federais, observado o que dispõem os arts. 39, § 4º, 57, § 7º, 150, II, 153, III, e 153, § 2º, I. (Parágrafo com redação dada pela Emenda Constitucional nº 19, de 1998)\n\n§ 3º Compete às Assembléias Legislativas dispor sobre seu regimento interno, polícia e serviços administrativos de sua secretaria, e prover os respectivos cargos.\n\n§ 4º A lei disporá sobre a iniciativa popular no processo legislativo estadual.",
@@ -1808,15 +2207,35 @@
     "q-ls-2985",
     "q-prof-1090",
     "q-prof-1091"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-28",
    "slug": "art-28-comentado",
    "rotulo": "Art. 28",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Governador e Vice-Governador",
+   "resumo": "O Governador é eleito para quatro anos, no primeiro domingo de outubro, com segundo turno no último domingo do mês, e toma posse em 6 de janeiro do ano seguinte (EC 111/2021). Perde o mandato se assumir outro cargo público, salvo posse em concurso, e seu subsídio é fixado por lei de iniciativa da Assembleia.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo copia para o Estado o modelo da Presidência: dois turnos, maioria absoluta e mandato de quatro anos. A EC 111/2021 separou a posse: o Presidente toma posse em 5 de janeiro e os Governadores, em 6 de janeiro. A antiga data de 1º de janeiro saiu da regra."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Outro cargo derruba o mandato",
+     "texto": "Assumir cargo ou função na administração direta ou indireta faz o Governador perder o mandato. A exceção é a posse por concurso público, e mesmo assim ele segue as regras do art. 38 para o servidor eleito. Licença não salva o mandato."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem propõe o subsídio",
+     "texto": "A lei que fixa os subsídios do Governador, do Vice e dos Secretários é de iniciativa da Assembleia Legislativa, não do Governador. O subsídio do Governador também é o teto do Executivo estadual (art. 37, XI)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a posse é em 1º de janeiro, que o Governador mantém o mandato se se licenciar para assumir outro cargo ou que ele mesmo propõe a lei do seu subsídio."
+    }
+   ],
    "juris": [],
    "revisao": "00e703518222",
    "rubrica": "",
@@ -1827,16 +2246,74 @@
     "q-ls-2986",
     "q-ls-2987",
     "q-prof-1092"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-29",
    "slug": "art-29-comentado",
    "rotulo": "Art. 29",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Lei orgânica, eleição e Câmara Municipal",
+   "resumo": "O Município se rege por lei orgânica votada em dois turnos, com dez dias de intervalo e dois terços da Câmara. O art. 29 fixa mandato de quatro anos, segundo turno só acima de 200 mil eleitores, posse em 1º de janeiro, número máximo de Vereadores, tetos de subsídio, imunidade do Vereador e foro do Prefeito no Tribunal de Justiça.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "É um artigo de números. As questões trocam o quórum da lei orgânica, a faixa de eleitores do segundo turno ou o número de Vereadores. Desde a EC 58/2009, a Constituição fixa só o limite máximo de Vereadores, de 9 a 55 conforme a população; a lei orgânica define o número exato abaixo dele."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Eleição e posse",
+     "texto": "Prefeito, Vice e Vereadores têm mandato de quatro anos, eleitos no mesmo dia em todo o país. Segundo turno só em Município com mais de duzentos mil eleitores (eleitores, não habitantes). A posse do Prefeito segue em 1º de janeiro: a mudança de data da EC 111/2021 alcançou só Presidente e Governadores."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Imunidade do Vereador",
+     "texto": "Só material: opiniões, palavras e votos no exercício do mandato e nos limites da circunscrição do Município (inciso VIII). O STF exige as duas coisas, ligação com o mandato e estar no Município (Tema 469 de repercussão geral). O Vereador não tem imunidade formal contra prisão nem foro especial na Constituição Federal."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Foro do Prefeito",
+     "texto": "O inciso X leva o Prefeito ao Tribunal de Justiça, mas só nos crimes da Justiça comum estadual. Crime eleitoral vai ao TRE e crime federal ao TRF (Súmula 702 do STF). Desvio de verba sujeita a prestação de contas a órgão federal é da Justiça Federal (Súmula 208 do STJ); se a verba já se incorporou ao Município, é da Justiça Estadual (Súmula 209 do STJ)."
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "Lei orgânica: 2 turnos, 10 dias de intervalo, 2/3 da Câmara, que a promulga."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a Constituição fixa o número exato de Vereadores, que o segundo turno conta habitantes, que o Vereador tem imunidade formal ou que o TJ julga o Prefeito por qualquer crime."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-rg-469",
+     "quem": "STF, Tema 469 de repercussão geral",
+     "texto": "Nos limites da circunscrição do município e havendo pertinência com o exercício do mandato, garante-se a imunidade ao vereador.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=469"
+    },
+    {
+     "k": "stf-sum-702",
+     "quem": "Súmula 702 do STF",
+     "texto": "A competência do tribunal de justiça para julgar prefeitos restringe-se aos crimes de competência da justiça comum estadual; nos demais casos, a competência originária caberá ao respectivo tribunal de segundo grau.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&sumula=2662"
+    },
+    {
+     "k": "stj-sum-208",
+     "quem": "Súmula 208 do STJ",
+     "texto": "Compete à Justiça Federal processar e julgar prefeito municipal por desvio de verba sujeita a prestação de contas perante órgão federal.",
+     "url": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=@NUM='208'&b=SUMU&thesaurus=JURIDICO&p=true"
+    },
+    {
+     "k": "stj-sum-209",
+     "quem": "Súmula 209 do STJ",
+     "texto": "Compete à Justiça Estadual processar e julgar prefeito por desvio de verba transferida e incorporada ao patrimônio municipal.",
+     "url": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=@NUM='209'&b=SUMU&thesaurus=JURIDICO&p=true"
+    }
+   ],
    "revisao": "b5570929f123",
    "rubrica": "",
    "texto": "Art. 29. O Município reger-se-á por lei orgânica, votada em dois turnos, com o interstício mínimo de dez dias, e aprovada por dois terços dos membros da Câmara Municipal, que a promulgará, atendidos os princípios estabelecidos nesta Constituição, na Constituição do respectivo Estado e os seguintes preceitos:\n\nI - eleição do Prefeito, do Vice-Prefeito e dos Vereadores, para mandato de quatro anos, mediante pleito direto e simultâneo realizado em todo o País;\n\nII - eleição do Prefeito e do Vice-Prefeito realizada no primeiro domingo de outubro do ano anterior ao término do mandato dos que devam suceder, aplicadas as regras do art. 77, no caso de Municípios com mais de duzentos mil eleitores; (Inciso com redação dada pela Emenda Constitucional nº 16, de 1997)\n\nIII - posse do Prefeito e do Vice-Prefeito no dia 1º de janeiro do ano subseqüente ao da eleição;\n\nIV - para a composição das Câmaras Municipais, será observado o limite máximo de: (“Caput” do inciso com redação dada pela Emenda Constitucional nº 58, de 2009)\n\na) 9 (nove) Vereadores, nos Municípios de até 15.000 (quinze mil) habitantes; (Alínea com redação dada pela Emenda Constitucional nº 58, de 2009)\n\nb) 11 (onze) Vereadores, nos Municípios de mais de 15.000 (quinze mil) habitantes e de até 30.000 (trinta mil) habitantes; (Alínea com redação dada pela Emenda Constitucional nº 58, de 2009)\n\nc) 13 (treze) Vereadores, nos Municípios com mais de 30.000 (trinta mil) habitantes e de até 50.000 (cinquenta mil) habitantes; (Alínea com redação dada pela Emenda Constitucional nº 58, de 2009)\n\nd) 15 (quinze) Vereadores, nos Municípios de mais de 50.000 (cinquenta mil) habitantes e de até 80.000 (oitenta mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\ne) 17 (dezessete) Vereadores, nos Municípios de mais de 80.000 (oitenta mil) habitantes e de até 120.000 (cento e vinte mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nf) 19 (dezenove) Vereadores, nos Municípios de mais de 120.000 (cento e vinte mil) habitantes e de até 160.000 (cento e sessenta mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\ng) 21 (vinte e um) Vereadores, nos Municípios de mais de 160.000 (cento e sessenta mil) habitantes e de até 300.000 (trezentos mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nh) 23 (vinte e três) Vereadores, nos Municípios de mais de 300.000 (trezentos mil) habitantes e de até 450.000 (quatrocentos e cinquenta mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\ni) 25 (vinte e cinco) Vereadores, nos Municípios de mais de 450.000 (quatrocentos e cinquenta mil) habitantes e de até 600.000 (seiscentos mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nj) 27 (vinte e sete) Vereadores, nos Municípios de mais de 600.000 (seiscentos mil) habitantes e de até 750.000 (setecentos e cinquenta mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nk) 29 (vinte e nove) Vereadores, nos Municípios de mais de 750.000 (setecentos e cinquenta mil) habitantes e de até 900.000 (novecentos mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nl) 31 (trinta e um) Vereadores, nos Municípios de mais de 900.000 (novecentos mil) habitantes e de até 1.050.000 (um milhão e cinquenta mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nm) 33 (trinta e três) Vereadores, nos Municípios de mais de 1.050.000 (um milhão e cinquenta mil) habitantes e de até 1.200.000 (um milhão e duzentos mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nn) 35 (trinta e cinco) Vereadores, nos Municípios de mais de 1.200.000 (um milhão e duzentos mil) habitantes e de até 1.350.000 (um milhão e trezentos e cinquenta mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\no) 37 (trinta e sete) Vereadores, nos Municípios de 1.350.000 (um milhão e trezentos e cinquenta mil) habitantes e de até 1.500.000 (um milhão e quinhentos mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\np) 39 (trinta e nove) Vereadores, nos Municípios de mais de 1.500.000 (um milhão e quinhentos mil) habitantes e de até 1.800.000 (um milhão e oitocentos mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nq) 41 (quarenta e um) Vereadores, nos Municípios de mais de 1.800.000 (um milhão e oitocentos mil) habitantes e de até 2.400.000 (dois milhões e quatrocentos mil) habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nr) 43 (quarenta e três) Vereadores, nos Municípios de mais de 2.400.000 (dois milhões e quatrocentos mil) habitantes e de até 3.000.000 (três milhões) de habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\ns) 45 (quarenta e cinco) Vereadores, nos Municípios de mais de 3.000.000 (três milhões) de habitantes e de até 4.000.000 (quatro milhões) de habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nt) 47 (quarenta e sete) Vereadores, nos Municípios de mais de 4.000.000 (quatro milhões) de habitantes e de até 5.000.000 (cinco milhões) de habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nu) 49 (quarenta e nove) Vereadores, nos Municípios de mais de 5.000.000 (cinco milhões) de habitantes e de até 6.000.000 (seis milhões) de habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nv) 51 (cinquenta e um) Vereadores, nos Municípios de mais de 6.000.000 (seis milhões) de habitantes e de até 7.000.000 (sete milhões) de habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nw) 53 (cinquenta e três) Vereadores, nos Municípios de mais de 7.000.000 (sete milhões) de habitantes e de até 8.000.000 (oito milhões) de habitantes; e (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nx) 55 (cinquenta e cinco) Vereadores, nos Municípios de mais de 8.000.000 (oito milhões) de habitantes; (Alínea acrescida pela Emenda Constitucional nº 58, de 2009)\n\nV - subsídios do Prefeito, do Vice-Prefeito e dos Secretários Municipais fixados por lei de iniciativa da Câmara Municipal, observado o que dispõem os arts. 37, XI, 39, § 4º, 150, II, 153, III, e 153, § 2º, I; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nVI - o subsídio dos Vereadores será fixado pelas respectivas Câmaras Municipais em cada legislatura para a subseqüente, observado o que dispõe esta Constituição, observados os critérios estabelecidos na respectiva Lei Orgânica e os seguintes limites máximos: (Inciso acrescido pela Emenda Constitucional nº 1, de 1992, e com nova redação dada pela Emenda Constitucional nº 25, de 2000)\n\na) em Municípios de até dez mil habitantes, o subsídio máximo dos Vereadores corresponderá a vinte por cento do subsídio dos Deputados Estaduais; (Alínea acrescida pela Emenda Constitucional nº 25, de 2000)\n\nb) em Municípios de dez mil e um a cinqüenta mil habitantes, o subsídio máximo dos Vereadores corresponderá a trinta por cento do subsídio dos Deputados Estaduais; (Alínea acrescida pela Emenda Constitucional nº 25, de 2000)\n\nc) em Municípios de cinqüenta mil e um a cem mil habitantes, o subsídio máximo dos Vereadores corresponderá a quarenta por cento do subsídio dos Deputados Estaduais; (Alínea acrescida pela Emenda Constitucional nº 25, de 2000)\n\nd) em Municípios de cem mil e um a trezentos mil habitantes, o subsídio máximo dos Vereadores corresponderá a cinqüenta por cento do subsídio dos Deputados Estaduais; (Alínea acrescida pela Emenda Constitucional nº 25, de 2000)\n\ne) em Municípios de trezentos mil e um a quinhentos mil habitantes, o subsídio máximo dos Vereadores corresponderá a sessenta por cento do subsídio dos Deputados Estaduais; (Alínea acrescida pela Emenda Constitucional nº 25, de 2000)\n\nf) em Municípios de mais de quinhentos mil habitantes, o subsídio máximo dos Vereadores corresponderá a setenta e cinco por cento do subsídio dos Deputados Estaduais; (Alínea acrescida pela Emenda Constitucional nº 25, de 2000)\n\nVII - o total da despesa com a remuneração dos vereadores não poderá ultrapassar o montante de cinco por cento da receita do município; (Inciso acrescido pela Emenda Constitucional nº 1, de 1992)\n\nVIII - inviolabilidade dos Vereadores por suas opiniões, palavras e votos no exercício do mandato e na circunscrição do Município; (Primitivo inciso VI renumerado pela Emenda Constitucional nº 1, de 1992)\n\nIX - proibições e incompatibilidades, no exercício da vereança, similares, no que couber, ao disposto nesta Constituição para os membros do Congresso Nacional e, na Constituição do respectivo Estado, para os membros da Assembléia Legislativa; (Primitivo inciso VII renumerado pela Emenda Constitucional nº 1, de 1992)\n\nX - julgamento do Prefeito perante o Tribunal de Justiça; (Primitivo inciso VIII renumerado pela Emenda Constitucional nº 1, de 1992)\n\nXI - organização das funções legislativas e fiscalizadoras da Câmara Municipal; (Primitivo inciso IX renumerado pela Emenda Constitucional nº 1, de 1992)\n\nXII - cooperação das associações representativas no planejamento municipal; (Primitivo inciso X renumerado pela Emenda Constitucional nº 1, de 1992)\n\nXIII - iniciativa popular de projetos de lei de interesse específico do Município, da cidade ou de bairros, através de manifestação de, pelo menos, cinco por cento do eleitorado; (Primitivo inciso XI renumerado pela Emenda Constitucional nº 1, de 1992)\n\nXIV - perda do mandato do Prefeito, nos termos do art. 28, parágrafo único. (Primitivo inciso XII renumerado pela Emenda Constitucional nº 1, de 1992)",
@@ -1895,15 +2372,60 @@
     "q-ls-3030",
     "q-ls-3031",
     "q-ls-3032"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-29-a",
    "slug": "art-29-a-comentado",
    "rotulo": "Art. 29-A",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Limites de gasto da Câmara Municipal",
+   "resumo": "A despesa total do Legislativo municipal, com subsídios dos Vereadores e inativos, tem teto de 7% a 3,5% da receita tributária e das transferências efetivamente realizadas no ano anterior, conforme a população. A folha não passa de 70% da receita da Câmara, e o descumprimento é crime de responsabilidade do Prefeito ou do Presidente da Câmara.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A base de cálculo é a receita efetivamente realizada no exercício anterior, não a prevista para o ano. Quanto maior o Município, menor o percentual."
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Teto por população",
+     "colunas": [
+      "População",
+      "Limite"
+     ],
+     "linhas": [
+      [
+       "Até 100 mil",
+       "7%"
+      ],
+      [
+       "100 mil a 300 mil",
+       "6%"
+      ],
+      [
+       "300.001 a 500 mil",
+       "5%"
+      ],
+      [
+       "500.001 a 3 milhões",
+       "4,5%"
+      ],
+      [
+       "Acima de 3 milhões",
+       "4% até 8 milhões; 3,5% acima disso"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem responde",
+     "texto": "Prefeito comete crime de responsabilidade se repassar acima do limite, não repassar até o dia 20 de cada mês ou repassar menos que o previsto no orçamento (§ 2º). O Presidente da Câmara responde se gastar mais de 70% da receita da Câmara com folha (§ 3º)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Calcular o limite sobre a receita prevista para o ano corrente ou aplicar o percentual de uma faixa à população de outra."
+    }
+   ],
    "juris": [],
    "revisao": "0ac570946cc7",
    "rubrica": "",
@@ -1924,16 +2446,77 @@
     "q-ls-3044",
     "q-ls-3045",
     "q-ls-3046"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-30",
    "slug": "art-30-comentado",
    "rotulo": "Art. 30",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Competências dos Municípios",
+   "resumo": "O Município legisla sobre interesse local, suplementa as leis federais e estaduais no que couber, cria seus tributos, organiza Distritos conforme a lei estadual e presta os serviços locais, como o transporte coletivo, além de cuidar com apoio da União e do Estado da educação infantil, do ensino fundamental e da saúde.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O interesse local é o critério-chave: o que atinge sobretudo a vida da cidade. As súmulas vinculantes do tema mostram até onde ele vai."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Distritos e transporte",
+     "texto": "Cria, organiza e suprime Distritos observada a legislação estadual (inciso IV). O transporte coletivo é serviço local de caráter essencial, prestado diretamente ou por concessão ou permissão (inciso V)."
+    },
+    {
+     "tipo": "nao_confunda",
+     "colunas": [
+      "Município pode",
+      "Município não pode"
+     ],
+     "linhas": [
+      [
+       "Fixar horário de funcionamento do comércio (Súmula Vinculante 38)",
+       "Impedir loja do mesmo ramo numa área (Súmula Vinculante 49)"
+      ],
+      [
+       "Legislar sobre meio ambiente no interesse local (Tema 145)",
+       "Punir mais que o Código de Trânsito (Tema 430)"
+      ],
+      [
+       "Fixar o reajuste dos seus servidores",
+       "Vincular o reajuste a índice federal (Súmula Vinculante 42)"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o Município não pode suplementar a legislação federal ou estadual, ou que cria Distritos sem observar a lei estadual."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-sv-38",
+     "quem": "Súmula Vinculante 38",
+     "texto": "É competente o Município para fixar o horário de funcionamento de estabelecimento comercial.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=2183"
+    },
+    {
+     "k": "stf-sv-49",
+     "quem": "Súmula Vinculante 49",
+     "texto": "Ofende o princípio da livre concorrência lei municipal que impede a instalação de estabelecimentos comerciais do mesmo ramo em determinada área.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=2506"
+    },
+    {
+     "k": "stf-rg-145",
+     "quem": "STF, Tema 145 de repercussão geral",
+     "texto": "O município é competente para legislar sobre o meio ambiente com a União e o Estado, no limite do seu interesse local e desde que tal regramento seja harmônico com a disciplina estabelecida pelos demais entes federados (art. 24, VI, c/c 30, I e II, da Constituição Federal).",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=145"
+    },
+    {
+     "k": "stf-sv-42",
+     "quem": "Súmula Vinculante 42",
+     "texto": "É inconstitucional a vinculação do reajuste de vencimentos de servidores estaduais ou municipais a índices federais de correção monetária.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=2222"
+    }
+   ],
    "revisao": "136ced5a1c5f",
    "rubrica": "",
    "texto": "Art. 30. Compete aos Municípios:\n\nI - legislar sobre assuntos de interesse local;\n\nII - suplementar a legislação federal e a estadual no que couber;\n\nIII - instituir e arrecadar os tributos de sua competência, bem como aplicar suas rendas, sem prejuízo da obrigatoriedade de prestar contas e publicar balancetes nos prazos fixados em lei;\n\nIV - criar, organizar e suprimir Distritos, observada a legislação estadual;\n\nV - organizar e prestar, diretamente ou sob regime de concessão ou permissão, os serviços públicos de interesse local, incluído o de transporte coletivo, que tem caráter essencial;\n\nVI - manter, com a cooperação técnica e financeira da União e do Estado, programas de educação infantil e de ensino fundamental; (Inciso com redação dada pela Emenda Constitucional nº 53, de 2006)\n\nVII - prestar, com a cooperação técnica e financeira da União e do Estado, serviços de atendimento à saúde da população;\n\nVIII - promover, no que couber, adequado ordenamento territorial, mediante planejamento e controle do uso, do parcelamento e da ocupação do solo urbano;\n\nIX - promover a proteção do patrimônio histórico-cultural local, observada a legislação e a ação fiscalizadora federal e estadual.",
@@ -1950,16 +2533,43 @@
     "q-ls-3052",
     "q-ls-3053",
     "q-ls-3054"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-31",
    "slug": "art-31-comentado",
    "rotulo": "Art. 31",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Fiscalização do Município e contas do Prefeito",
+   "resumo": "A Câmara Municipal exerce o controle externo, com auxílio do Tribunal de Contas, e o Executivo mantém o controle interno. O parecer prévio sobre as contas do Prefeito só cai com dois terços da Câmara, as contas ficam 60 dias à disposição do contribuinte e é vedado criar tribunal de contas municipal.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O titular do controle externo é a Câmara, não o Tribunal de Contas. O tribunal auxilia e emite parecer prévio; quem julga as contas do Prefeito é a Câmara. O STF reforçou isso: para a inelegibilidade da Lei da Ficha Limpa, vale o julgamento da Câmara sobre as contas de governo e de gestão (Tema 835 de repercussão geral)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Tribunal de contas municipal",
+     "texto": "Os que existiam em 1988, como os de São Paulo e do Rio de Janeiro, continuam. Município novo não pode criar o seu (§ 4º). O Estado pode ter um tribunal de contas dos Municípios, que é órgão estadual."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Dois terços contra o parecer",
+     "texto": "O parecer prévio prevalece, salvo decisão de dois terços dos membros da Câmara. Maioria simples ou absoluta não basta para derrubá-lo."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Chamar o Tribunal de Contas de titular do controle externo, dizer que qualquer Município pode criar seu tribunal de contas ou que maioria absoluta afasta o parecer."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-rg-835",
+     "quem": "STF, Tema 835 de repercussão geral",
+     "texto": "Para os fins do art. 1º, inciso I, alínea \"g\", da Lei Complementar 64, de 18 de maio de 1990, alterado pela Lei Complementar 135, de 4 de junho de 2010, a apreciação das contas de prefeitos, tanto as de governo quanto as de gestão, será exercida pelas Câmaras Municipais, com o auxílio dos Tribunais de Contas competentes, cujo parecer prévio somente deixará de prevalecer por decisão de 2/3 dos vereadores.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=835"
+    }
+   ],
    "revisao": "95db32b0714b",
    "rubrica": "",
    "texto": "Art. 31. A fiscalização do Município será exercida pelo Poder Legislativo municipal, mediante controle externo, e pelos sistemas de controle interno do Poder Executivo municipal, na forma da lei.\n\n§ 1º O controle externo da Câmara Municipal será exercido com o auxílio dos Tribunais de Contas dos Estados ou do Município ou dos Conselhos ou Tribunais de Contas dos Municípios, onde houver, vedada sua extinção, criação ou instalação. (Parágrafo com redação dada pela Emenda Constitucional nº 139, de 2026)\n\n§ 2º O parecer prévio, emitido pelo órgão competente, sobre as contas que o Prefeito deve anualmente prestar, só deixará de prevalecer por decisão de dois terços dos membros da Câmara Municipal.\n\n§ 3º As contas dos Municípios ficarão, durante sessenta dias, anualmente, à disposição de qualquer contribuinte, para exame e apreciação, o qual poderá questionar-lhes a legitimidade, nos termos da lei.\n\n§ 4º É vedada a criação de tribunais, Conselhos ou órgãos de contas municipais.",
@@ -1973,16 +2583,43 @@
     "q-ls-3057",
     "q-ls-3058",
     "q-ls-3059"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-32",
    "slug": "art-32-comentado",
    "rotulo": "Art. 32",
-   "tema": "Do Distrito Federal",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Distrito Federal",
+   "resumo": "O Distrito Federal não pode ser dividido em Municípios, rege-se por lei orgânica e acumula as competências legislativas dos Estados e dos Municípios. Governador e Deputados Distritais são eleitos junto com os estaduais, e lei federal dispõe sobre o uso das polícias e dos bombeiros do DF.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O DF é ente federativo híbrido: faz as vezes de Estado e de Município ao mesmo tempo, por isso a vedação de dividi-lo em Municípios. A lei orgânica segue o mesmo rito da municipal: dois turnos, dez dias e dois terços da Câmara Legislativa."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Lei distrital de natureza municipal e ADI",
+     "texto": "Quando o DF legisla no papel de Município, a lei não pode ser atacada por ação direta de inconstitucionalidade no STF (Súmula 642 do STF), assim como lei municipal não pode."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Autonomia parcial na segurança",
+     "texto": "Polícia civil, polícia penal, polícia militar e bombeiros do DF são organizados e mantidos pela União (art. 21, XIV), e o uso deles pelo Governo do DF é regulado por lei federal (§ 4º), não distrital."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que lei distrital regula o uso da polícia civil do DF ou que o DF pode ser dividido em Municípios."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-sum-642",
+     "quem": "Súmula 642 do STF",
+     "texto": "Não cabe ação direta de inconstitucionalidade de lei do Distrito Federal derivada da sua competência legislativa municipal.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&sumula=3618"
+    }
+   ],
    "revisao": "02fb21549f3d",
    "rubrica": "Do Distrito Federal",
    "texto": "Art. 32. O Distrito Federal, vedada sua divisão em Municípios, reger-se-á por lei orgânica, votada em dois turnos com interstício mínimo de dez dias, e aprovada por dois terços da Câmara Legislativa, que a promulgará, atendidos os princípios estabelecidos nesta Constituição.\n\n§ 1º Ao Distrito Federal são atribuídas as competências legislativas reservadas aos Estados e Municípios.\n\n§ 2º A eleição do Governador e do Vice-Governador, observadas as regras do art. 77, e dos Deputados Distritais coincidirá com a dos Governadores e Deputados Estaduais, para mandato de igual duração.\n\n§ 3º Aos Deputados Distritais e à Câmara Legislativa aplica-se o disposto no art. 27.\n\n§ 4º Lei federal disporá sobre a utilização, pelo Governo do Distrito Federal, da polícia civil, da polícia penal, da polícia militar e do corpo de bombeiros militar. (Parágrafo com redação dada pela Emenda Constitucional nº 104, de 2019)",
@@ -1994,15 +2631,30 @@
     "q-const-0348",
     "q-const-0349",
     "q-const-0350"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-33",
    "slug": "art-33-comentado",
    "rotulo": "Art. 33",
-   "tema": "Dos Territórios",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Territórios Federais",
+   "resumo": "Lei federal organiza administração e Justiça dos Territórios. Eles podem ser divididos em Municípios, suas contas vão ao Congresso com parecer do TCU, e os de mais de cem mil habitantes têm Justiça de primeira e segunda instâncias, Ministério Público, defensores e Câmara Territorial.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Hoje não existe nenhum Território: Roraima e Amapá viraram Estados e Fernando de Noronha voltou para Pernambuco. Mesmo assim, as regras caem em prova. O Território integra a União (art. 18, § 2º), não tem autonomia, e o Governador é nomeado pelo Presidente com aprovação do Senado."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Diferença do Distrito Federal",
+     "texto": "O DF não pode ser dividido em Municípios; o Território pode (§ 1º). As contas do Território vão ao Congresso, com parecer prévio do TCU (§ 2º), e não a uma Assembleia."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que as contas do Território são julgadas por Assembleia Legislativa estadual ou que ele não pode ter Municípios."
+    }
+   ],
    "juris": [],
    "revisao": "a8d7ae9d0239",
    "rubrica": "Dos Territórios",
@@ -2013,15 +2665,35 @@
     "q-const-0272",
     "q-const-0351",
     "q-const-0352"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-34",
    "slug": "art-34-comentado",
    "rotulo": "Art. 34",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Intervenção federal nos Estados e no DF",
+   "resumo": "A regra é a não intervenção. A União só intervém nos Estados e no DF nas hipóteses taxativas do art. 34: integridade nacional, invasão, grave comprometimento da ordem, livre exercício dos Poderes, finanças, execução de lei federal ou decisão judicial e respeito aos princípios constitucionais sensíveis.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Intervenção é exceção à autonomia, por isso a lista é fechada. A União intervém em Estados e no DF, nunca diretamente em Município de Estado: esse papel é do Estado (art. 35)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Palavras que fazem a diferença",
+     "texto": "Não é qualquer perturbação: é grave comprometimento da ordem pública (III). A proteção do inciso IV vale para qualquer dos Poderes estaduais, inclusive o Judiciário. A dívida fundada precisa estar suspensa por mais de dois anos consecutivos, salvo força maior."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Princípios sensíveis (inciso VII)",
+     "texto": "Forma republicana, sistema representativo e regime democrático; direitos da pessoa humana; autonomia municipal; prestação de contas; e aplicação do mínimo em educação e saúde. Violação desses princípios leva à representação interventiva do PGR no STF (art. 36, III)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Tirar a palavra grave do inciso III, dizer que o inciso IV protege só Executivo e Legislativo ou que a União pode intervir em Município de Estado."
+    }
+   ],
    "juris": [],
    "revisao": "9c2d657fffed",
    "rubrica": "",
@@ -2042,16 +2714,55 @@
     "q-ls-3070",
     "q-prof-1080",
     "q-prof-3032"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-35",
    "slug": "art-35-comentado",
    "rotulo": "Art. 35",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Intervenção estadual nos Municípios",
+   "resumo": "O Estado só intervém em seus Municípios, e a União só nos Municípios de Território, se a dívida fundada ficar sem pagamento por dois anos sem força maior, se não houver prestação de contas, se não for aplicado o mínimo em educação e saúde ou se o Tribunal de Justiça prover representação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "É a versão municipal do art. 34. Quem intervém é o Estado; a União só intervém em Município localizado em Território Federal."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Representação no Tribunal de Justiça",
+     "texto": "No inciso IV, quem julga a representação é o Tribunal de Justiça, para garantir princípios da Constituição estadual ou a execução de lei, ordem ou decisão judicial. Contra o acórdão do TJ que defere a intervenção não cabe recurso extraordinário (Súmula 637 do STF)."
+    },
+    {
+     "tipo": "nao_confunda",
+     "colunas": [
+      "Intervenção federal (art. 34, V, a)",
+      "Intervenção estadual (art. 35, I)"
+     ],
+     "linhas": [
+      [
+       "Dívida suspensa por mais de dois anos consecutivos",
+       "Dívida não paga por dois anos consecutivos"
+      ],
+      [
+       "Ressalva da força maior",
+       "Ressalva da força maior"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a União pode intervir em qualquer Município, que a força maior não afasta a intervenção ou que a representação do inciso IV vai ao STF."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-sum-637",
+     "quem": "Súmula 637 do STF",
+     "texto": "Não cabe recurso extraordinário contra acórdão de tribunal de justiça que defere pedido de intervenção estadual em município.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&sumula=2803"
+    }
+   ],
    "revisao": "3f3833654d8b",
    "rubrica": "",
    "texto": "Art. 35. O Estado não intervirá em seus Municípios, nem a União nos Municípios localizados em Território Federal, exceto quando:\n\nI - deixar de ser paga, sem motivo de força maior, por dois anos consecutivos, a dívida fundada;\n\nII - não forem prestadas contas devidas, na forma da lei;\n\nIII - não tiver sido aplicado o mínimo exigido da receita municipal na manutenção e desenvolvimento do ensino e nas ações e serviços públicos de saúde; (Inciso com redação dada pela Emenda Constitucional nº 29, de 2000)\n\nIV - o Tribunal de Justiça der provimento a representação para assegurar a observância de princípios indicados na Constituição estadual, ou para prover a execução de lei, de ordem ou de decisão judicial.",
@@ -2065,15 +2776,52 @@
     "q-ls-3075",
     "q-prof-1103",
     "q-prof-3033"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-36",
    "slug": "art-36-comentado",
    "rotulo": "Art. 36",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Como se decreta a intervenção",
+   "resumo": "Conforme a hipótese, a intervenção depende de solicitação do Poder coagido, de requisição do STF, STJ ou TSE ou de provimento pelo STF de representação do Procurador-Geral da República. O decreto diz amplitude, prazo e condições e vai ao Congresso ou à Assembleia em 24 horas, salvo quando basta suspender o ato impugnado.",
+   "blocos": [
+    {
+     "tipo": "tabela",
+     "titulo": "Quem provoca",
+     "colunas": [
+      "Hipótese",
+      "Depende de"
+     ],
+     "linhas": [
+      [
+       "Coação contra Legislativo ou Executivo (34, IV)",
+       "Solicitação do Poder coacto ou impedido"
+      ],
+      [
+       "Coação contra o Judiciário (34, IV)",
+       "Requisição do STF"
+      ],
+      [
+       "Desobediência a ordem judicial (34, VI)",
+       "Requisição do STF, STJ ou TSE, conforme a matéria"
+      ],
+      [
+       "Princípios sensíveis ou recusa a lei federal (34, VI e VII)",
+       "Provimento pelo STF de representação do PGR"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Controle político e sua dispensa",
+     "texto": "O decreto vai ao Congresso Nacional ou à Assembleia em 24 horas, com convocação extraordinária se estiverem em recesso. Nos casos de lei federal, ordem judicial e princípios sensíveis, e no da representação ao TJ, dispensa-se essa apreciação se o decreto apenas suspender a execução do ato impugnado e isso bastar (§ 3º). Cessados os motivos, as autoridades afastadas voltam, salvo impedimento legal."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a requisição por desobediência judicial é sempre do STF, ou que a coação contra o Judiciário estadual é resolvida por pedido do Tribunal de Justiça ao Presidente."
+    }
+   ],
    "juris": [],
    "revisao": "7e1ad59f431d",
    "rubrica": "",
@@ -2093,16 +2841,147 @@
     "q-prof-1081",
     "q-prof-1082",
     "q-sim-0249"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-37",
    "slug": "art-37-comentado",
    "rotulo": "Art. 37",
-   "tema": "Disposições Gerais",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Princípios e regras da administração pública",
+   "resumo": "O art. 37 traz os princípios da administração (legalidade, impessoalidade, moralidade, publicidade e eficiência) e as regras de acesso a cargos, concurso, cargos em comissão, greve e associação do servidor, contratação temporária, remuneração e teto, acumulação, improbidade, responsabilidade civil do Estado e publicidade oficial.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Vale para a administração direta e indireta de todos os Poderes e de todos os entes. Depois do art. 5º, é o artigo mais cobrado da Constituição, e quase tudo nele tem súmula ou tema do STF ao lado. Macete clássico dos princípios: LIMPE."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Impessoalidade e moralidade na prática",
+     "texto": "Nepotismo é proibido até o terceiro grau, inclusive o cruzado (Súmula Vinculante 13), e a vedação vem direto do caput, sem precisar de lei (Tema 66 de repercussão geral). Publicidade oficial não pode ter nome, símbolo ou imagem que promova autoridade (§ 1º)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Concurso (II a IV)",
+     "texto": "Validade de até dois anos, prorrogável uma vez por igual período. Durante a validade, o aprovado tem prioridade sobre novos concursados. Passar de um cargo para outro de carreira diferente sem concurso é inconstitucional (Súmula Vinculante 43), e exame psicotécnico depende de lei (Súmula Vinculante 44). Os serviços do Sistema S não precisam de concurso (Tema 569). Contratação sem concurso é nula e só dá direito a salário e FGTS (Tema 308)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Comissão, confiança e temporários (V e IX)",
+     "texto": "Função de confiança é só para servidor efetivo; cargo em comissão pode ser ocupado por quem é de fora, nos percentuais da lei. Comissão serve apenas para direção, chefia e assessoramento, nunca para tarefa técnica ou burocrática (Tema 1010). Temporário exige lei com os casos, prazo certo, necessidade temporária e interesse público excepcional (Tema 612)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Remuneração e teto (X a XV)",
+     "texto": "Só por lei específica, com revisão geral anual. A omissão do Executivo nessa revisão não gera indenização (Tema 19), e juiz não aumenta vencimento por isonomia (Súmula Vinculante 37). O teto é o subsídio do Ministro do STF, com subtetos nos Estados e Municípios. Em acumulação lícita, o teto vale para cada vínculo, e não para a soma (Tema 377). A acumulação depende só de compatibilidade de horários, sem limite fixo de horas semanais (Tema 1081)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Improbidade e prescrição (§§ 4º e 5º)",
+     "texto": "Improbidade gera suspensão dos direitos políticos, perda da função, indisponibilidade dos bens e ressarcimento, sem prejuízo da ação penal. É imprescritível só a ação de ressarcimento fundada em ato doloso de improbidade (Tema 897)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Responsabilidade civil (§ 6º)",
+     "texto": "Pessoas de direito público e privadas prestadoras de serviço público respondem objetivamente pelos danos que seus agentes causarem, com regresso contra o agente em caso de dolo ou culpa. Vale para usuários e não usuários do serviço (Tema 130). A vítima processa o Estado ou a prestadora, nunca o agente diretamente (Tema 940)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que função de confiança pode ser ocupada por pessoa de fora, que toda ação de ressarcimento é imprescritível, que a vítima pode processar só o servidor ou que a acumulação lícita soma os vínculos para o teto."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-sv-13",
+     "quem": "Súmula Vinculante 13",
+     "texto": "A nomeação de cônjuge, companheiro ou parente em linha reta, colateral ou por afinidade, até o terceiro grau, inclusive, da autoridade nomeante ou de servidor da mesma pessoa jurídica investido em cargo de direção, chefia ou assessoramento, para o exercício de cargo em comissão ou de confiança ou, ainda, de função gratificada na administração pública direta e indireta em qualquer dos poderes da União, dos Estados, do Distrito Federal e dos Municípios, compreendido o ajuste mediante designações recíprocas, viola a Constituição Federal.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=1227"
+    },
+    {
+     "k": "stf-rg-66",
+     "quem": "STF, Tema 66 de repercussão geral",
+     "texto": "A vedação ao nepotismo não exige a edição de lei formal para coibir a prática, dado que essa proibição decorre diretamente dos princípios contidos no art. 37, caput, da Constituição Federal.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=66"
+    },
+    {
+     "k": "stf-sv-43",
+     "quem": "Súmula Vinculante 43",
+     "texto": "É inconstitucional toda modalidade de provimento que propicie ao servidor investir-se, sem prévia aprovação em concurso público destinado ao seu provimento, em cargo que não integra a carreira na qual anteriormente investido.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=2348"
+    },
+    {
+     "k": "stf-sv-44",
+     "quem": "Súmula Vinculante 44",
+     "texto": "Só por lei se pode sujeitar a exame psicotécnico a habilitação de candidato a cargo público.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=2358"
+    },
+    {
+     "k": "stf-rg-569",
+     "quem": "STF, Tema 569 de repercussão geral",
+     "texto": "Os serviços sociais autônomos integrantes do denominado Sistema \"S\" não estão submetidos à exigência de concurso público para contratação de pessoal, nos moldes do art. 37, II, da Constituição Federal.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=569"
+    },
+    {
+     "k": "stf-rg-308",
+     "quem": "STF, Tema 308 de repercussão geral",
+     "texto": "A Constituição de 1988 comina de nulidade as contratações de pessoal pela Administração Pública sem a observância das normas referentes à indispensabilidade da prévia aprovação em concurso público (CF, art. 37, § 2º), não gerando, essas contratações, quaisquer efeitos jurídicos válidos em relação aos empregados contratados, a não ser o direito à percepção dos salários referentes ao período trabalhado e, nos termos do art. 19-A da Lei 8.036/90, ao levantamento dos depósitos efetuados no Fundo de Garantia por Tempo de Serviço - FGTS.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=308"
+    },
+    {
+     "k": "stf-rg-1010",
+     "quem": "STF, Tema 1010 de repercussão geral",
+     "texto": "a) A criação de cargos em comissão somente se justifica para o exercício de funções de direção, chefia e assessoramento, não se prestando ao desempenho de atividades burocráticas, técnicas ou operacionais; b) tal criação deve pressupor a necessária relação de confiança entre a autoridade nomeante e o servidor nomeado; c) o número de cargos comissionados criados deve guardar proporcionalidade com a necessidade que eles visam suprir e com o número de servidores ocupantes de cargos efetivos no ente federativo que os criar; ed) as atribuições dos cargos em comissão devem estar descritas, de forma clara e objetiva, na própria lei que os instituir.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1010"
+    },
+    {
+     "k": "stf-rg-612",
+     "quem": "STF, Tema 612 de repercussão geral",
+     "texto": "Nos termos do art. 37, IX, da Constituição Federal, para que se considere válida a contratação temporária de servidores públicos, é preciso que: a) os casos excepcionais estejam previstos em lei; b) o prazo de contratação seja predeterminado; c) a necessidade seja temporária; d) o interesse público seja excepcional; e) a contratação seja indispensável, sendo vedada para os serviços ordinários permanentes do Estado que estejam sob o espectro das contingências normais da Administração.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=612"
+    },
+    {
+     "k": "stf-rg-19",
+     "quem": "STF, Tema 19 de repercussão geral",
+     "texto": "O não encaminhamento de projeto de lei de revisão anual dos vencimentos dos servidores públicos, previsto no inciso X do art. 37 da CF/1988, não gera direito subjetivo a indenização. Deve o Poder Executivo, no entanto, se pronunciar, de forma fundamentada, acerca das razões pelas quais não propôs a revisão.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=19"
+    },
+    {
+     "k": "stf-sv-37",
+     "quem": "Súmula Vinculante 37",
+     "texto": "Não cabe ao Poder Judiciário, que não tem função legislativa, aumentar vencimentos de servidores públicos sob o fundamento de isonomia.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=1961"
+    },
+    {
+     "k": "stf-rg-377",
+     "quem": "STF, Tema 377 de repercussão geral",
+     "texto": "Nos casos autorizados constitucionalmente de acumulação de cargos, empregos e funções, a incidência do art. 37, inciso XI, da Constituição Federal pressupõe consideração de cada um dos vínculos formalizados, afastada a observância do teto remuneratório quanto ao somatório dos ganhos do agente público. (A mesma tese foi fixada para o Tema 384)",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=377"
+    },
+    {
+     "k": "stf-rg-1081",
+     "quem": "STF, Tema 1081 de repercussão geral",
+     "texto": "As hipóteses excepcionais autorizadoras de acumulação de cargos públicos previstas na Constituição Federal sujeitam-se, unicamente, a existência de compatibilidade de horários, verificada no caso concreto, ainda que haja norma infraconstitucional que limite a jornada semanal.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1081"
+    },
+    {
+     "k": "stf-rg-897",
+     "quem": "STF, Tema 897 de repercussão geral",
+     "texto": "São imprescritíveis as ações de ressarcimento ao erário fundadas na prática de ato doloso tipificado na Lei de Improbidade Administrativa.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=897"
+    },
+    {
+     "k": "stf-rg-130",
+     "quem": "STF, Tema 130 de repercussão geral",
+     "texto": "A responsabilidade civil das pessoas jurídicas de direito privado prestadoras de serviço público é objetiva relativamente a terceiros usuários e não usuários do serviço, segundo decorre do art. 37, § 6º, da Constituição Federal.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=130"
+    },
+    {
+     "k": "stf-rg-940",
+     "quem": "STF, Tema 940 de repercussão geral",
+     "texto": "A teor do disposto no art. 37, § 6º, da Constituição Federal, a ação por danos causados por agente público deve ser ajuizada contra o Estado ou a pessoa jurídica de direito privado prestadora de serviço público, sendo parte ilegítima para a ação o autor do ato, assegurado o direito de regresso contra o responsável nos casos de dolo ou culpa.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=940"
+    }
+   ],
    "revisao": "0b936fd7e132",
    "rubrica": "Disposições Gerais",
    "texto": "Art. 37. A administração pública direta e indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios obedecerá aos princípios de legalidade, impessoalidade, moralidade, publicidade e eficiência e, também, ao seguinte: (“Caput” do artigo com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nI - os cargos, empregos e funções públicas são acessíveis aos brasileiros que preencham os requisitos estabelecidos em lei, assim como aos estrangeiros, na forma da lei; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nII - a investidura em cargo ou emprego público depende de aprovação prévia em concurso público de provas ou de provas e títulos, de acordo com a natureza e a complexidade do cargo ou emprego, na forma prevista em lei, ressalvadas as nomeações para cargo em comissão declarado em lei de livre nomeação e exoneração; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nIII - o prazo de validade do concurso público será de até dois anos, prorrogável uma vez, por igual período;\n\nIV - durante o prazo improrrogável previsto no edital de convocação, aquele aprovado em concurso público de provas ou de provas e títulos será convocado com prioridade sobre novos concursados para assumir cargo ou emprego, na carreira;\n\nV - as funções de confiança, exercidas exclusivamente por servidores ocupantes de cargo efetivo, e os cargos em comissão, a serem preenchidos por servidores de carreira nos casos, condições e percentuais mínimos previstos em lei, destinam-se apenas às atribuições de direção, chefia e assessoramento; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nVI - é garantido ao servidor público civil o direito à livre associação sindical;\n\nVII - o direito de greve será exercido nos termos e nos limites definidos em lei específica; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nVIII - a lei reservará percentual dos cargos e empregos públicos para as pessoas portadoras de deficiência e definirá os critérios de sua admissão;\n\nIX - a lei estabelecerá os casos de contratação por tempo determinado para atender a necessidade temporária de excepcional interesse público;\n\nX - a remuneração dos servidores públicos e o subsídio de que trata o § 4º do art. 39 somente poderão ser fixados ou alterados por lei específica, observada a iniciativa privativa em cada caso, assegurada revisão geral anual, sempre na mesma data e sem distinção de índices; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nXI - a remuneração e o subsídio dos ocupantes de cargos, funções e empregos públicos da administração direta, autárquica e fundacional, dos membros de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios, dos detentores de mandato eletivo e dos demais agentes políticos e os proventos, pensões ou outra espécie remuneratória, percebidos cumulativamente ou não, incluídas as vantagens pessoais ou de qualquer outra natureza, não poderão exceder o subsídio mensal, em espécie, dos Ministros do Supremo Tribunal Federal, aplicando-se como limite, nos Municípios, o subsídio do Prefeito, e nos Estados e no Distrito Federal, o subsídio mensal do Governador no âmbito do Poder Executivo, o subsídio dos Deputados Estaduais e Distritais no âmbito do Poder Legislativo e o subsídio dos Desembargadores do Tribunal de Justiça, limitado a noventa inteiros e vinte e cinco centésimos por cento do subsídio mensal, em espécie, dos Ministros do Supremo Tribunal Federal, no âmbito do Poder Judiciário, aplicável este limite aos membros do Ministério Público, aos Procuradores e aos Defensores Públicos; (Inciso com redação dada pela Emenda Constitucional nº 41, de 2003)\n\nXII - os vencimentos dos cargos do Poder Legislativo e do Poder Judiciário não poderão ser superiores aos pagos pelo Poder Executivo;\n\nXIII - é vedada a vinculação ou equiparação de quaisquer espécies remuneratórias para o efeito de remuneração de pessoal do serviço público; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nXIV - os acréscimos pecuniários percebidos por servidor público não serão computados nem acumulados para fins de concessão de acréscimos ulteriores; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nXV - o subsídio e os vencimentos dos ocupantes de cargos e empregos públicos são irredutíveis, ressalvado o disposto nos incisos XI e XIV deste artigo e nos arts. 39, § 4º, 150, II, 153, III, e 153, § 2º, I; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nXVI - é vedada a acumulação remunerada de cargos públicos, exceto, quando houver compatibilidade de horários, observado em qualquer caso o disposto no inciso XI: (“Caput” do inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\na) a de dois cargos de professor;\n\nb) a de um cargo de professor com outro de qualquer natureza; (Alínea com redação dada pela Emenda Constitucional nº 138, de 2025)\n\nc) a de dois cargos ou empregos privativos de profissionais de saúde, com profissões regulamentadas; (Alínea com redação dada pela Emenda Constitucional nº 34, de 2001)\n\nXVII - a proibição de acumular estende-se a empregos e funções e abrange autarquias, fundações, empresas públicas, sociedades de economia mista, suas subsidiárias, e sociedades controladas, direta ou indiretamente, pelo poder público; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nXVIII - a administração fazendária e seus servidores fiscais terão, dentro de suas áreas de competência e jurisdição, precedência sobre os demais setores administrativos, na forma da lei;\n\nXIX - somente por lei específica poderá ser criada autarquia e autorizada a instituição de empresa pública, de sociedade de economia mista e de fundação, cabendo à lei complementar, neste último caso, definir as áreas de sua atuação; (Inciso com redação dada pela Emenda Constitucional nº 19, de 1998)\n\nXX - depende de autorização legislativa, em cada caso, a criação de subsidiárias das entidades mencionadas no inciso anterior, assim como a participação de qualquer delas em empresa privada;\n\nXXI - ressalvados os casos especificados na legislação, as obras, serviços, compras e alienações serão contratados mediante processo de licitação pública que assegure igualdade de condições a todos os concorrentes, com cláusulas que estabeleçam obrigações de pagamento, mantidas as condições efetivas da proposta, nos termos da lei, o qual somente permitirá as exigências de qualificação técnica e econômica indispensáveis à garantia do cumprimento das obrigações.\n\nXXII - as administrações tributárias da União, dos Estados, do Distrito Federal e dos Municípios, atividades essenciais ao funcionamento do Estado, exercidas por servidores de carreiras específicas, terão recursos prioritários para a realização de suas atividades e atuarão de forma integrada, inclusive com o compartilhamento de cadastros e de informações fiscais, na forma da lei ou convênio. (Inciso acrescido pela Emenda Constitucional nº 42, de 2003)\n\n§ 1º A publicidade dos atos, programas, obras, serviços e campanhas dos órgãos públicos deverá ter caráter educativo, informativo ou de orientação social, dela não podendo constar nomes, símbolos ou imagens que caracterizem promoção pessoal de autoridades ou servidores públicos.\n\n§ 2º A não-observância do disposto nos incisos II e III implicará a nulidade do ato e a punição da autoridade responsável, nos termos da lei.\n\n§ 3º A lei disciplinará as formas de participação do usuário na administração pública direta e indireta, regulando especialmente:\n\nI - as reclamações relativas à prestação dos serviços públicos em geral, asseguradas a manutenção de serviços de atendimento ao usuário e a avaliação periódica, externa e interna, da qualidade dos serviços;\n\nII - o acesso dos usuários a registros administrativos e a informações sobre atos de governo, observado o disposto no art. 5º, X e XXXIII;\n\nIII - a disciplina da representação contra o exercício negligente ou abusivo de cargo, emprego ou função na administração pública. (Parágrafo com redação dada pela Emenda Constitucional nº 19, de 1998)\n\n§ 4º Os atos de improbidade administrativa importarão a suspensão dos direitos políticos, a perda da função pública, a indisponibilidade dos bens e o ressarcimento ao erário, na forma e gradação previstas em lei, sem prejuízo da ação penal cabível.\n\n§ 5º A lei estabelecerá os prazos de prescrição para ilícitos praticados por qualquer agente, servidor ou não, que causem prejuízos ao erário, ressalvadas as respectivas ações de ressarcimento.\n\n§ 6º As pessoas jurídicas de direito público e as de direito privado prestadoras de serviços públicos responderão pelos danos que seus agentes, nessa qualidade, causarem a terceiros, assegurado o direito de regresso contra o responsável nos casos de dolo ou culpa.\n\n§ 7º A lei disporá sobre os requisitos e as restrições ao ocupante de cargo ou emprego da administração direta e indireta que possibilite o acesso a informações privilegiadas. (Parágrafo acrescido pela Emenda Constitucional nº 19, de 1998)\n\n§ 8º A autonomia gerencial, orçamentária e financeira dos órgãos e entidades da administração direta e indireta poderá ser ampliada mediante contrato, a ser firmado entre seus administradores e o poder público, que tenha por objeto a fixação de metas de desempenho para o órgão ou entidade, cabendo à lei dispor sobre:\n\nI - o prazo de duração do contrato;\n\nII - os controles e critérios de avaliação de desempenho, direitos, obrigações e responsabilidade dos dirigentes;\n\nIII - a remuneração do pessoal. (Parágrafo acrescido pela Emenda Constitucional nº 19, de 1998)\n\n§ 9º O disposto no inciso XI aplica-se às empresas públicas e às sociedades de economia mista, e suas subsidiárias, que receberem recursos da União, dos Estados, do Distrito Federal ou dos Municípios para pagamento de despesas de pessoal ou de custeio em geral. (Parágrafo acrescido pela Emenda Constitucional nº 19, de 1998)\n\n§ 10. É vedada a percepção simultânea de proventos de aposentadoria decorrentes do art. 40 ou dos arts. 42 e 142 com a remuneração de cargo, emprego ou função pública, ressalvados os cargos acumuláveis na forma desta Constituição, os cargos eletivos e os cargos em comissão declarados em lei de livre nomeação e exoneração. (Parágrafo acrescido pela Emenda Constitucional nº 20, de 1998)\n\n§ 11. Não serão computadas, para efeito dos limites remuneratórios de que trata o inciso XI do caput deste artigo, as parcelas de caráter indenizatório expressamente previstas em lei ordinária, aprovada pelo Congresso Nacional, de caráter nacional, aplicada a todos os Poderes e órgãos constitucionalmente autônomos. (Parágrafo acrescido pela Emenda Constitucional nº 47, de 2005, e com redação dada pela Emenda Constitucional nº 135, de 2024)\n\n§ 12. Para os fins do disposto no inciso XI do caput deste artigo, fica facultado aos Estados e ao Distrito Federal fixar, em seu âmbito, mediante emenda às respectivas Constituições e Lei Orgânica, como limite único, o subsídio mensal dos Desembargadores do respectivo Tribunal de Justiça, limitado a noventa inteiros e vinte e cinco centésimos por cento do subsídio mensal dos Ministros do Supremo Tribunal Federal, não se aplicando o disposto neste parágrafo aos subsídios dos Deputados Estaduais e Distritais e dos Vereadores. (Parágrafo acrescido pela Emenda Constitucional nº 47, de 2005)\n\n§ 13. O servidor público titular de cargo efetivo poderá ser readaptado para exercício de cargo cujas atribuições e responsabilidades sejam compatíveis com a limitação que tenha sofrido em sua capacidade física ou mental, enquanto permanecer nesta condição, desde que possua a habilitação e o nível de escolaridade exigidos para o cargo de destino, mantida a remuneração do cargo de origem. (Parágrafo acrescido pela Emenda Constitucional nº 103, de 2019)\n\n§ 14. A aposentadoria concedida com a utilização de tempo de contribuição decorrente de cargo, emprego ou função pública, inclusive do Regime Geral de Previdência Social, acarretará o rompimento do vínculo que gerou o referido tempo de contribuição. (Parágrafo acrescido pela Emenda Constitucional nº 103, de 2019)\n\n§ 15. É vedada a complementação de aposentadorias de servidores públicos e de pensões por morte a seus dependentes que não seja decorrente do disposto nos §§ 14 a 16 do art. 40 ou que não seja prevista em lei que extinga regime próprio de previdência social. (Parágrafo acrescido pela Emenda Constitucional nº 103, de 2019)\n\n§ 16. Os órgãos e entidades da administração pública, individual ou conjuntamente, devem realizar avaliação das políticas públicas, inclusive com divulgação do objeto a ser avaliado e dos resultados alcançados, na forma da lei. (Parágrafo acrescido pela Emenda Constitucional nº 109, de 2021)\n\n§ 17. (Vide Emenda Constitucional nº 132, de 2023)\n\n§ 18. (Vide Emenda Constitucional nº 132, de 2023)",
@@ -2175,15 +3054,61 @@
     "q-sub-0046",
     "q-sub-0047",
     "q-sub-0048"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-38",
    "slug": "art-38-comentado",
    "rotulo": "Art. 38",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Servidor público no exercício de mandato eletivo",
+   "resumo": "O servidor eleito para mandato federal, estadual ou distrital se afasta do cargo. Se for Prefeito, também se afasta, mas pode optar pela remuneração do cargo. Se for Vereador e houver compatibilidade de horários, acumula; sem ela, segue a regra do Prefeito. O tempo de afastamento conta para tudo, menos promoção por merecimento.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo vale para servidores da administração direta, autárquica e fundacional. A gradação é o que cai em prova: o Vereador é o único que pode acumular cargo e mandato, e só quando os horários forem compatíveis."
+    },
+    {
+     "tipo": "tabela",
+     "titulo": "Mandato e cargo",
+     "colunas": [
+      "Mandato",
+      "Cargo",
+      "Remuneração"
+     ],
+     "linhas": [
+      [
+       "Federal, estadual ou distrital",
+       "Afastado",
+       "A do mandato"
+      ],
+      [
+       "Prefeito",
+       "Afastado",
+       "Pode optar entre a do cargo e a do mandato"
+      ],
+      [
+       "Vereador com horários compatíveis",
+       "Continua no cargo",
+       "Recebe as duas"
+      ],
+      [
+       "Vereador sem compatibilidade",
+       "Afastado",
+       "Pode optar"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Previdência durante o mandato",
+     "texto": "Quem é segurado de regime próprio continua filiado ao regime do ente de origem enquanto exerce o mandato (inciso V). Não passa para o regime do ente onde está o mandato."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o servidor eleito Prefeito acumula cargo e mandato, ou que o tempo de afastamento conta para promoção por merecimento."
+    }
+   ],
    "juris": [],
    "revisao": "ffc774016642",
    "rubrica": "",
@@ -2197,16 +3122,49 @@
     "q-prof-4750",
     "q-prof-4751",
     "q-sim-0179"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-39",
    "slug": "art-39-comentado",
    "rotulo": "Art. 39",
-   "tema": "Dos Servidores Públicos",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Regime dos servidores, remuneração e subsídio",
+   "resumo": "Cada ente institui conselho de política de pessoal. A remuneração considera a complexidade do cargo e os requisitos de investidura. Membros de Poder, detentores de mandato, Ministros e Secretários recebem subsídio em parcela única, sem gratificação. O § 3º estende ao servidor vários direitos do art. 7º.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O conselho de política de administração e remuneração de pessoal é obrigatório para todos os entes, não só para a União. As escolas de governo são da União, dos Estados e do DF, e a participação nos cursos é requisito de promoção."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Subsídio em parcela única",
+     "texto": "Membro de Poder, detentor de mandato eletivo, Ministro de Estado e Secretários estaduais e municipais recebem subsídio sem acréscimo de gratificação, adicional, abono, prêmio ou verba de representação (§ 4º). Para servidores organizados em carreira, o subsídio é facultativo (\"poderá\", § 8º); para policiais, é obrigatório (art. 144, § 9º)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Direitos do art. 7º que valem para o servidor",
+     "texto": "O § 3º estende ao servidor, entre outros, salário mínimo, décimo terceiro, férias com um terço e licença à gestante. O mínimo se refere ao total da remuneração, não ao vencimento básico (Súmula Vinculante 16). Servidor em jornada reduzida também não pode receber abaixo do mínimo (Tema 900)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Admitir gratificação de representação somada ao subsídio, dizer que o subsídio é obrigatório para toda carreira ou que o conselho de pessoal é facultativo para Estados e Municípios."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-sv-16",
+     "quem": "Súmula Vinculante 16",
+     "texto": "Os artigos 7º, IV, e 39, § 3º (redação da EC 19/98), da Constituição, referem-se ao total da remuneração percebida pelo servidor público.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=1237"
+    },
+    {
+     "k": "stf-rg-900",
+     "quem": "STF, Tema 900 de repercussão geral",
+     "texto": "É defeso o pagamento de remuneração em valor inferior ao salário mínimo ao servidor público, ainda que labore em jornada reduzida de trabalho.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=900"
+    }
+   ],
    "revisao": "7afd4178fa5f",
    "rubrica": "Dos Servidores Públicos",
    "texto": "Art. 39. A União, os Estados, o Distrito Federal e os Municípios instituirão conselho de política de administração e remuneração de pessoal, integrado por servidores designados pelos respectivos Poderes. (Caput com redação dada pela Emenda Constitucional nº 19, de 1998; vide ADI nº 2.135)\n\n§ 1º A fixação dos padrões de vencimento e dos demais componentes do sistema remuneratório observará:\n\nI - a natureza, o grau de responsabilidade e a complexidade dos cargos componentes de cada carreira;\n\nII - os requisitos para a investidura;\n\nIII - as peculiaridades dos cargos. (Parágrafo com redação dada pela Emenda Constitucional nº 19, de 1998)\n\n§ 2º A União, os Estados e o Distrito Federal manterão escolas de governo para a formação e o aperfeiçoamento dos servidores públicos, constituindo-se a participação nos cursos um dos requisitos para a promoção na carreira, facultada, para isso, a celebração de convênios ou contratos entre os entes federados. (Parágrafo com redação dada pela Emenda Constitucional nº 19, de 1998)\n\n§ 3º Aplica-se aos servidores ocupantes de cargo público o disposto no art. 7º, IV, VII, VIII, IX, XII, XIII, XV, XVI, XVII, XVIII, XIX, XX, XXII e XXX, podendo a lei estabelecer requisitos diferenciados de admissão quando a natureza do cargo o exigir. (Parágrafo acrescido pela Emenda Constitucional nº 19, de 1998)\n\n§ 4º O membro de Poder, o detentor de mandato eletivo, os Ministros de Estado e os Secretários Estaduais e Municipais serão remunerados exclusivamente por subsídio fixado em parcela única, vedado o acréscimo de qualquer gratificação, adicional, abono, prêmio, verba de representação ou outra espécie remuneratória, obedecido, em qualquer caso, o disposto no art. 37, X e XI. (Parágrafo acrescido pela Emenda Constitucional nº 19, de 1998)\n\n§ 5º Lei da União, dos Estados, do Distrito Federal e dos Municípios poderá estabelecer a relação entre a maior e a menor remuneração dos servidores públicos, obedecido, em qualquer caso, o disposto no art. 37, XI. (Parágrafo acrescido pela Emenda Constitucional nº 19, de 1998)\n\n§ 6º Os Poderes Executivo, Legislativo e Judiciário publicarão anualmente os valores do subsídio e da remuneração dos cargos e empregos públicos. (Parágrafo acrescido pela Emenda Constitucional nº 19, de 1998)\n\n§ 7º Lei da União, dos Estados, do Distrito Federal e dos Municípios disciplinará a aplicação de recursos orçamentários provenientes da economia com despesas correntes em cada órgão, autarquia e fundação, para aplicação no desenvolvimento de programas de qualidade e produtividade, treinamento e desenvolvimento, modernização, reaparelhamento e racionalização do serviço público, inclusive sob a forma de adicional ou prêmio de produtividade. (Parágrafo acrescido pela Emenda Constitucional nº 19, de 1998)\n\n§ 8º A remuneração dos servidores públicos organizados em carreira poderá ser fixada nos termos do § 4º. (Parágrafo acrescido pela Emenda Constitucional nº 19, de 1998)\n\n§ 9º É vedada a incorporação de vantagens de caráter temporário ou vinculadas ao exercício de função de confiança ou de cargo em comissão à remuneração do cargo efetivo. (Parágrafo acrescido pela Emenda Constitucional nº 103, de 2019)",
@@ -2230,16 +3188,60 @@
     "q-sefadm-0040",
     "q-sefadm2-0001",
     "q-sefadm2-0002"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-40",
    "slug": "art-40-comentado",
    "rotulo": "Art. 40",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Regime próprio de previdência dos servidores",
+   "resumo": "O regime próprio dos servidores efetivos é contributivo e solidário, com contribuição do ente, de ativos, aposentados e pensionistas. Após a EC 103/2019, a aposentadoria voluntária da União exige 62 anos (mulher) e 65 (homem); a compulsória é aos 75 anos, na forma da lei complementar. O artigo trata ainda de aposentadorias especiais, pensão e previdência complementar.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 40 é só para titulares de cargo efetivo. Quem ocupa exclusivamente cargo em comissão, temporário ou emprego público vai para o regime geral (§ 13). O STF excluiu também os estáveis do art. 19 do ADCT que não são efetivos (Tema 1254)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Idades depois da EC 103/2019",
+     "texto": "Na União, a voluntária exige 62 anos para mulher e 65 para homem, mais tempo de contribuição fixado em lei. Estados, DF e Municípios fixam as suas idades nas próprias Constituições e leis orgânicas. A compulsória ocorre aos 70 ou aos 75 anos, conforme lei complementar."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Aposentadorias especiais",
+     "texto": "Só por lei complementar do ente, para servidor com deficiência, policiais e agentes penitenciários e socioeducativos, e quem trabalha exposto a agentes nocivos (§§ 4º-A a 4º-C). Professor da educação infantil e dos ensinos fundamental e médio tem idade reduzida em cinco anos (§ 5º). Enquanto não vinha a lei, valiam as regras do regime geral sobre atividade especial (Súmula Vinculante 33)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Contribuição de inativos e tempo fictício",
+     "texto": "Aposentados e pensionistas contribuem sobre o que passar do teto do regime geral (§ 18). É proibida qualquer contagem de tempo de contribuição fictício (§ 10). Auxílio-alimentação não se estende aos inativos (Súmula Vinculante 55)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dar 60 anos para a servidora federal, dizer que o comissionado puro é segurado do regime próprio ou que lei pode criar tempo fictício para carreira de risco."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-rg-1254",
+     "quem": "STF, Tema 1254 de repercussão geral",
+     "texto": "Somente os servidores públicos civis detentores de cargo efetivo (art. 40, CF, na redação dada pela EC 20/98) são vinculados ao regime próprio de previdência social, a excluir os estáveis nos termos do art. 19 do ADCT e os demais servidores admitidos sem concurso público, ressalvadas as aposentadorias e pensões já concedidas ou com requisitos já satisfeitos até a data da publicação da ata de julgamento destes embargos declaratórios",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1254"
+    },
+    {
+     "k": "stf-sv-33",
+     "quem": "Súmula Vinculante 33",
+     "texto": "Aplicam-se ao servidor público, no que couber, as regras do regime geral da previdência social sobre aposentadoria especial de que trata o artigo 40, § 4º, inciso III da Constituição Federal, até a edição de lei complementar específica.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=1941"
+    },
+    {
+     "k": "stf-sv-55",
+     "quem": "Súmula Vinculante 55",
+     "texto": "O direito ao auxílio-alimentação não se estende aos servidores inativos.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=3014"
+    }
+   ],
    "revisao": "4d4daa2d8312",
    "rubrica": "",
    "texto": "Art. 40. O regime próprio de previdência social dos servidores titulares de cargos efetivos terá caráter contributivo e solidário, mediante contribuição do respectivo ente federativo, de servidores ativos, de aposentados e de pensionistas, observados critérios que preservem o equilíbrio financeiro e atuarial. (“Caput” do artigo com redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 1º O servidor abrangido por regime próprio de previdência social será aposentado: (Parágrafo com redação dada pela Emenda Constitucional nº 103, de 2019)\n\nI - por incapacidade permanente para o trabalho, no cargo em que estiver investido, quando insuscetível de readaptação, hipótese em que será obrigatória a realização de avaliações periódicas para verificação da continuidade das condições que ensejaram a concessão da aposentadoria, na forma de lei do respectivo ente federativo; (Inciso com redação dada pela Emenda Constitucional nº 103, de 2019)\n\nII - compulsoriamente, com proventos proporcionais ao tempo de contribuição, aos 70 (setenta) anos de idade, ou aos 75 (setenta e cinco) anos de idade, na forma de lei complementar; (Inciso com redação dada pela Emenda Constitucional nº 88, de 2015)\n\nIII - no âmbito da União, aos 62 (sessenta e dois) anos de idade, se mulher, e aos 65 (sessenta e cinco) anos de idade, se homem, e, no âmbito dos Estados, do Distrito Federal e dos Municípios, na idade mínima estabelecida mediante emenda às respectivas Constituições e Leis Orgânicas, observados o tempo de contribuição e os demais requisitos estabelecidos em lei complementar do respectivo ente federativo. (Inciso com redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 2º Os proventos de aposentadoria não poderão ser inferiores ao valor mínimo a que se refere o § 2º do art. 201 ou superiores ao limite máximo estabelecido para o Regime Geral de Previdência Social, observado o disposto nos §§ 14 a 16. (Parágrafo com redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 3º As regras para cálculo de proventos de aposentadoria serão disciplinadas em lei do respectivo ente federativo. (Parágrafo com redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 4º É vedada a adoção de requisitos ou critérios diferenciados para concessão de benefícios em regime próprio de previdência social, ressalvado o disposto nos §§ 4º-A, 4º-B, 4º-C, 5º e 5º-A deste artigo. (Parágrafo com redação dada pela Emenda Constitucional nº 140, de 2026)\n\n§ 4º-A. Poderão ser estabelecidos por lei complementar do respectivo ente federativo idade e tempo de contribuição diferenciados para aposentadoria de servidores com deficiência, previamente submetidos a avaliação biopsicossocial realizada por equipe multiprofissional e interdisciplinar. (Parágrafo acrescido pela Emenda Constitucional nº 103, de 2019)\n\n§ 4º-B. Poderão ser estabelecidos por lei complementar do respectivo ente federativo idade e tempo de contribuição diferenciados para aposentadoria de ocupantes do cargo de agente penitenciário, de agente socioeducativo ou de policial dos órgãos de que tratam o inciso IV do caput do art. 51, o inciso XIII do caput do art. 52 e os incisos I a IV do caput do art. 144. (Parágrafo acrescido pela Emenda Constitucional nº 103, de 2019)\n\n§ 4º-C. Poderão ser estabelecidos por lei complementar do respectivo ente federativo idade e tempo de contribuição diferenciados para aposentadoria de servidores cujas atividades sejam exercidas com efetiva exposição a agentes químicos, físicos e biológicos prejudiciais à saúde, ou associação desses agentes, vedada a caracterização por categoria profissional ou ocupação. (Parágrafo acrescido pela Emenda Constitucional nº 103, de 2019)\n\n§ 5º Os ocupantes do cargo de professor terão idade mínima reduzida em 5 (cinco) anos em relação às idades decorrentes da aplicação do disposto no inciso III do § 1º, desde que comprovem tempo de efetivo exercício das funções de magistério na educação infantil e no ensino fundamental e médio fixado em lei complementar do respectivo ente federativo. (Parágrafo com redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 5º-A. O requisito de idade a que se refere o inciso III do § 1º deste artigo será de 57 (cinquenta e sete) anos de idade, se mulher, e 60 (sessenta) anos de idade, se homem, para o agente comunitário de saúde e o agente de combate às endemias que comprovem o mínimo de 25 (vinte e cinco) anos de tempo de contribuição e de efetivo exercício na respectiva atividade profissional. (Parágrafo acrescido pela Emenda Constitucional nº 140, de 2026)\n\n§ 6º Ressalvadas as aposentadorias decorrentes dos cargos acumuláveis na forma desta Constituição, é vedada a percepção de mais de uma aposentadoria à conta de regime próprio de previdência social, aplicando-se outras vedações, regras e condições para a acumulação de benefícios previdenciários estabelecidas no Regime Geral de Previdência Social. (Parágrafo com redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 7º Observado o disposto no § 2º do art. 201, quando se tratar da única fonte de renda formal auferida pelo dependente, o benefício de pensão por morte será concedido nos termos de lei do respectivo ente federativo, a qual tratará de forma diferenciada a hipótese de morte dos servidores de que trata o § 4º-B decorrente de agressão sofrida no exercício ou em razão da função. (Parágrafo com redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 8º É assegurado o reajustamento dos benefícios para preservar-lhes, em caráter permanente, o valor real, conforme critérios estabelecidos em lei. (Parágrafo com redação dada pela Emenda Constitucional nº 41, de 2003)\n\n§ 9º O tempo de contribuição federal, estadual, distrital ou municipal será contado para fins de aposentadoria, observado o disposto nos §§ 9º e 9º-A do art. 201, e o tempo de serviço correspondente será contado para fins de disponibilidade. (Parágrafo com redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 10. A lei não poderá estabelecer qualquer forma de contagem de tempo de contribuição fictício. (Parágrafo com redação dada pela Emenda Constitucional nº 20, de 1998)\n\n§ 11. Aplica-se o limite fixado no art. 37, XI, à soma total dos proventos de inatividade, inclusive quando decorrentes da acumulação de cargos ou empregos públicos, bem como de outras atividades sujeitas a contribuição para o regime geral de previdência social, e ao montante resultante da adição de proventos de inatividade com remuneração de cargo acumulável na forma desta Constituição, cargo em comissão declarado em lei de livre nomeação e exoneração, e de cargo eletivo. (Parágrafo com redação dada pela Emenda Constitucional nº 20, de 1998)\n\n§ 12. Além do disposto neste artigo, serão observados, em regime próprio de previdência social, no que couber, os requisitos e critérios fixados para o Regime Geral de Previdência Social. (Parágrafo com redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 13. Aplica-se ao agente público ocupante, exclusivamente, de cargo em comissão declarado em lei de livre nomeação e exoneração, de outro cargo temporário, inclusive mandato eletivo, ou de emprego público, o Regime Geral de Previdência Social. (Parágrafo com redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 14. A União, os Estados, o Distrito Federal e os Municípios instituirão, por lei de iniciativa do respectivo Poder Executivo, regime de previdência complementar para servidores públicos ocupantes de cargo efetivo, observado o limite máximo dos benefícios do Regime Geral de Previdência Social para o valor das aposentadorias e das pensões em regime próprio de previdência social, ressalvado o disposto no § 16. (Parágrafo com redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 15. O regime de previdência complementar de que trata o § 14 oferecerá plano de benefícios somente na modalidade contribuição definida, observará o disposto no art. 202 e será efetivado por intermédio de entidade fechada de previdência complementar ou de entidade aberta de previdência complementar. (Parágrafo com redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 16. Somente mediante sua prévia e expressa opção, o disposto nos §§ 14 e 15 poderá ser aplicado ao servidor que tiver ingressado no serviço público até a data da publicação do ato de instituição do correspondente regime de previdência complementar. (Parágrafo com redação dada pela Emenda Constitucional nº 20, de 1998)\n\n§ 17. Todos os valores de remuneração considerados para o cálculo do benefício previsto no § 3º serão devidamente atualizados, na forma da lei. (Parágrafo acrescido pela Emenda Constitucional nº 41, de 2003)\n\n§ 18. Incidirá contribuição sobre os proventos de aposentadorias e pensões concedidas pelo regime de que trata este artigo que superem o limite máximo estabelecido para os benefícios do regime geral de previdência social de que trata o art. 201, com percentual igual ao estabelecido para os servidores titulares de cargos efetivos. (Parágrafo acrescido pela Emenda Constitucional nº 41, de 2003)\n\n§ 19. Observados critérios a serem estabelecidos em lei do respectivo ente federativo, o servidor titular de cargo efetivo que tenha completado as exigências para a aposentadoria voluntária e que opte por permanecer em atividade poderá fazer jus a um abono de permanência equivalente, no máximo, ao valor da sua contribuição previdenciária, até completar a idade para aposentadoria compulsória. (Parágrafo acrescido pela Emenda Constitucional nº 41, de 2003, e com nova redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 20. É vedada a existência de mais de um regime próprio de previdência social e de mais de um órgão ou entidade gestora desse regime em cada ente federativo, abrangidos todos os poderes, órgãos e entidades autárquicas e fundacionais, que serão responsáveis pelo seu financiamento, observados os critérios, os parâmetros e a natureza jurídica definidos na lei complementar de que trata o § 22. (Parágrafo acrescido pela Emenda Constitucional nº 41, de 2003, e com nova redação dada pela Emenda Constitucional nº 103, de 2019)\n\n§ 21. (Parágrafo acrescido pela Emenda Constitucional nº 47, de 2005, e revogado pela Emenda Constitucional nº 103, de 2019) (Vide inciso II do art. 36 da Emenda Constitucional nº 103, de 2019)\n\n§ 22. Vedada a instituição de novos regimes próprios de previdência social, lei complementar federal estabelecerá, para os que já existam, normas gerais de organização, de funcionamento e de responsabilidade em sua gestão, dispondo, entre outros aspectos, sobre:\n\nI - requisitos para sua extinção e consequente migração para o Regime Geral de Previdência Social;\n\nII - modelo de arrecadação, de aplicação e de utilização dos recursos;\n\nIII - fiscalização pela União e controle externo e social;\n\nIV - definição de equilíbrio financeiro e atuarial;\n\nV - condições para instituição do fundo com finalidade previdenciária de que trata o art. 249 e para vinculação a ele dos recursos provenientes de contribuições e dos bens, direitos e ativos de qualquer natureza;\n\nVI - mecanismos de equacionamento do deficit atuarial;\n\nVII - estruturação do órgão ou entidade gestora do regime, observados os princípios relacionados com governança, controle interno e transparência;\n\nVIII - condições e hipóteses para responsabilização daqueles que desempenhem atribuições relacionadas, direta ou indiretamente, com a gestão do regime;\n\nIX - condições para adesão a consórcio público;\n\nX - parâmetros para apuração da base de cálculo e definição de alíquota de contribuições ordinárias e extraordinárias. (Parágrafo acrescido pela Emenda Constitucional nº 103, de 2019)",
@@ -2312,15 +3314,35 @@
     "q-prof-4341",
     "q-prof-4753",
     "q-prof-4754"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-41",
    "slug": "art-41-comentado",
    "rotulo": "Art. 41",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Estabilidade do servidor",
+   "resumo": "O servidor nomeado por concurso para cargo efetivo fica estável após três anos de efetivo exercício e avaliação especial de desempenho. Estável só perde o cargo por sentença transitada em julgado, processo administrativo com ampla defesa ou avaliação periódica de desempenho prevista em lei complementar.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Estabilidade é no serviço público, não no cargo: se o cargo for extinto, o estável vai para a disponibilidade. Ela exige três coisas: concurso, cargo efetivo e três anos de efetivo exercício, mais a avaliação especial feita por comissão instituída para esse fim (§ 4º). Empregado público e comissionado puro não adquirem essa estabilidade."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Reintegração e recondução",
+     "texto": "Se a demissão do estável for anulada por sentença, ele é reintegrado. Quem estava na vaga, se estável, é reconduzido ao cargo de origem sem indenização, aproveitado em outro cargo ou posto em disponibilidade (§ 2º)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Disponibilidade",
+     "texto": "Extinto o cargo ou declarada sua desnecessidade, o estável fica em disponibilidade com remuneração proporcional ao tempo de serviço, até ser aproveitado em outro cargo (§ 3º)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o ocupante reconduzido recebe indenização, que a disponibilidade é com remuneração integral ou que a estabilidade vem com dois anos."
+    }
+   ],
    "juris": [],
    "revisao": "2cca5cc067eb",
    "rubrica": "",
@@ -2337,15 +3359,35 @@
     "q-constcomp-36-005",
     "q-prof-3030",
     "q-prof-4755"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-42",
    "slug": "art-42-comentado",
    "rotulo": "Art. 42",
-   "tema": "Dos Militares dos Estados, do Distrito Federal e dos Territórios",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Militares dos Estados, do DF e dos Territórios",
+   "resumo": "Policiais militares e bombeiros militares, organizados com base na hierarquia e na disciplina, são militares dos Estados, do DF e dos Territórios. Valem para eles regras do art. 14, § 8º, do art. 40, § 9º, e do art. 142, §§ 2º e 3º, e as patentes dos oficiais são dadas pelo Governador. Pensionistas seguem a lei específica do ente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo coloca PM e bombeiros no mesmo regime de hierarquia e disciplina das Forças Armadas, mas como militares do ente estadual. Por isso não cabe habeas corpus contra punição disciplinar quanto ao mérito (art. 142, § 2º), e eles não podem fazer greve nem se sindicalizar (art. 142, § 3º, IV)."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Quem dá a patente",
+     "texto": "O § 1º remete ao art. 142, § 3º, mas com uma troca: as patentes dos oficiais são conferidas pelo respectivo Governador, não pelo Presidente da República."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pensionistas",
+     "texto": "O regime das pensões é o da lei específica do respectivo ente (§ 2º), e não de lei federal nacional."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o Presidente confere as patentes dos oficiais da PM ou que os pensionistas seguem lei federal."
+    }
+   ],
    "juris": [],
    "revisao": "6b82aec6ed69",
    "rubrica": "Dos Militares dos Estados, do Distrito Federal e dos Territórios",
@@ -2357,16 +3399,38 @@
     "q-prof-17937",
     "q-prof-17938",
     "q-prof-17939"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-43",
    "slug": "art-43-comentado",
    "rotulo": "Art. 43",
-   "tema": "Seção IV Das Regiões",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Regiões de desenvolvimento",
+   "resumo": "A União pode articular sua ação em um mesmo complexo geoeconômico e social para desenvolvê-lo e reduzir desigualdades regionais. Lei complementar trata da integração dessas regiões e de seus organismos, e os incentivos regionais incluem igualdade de tarifas, juros favorecidos e benefícios em tributos federais.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Região de desenvolvimento não é ente federativo nem tem autonomia política: é só um recorte administrativo para a União planejar. Exemplos são as áreas da Sudene e da Sudam. Quem articula é a União, não os Estados, e por lei complementar."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Zona Franca e créditos de IPI",
+     "texto": "Os incentivos regionais do § 2º serviram ao STF para garantir crédito de IPI na compra de insumos isentos vindos da Zona Franca de Manaus (Tema 322 de repercussão geral)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que os Estados criam essas regiões com personalidade política ou que lei ordinária basta para as condições de integração."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-rg-322",
+     "quem": "STF, Tema 322 de repercussão geral",
+     "texto": "Há direito ao creditamento de IPI na entrada de insumos, matéria-prima e material de embalagem adquiridos junto à Zona Franca de Manaus sob o regime de isenção, considerada a previsão de incentivos regionais constante do art. 43, § 2º, III, da Constituição Federal, combinada com o comando do art. 40 do ADCT.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=322"
+    }
+   ],
    "revisao": "77c94ccb1a10",
    "rubrica": "Seção IV Das Regiões",
    "texto": "Art. 43. Para efeitos administrativos, a União poderá articular sua ação em um mesmo complexo geoeconômico e social, visando a seu desenvolvimento e à redução das desigualdades regionais.\n\n§ 1º Lei complementar disporá sobre:\n\nI - as condições para integração de regiões em desenvolvimento;\n\nII - a composição dos organismos regionais que executarão, na forma da lei, os planos regionais, integrantes dos planos nacionais de desenvolvimento econômico e social, aprovados juntamente com estes.\n\n§ 2º Os incentivos regionais compreenderão, além de outros, na forma da lei:\n\nI - igualdade de tarifas, fretes, seguros e outros itens de custos e preços de responsabilidade do poder público;\n\nII - juros favorecidos para financiamento de atividades prioritárias;\n\nIII - isenções, reduções ou diferimento temporário de tributos federais devidos por pessoas físicas ou jurídicas;\n\nIV - prioridade para o aproveitamento econômico e social dos rios e das massas de água represadas ou represáveis nas regiões de baixa renda, sujeitas a secas periódicas.\n\n§ 3º Nas áreas a que se refere o § 2º, IV, a União incentivará a recuperação de terras áridas e cooperará com os pequenos e médios proprietários rurais para o estabelecimento, em suas glebas, de fontes de água e de pequena irrigação.\n\n§ 4º Sempre que possível, a concessão dos incentivos regionais a que se refere o § 2º, III, considerará critérios de sustentabilidade ambiental e redução das emissões de carbono. (Parágrafo acrescido pela Emenda Constitucional nº 132, de 2023)",
@@ -2384,7 +3448,8 @@
     "q-ls-41670",
     "q-ls-41671",
     "q-ls-41672"
-   ]
+   ],
+   "revisado_em": "2026-12-03"
   },
   {
    "unit": "nCF-1988-art-44",
