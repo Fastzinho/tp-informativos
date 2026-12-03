@@ -6,6 +6,8 @@
  * tpl_menu_v1/v2), o <nav class="tp-nav"> e o <style> logo depois dele são trocados na hora de montar a página.
  * Assim o menu fica versionado aqui e volta ao que está no banco se este arquivo sair.
  *
+ * - "Estudar" leva a /estudar/ (0.41.1, 03/12/2026): é a página do app que entra no Google; ?tp_app=1 é bloqueado no robots.txt
+ *   e não passa sinal de link. O app é o mesmo.
  * - "Concursos" (/concursos/) é o primeiro item: é a porta de entrada dos planos (regra de 01/12).
  * - Os itens somem por prioridade conforme a tela encolhe e vão para o botão "Menu" (details/summary: abre por
  *   teclado e leitor de tela sem JS). Nenhum item fica inalcançável no celular, como acontecia com Lei seca,
@@ -46,7 +48,7 @@ function tpi_menu_html() {
 		. 'document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});'
 		. 'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})();</script>';
 	return '<nav class="tp-nav" aria-label="Principal" data-tpi="1">' . $barra . $menu
-		. '<a href="/?tp_app=1" class="tp-nav-cta">Estudar' . $seta . '</a></nav>' . tpi_menu_css() . $js;
+		. '<a href="/estudar/" class="tp-nav-cta">Estudar' . $seta . '</a></nav>' . tpi_menu_css() . $js;
 }
 
 function tpi_menu_css() {
