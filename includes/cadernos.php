@@ -512,7 +512,9 @@ function tpc_figuras( $f, $hb = 'h3' ) {
 }
 
 /* 0.26.0: "Para entender este tema" (playbook, seção 13.7). Só em tema que depende de conceito de outro tema: até três
-   itens, cada um com a ideia em uma frase simples e o link para o tema onde ela está explicada. */
+   itens, cada um com a ideia em uma frase simples e o link para o tema onde ela está explicada.
+   0.39.2: o link usa tpc_link_tema (âncora #tema na página da matéria; URL própria só com "pagina_propria"). Antes
+   ia para a URL antiga do tema, que dá 301 para a âncora: link interno para redirecionamento (Search Console). */
 function tpc_para_entender( $itens, $irmaos = array() ) {
 	if ( empty( $itens ) || ! is_array( $itens ) ) {
 		return '';
@@ -526,7 +528,7 @@ function tpc_para_entender( $itens, $irmaos = array() ) {
 		$h .= '<li>' . tpc_html( $x['texto'] ?? '' );
 		$sl = (string) ( $x['tema'] ?? '' );
 		if ( $sl && isset( $mapa[ $sl ] ) ) {
-			$h .= ' <a href="' . esc_url( get_permalink( $mapa[ $sl ] ) ) . '">Ver: ' . esc_html( $mapa[ $sl ]->post_title ) . '</a>';
+			$h .= ' <a href="' . esc_url( tpc_link_tema( $mapa[ $sl ] ) ) . '">Ver: ' . esc_html( $mapa[ $sl ]->post_title ) . '</a>';
 		}
 		$h .= '</li>';
 	}

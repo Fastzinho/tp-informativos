@@ -10,6 +10,8 @@ Uso (com um clone do app em ../tchaupobreza):
   (tema, resumo, blocos, revisado_em).
 - --novos A-B cria o esqueleto dos artigos A a B (na ordem da lei, sem revogados) com "resumo" vazio.
   Artigo sem resumo não é publicado.
+- Gera lei-seca/texto/<lei>.json (página da lei; cada artigo leva "jj", a lista leve dos julgados vinculados no app,
+  com link para o julgado comentado do site quando houver) e lei-seca/juris/<lei>.json (as teses, lidas sob demanda).
 - Se a revisão de um artigo já comentado mudou, avisa: o comentário precisa ser revisto (regra da trava).
 O app é privado; o script só copia o que já é público (texto da lei, contagem e ids de questões, julgados).
 """
@@ -22,8 +24,10 @@ from pathlib import Path
 
 NOTA = re.compile(r"\s*\((?:Artigo|Par[áa]grafo|Inciso|Al[íi]nea|Reda[çc][ãa]o|Inclu[íi]d|Acrescid|Nome jur[íi]dico|Vide|Revogad)[^()]*(?:\([^()]*\)[^()]*)*\)\s*$")
 FIM_FRASE = re.compile(r"[.:;)\]]$")
-ESPECIE = {"sumula": "Súmula {n} do {c}", "sumula-vinculante": "Súmula Vinculante {n}", "informativo": "{c}, Informativo {n}",
-           "tese": "{c}, Jurisprudência em Teses {n}", "repetitivo": "{c}, Tema repetitivo {n}", "rg": "{c}, Tema {n} de repercussão geral"}
+ESPECIE = {"sumula": "Súmula {n} do {c}", "sumula-vinculante": "Súmula Vinculante {n}", "sv": "Súmula Vinculante {n}", "informativo": "{c}, Informativo {n}",
+           "tese": "{c}, Jurisprudência em Teses {n}", "repetitivo": "{c}, Tema repetitivo {n}", "rg": "{c}, Tema {n} de repercussão geral",
+           "tema-rg": "{c}, Tema {n} de repercussão geral"}
+COMENTADOS = "https://tchaupobreza.com.br/wp-json/tchau-pobreza/v1/comentados"
 
 
 def carrega_app(app: Path, lei_id: str):
@@ -110,6 +114,122 @@ def slug_de(rotulo):
     return f"art-{m.group(1)}{m.group(2).lower()}-comentado"
 
 
+# 0.40.0: julgado comentado do site ligado ao precedente, pela mesma regra do app (src/lib/commented.ts): CNOT do STJ,
+# número do processo, número do tema e, por último, o início da tese. CNOT e início da tese só valem se os processos
+# não se contradizem.
+CLASSES = "AREsp|EREsp|REsp|RHC|HC|ARE|RE|ADPF|ADI|ADO|ADC|RMS|MS|Rcl|AgInt|AgRg|CC|Pet|APn|IAC|IRDR|SIRDR|AI|Inq|AP"
+PROC = re.compile(rf"\b({CLASSES})\s*(?:n[º°o.]*\s*)?(\d[\d.]*\d)", re.I)
+
+
+def _fold(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s or "") if unicodedata.category(c) != "Mn").lower()
+
+
+def _proc_keys(court, s):
+    out = []
+    for m in PROC.finditer(s or ""):
+        n = m.group(2).replace(".", "").lstrip("0")
+        if len(n) >= 3:
+            out.append(f"p:{court}:{m.group(1).upper()}{n}")
+    return out
+
+
+def _tema_keys(court, s):
+    return [f"t:{court}:" + m.group(1).replace(".", "").lstrip("0") for m in re.finditer(r"\bTema\s*(?:n[º°o.]*\s*)?(\d[\d.]*)", s or "", re.I)]
+
+
+def _text_key(court, s):
+    w = re.sub(r"[^a-z0-9 ]+", " ", re.sub(r"^\s*\d+\s*[-.)]\s*", "", _fold(s))).split()
+    return f"x:{court}:" + " ".join(w[:12]) if len(w) >= 8 else ""
+
+
+def _cnot(s):
+    m = re.search(r"CNOT=(\d+)", s or "", re.I)
+    return "n:" + m.group(1).lstrip("0") if m else ""
+
+
+def _proc_of(p):
+    if p.get("species") in ("informativo", "tema-rg", "repetitivo"):
+        return _proc_keys(p.get("court", ""), (p.get("note") or "").split(" · ")[0])
+    return []
+
+
+def indice_comentados(itens):
+    idx = {}
+    for it in itens:
+        if not it.get("u"):
+            continue
+        c = it.get("c", "")
+        for k in [_cnot(it.get("f")), *_proc_keys(c, it.get("p")), *_tema_keys(c, it.get("p")), _text_key(c, it.get("d"))]:
+            if k and k not in idx:
+                idx[k] = it
+    return idx
+
+
+def comentado_de(idx, p):
+    court, keys = p.get("court", ""), []
+    if p.get("species") == "informativo" and court == "STJ":
+        m = re.search(r"-(\d{4,})$", p.get("key") or "")
+        n = "n:" + m.group(1).lstrip("0") if m else _cnot(p.get("url"))
+        if n:
+            keys.append(n)
+    if p.get("species") in ("tema-rg", "repetitivo"):
+        keys.append(f"t:{court}:" + str(p.get("number", "")).lstrip("0"))
+    pre = _proc_of(p)
+    keys += pre
+    x = _text_key(court, p.get("text"))
+    if x:
+        keys.append(x)
+    for k in keys:
+        it = idx.get(k)
+        if not it:
+            continue
+        if k[:2] in ("n:", "x:") and pre:
+            post = _proc_keys(it.get("c", ""), it.get("p"))
+            if post and not any(q in pre for q in post):
+                continue
+        return it["u"]
+    return ""
+
+
+def carrega_comentados(fonte):
+    """Mapa leve dos julgados comentados do site (público). Sem ele, os julgados saem só com a fonte oficial."""
+    if not fonte:
+        return {}
+    try:
+        if re.match(r"^https?://", fonte):
+            import urllib.request
+            with urllib.request.urlopen(urllib.request.Request(fonte, headers={"User-Agent": "tp-lei-seca"}), timeout=30) as r:
+                dados = json.loads(r.read().decode("utf-8"))
+        else:
+            dados = json.loads(Path(fonte).read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        print(f"AVISO julgados comentados indisponíveis ({e}); só a fonte oficial entra", file=sys.stderr)
+        return {}
+    return indice_comentados(dados.get("items", []) if isinstance(dados, dict) else [])
+
+
+def julgados_do_artigo(links, prec, com):
+    """Lista leve que vai no HTML da página da lei: rótulo, dispositivo, alerta de redação e o link do julgado comentado
+    do site. A tese e o link da fonte oficial ficam em lei-seca/juris/<lei>.json e são lidos sob demanda
+    (tp/v1/lei-seca-juris), para a página da CF não pesar."""
+    out = []
+    for l in links:
+        p = prec.get(l.get("k"))
+        if not p or p.get("status") != "vigente":
+            continue
+        j = {"k": l["k"], "q": ESPECIE.get(p.get("species"), "{c} {n}").format(n=p.get("number"), c=p.get("court"))}
+        if l.get("p"):
+            j["p"] = l["p"]
+        if l.get("w"):
+            j["w"] = l["w"]
+        c = comentado_de(com, p) if com else ""
+        if c:
+            j["c"] = c
+        out.append(j)
+    return out
+
+
 def julgado(k, prec):
     p = prec.get(k)
     if not p or p.get("status") != "vigente":
@@ -186,18 +306,22 @@ def estrutura(units, doc=None):
     return partes
 
 
-def gera_texto(doc, units, por, jl, destino):
+def gera_texto(doc, units, por, jl, destino, prec=None, com=None):
     comentados = {x["unit"]: x["slug"] for x in doc.get("artigos", []) if x.get("resumo") and not x.get("revisao_pendente")}
     nomes = doc.get("titulos", {})  # nome dos títulos que a lei não traz no texto (ex.: Título I da Parte Geral do CP)
-    out, mapa, usados = [], {}, set()
+    out, mapa, usados, teses = [], {}, set(), {}
     for p in estrutura(units, doc):
         chave = p["parte"] + " " + p["titulo"]
         nome = nomes.get(chave) or p["nome"]
         arts = []
         for u, cap in p["arts"]:
+            jj = julgados_do_artigo(jl.get(u["id"], []), prec or {}, com or {})
+            for j in jj:
+                pj = (prec or {}).get(j["k"], {})
+                teses[j["k"]] = {"t": (pj.get("text") or "").strip(), "u": pj.get("url", "")}
             arts.append({"unit": u["id"], "revisao": u.get("revision", ""), "rotulo": u["label"].rstrip("."), "rubrica": rubrica_de(u), "capitulo": cap or "",
                          "texto": u["text"], "revogado": revogado(u), "questoes": len(por.get(u["id"], {})),
-                         "julgados": len(jl.get(u["id"], [])), "comentado": comentados.get(u["id"], "")})
+                         "julgados": len(jj), "jj": jj, "comentado": comentados.get(u["id"], "")})
         vivos = [a for a in arts if not a["revogado"]]
         base = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", (p["titulo"] + " " + nome).lower()).encode("ascii", "ignore").decode()).strip("-")
         slug, k = base, 2
@@ -219,6 +343,10 @@ def gera_texto(doc, units, por, jl, destino):
              "partes": out}
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(texto, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    # 0.40.0: teses dos julgados da lei, lidas sob demanda pela página (tp/v1/lei-seca-juris), fora do HTML.
+    jur = destino.parent.parent / "juris" / destino.name
+    jur.parent.mkdir(parents=True, exist_ok=True)
+    jur.write_text(json.dumps(dict(sorted(teses.items())), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return len(out)
 
 
@@ -227,6 +355,7 @@ def main():
     ap.add_argument("arquivo")
     ap.add_argument("--app", required=True, help="pasta codigo-fonte do clone do app")
     ap.add_argument("--novos", help="intervalo de artigos a criar, ex.: 21-40")
+    ap.add_argument("--comentados", default=COMENTADOS, help="mapa dos julgados comentados do site (URL ou arquivo; vazio = sem link)")
     a = ap.parse_args()
     arq = Path(a.arquivo)
     doc = json.loads(arq.read_text(encoding="utf-8"))
@@ -260,7 +389,7 @@ def main():
         x["questoes_ids"] = ids
         x["juris"] = [j for j in (julgado(j["k"] if isinstance(j, dict) else j, prec) for j in x.get("juris", [])) if j]
     arq.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    n = gera_texto(doc, units, por, jl, arq.parent / "texto" / arq.name)
+    n = gera_texto(doc, units, por, jl, arq.parent / "texto" / arq.name, prec, carrega_comentados(a.comentados))
     print(f"{len(arts)} artigos, {sum(1 for x in arts if x.get('resumo'))} comentados, {n} partes no texto, {avisos} avisos")
 
 

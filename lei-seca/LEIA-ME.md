@@ -19,6 +19,8 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 - Google: a página da lei só vai ao índice quando tem ao menos um artigo comentado (o texto puro é cópia do oficial); artigo comentado com 4 ou mais questões.
 - O app não guarda cópia: o botão "Ver artigo comentado" lê `GET /wp-json/tp/v1/lei-seca-indice` e abre a página com `?tp_embed=1` (tela única com a lei recolhida no topo, fora do Google).
 - Texto da lei, revisão, número e ids das questões e julgados vêm do app por script; só o comentário é escrito à mão.
+- Julgados no card do artigo (0.40.0, pedido do Jonatan em 03/12/2026): o chip "N julgados" abre a lista dos julgados vinculados ao artigo no app (`public/juris-links.json`), com rótulo, dispositivo, alerta de redação alterada e link para o julgado comentado do site quando existe (mesma regra de casamento do app). Só a lista leve vai no HTML; a tese e a fonte oficial ficam em `lei-seca/juris/<lei>.json` (gerado pelo `atualiza.py`, nunca editar) e são lidas ao abrir, por `GET /wp-json/tp/v1/lei-seca-juris?lei=<slug>&k=<chaves>`. Motivo: a CF tem 775 vínculos; a tese inteira no HTML somaria ~450 KB e é texto oficial repetido em toda a web.
+- Filtro Todos / Não lidos / Lidos na página da lei (0.40.0): só visual (o HTML segue com a lei inteira), usa o lido da conta (registro `law` do app). Visitante vê o filtro e, ao tocar em Não lidos ou Lidos, recebe o convite para entrar. Não há lido só no aparelho.
 
 ## 4. Fluxo de uma leva
 1. `python3 ferramentas/lei-seca/atualiza.py lei-seca/<lei>.json --app <clone do app>/codigo-fonte --novos 21-40` cria o esqueleto dos próximos artigos (sem revogados) e atualiza texto, revisão, questões e julgados de todos.
