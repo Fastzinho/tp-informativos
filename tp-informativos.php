@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.41.1
+ * Version:           0.42.0
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.41.1' );
+define( 'TPI_VERSION', '0.42.0' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -100,7 +100,9 @@ function tpi_register() {
 		// 0.7: cobertura retroativa
 		'tp_situacao'        => 'string',  // vigente | superada | revista | em_discussao (vazio = não conferida)
 		'tp_situacao_motivo' => 'string',  // 1 frase; aceita **negrito** e [texto](url)
-		'tp_situacao_em'     => 'string',  // AAAA-MM-DD da conferência
+		'tp_situacao_em'     => 'string',  // AAAA-MM-DD em que a situação atual passou a valer (muda só quando a situação muda)
+		// 0.42.0: última conferência, mesmo sem mudança (revisão por edição e trimestral). Não aciona o selo "Atualizado".
+		'tp_situacao_conferida' => 'string', // AAAA-MM-DD
 		'tp_jt_edicao'       => 'integer', // julgado: edição do Jurisprudência em Teses em que a tese aparece
 		'tp_ramo_jt'         => 'string',  // teses: ramo como o STJ classifica (agrupa o hub)
 		'tp_atualizada_em'   => 'string',  // teses: data da última atualização oficial da edição
@@ -752,7 +754,8 @@ function tpi_aviso_situacao( $id ) {
 	$em     = tpi_meta( $id, 'tp_situacao_em' );
 	$html   = '<div class="tpi-aviso tpi-situacao tpi-situacao--' . esc_attr( $sit ) . '" role="note"><strong>' . esc_html( $mapa[ $sit ][0] ) . '.</strong> ' . ( $motivo ? tpi_inline( $motivo ) : esc_html( $mapa[ $sit ][1] ) );
 	if ( $em ) {
-		$html .= ' <span class="tpi-situacao__data">(conferido em <time datetime="' . esc_attr( $em ) . '">' . esc_html( tpi_data_br( $em ) ) . '</time>)</span>';
+		$conf  = tpi_situacao_conferida( $id );
+		$html .= ' <span class="tpi-situacao__data">(conferido em <time datetime="' . esc_attr( $conf ) . '">' . esc_html( tpi_data_br( $conf ) ) . '</time>)</span>';
 	}
 	return $html . '</div>';
 }
@@ -782,8 +785,8 @@ function tpi_resumo_teses( $id ) {
 	if ( $at ) {
 		$itens[] = 'Edição oficial atualizada em <time datetime="' . esc_attr( $at ) . '">' . esc_html( tpi_data_br( $at ) ) . '</time>';
 	}
-	if ( tpi_meta( $id, 'tp_situacao_em' ) ) {
-		$itens[] = 'Situação das teses conferida em ' . esc_html( tpi_data_br( tpi_meta( $id, 'tp_situacao_em' ) ) );
+	if ( tpi_situacao_conferida( $id ) ) {
+		$itens[] = 'Situação das teses conferida em ' . esc_html( tpi_data_br( tpi_situacao_conferida( $id ) ) );
 	}
 	if ( $fonte ) {
 		$itens[] = '<a href="' . esc_url( $fonte ) . '" rel="noopener" target="_blank">Edição oficial no ' . esc_html( tpi_meta( $id, 'tp_tribunal' ) ) . '<span class="tpi-sr"> (abre em nova aba)</span></a>';
@@ -852,12 +855,33 @@ function tpi_ficha_julgado( $id ) {
 			$html .= '<div><dt>' . esc_html( $rotulo ) . '</dt><dd>' . $dd . '</dd></div>';
 		}
 	}
+	$html .= tpi_ficha_situacao( $id );
 	$rp = tpi_ramo_principal( get_post( $id ) );
 	if ( $rp ) { // 0.7.19: link interno para a página do ramo (hub temático).
 		$tps   = tpi_topicos_de( get_post( $id ), $rp->term_id );
 		$html .= '<div><dt>Ramo do Direito</dt><dd><a href="' . esc_url( get_term_link( $rp ) ) . '">' . esc_html( $rp->name ) . '</a>' . ( $tps ? ' · ' . esc_html( implode( ', ', wp_list_pluck( $tps, 'name' ) ) ) : '' ) . '</dd></div>';
 	}
 	return $html . '</dl>';
+}
+
+/* 0.42.0: data da última conferência da situação da tese (pedido do Jonatan em 03/12/2026).
+   "vigente" não vira selo: diz só que não houve mudança conhecida até a data, para não soar como garantia. */
+function tpi_situacao_conferida( $id ) {
+	$c  = (string) tpi_meta( $id, 'tp_situacao_conferida' );
+	$em = (string) tpi_meta( $id, 'tp_situacao_em' );
+	return max( $c, $em );
+}
+
+function tpi_ficha_situacao( $id ) {
+	$sit  = tpi_meta( $id, 'tp_situacao' );
+	$data = tpi_situacao_conferida( $id );
+	if ( ! $sit || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $data ) ) {
+		return '';
+	}
+	$mapa  = tpi_situacoes();
+	$quando = '<time datetime="' . esc_attr( $data ) . '">' . esc_html( tpi_data_br( $data ) ) . '</time>';
+	$valor = isset( $mapa[ $sit ] ) ? esc_html( $mapa[ $sit ][0] ) . ' · conferida em ' . $quando : 'Sem mudança conhecida até ' . $quando;
+	return '<div class="tpi-ficha__situacao"><dt>Situação da tese</dt><dd>' . $valor . '</dd></div>';
 }
 
 function tpi_fonte_julgado( $id ) {
@@ -1587,9 +1611,10 @@ function tpi_schema() {
 		'url'   => get_permalink( $id ),
 		'name'  => wp_strip_all_tags( get_the_title( $id ) ),
 	);
-	if ( tpi_meta( $id, 'tp_revisado_em' ) ) {
+	$revisto = max( (string) tpi_meta( $id, 'tp_revisado_em' ), tpi_situacao_conferida( $id ) ); // 0.42.0: conta a conferência da situação
+	if ( $revisto ) {
 		$webpage['reviewedBy']   = array( '@id' => $autor['@id'] );
-		$webpage['lastReviewed'] = tpi_meta( $id, 'tp_revisado_em' );
+		$webpage['lastReviewed'] = $revisto;
 	}
 	$article['isPartOf'] = array( '@id' => get_permalink( $id ) );
 	$graph[]             = $webpage;
