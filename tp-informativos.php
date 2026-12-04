@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.47.0
+ * Version:           0.47.1
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.47.0' );
+define( 'TPI_VERSION', '0.47.1' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -634,6 +634,8 @@ function tpi_wrap_content( $content ) {
 			// 0.5.2: edição publicada → os julgados vêm primeiro; o texto editorial (único da página,
 			// evita página "só lista") desce para "Panorama da edição".
 			$pre    .= tpi_resumo_edicao( $id ) . $lista;
+			// 0.47.1 (04/12/2026): 13 edições trazem no texto o próprio H2 "Panorama da edição"; sem isto saíam dois títulos iguais.
+			$content = preg_replace( '#<h2[^>]*>\s*Panorama da edição\s*</h2>#u', '', $content, 1 );
 			$content = trim( $content ) ? '<section class="tpi-panorama" aria-labelledby="tpi-panorama-titulo"><h2 id="tpi-panorama-titulo">Panorama da edição</h2>' . $content . '</section>' : '';
 		} else {
 			$pos .= $lista;
