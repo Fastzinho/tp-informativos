@@ -37,9 +37,9 @@ function tpi_menu_html() {
 	foreach ( tpi_menu_itens() as $i ) {
 		list( $url, $rotulo, $prio ) = $i;
 		$secao  = '/estudo-inteligente/' === $url ? '' : ' data-secao="1"';
-		$barra .= '<a href="' . esc_attr( $url ) . '" class="tp-nav-link tp-n' . $prio . '"' . $secao . '>' . esc_html( $rotulo ) . '</a>';
+		$barra .= '<a href="' . esc_attr( $url ) . '" class="tp-nav-link tp-n' . $prio . '"' . $secao . '>' . esc_html( $rotulo ) . "</a>\n"; // 0.46.0: espaço entre os links (o Google juntava "InformativosCadernos" no título do sitelink); no flex, não muda o layout
 		if ( $prio > 1 ) {
-			$mais .= '<a href="' . esc_attr( $url ) . '" class="tp-nav-link tp-m' . $prio . '"' . $secao . '>' . esc_html( $rotulo ) . '</a>';
+			$mais .= '<a href="' . esc_attr( $url ) . '" class="tp-nav-link tp-m' . $prio . '"' . $secao . '>' . esc_html( $rotulo ) . "</a>\n";
 		}
 	}
 	$menu = '<details class="tp-nav-mais"><summary><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>'
@@ -48,7 +48,7 @@ function tpi_menu_html() {
 		. 'document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});'
 		. 'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})();</script>';
 	return '<nav class="tp-nav" aria-label="Principal" data-tpi="1">' . $barra . $menu
-		. '<a href="/estudar/" class="tp-nav-cta">Estudar' . $seta . '</a></nav>' . tpi_menu_css() . $js;
+		. "\n" . '<a href="/estudar/" class="tp-nav-cta">Estudar' . $seta . '</a></nav>' . tpi_menu_css() . $js;
 }
 
 function tpi_menu_css() {
