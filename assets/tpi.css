@@ -679,3 +679,7 @@ h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800;
 .tpi-calendario .tpi-vazio { margin: 0; color: var(--tpi-suave); }
 .tpi-edicoes__col--prox .tpi-trib { margin-right: 0; }
 .tpi-edicoes__col--prox .tpi-edicao > a, .tpi-edicoes__col--prox .tpi-edicao__linha { height: 100%; box-sizing: border-box; }
+/* 0.47.0: título do bloco do Resumo abre o julgado; o card do topo também. */
+.tpi-pagina .entry-content h3.tpr-titulo a{color:inherit;text-decoration:underline;text-decoration-color:var(--tpi-linha);text-underline-offset:.2em}
+.tpi-pagina .entry-content h3.tpr-titulo a:hover{text-decoration-color:currentColor}
+.tpi-pagina .entry-content a.tpr-card:hover .tpr-card__tit{text-decoration:underline}
