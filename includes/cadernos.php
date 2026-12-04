@@ -785,6 +785,18 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
 		$h .= tpc_botao_lido( $p, $disc->post_title, true );
 	}
 
+	// 0.43.0: artigos comentados da lei seca citados em "dispositivos" (só os que já têm página publicada).
+	$com = ( ! empty( $t['dispositivos'] ) && function_exists( 'tpl_por_unit' ) ) ? array_intersect_key( tpl_por_unit(), array_flip( (array) $t['dispositivos'] ) ) : array();
+	if ( $com ) {
+		$h .= '<p class="tpc-rel tpc-comentados"><span>Artigos comentados:</span>';
+		foreach ( (array) $t['dispositivos'] as $u ) {
+			if ( isset( $com[ $u ] ) ) {
+				$h .= ' <a href="' . esc_url( $com[ $u ]['u'] ) . '">' . esc_html( $com[ $u ]['r'] ) . '</a>';
+			}
+		}
+		$h .= '</p>';
+	}
+
 	$praticar = tpc_link_praticar( $p, $t );
 	$h       .= '<p class="tpc-cta"><span><strong>Pratique ' . esc_html( mb_strtolower( $p->post_title ) ) . ' agora.</strong> Questões no estilo da banca, com revisão espaçada.</span><a class="tpc-cta__botao" data-tpc-praticar="' . esc_attr( $p->ID ) . '" href="' . esc_url( $praticar ) . '">Praticar este tema</a></p>';
 
@@ -823,6 +835,40 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
 		$h .= '</p>';
 	}
 	return $h . '</article>';
+}
+
+/*
+ * 0.43.0 (SEO, 04/12/2026): unidade do app -> temas escritos que a citam em "dispositivos". Usado pelo artigo
+ * comentado da lei seca para apontar a teoria do tema. Chave com a assinatura dos JSONs: mudou caderno, muda o mapa.
+ */
+function tpc_temas_por_unit( $unit ) {
+	if ( '' === (string) $unit ) {
+		return array();
+	}
+	$k = 'tpc_por_unit_' . substr( tpc_assinatura_arquivos(), 0, 8 );
+	$m = get_transient( $k );
+	if ( ! is_array( $m ) ) {
+		$m     = array();
+		$discs = array();
+		foreach ( get_posts( array( 'post_type' => 'caderno', 'post_status' => 'publish', 'post_parent__not_in' => array( 0 ), 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) ) as $p ) {
+			$t = tpc_dados( $p->ID );
+			if ( empty( $t['dispositivos'] ) || ! tpc_escrito( $t ) ) {
+				continue;
+			}
+			if ( ! isset( $discs[ $p->post_parent ] ) ) {
+				$pai                      = get_post( $p->post_parent );
+				$discs[ $p->post_parent ] = ( $pai && 'publish' === $pai->post_status ) ? preg_replace( '/^Caderno de /', '', $pai->post_title ) : null;
+			}
+			if ( null === $discs[ $p->post_parent ] ) {
+				continue;
+			}
+			foreach ( (array) $t['dispositivos'] as $u ) {
+				$m[ $u ][] = array( 'u' => tpc_link_tema( $p ), 't' => $p->post_title, 'c' => $discs[ $p->post_parent ] );
+			}
+		}
+		set_transient( $k, $m, DAY_IN_SECONDS );
+	}
+	return $m[ $unit ] ?? array();
 }
 
 /* Autor: o do site (tpi_autor) ou o do JSON ("autor": {"nome","credenciais","url"}), para disciplinas fora do Direito. */

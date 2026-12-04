@@ -149,3 +149,6 @@ node scripts/questions/build.mjs
 
 Tirar de um tema um ponto que questões citam faz o link delas sumir no próximo build (não quebra nada). Os pontos que
 as questões cobravam e o caderno não trazia entraram no aprofundamento, em "Mais pontos que as questões cobram".
+
+## Artigos comentados no tema (0.43.0)
+O card do tema mostra "Artigos comentados:" com link para cada artigo de `dispositivos` que já tem página na lei seca comentada (`tpl_por_unit()` em `includes/lei-seca.php`). No sentido inverso, o artigo comentado mostra "Teoria no caderno:" com até 3 temas escritos que o citam em `dispositivos` (`tpc_temas_por_unit()`). Nada a preencher à mão: basta o campo `dispositivos` estar certo.

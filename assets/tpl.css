@@ -48,6 +48,12 @@
 .tpl-cta p { margin: 0 0 .75rem; line-height: 1.55; }
 .tpl-cta__t { font-weight: 800; font-size: 1.05rem; }
 .tpl-cta p:last-child { margin: 0; }
+/* 0.43.0: tema do caderno que trata do artigo */
+.tpl-caderno { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1.25rem 0; font-size: .9rem; }
+.tpl-caderno > span { font-weight: 700; color: var(--tpi-suave); }
+.tpl-caderno a { padding: .2rem .75rem; border: 1px solid var(--tpi-linha); border-radius: 999px; color: var(--tpi-tinta); text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
+.tpl-caderno a:hover { border-color: var(--tpi-verde); color: var(--tpi-verde); }
+.tpl-caderno small { color: var(--tpi-suave); }
 .tpl-nav { display: flex; justify-content: space-between; gap: 1rem; margin: 2rem 0 1rem; }
 .tpl-nav a { display: grid; padding: .6rem .9rem; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio-p); text-decoration: none; color: var(--tpi-verde); font-weight: 700; min-height: 44px; }
 .tpl-nav a[rel="next"] { text-align: right; }

@@ -128,7 +128,8 @@ function tpce_post( $arquivo, $cats ) {
 		return false;
 	}
 	$slug = sanitize_title( $m['slug'] );
-	$hash = md5( wp_json_encode( $m ) . $corpo );
+	// "t2": desde 0.43.0 o title do Rank Math sai sem " - Tchau Pobreza" (ressincroniza todos os guias uma vez).
+	$hash = md5( wp_json_encode( $m ) . $corpo . 't2' );
 	$q    = get_posts( array( 'post_type' => 'post', 'name' => $slug, 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'numberposts' => 1 ) );
 	$p    = $q ? $q[0] : null;
 	if ( $p ) {
@@ -166,6 +167,9 @@ function tpce_post( $arquivo, $cats ) {
 	if ( is_wp_error( $id ) ) {
 		return false;
 	}
+	// Title sem o nome do site: o Google já mostra o nome do site acima do resultado, e o sufixo
+	// fazia metade dos títulos passar de 70 caracteres e sair cortada.
+	update_post_meta( $id, 'rank_math_title', $m['title (rank math)'] );
 	if ( ! empty( $m['description'] ) ) {
 		update_post_meta( $id, 'rank_math_description', $m['description'] );
 	}

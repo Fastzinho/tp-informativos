@@ -14,3 +14,6 @@ O guia `16-cronograma-de-estudos-para-concurso.html` traz o shortcode `[tp_crono
 
 ## Hub por etapas (0.30.0)
 Desde 30/11/2026 o hub `/como-estudar/` lista os guias pelas etapas do método (Planejar, Estudar a teoria e a lei, Praticar, Revisar, Na hora da prova, Ferramentas), definidas em `tpv_etapas()` em `includes/vitrine.php`. **Guia novo: inclua o slug numa etapa**, na ordem de leitura; se ficar fora, aparece em "Mais guias" no fim do hub. O selo do card, a trilha da capa (aponta para `/como-estudar/#<etapa>`) e o "Continue lendo" usam a etapa. A `categoria` do cabeçalho continua obrigatória, mas só define a cor e a arte da capa; as páginas de categoria estão com noindex e fora do sitemap.
+
+## Title sem o nome do site (0.43.0)
+Desde 04/12/2026 o plugin grava o `rank_math_title` de cada guia igual ao `title (Rank Math)` do cabeçalho, sem " - Tchau Pobreza" no fim (o Google mostra o nome do site à parte, e o sufixo cortava metade dos títulos). Mantenha o title em até ~60 caracteres. Cada guia deve linkar, no corpo, as páginas de conteúdo do assunto (lei seca comentada, caderno da disciplina, informativos STJ/STF, páginas /concursos/), não só a página geral.
