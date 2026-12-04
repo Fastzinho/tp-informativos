@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.47.1
+ * Version:           0.47.2
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.47.1' );
+define( 'TPI_VERSION', '0.47.2' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -913,8 +913,8 @@ function tpi_lista_julgados( $periodico_id ) {
 	// 0.4: agrupado por ramo (índice escaneável, como nos buscadores de jurisprudência), na ordem do informativo.
 	// 0.47.0 (04/12/2026): edição com Resumo tem os cards numerados no topo; aqui a lista segue a MESMA ordem 1–N
 	// (o ramo vira etiqueta no card), para "o julgado 5" estar no mesmo lugar nas duas leituras.
-	$resumo  = tpi_resumo_blocos( $periodico_id, $filhos );
-	$numera  = (bool) $resumo;
+	$resumo_ed = tpi_resumo_blocos( $periodico_id, $filhos );
+	$numera    = (bool) $resumo_ed;
 	$posicao = array_flip( wp_list_pluck( $filhos, 'ID' ) );
 	$grupos  = array();
 	foreach ( $filhos as $f ) {
@@ -952,7 +952,7 @@ function tpi_lista_julgados( $periodico_id ) {
 		$html .= '</ol>';
 	}
 	$html .= '</section>';
-	if ( ! $resumo ) {
+	if ( ! $resumo_ed ) {
 		return $html;
 	}
 	// 0.21.0: a mesma URL serve as duas leituras (sem página nova concorrendo no Google).
@@ -962,7 +962,7 @@ function tpi_lista_julgados( $periodico_id ) {
 		. '<button type="button" role="tab" id="tpr-tab-resumo" aria-controls="tpr-resumo" aria-selected="true">Resumo</button>'
 		. '<button type="button" role="tab" id="tpr-tab-cards" aria-controls="tpr-cards" aria-selected="false" tabindex="-1" aria-label="Julgados comentados"><span class="tpr-rot-longo">Julgados comentados</span><span class="tpr-rot-curto" aria-hidden="true">Comentados</span></button></div>';
 	$html    = str_replace( '<section class="tpi-julgados" aria-labelledby', '<section class="tpi-julgados" id="tpr-cards" role="tabpanel" hidden aria-labelledby', $html );
-	return tpi_indice_cards( $filhos ) . $alterna . $resumo . $html;
+	return tpi_indice_cards( $filhos ) . $alterna . $resumo_ed . $html;
 }
 
 /* ---------------------------------------------------------------------------
