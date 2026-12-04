@@ -122,14 +122,8 @@ def confere(arq):
         if palavras(a["resumo"]) > 80:
             e(f"resumo com {palavras(a['resumo'])} palavras (máximo 80)")
         n = palavras(texto_blocos(a))
-        grande = sum(1 for b in a["blocos"] if b.get("tipo") == "texto") >= 3
-        teto = 1200 if grande else 450
-        if not 60 <= n <= teto:
-            e(f"comentário com {n} palavras (de 60 a {teto})")
-        if grande:
-            for b in a["blocos"]:
-                if b.get("tipo") == "texto" and palavras(b.get("texto")) > 150:
-                    e(f"bloco '{b.get('titulo')}' com mais de 150 palavras")
+        if n < 60:  # sem teto desde 04/12/2026 (seção 5, regra 1): o critério é cobertura
+            e(f"comentário com {n} palavras (mínimo 60)")
         for b in a["blocos"]:
             if b.get("tipo") in ("tabela", "nao_confunda") and (len(b.get("colunas", [])) > 4 or len(b.get("linhas", [])) > 5):
                 e("tabela maior que 4 colunas ou 5 linhas")
@@ -164,6 +158,9 @@ def avisos(arq):
             out.append(f"{r}: a lei tem ressalva ({RESSALVA.search(lei).group(0)}) e o resumo não; o resumo a omite?")
         for n, ano in sorted(set(EC_RECENTE.findall(lei))):
             out.append(f"{r}: texto alterado pela EC {n}/{ano}; o comentário segue a redação nova?")
+        n_pal = palavras(texto_blocos(a))
+        if n_pal > 1200:
+            out.append(f"{r}: comentário com {n_pal} palavras; cada bloco diz algo que a lei não diz (regra 9) e nada repete o caderno?")
         for n in sorted(set(re.findall(r"\bEC (\d+)", corpo_))):
             if not re.search(rf"Emenda Constitucional nº {n}\b", lei):
                 out.append(f"{r}: cita a EC {n}, que não aparece no texto do artigo; conferir número e conteúdo")
