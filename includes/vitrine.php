@@ -518,3 +518,19 @@ add_filter( 'the_content', function ( $html ) {
 	$html = false === $i ? $html : substr( $html, $i );
 	return str_replace( '<!--tpv-lede-->', '' !== $lede ? '<p class="tpv-hero__lede">' . esc_html( $lede ) . '</p>' : '', $html );
 }, 99 );
+
+/*
+ * 0.46.0 (SEO, 04/12/2026): o title de /sobre/ saía "Sobre o Tchau Pobreza - Tchau Pobreza" (marca repetida) e o Google
+ * trocou o título do sitelink pelo texto do menu ("InformativosCadernos Estudar"). Title próprio, sem repetir a marca.
+ * Roda uma vez; depois disso vale o que estiver no painel.
+ */
+add_action( 'init', function () {
+	if ( get_option( 'tpv_sobre_title_v1' ) ) {
+		return;
+	}
+	$p = get_page_by_path( 'sobre' );
+	if ( $p ) {
+		update_post_meta( $p->ID, 'rank_math_title', 'Sobre o Tchau Pobreza: quem faz e como funciona' );
+	}
+	update_option( 'tpv_sobre_title_v1', $p ? 'feito' : 'sem-pagina', false );
+}, 63 );
