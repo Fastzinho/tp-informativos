@@ -82,7 +82,24 @@
   var ICONE_UM = SVG + 'class="i-um" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>';
   var ICONE_DOIS = SVG + 'class="i-dois" stroke-width="2.4"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>';
 
+  /* 0.44.0: a caixa de "lido" do caderno chega vazia (data-tpi-montar) para o HTML caber nos 2 MB que o Google lê;
+     aqui ela ganha o mesmo conteúdo que o PHP imprimia antes (tpc_botao_lido). */
+  function montaLido(box) {
+    if (!box.hasAttribute('data-tpi-montar') || box.querySelector('.tpi-lido__botao')) return;
+    var fim = box.classList.contains('tpc-lido--fim');
+    var t = box.getAttribute('data-tpi-titulo') || '';
+    var k = t.indexOf(': ');
+    var tema = k > -1 ? t.slice(k + 2) : t;
+    var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    box.innerHTML = '<p class="tpi-lido__estado tpi-sr"' + (fim ? ' aria-hidden="true"' : ' role="status"') + '></p>'
+      + '<button type="button" class="tpi-lido__botao" aria-pressed="false" aria-label="Marcar ' + esc(tema) + ' como lido" title="Marcar como lido">'
+      + ICONE_UM + ICONE_DOIS + '<span class="tpi-lido__acao" aria-hidden="true">Marcar como lido</span></button>'
+      + '<p class="tpi-lido__erro" role="status"></p>'
+      + '<p class="tpi-lido__convite" hidden>Para salvar, <a href="' + esc(C.appUrl) + '">entre na sua conta do Tchau Pobreza</a>. Os temas que você marcar ficam guardados junto com o resto dos seus estudos.</p>';
+  }
+
   function pintaControle(box, lido) {
+    montaLido(box);
     box.classList.toggle('is-lido', lido);
     var estado = box.querySelector('.tpi-lido__estado');
     var novoEstado = lido ? (box.getAttribute('data-tpi-tipo') === 'caderno' ? 'Tema marcado como lido.' : 'Julgado marcado como lido.') : '';

@@ -634,15 +634,10 @@ function tpc_figura( $f, $hb = 'h3' ) {
 
 /* Mesmo marcador do informativo (tpi.js cuida do estado e do login). */
 function tpc_botao_lido( $p, $disc_titulo, $fim = false ) {
-	$svg = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" ';
-	return '<div class="tpi-lido tpi-lido--topo tpc-lido' . ( $fim ? ' tpc-lido--fim' : '' ) . '" data-tpi-id="' . esc_attr( $p->ID ) . '" data-tpi-tipo="caderno" data-tpi-titulo="' . esc_attr( $disc_titulo . ': ' . $p->post_title ) . '" data-tpi-url="' . esc_url( tpc_link_tema( $p ) ) . '"' . tpi_attr_mudanca( tpc_mudanca( tpc_dados( $p->ID ) ) ) . ' hidden>'
-		. '<p class="tpi-lido__estado tpi-sr"' . ( $fim ? ' aria-hidden="true"' : ' role="status"' ) . '></p>' // 0.11.4: o do fim espelha o do topo; só um anuncia
-		. '<button type="button" class="tpi-lido__botao" aria-pressed="false" aria-label="Marcar ' . esc_attr( $p->post_title ) . ' como lido" title="Marcar como lido">'
-		. $svg . 'class="i-um" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>'
-		. $svg . 'class="i-dois" stroke-width="2.4"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>'
-		. '<span class="tpi-lido__acao" aria-hidden="true">Marcar como lido</span></button>'
-		. '<p class="tpi-lido__erro" role="status"></p>'
-		. '<p class="tpi-lido__convite" hidden>Para salvar, <a href="' . esc_url( tpi_supabase()['appUrl'] ) . '">entre na sua conta do Tchau Pobreza</a>. Os temas que você marcar ficam guardados junto com o resto dos seus estudos.</p></div>';
+	// 0.44.0 (Google lê só os 2 MB iniciais do HTML; Processual Civil chegou a 2,09 MB): o caderno manda só a caixa
+	// com os data-*; o tpi.js (montaLido) põe dentro o botão, os ícones e o convite, iguais aos de antes. Eram ~1,4 KB
+	// por caixa, duas por tema (≈270 KB no Processual Civil). A caixa já saía com hidden e só aparecia pelo JS.
+	return '<div class="tpi-lido tpi-lido--topo tpc-lido' . ( $fim ? ' tpc-lido--fim' : '' ) . '" data-tpi-id="' . esc_attr( $p->ID ) . '" data-tpi-tipo="caderno" data-tpi-titulo="' . esc_attr( $disc_titulo . ': ' . $p->post_title ) . '" data-tpi-url="' . esc_url( tpc_link_tema( $p ) ) . '"' . tpi_attr_mudanca( tpc_mudanca( tpc_dados( $p->ID ) ) ) . ' data-tpi-montar hidden></div>';
 }
 
 function tpc_incidencia( $inc ) {
