@@ -152,3 +152,6 @@ as questões cobravam e o caderno não trazia entraram no aprofundamento, em "Ma
 
 ## Artigos comentados no tema (0.43.0)
 O card do tema mostra "Artigos comentados:" com link para cada artigo de `dispositivos` que já tem página na lei seca comentada (`tpl_por_unit()` em `includes/lei-seca.php`). No sentido inverso, o artigo comentado mostra "Teoria no caderno:" com até 3 temas escritos que o citam em `dispositivos` (`tpc_temas_por_unit()`). Nada a preencher à mão: basta o campo `dispositivos` estar certo.
+
+## Peso do HTML (0.44.0)
+O Google lê só os 2 MB iniciais do HTML (blog do Google, mar/2026). O Processual Civil chegou a 2,09 MB. A caixa "Marcar como lido" sai vazia do PHP (`data-tpi-montar`) e o `tpi.js` (`montaLido`) monta o botão: −270 KB nesse caderno. Caderno novo passando de 1,8 MB: avisar antes de crescer mais (próximo passo é dividir ou dar página própria a temas, decisão pendente com dados do Search Console).
