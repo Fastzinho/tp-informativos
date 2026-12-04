@@ -42,6 +42,15 @@ def carrega_app(app: Path, lei_id: str):
         u = (q.get("basis") or {}).get("unit")
         if u:
             por.setdefault(u, {})[q["id"]] = 1
+    # Questões de jurisprudência ligadas ao artigo pelo juris-links (mesma regra do byLawUnit do app, que já as põe
+    # no Praticar do artigo): contam no artigo sem mudar o fundamento da questão. Pedido do Jonatan em 03/12/2026.
+    vig = {q["id"] for q in qs if (q.get("basis") or {}).get("kind") == "jurisprudencia"
+           and (q["basis"].get("status") or "vigente") == "vigente"}
+    for u, links in jl.items():
+        for x in links:
+            for i in x.get("q") or []:
+                if i in vig:
+                    por.setdefault(u, {})[i] = 1
     return lei, por, prec, jl
 
 
