@@ -601,6 +601,15 @@ function tpl_pagina_artigo( $id ) {
 	$h .= '<section class="tpl-lei" aria-label="Texto da lei"><p class="tpl-rot">Texto da lei' . ( ! empty( $d['rubrica'] ) ? ' · ' . esc_html( $d['rubrica'] ) : '' ) . '</p>' . tpl_lei_html( $d['texto'] ?? '' )
 		. tpl_fonte( $lei ) . '</section>';
 	$h .= '<div class="tpl-com"><h2 class="tpl-h2">Comentário</h2>' . tpl_comentado( $d ) . '</div>';
+	// 0.43.0: o tema do caderno que trata deste artigo (campo "dispositivos"), no lugar de só /cadernos/.
+	$temas = function_exists( 'tpc_temas_por_unit' ) ? tpc_temas_por_unit( $d['unit'] ?? '' ) : array();
+	if ( $temas ) {
+		$h .= '<p class="tpl-caderno"><span>Teoria no caderno:</span>';
+		foreach ( array_slice( $temas, 0, 3 ) as $t ) {
+			$h .= ' <a href="' . esc_url( $t['u'] ) . '">' . esc_html( $t['t'] ) . '<small> · ' . esc_html( $t['c'] ) . '</small></a>';
+		}
+		$h .= '</p>';
+	}
 	$h .= '<aside class="tpl-cta"><p class="tpl-cta__t">' . ( $nq ? esc_html( sprintf( _n( '%d questão no app sobre este artigo', '%d questões no app sobre este artigo', $nq ), $nq ) ) : 'Estude este artigo no app' ) . '</p>'
 		. '<p>No app do Tchau Pobreza você lê a lei seca com este comentário ao lado, responde às questões de cada artigo e revisa no momento certo.</p>'
 		. '<p><a class="tpi-btn" href="' . esc_url( tpl_link_app() ) . '" rel="nofollow" data-tpl-app="' . (int) $id . '">Estudar a lei seca no app</a></p></aside>';
@@ -937,6 +946,37 @@ add_action( 'init', function () {
 /* ---------------------------------------------------------------------------
  * 6. Índice para o app: unidade da lei → página (botão "Ver artigo comentado")
  * ------------------------------------------------------------------------- */
+/*
+ * 0.43.0 (SEO, 04/12/2026): unidade do app -> artigo comentado publicado, para o caderno linkar o artigo do tema
+ * (campo "dispositivos" dos temas). Antes, os cadernos quase não apontavam para a lei comentada (Penal: 1 link).
+ * Chave com a assinatura do último sync: muda a lei, muda o mapa.
+ */
+function tpl_por_unit() {
+	$k = 'tpl_por_unit_' . substr( md5( (string) get_option( 'tpl_sync_assinatura' ) ), 0, 8 );
+	$c = get_transient( $k );
+	if ( is_array( $c ) ) {
+		return $c;
+	}
+	$out  = array();
+	$leis = array();
+	foreach ( get_posts( array( 'post_type' => 'lei_seca', 'post_status' => 'publish', 'post_parent__not_in' => array( 0 ), 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) ) as $p ) {
+		$d = tpl_dados( $p->ID );
+		if ( empty( $d['unit'] ) || empty( $d['rotulo'] ) ) {
+			continue;
+		}
+		if ( ! isset( $leis[ $p->post_parent ] ) ) {
+			$leis[ $p->post_parent ] = tpl_dados( $p->post_parent );
+		}
+		$lei = $leis[ $p->post_parent ];
+		$out[ $d['unit'] ] = array(
+			'u' => get_permalink( $p ),
+			'r' => $d['rotulo'] . ' ' . tpl_prep( $lei ) . ( $lei['sigla'] ?? '' ),
+		);
+	}
+	set_transient( $k, $out, DAY_IN_SECONDS );
+	return $out;
+}
+
 function tpl_indice() {
 	$c = get_transient( 'tpl_indice' );
 	if ( is_array( $c ) ) {
