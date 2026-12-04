@@ -159,5 +159,5 @@ O Google lê só os 2 MB iniciais do HTML (blog do Google, mar/2026). O Processu
 ## Julgado comentado automático (0.45.0)
 Julgado do `juris` sem `url` ganha "Ver julgado comentado" quando o número do processo em `quem` (STF/STJ + classe + número) bate com um julgado comentado publicado no site (`tpc_comentado_por_quem()`). Escreva o processo em `quem` no formato "STF · HC 118.533" para o casamento funcionar. Sem rotina: o link aparece no deploy seguinte ao informativo que comentar o processo.
 
-## Julgados recentes no tema (0.47.0)
+## Julgados recentes no tema (0.49.0)
 O tema mostra "Julgados recentes" com até 5 julgados comentados (mais novos primeiro) cujo conteúdo traz `[tp_caderno tema="<disciplina>#<tema>"]` apontando para ele (`tpc_julgados_recentes()`). Nada a preencher no caderno: o vínculo nasce no julgado (campo `caderno` do conceito no render.py). Âncora = título do julgado; rótulo = tribunal e número do informativo.

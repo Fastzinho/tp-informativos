@@ -758,7 +758,7 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
 		$h .= '</ul></section>';
 	}
 
-	$h .= tpc_julgados_recentes( $p->ID, $hb ); // 0.47.0
+	$h .= tpc_julgados_recentes( $p->ID, $hb ); // 0.49.0
 
 	$pg = $t['pegadinha'] ?? null;
 	if ( is_array( $pg ) && ! empty( $pg['afirmacao'] ) && in_array( $pg['gabarito'] ?? '', array( 'C', 'E' ), true ) ) {
@@ -925,7 +925,7 @@ function tpc_comentado_por_quem( $quem ) {
 }
 
 /*
- * 0.47.0 (SEO, 04/12/2026, pedido do Jonatan): o julgado comentado já aponta para o tema ([tp_caderno tema="disc#tema"]
+ * 0.49.0 (SEO, 04/12/2026, pedido do Jonatan): o julgado comentado já aponta para o tema ([tp_caderno tema="disc#tema"]
  * no conteúdo, posto pelo render.py); aqui sai o caminho de volta, tema -> julgados comentados ("Julgados recentes").
  * Script puro, sem rotina: julgado novo com o shortcode entra sozinho no próximo carregamento sem cache.
  * Medido em 04/12: 121 de 139 julgados apontam para algum tema; 113 temas ganham o bloco.
