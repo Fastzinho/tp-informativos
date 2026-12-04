@@ -909,10 +909,15 @@ function tpi_lista_julgados( $periodico_id ) {
 	// 0.6: o progresso vem da conta do app (Supabase) e é preenchido no navegador; a página pode ficar em cache.
 	$html .= '<p class="tpi-progresso" data-tpi-progresso="' . esc_attr( implode( ',', wp_list_pluck( $filhos, 'ID' ) ) ) . '" hidden><span class="tpi-progresso__barra" aria-hidden="true"><span></span></span><span class="tpi-progresso__texto"></span></p>';
 	// 0.4: agrupado por ramo (índice escaneável, como nos buscadores de jurisprudência), na ordem do informativo.
-	$grupos = array();
+	// 0.47.0 (04/12/2026): edição com Resumo tem os cards numerados no topo; aqui a lista segue a MESMA ordem 1–N
+	// (o ramo vira etiqueta no card), para "o julgado 5" estar no mesmo lugar nas duas leituras.
+	$resumo  = tpi_resumo_blocos( $periodico_id, $filhos );
+	$numera  = (bool) $resumo;
+	$posicao = array_flip( wp_list_pluck( $filhos, 'ID' ) );
+	$grupos  = array();
 	foreach ( $filhos as $f ) {
 		$rp    = tpi_ramo_principal( $f );
-		$ramo  = $rp ? $rp->name : 'Outros temas';
+		$ramo  = $numera ? '' : ( $rp ? $rp->name : 'Outros temas' );
 		$grupos[ $ramo ][] = $f;
 	}
 	if ( count( $grupos ) > 1 ) {
@@ -923,10 +928,14 @@ function tpi_lista_julgados( $periodico_id ) {
 		$html .= '</ul></nav>';
 	}
 	foreach ( $grupos as $ramo => $lista ) {
-		$html .= '<h3 class="tpi-grupo" id="ramo-' . esc_attr( sanitize_title( $ramo ) ) . '">' . esc_html( $ramo ) . '</h3><ol class="tpi-cards tpi-cards--julgados">';
+		$html .= ( '' === $ramo ? '' : '<h3 class="tpi-grupo" id="ramo-' . esc_attr( sanitize_title( $ramo ) ) . '">' . esc_html( $ramo ) . '</h3>' ) . '<ol class="tpi-cards tpi-cards--julgados">';
 		foreach ( $lista as $f ) {
 			$html .= '<li class="tpi-card" data-tpi-id="' . esc_attr( $f->ID ) . '" data-tpi-titulo="' . esc_attr( get_the_title( $f ) ) . '" data-tpi-url="' . esc_url( get_permalink( $f ) ) . '" data-tpi-trib="' . esc_attr( tpi_meta( $f->ID, 'tp_tribunal' ) ) . '" data-tpi-num="' . esc_attr( tpi_meta( $f->ID, 'tp_numero' ) ) . '"' . tpi_attr_mudanca( tpi_mudanca( $f->ID ) ) . '>';
 			$proc  = tpi_meta( $f->ID, 'tp_processo' );
+			if ( $numera ) {
+				$rp    = tpi_ramo_principal( $f );
+				$html .= '<p class="tpi-card__num"><span class="tpr-card__n">' . ( $posicao[ $f->ID ] + 1 ) . '</span>' . ( $rp ? '<span class="tpr-card__ramo">' . esc_html( $rp->name ) . '</span>' : '' ) . '</p>';
+			}
 			if ( $proc ) {
 				$html .= '<p class="tpi-card__ramo">' . esc_html( $proc . ( tpi_meta( $f->ID, 'tp_orgao' ) ? ' · ' . tpi_meta( $f->ID, 'tp_orgao' ) : '' ) ) . '</p>';
 			}
@@ -941,7 +950,6 @@ function tpi_lista_julgados( $periodico_id ) {
 		$html .= '</ol>';
 	}
 	$html .= '</section>';
-	$resumo = tpi_resumo_blocos( $periodico_id, $filhos );
 	if ( ! $resumo ) {
 		return $html;
 	}
@@ -950,7 +958,7 @@ function tpi_lista_julgados( $periodico_id ) {
 	// o caso e o "em suma" de cada julgado, como as edições comentadas que ranqueiam pelo número. #comentado abre os cards.
 	$alterna = '<div class="tpr-alterna" role="tablist" aria-label="Formato da edição">'
 		. '<button type="button" role="tab" id="tpr-tab-resumo" aria-controls="tpr-resumo" aria-selected="true">Resumo</button>'
-		. '<button type="button" role="tab" id="tpr-tab-cards" aria-controls="tpr-cards" aria-selected="false" tabindex="-1">Julgados comentados</button></div>';
+		. '<button type="button" role="tab" id="tpr-tab-cards" aria-controls="tpr-cards" aria-selected="false" tabindex="-1" aria-label="Julgados comentados"><span class="tpr-rot-longo">Julgados comentados</span><span class="tpr-rot-curto" aria-hidden="true">Comentados</span></button></div>';
 	$html    = str_replace( '<section class="tpi-julgados" aria-labelledby', '<section class="tpi-julgados" id="tpr-cards" role="tabpanel" hidden aria-labelledby', $html );
 	return tpi_indice_cards( $filhos ) . $alterna . $resumo . $html;
 }
