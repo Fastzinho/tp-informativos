@@ -155,3 +155,6 @@ O card do tema mostra "Artigos comentados:" com link para cada artigo de `dispos
 
 ## Peso do HTML (0.44.0)
 O Google lê só os 2 MB iniciais do HTML (blog do Google, mar/2026). O Processual Civil chegou a 2,09 MB. A caixa "Marcar como lido" sai vazia do PHP (`data-tpi-montar`) e o `tpi.js` (`montaLido`) monta o botão: −270 KB nesse caderno. Caderno novo passando de 1,8 MB: avisar antes de crescer mais (próximo passo é dividir ou dar página própria a temas, decisão pendente com dados do Search Console).
+
+## Julgado comentado automático (0.45.0)
+Julgado do `juris` sem `url` ganha "Ver julgado comentado" quando o número do processo em `quem` (STF/STJ + classe + número) bate com um julgado comentado publicado no site (`tpc_comentado_por_quem()`). Escreva o processo em `quem` no formato "STF · HC 118.533" para o casamento funcionar. Sem rotina: o link aparece no deploy seguinte ao informativo que comentar o processo.

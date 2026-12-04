@@ -744,6 +744,9 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
 		$h .= '<section class="tpc-bloco"><' . $hb . '>Jurisprudência</' . $hb . '><ul class="tpc-juris">';
 		foreach ( $t['juris'] as $j ) {
 			$h .= '<li><span class="tpc-juris__quem">' . esc_html( $j['quem'] ?? '' ) . '</span><span>' . tpc_html( $j['texto'] ?? '' ) . '</span>';
+			if ( empty( $j['url'] ) ) {
+				$j['url'] = tpc_comentado_por_quem( $j['quem'] ?? '' ); // 0.45.0
+			}
 			if ( ! empty( $j['url'] ) ) {
 				/* 0.10.2: só o post do site é "julgado comentado"; link de tribunal diz que é a fonte oficial. */
 				$interno = 0 === strpos( $j['url'], '/' ) || false !== strpos( $j['url'], wp_parse_url( home_url(), PHP_URL_HOST ) );
@@ -864,6 +867,59 @@ function tpc_temas_por_unit( $unit ) {
 		set_transient( $k, $m, DAY_IN_SECONDS );
 	}
 	return $m[ $unit ] ?? array();
+}
+
+/*
+ * 0.45.0 (SEO, 04/12/2026, pedido do Jonatan): julgado citado no tema sem "url" ganha o link do julgado comentado do
+ * site quando o número do processo bate (STF/STJ + classe + número, como o atualiza.py da lei seca). Sem rotina: o
+ * link aparece sozinho quando um informativo novo comentar um processo que o caderno cita. Medido em 04/12: 0 de
+ * 1.416 julgados batiam (os comentados são de 2025-2026; os cadernos citam precedentes clássicos).
+ */
+function tpc_chaves_proc( $court, $s ) {
+	$out = array();
+	if ( ! preg_match_all( '/\b(AREsp|EREsp|REsp|RHC|HC|ARE|RE|ADPF|ADI|ADO|ADC|RMS|MS|Rcl|CC|Pet|APn|IAC|AI|Inq|AP)\s*(?:n[º°o.]*\s*)?(\d[\d.]*\d)/i', (string) $s, $m, PREG_SET_ORDER ) ) {
+		return $out;
+	}
+	foreach ( $m as $x ) {
+		$n = ltrim( str_replace( '.', '', $x[2] ), '0' );
+		if ( strlen( $n ) >= 3 ) {
+			$out[] = $court . ':' . strtoupper( $x[1] ) . $n;
+		}
+	}
+	return $out;
+}
+function tpc_comentado_por_quem( $quem ) {
+	$court = false !== strpos( (string) $quem, 'STF' ) ? 'STF' : ( false !== strpos( (string) $quem, 'STJ' ) ? 'STJ' : '' );
+	if ( '' === $court ) {
+		return '';
+	}
+	$mapa = wp_cache_get( 'tpc_comentados', 'tpc' );
+	if ( ! is_array( $mapa ) ) {
+		$k    = 'tpc_comentados_' . substr( md5( TPI_VERSION . '|' . (string) wp_count_posts( 'informativo' )->publish . '|' . (string) get_lastpostmodified( 'gmt', 'informativo' ) ), 0, 8 );
+		$mapa = get_transient( $k );
+		if ( ! is_array( $mapa ) ) {
+			$mapa = array();
+			$ids  = get_posts( array( 'post_type' => 'informativo', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'meta_query' => array( array( 'key' => 'tp_processo', 'compare' => '!=', 'value' => '' ) ) ) );
+			foreach ( $ids as $id ) {
+				if ( 'periodico' === tpi_meta( $id, 'tp_tipo' ) ) {
+					continue;
+				}
+				foreach ( tpc_chaves_proc( (string) tpi_meta( $id, 'tp_tribunal' ), tpi_meta( $id, 'tp_processo' ) ) as $c ) {
+					if ( ! isset( $mapa[ $c ] ) ) {
+						$mapa[ $c ] = get_permalink( $id );
+					}
+				}
+			}
+			set_transient( $k, $mapa, DAY_IN_SECONDS );
+		}
+		wp_cache_set( 'tpc_comentados', $mapa, 'tpc' );
+	}
+	foreach ( tpc_chaves_proc( $court, $quem ) as $c ) {
+		if ( isset( $mapa[ $c ] ) ) {
+			return $mapa[ $c ];
+		}
+	}
+	return '';
 }
 
 /* Autor: o do site (tpi_autor) ou o do JSON ("autor": {"nome","credenciais","url"}), para disciplinas fora do Direito. */
