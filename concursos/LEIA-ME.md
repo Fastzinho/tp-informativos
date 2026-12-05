@@ -21,10 +21,13 @@ Guia de estudos + edital verticalizado por concurso. Código em `includes/concur
 | `palavra_chave`, `secundarias`, `descricao` | Rank Math (foco, secundárias e descrição). Foco = "edital verticalizado <sigla como se digita>" (ex.: pmpe, sem hífen), que é o que tem busca; "guia de estudos" vai nas secundárias |
 | `proximo` | opcional: caixa "Situação do próximo concurso" na ficha, quando há anúncio sem edital. `atualizado_em` (AAAA-MM-DD) e `itens` ([rótulo, texto]). Só fatos confirmados; previsão de data só como fala atribuída. Tirar quando o edital sair |
 | `banca_texto` | parágrafo escrito à mão sobre como a banca cobra (HTML simples) |
+| `pesos_nota`, `ordem_guia` | opcionais: quando o edital só dá o peso por bloco (ex.: PC-PE Agente, 20 questões de Direito e 40 de Específicos), o app reparte por igual dentro do bloco. `pesos_nota` avisa isso sob o gráfico de pesos e `ordem_guia` (HTML simples) troca o texto calculado do passo "Por onde começar" |
 
 ## Regras
 - Página por cargo (decisão de 01/12/2026), só onde há procura (ficha de pesquisa em /mnt/project-files/seo/fichas/). Cargos da mesma `sigla` se ligam sozinhos no bloco "Outros cargos", que também leva ao app com todos os cargos do órgão (`/estudar/?orgao=<sigla>`).
 - Página de estudo, não de notícia: nada de salário, requisitos ou cronograma completo.
 - Vocabulário: "questões" (nunca Certo/Errado ou C/E) e sem "grátis".
+- Baixar (0.50.0): a lista sai em planilha (CSV com `;` e BOM, que o Excel abre com acento) e em PDF pela impressão do navegador, com as marcações T/Q/R do aparelho. Não há arquivo no servidor nem pedido de e-mail. O title do Rank Math é o título da página + " · PDF e planilha", porque a busca "edital verticalizado <sigla>" quer o arquivo.
+- Foco do órgão com mais de um cargo: o termo curto ("edital verticalizado pcpe") fica com o cargo de mais vagas, e os outros levam o cargo no foco (como PC-MG Investigador e Delegado).
 - Indexa só com 60% ou mais dos tópicos com questões no app (`tpcon_min_index`); abaixo disso, noindex e fora do sitemap.
 - Concurso novo: crie o JSON com um `plano` que exista no app. Confira os fatos do `banca_texto` no edital.
