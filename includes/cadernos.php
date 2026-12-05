@@ -758,6 +758,8 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
 		$h .= '</ul></section>';
 	}
 
+	$h .= tpc_julgados_recentes( $p->ID, $hb ); // 0.49.0
+
 	$pg = $t['pegadinha'] ?? null;
 	if ( is_array( $pg ) && ! empty( $pg['afirmacao'] ) && in_array( $pg['gabarito'] ?? '', array( 'C', 'E' ), true ) ) {
 		$gab = 'C' === $pg['gabarito'] ? 'Certo' : 'Errado';
@@ -920,6 +922,75 @@ function tpc_comentado_por_quem( $quem ) {
 		}
 	}
 	return '';
+}
+
+/*
+ * 0.49.0 (SEO, 04/12/2026, pedido do Jonatan): o julgado comentado já aponta para o tema ([tp_caderno tema="disc#tema"]
+ * no conteúdo, posto pelo render.py); aqui sai o caminho de volta, tema -> julgados comentados ("Julgados recentes").
+ * Script puro, sem rotina: julgado novo com o shortcode entra sozinho no próximo carregamento sem cache.
+ * Medido em 04/12: 121 de 139 julgados apontam para algum tema; 113 temas ganham o bloco.
+ */
+function tpc_julgados_por_tema() {
+	$c = wp_cache_get( 'tpc_julgados_tema', 'tpc' );
+	if ( is_array( $c ) ) {
+		return $c;
+	}
+	$k = 'tpc_jul_tema_' . substr( md5( tpc_assinatura_arquivos() . '|' . (string) wp_count_posts( 'informativo' )->publish . '|' . (string) get_lastpostmodified( 'gmt', 'informativo' ) ), 0, 8 );
+	$m = get_transient( $k );
+	if ( ! is_array( $m ) ) {
+		$m = array();
+		global $wpdb;
+		$linhas = $wpdb->get_results( "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_type = 'informativo' AND post_status = 'publish' AND post_content LIKE '%[tp\\_caderno %' ORDER BY post_date DESC" );
+		$tema_de = array();
+		foreach ( (array) $linhas as $l ) {
+			if ( ! preg_match_all( '/\[tp_caderno\s+tema="([^"]+)"/', $l->post_content, $mm ) ) {
+				continue;
+			}
+			$vistos = array();
+			foreach ( $mm[1] as $lista ) {
+				foreach ( array_filter( array_map( 'trim', explode( ',', $lista ) ) ) as $ref ) {
+					if ( ! array_key_exists( $ref, $tema_de ) ) {
+						$t              = tpc_tema_por_ref( $ref );
+						$tema_de[ $ref ] = $t ? (int) $t->ID : 0;
+					}
+					$tid = $tema_de[ $ref ];
+					if ( ! $tid || isset( $vistos[ $tid ] ) ) {
+						continue;
+					}
+					$vistos[ $tid ] = 1;
+					$id    = (int) $l->ID;
+					$num   = tpi_meta( $id, 'tp_numero' );
+					$trib  = tpi_meta( $id, 'tp_tribunal' );
+					$pai   = wp_get_post_parent_id( $id );
+					if ( ! $num && $pai ) {
+						$num = tpi_meta( $pai, 'tp_numero' );
+					}
+					if ( ! $trib && $pai ) {
+						$trib = tpi_meta( $pai, 'tp_tribunal' );
+					}
+					$m[ $tid ][] = array(
+						'u' => get_permalink( $id ),
+						't' => get_the_title( $id ),
+						'q' => trim( $trib . ( $num ? ' · Informativo ' . $num : '' ) ),
+					);
+				}
+			}
+		}
+		set_transient( $k, $m, DAY_IN_SECONDS );
+	}
+	wp_cache_set( 'tpc_julgados_tema', $m, 'tpc' );
+	return $m;
+}
+function tpc_julgados_recentes( $tema_id, $hb ) {
+	$lista = tpc_julgados_por_tema()[ (int) $tema_id ] ?? array();
+	if ( ! $lista ) {
+		return '';
+	}
+	$h = '<section class="tpc-bloco"><' . $hb . '>Julgados recentes <span class="tpc-tag">comentados</span></' . $hb . '><ul class="tpc-juris tpc-recentes">';
+	foreach ( array_slice( $lista, 0, 5 ) as $j ) {
+		$h .= '<li><span class="tpc-juris__quem">' . esc_html( $j['q'] ) . '</span><a href="' . esc_url( $j['u'] ) . '">' . esc_html( $j['t'] ) . '</a></li>';
+	}
+	return $h . '</ul></section>';
 }
 
 /* Autor: o do site (tpi_autor) ou o do JSON ("autor": {"nome","credenciais","url"}), para disciplinas fora do Direito. */
