@@ -114,12 +114,12 @@ def so_nota_de_revogacao(u):
 
 
 def numero(rotulo):
-    m = re.match(r"Art\. (\d{1,3}(?:\.\d{3})*)", rotulo)  # CC: "Art. 1.000" (separador de milhar)
+    m = re.match(r"Art\. (\d{1,3}(?:\.\d{3})*)(?!\d)", rotulo)  # CC: "Art. 1.000" (separador de milhar)
     return int(m.group(1).replace(".", "")) if m else -1
 
 
 def slug_de(rotulo):
-    m = re.match(r"Art\. (\d{1,3}(?:\.\d{3})*)(?:º)?((?:-[A-Z])*)", rotulo)
+    m = re.match(r"Art\. (\d{1,3}(?:\.\d{3})*)(?!\d)(?:º)?((?:-[A-Z])*)", rotulo)
     return f"art-{m.group(1).replace('.', '')}{m.group(2).lower()}-comentado"
 
 
