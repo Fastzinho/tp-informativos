@@ -393,7 +393,7 @@ function tpl_lei_html( $texto ) {
 			$nota = $m[1];
 			$p    = trim( substr( $p, 0, -strlen( $m[0] ) ) );
 		}
-		if ( preg_match( '/^(Art\.\s*\d+[º°]?(?:-[A-Z])?\.?|§\s*\d+[º°]?|Parágrafo único\.?|Pena(?=\s*[-–]))(.*)$/su', $p, $m ) ) {
+		if ( preg_match( '/^(Art\.\s*\d{1,3}(?:\.\d{3})*[º°]?(?:-[A-Z])?\.?|§\s*\d+[º°]?|Parágrafo único\.?|Pena(?=\s*[-–]))(.*)$/su', $p, $m ) ) {
 			$h .= '<p class="tpl-d"><strong>' . esc_html( $m[1] ) . '</strong>' . esc_html( $m[2] );
 		} elseif ( ! preg_match( '/[.:;,)]$/u', $p ) && mb_strlen( $p ) < 90 && ! preg_match( '/^([IVXLC]+\s*-|[a-z]\))/u', $p ) ) {
 			$h .= '<p class="tpl-rub">' . esc_html( $p );
