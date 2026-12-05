@@ -190,3 +190,37 @@
 .tpcon-outros p{margin:0}
 /* 0.38.1: situação do próximo concurso na coluna do título */
 .tpcon-proximo--intro { margin-top: 1.4rem; border: 1px solid var(--tpi-linha); border-radius: 12px; background: #fff; padding: .9rem 1.1rem; font-size: .9rem; max-width: 40rem; }
+
+/* 0.50.0: baixar o edital verticalizado (planilha e PDF) */
+.tpcon-baixar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 0 1rem; padding: .8rem 1rem; border: 1px solid var(--tpi-linha); border-radius: 12px; background: #fff; scroll-margin-top: 90px; }
+.tpcon-baixar-t { margin: 0; font-size: .92rem; color: var(--tpi-suave); flex: 1 1 260px; }
+.tpcon-baixar-t b { color: var(--tpi-tinta); }
+.tpcon-baixar-b { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tpcon button.tpcon-btn { display: inline-flex; align-items: center; font: inherit; font-weight: 800; font-size: .9rem; padding: .6rem 1rem; border-radius: 10px; border: 1.5px solid var(--tpi-linha); color: var(--tpi-tinta); background: #fff; cursor: pointer; }
+.tpcon button.tpcon-btn:hover, .tpcon button.tpcon-btn:focus-visible { border-color: var(--tpi-verde); }
+.tpcon button.tpcon-btn[hidden], .tpcon-baixar[hidden] { display: none; }
+.tpcon-so-impressao { display: none; }
+.tpcon-pesos-nota { margin: .6rem 0 0; font-size: .82rem; color: var(--tpi-suave); }
+
+/* Impressão (botão "Imprimir ou salvar em PDF" ou Ctrl+P): só o título e a lista, com as caixas T/Q/R.
+   Mesmo truque do resumo da jurisprudência (tpi.css) e do cronograma: o resto fica invisível e a lista sobe ao topo. */
+@media print {
+  body.tpcon-pagina * { visibility: hidden; }
+  body.tpcon-pagina .tpcon-lista, body.tpcon-pagina .tpcon-lista * { visibility: visible; }
+  .tpcon > :not(.tpcon-corpo), .tpcon-corpo > :not(.tpcon-lista), .tpi-trilha { display: none !important; }
+  .tpcon-corpo { display: block; padding: 0; }
+  body.tpcon-pagina .tpcon-lista { position: absolute; top: 0; left: 0; right: 0; margin: 0; }
+  .tpcon-baixar, .tpcon-filtros, .tpcon-sub, .tpcon-tags, .tpcon-nada, .tpcon-mini, .tpcon-meta a { display: none !important; }
+  .tpcon-so-impressao { display: block; margin: 0 0 .6rem; font-size: 9pt; color: #444; }
+  .tpcon .tpcon-lista > h2 { font-size: 15pt; }
+  .tpcon-disc { border: 0 !important; box-shadow: none !important; margin: 0 0 .6rem; }
+  .tpcon-disc summary { list-style: none; padding: .3rem 0; }
+  .tpcon-disc summary::-webkit-details-marker { display: none; }
+  .tpcon-disc h3 { font-size: 12pt; }
+  .tpcon-disc h3::before { display: none; }
+  .tpcon-cols, .tpcon-t, .tpcon-grupo { padding: .25rem .4rem; gap: .5rem; break-inside: avoid; background: #fff !important; }
+  .tpcon-cols { display: grid !important; }
+  .tpcon-tx > p, .tpcon-grupo p { font-size: 9.5pt; line-height: 1.35; }
+  .tpcon-trq input { width: 14px; height: 14px; border: 1px solid #555; border-radius: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tpcon-trq input:checked { background: #2c5748; border-color: #2c5748; }
+}

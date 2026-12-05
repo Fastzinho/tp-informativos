@@ -2,6 +2,11 @@
 /**
  * 0.18.0: Páginas de concurso (/concursos/<slug>/): guia de estudos + edital verticalizado.
  * 0.25.0: título "Edital verticalizado SIGLA ANO: cargo" (era "Guia de estudos ...") e página da PM-AL.
+ * 0.50.0: o edital verticalizado sai em planilha (CSV para Excel) e em PDF (impressão do navegador), com as marcações
+ *         T/Q/R do aparelho; title do Rank Math termina em "· PDF e planilha". Motivo: nas buscas "edital verticalizado
+ *         pcpe/pmpe" (Ubersuggest, 04/12/2026) o topo é de PDFs para baixar e de páginas que oferecem o arquivo.
+ *         Campos opcionais no JSON: "pesos_nota" (aviso sob o gráfico de pesos) e "ordem_guia" (texto do passo
+ *         "Por onde começar") para edital que só dá o peso por bloco, como o de Agente da PC-PE.
  *
  * Piloto aprovado pelo Jonatan em 17/11/2026 (thread "Criar páginas de estudo por concurso"), com 5 concursos.
  * Página de ESTUDO, não de notícia: ficha curta e datada do edital (banca, vagas, inscrições, prova, edital),
@@ -171,6 +176,11 @@ function tpcon_titulo( $c ) {
 	return 'Edital verticalizado ' . $c['sigla'] . ( ! empty( $c['ano'] ) ? ' ' . $c['ano'] : '' ) . ': ' . $c['cargo'];
 }
 
+/* 0.50.0: title do Rank Math. Era "· guia de estudos" (sem busca); a busca "edital verticalizado <sigla>" quer o arquivo. */
+function tpcon_titulo_seo( $c ) {
+	return tpcon_titulo( $c ) . ' · PDF e planilha';
+}
+
 function tpcon_sincroniza( $arquivo ) {
 	$c = json_decode( (string) file_get_contents( $arquivo ), true );
 	if ( ! is_array( $c ) || empty( $c['slug'] ) || empty( $c['plano'] ) || empty( $c['sigla'] ) || empty( $c['cargo'] ) ) {
@@ -179,7 +189,7 @@ function tpcon_sincroniza( $arquivo ) {
 	$slug   = sanitize_title( $c['slug'] );
 	$titulo = tpcon_titulo( $c );
 	$json   = wp_json_encode( $c, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
-	$hash   = md5( $titulo . '|' . $json );
+	$hash   = md5( tpcon_titulo_seo( $c ) . '|' . $json ); // o title do Rank Math entra no hash para mudar junto
 	$q      = get_posts( array( 'post_type' => 'concurso', 'post_status' => array( 'publish', 'draft', 'private' ), 'name' => $slug, 'numberposts' => 1 ) );
 	$p      = $q ? $q[0] : null;
 	if ( $p && get_post_meta( $p->ID, 'tpcon_hash', true ) === $hash && 'publish' === $p->post_status ) {
@@ -206,7 +216,7 @@ function tpcon_sincroniza( $arquivo ) {
 	update_post_meta( $id, 'tpcon_dados', wp_slash( $json ) );
 	update_post_meta( $id, 'tpcon_hash', $hash );
 	// Rank Math: o JSON é a fonte (como nos guias de Como estudar).
-	update_post_meta( $id, 'rank_math_title', $titulo . ' · guia de estudos' );
+	update_post_meta( $id, 'rank_math_title', tpcon_titulo_seo( $c ) );
 	if ( ! empty( $c['descricao'] ) ) {
 		update_post_meta( $id, 'rank_math_description', $c['descricao'] );
 	}
@@ -470,6 +480,10 @@ function tpcon_guia( $c, $plano, $total ) {
 			}, $top ) ) . '. Juntas, valem ' . round( array_sum( array_column( $top, 'peso' ) ) / $soma * 100 ) . '% da prova. Comece por elas e deixe as leves para intercalar.';
 		}
 	}
+	// 0.50.0: quando o edital só dá o peso por bloco (ex.: PC-PE Agente), o JSON traz o texto do passo.
+	if ( ! empty( $c['ordem_guia'] ) ) {
+		$ordem = wp_kses_post( $c['ordem_guia'] );
+	}
 	// Lacunas
 	$fracas = array();
 	$vistas = array();
@@ -563,14 +577,14 @@ function tpcon_pagina( $id ) {
 	$cores = tpcon_cores();
 	$conf  = $c['conferido_em'] ?? '';
 
-	$h  = '<div class="tpcon" data-plano="' . esc_attr( $c['plano'] ) . '" data-total="' . (int) $total . '">';
+	$h  = '<div class="tpcon" data-plano="' . esc_attr( $c['plano'] ) . '" data-slug="' . esc_attr( $c['slug'] ?? '' ) . '" data-total="' . (int) $total . '">';
 	// Topo
 	$h .= '<section class="tpcon-topo"><div class="tpcon-intro">';
 	$h .= '<p class="tpcon-eyebrow">Guia de estudos · ' . esc_html( $c['banca'] ) . '</p>';
 	$h .= '<h1 class="tpcon-h1">' . str_replace( esc_html( $c['sigla'] ), '<span class="tpcon-nw">' . esc_html( $c['sigla'] ) . '</span>', esc_html( tpcon_titulo( $c ) ) ) . '<small>' . esc_html( $c['orgao'] ) . '</small></h1>';
-	$h .= '<p class="tpcon-lede">Por onde começar, quanto estudar por semana até a prova e os <b>' . (int) $total . '</b> tópicos do edital em checklist, para marcar o que você já estudou, praticou e revisou. Cada tópico mostra quantas questões o app tem e qual caderno explica o assunto.</p>';
+	$h .= '<p class="tpcon-lede">Por onde começar, quanto estudar por semana até a prova e os <b>' . (int) $total . '</b> tópicos do edital em checklist, para marcar o que você já estudou, praticou e revisou. Cada tópico mostra quantas questões o app tem e qual caderno explica o assunto. A lista também sai em PDF e em planilha.</p>';
 	$h .= tpi_byline( array( array( 'conferido no edital em', $conf ) ) );
-	$h .= '<p class="tpcon-ctas"><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="topo" href="' . esc_url( $app ) . '">Estudar por este edital</a><a class="tpcon-btn" href="#como-estudar">Como estudar</a><a class="tpcon-btn" href="#edital">Edital verticalizado</a></p>';
+	$h .= '<p class="tpcon-ctas"><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="topo" href="' . esc_url( $app ) . '">Estudar por este edital</a><a class="tpcon-btn" href="#como-estudar">Como estudar</a><a class="tpcon-btn" href="#baixar">Baixar PDF ou planilha</a></p>';
 	// 0.38.1: a situação do próximo concurso fica na coluna da esquerda, embaixo dos botões. Na ficha, ela
 	// deixava a coluna da direita muito mais alta e abria um buraco branco ao lado do título (PC-MG, 01/12).
 	$prox = '';
@@ -615,7 +629,7 @@ function tpcon_pagina( $id ) {
 	foreach ( $discs as $i => $d ) {
 		$h .= '<li><i style="background:' . ( (float) $d['peso'] > 0 ? esc_attr( $cores[ $i % count( $cores ) ] ) : 'var(--tpi-linha)' ) . '"></i><span>' . esc_html( $d['nome'] ) . '</span><em>' . ( (float) $d['peso'] > 0 ? round( $d['peso'] / $soma * 100 ) . '%' : 'só discursiva' ) . '</em></li>';
 	}
-	$h .= '</ul></div></section>';
+	$h .= '</ul>' . ( ! empty( $c['pesos_nota'] ) ? '<p class="tpcon-pesos-nota">' . esc_html( $c['pesos_nota'] ) . '</p>' : '' ) . '</div></section>';
 
 	// Guia
 	$h .= tpcon_guia( $c, $plano, $total );
@@ -627,7 +641,12 @@ function tpcon_pagina( $id ) {
 	}
 	$h .= '</ol></nav><div class="tpcon-lista">';
 	$h .= '<h2>Edital verticalizado ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . '</h2>';
+	$h .= '<p class="tpcon-so-impressao">' . esc_html( tpcon_titulo( $c ) . ' · ' . $c['edital'] ) . ' · ' . esc_html( preg_replace( '#^https?://#', '', get_permalink( $id ) ) ) . '</p>';
 	$h .= '<p class="tpcon-sub">Marque <b>T</b> quando estudar a teoria, <b>Q</b> quando resolver questões e <b>R</b> quando revisar. O texto de cada tópico é o do edital. Quer montar o seu do zero? Veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">Edital verticalizado: o que é e como fazer o seu</a>.</p>';
+	// 0.50.0: os botões dependem do tpcon.js (ficam escondidos sem JS; o Ctrl+P continua imprimindo só a lista).
+	$h .= '<div class="tpcon-baixar" id="baixar" hidden><p class="tpcon-baixar-t"><b>Baixar este edital verticalizado</b> com as suas marcações T, Q e R deste aparelho:</p>'
+		. '<div class="tpcon-baixar-b"><button type="button" class="tpcon-btn" data-tpcon-baixar="pdf" hidden>Imprimir ou salvar em PDF</button>'
+		. '<button type="button" class="tpcon-btn" data-tpcon-baixar="csv" hidden>Baixar planilha (Excel)</button></div></div>';
 	$h .= '<div class="tpcon-filtros" hidden><input type="search" id="tpcon-busca" placeholder="Buscar tópico (ex.: tortura, crase)" aria-label="Buscar tópico"><div class="tpcon-seg" role="group" aria-label="Filtro"><button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="pendentes" aria-pressed="false">Falta estudar</button><button type="button" data-f="questoes" aria-pressed="false">Com questões</button></div></div>';
 	$abrir = $total <= 100 ? count( $discs ) : 2;
 	foreach ( $discs as $i => $d ) {
@@ -666,7 +685,7 @@ function tpcon_pagina( $id ) {
 		$cad_id   = $cads ? $cads[0]->ID : ( $conta ? (int) array_key_first( $conta ) : 0 );
 		$cad_link = $cad_id ? '<a href="' . esc_url( get_permalink( $cad_id ) ) . '">' . esc_html( get_the_title( $cad_id ) ) . ' →</a>' : '';
 		$h       .= '<details class="tpcon-disc" id="d-' . esc_attr( $d['id'] ) . '"' . ( $i < $abrir ? ' open' : '' ) . '><summary><h3>' . esc_html( $d['nome'] ) . '</h3><span class="tpcon-mini"><i data-tpcon-barra="' . esc_attr( $d['id'] ) . '"></i></span>'
-			. '<span class="tpcon-meta"><span>' . $n . ' tópicos</span><span>' . ( (float) $d['peso'] > 0 ? 'peso ' . esc_html( number_format_i18n( (float) $d['peso'], fmod( (float) $d['peso'], 1 ) ? 1 : 0 ) ) . ' questões' : 'sem questão objetiva' ) . '</span><span>' . $k . ' com questões</span>' . $cad_link . '</span></summary>'
+			. '<span class="tpcon-meta"><span>' . $n . ' tópicos</span><span>' . ( (float) $d['peso'] > 0 ? ( ! empty( $c['pesos_nota'] ) ? 'cerca de ' : 'peso ' ) . esc_html( number_format_i18n( (float) $d['peso'], fmod( (float) $d['peso'], 1 ) ? 1 : 0 ) ) . ' questões' : 'sem questão objetiva' ) . '</span><span>' . $k . ' com questões</span>' . $cad_link . '</span></summary>'
 			. '<div class="tpcon-cols" aria-hidden="true"><span>Item</span><span>Tópico do edital</span><span class="tpcon-trq"><span>T</span><span>Q</span><span>R</span></span></div><ol class="tpcon-ts">' . $linhas . '</ol></details>';
 	}
 	$h .= '<p class="tpcon-nada" hidden>Nenhum tópico com esse filtro.</p></div></section>';

@@ -113,6 +113,64 @@
   var curta = raiz.querySelector('[data-tpcon-prova-curta]');
   if (curta) { var dc = dias(curta.getAttribute('data-tpcon-prova-curta')); if (dc > 0) curta.textContent = 'Prova em ' + dc + ' dias'; }
 
+  // 0.50.0: baixar o edital verticalizado em planilha (CSV com ; e BOM, que o Excel abre com acento) ou em PDF
+  // (impressão do navegador). As duas saídas levam a lista inteira, sem busca nem filtro, com as marcações T/Q/R.
+  var slug = raiz.getAttribute('data-slug') || plano;
+  var limpaTexto = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  function csv() {
+    var q = function (s) { s = String(s == null ? '' : s); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    var tit = limpaTexto(raiz.querySelector('.tpcon-h1')).replace(/\s*·?\s*$/, '');
+    var linhas = [['Disciplina', 'Item', 'Tópico do edital', 'Teoria (T)', 'Questões (Q)', 'Revisão (R)']];
+    marc = ler();
+    raiz.querySelectorAll('.tpcon-disc').forEach(function (d) {
+      var nome = limpaTexto(d.querySelector('summary h3'));
+      d.querySelectorAll('.tpcon-grupo, .tpcon-t').forEach(function (li) {
+        var cod = limpaTexto(li.querySelector('.tpcon-cod'));
+        if (li.classList.contains('tpcon-grupo')) { linhas.push([nome, cod, limpaTexto(li.querySelector('p')), '', '', '']); return; }
+        var v = marc[li.getAttribute('data-id')] || '';
+        linhas.push([nome, cod, limpaTexto(li.querySelector('.tpcon-tx > p')), v.indexOf('T') >= 0 ? 'x' : '', v.indexOf('Q') >= 0 ? 'x' : '', v.indexOf('R') >= 0 ? 'x' : '']);
+      });
+    });
+    linhas.push([]);
+    linhas.push(['Fonte', '', tit + ' · ' + location.origin + location.pathname, '', '', '']);
+    var txt = '\ufeff' + linhas.map(function (l) { return l.map(q).join(';'); }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'edital-verticalizado-' + slug + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  // Antes de imprimir (pelo botão ou pelo Ctrl+P): abre todas as disciplinas e mostra a lista inteira; depois volta.
+  var antes = null;
+  function preparaImpressao() {
+    if (antes) return;
+    antes = { abertas: [], escondidos: [] };
+    raiz.querySelectorAll('.tpcon-disc').forEach(function (d) { if (!d.open) { antes.abertas.push(d); d.open = true; } });
+    raiz.querySelectorAll('.tpcon-disc[hidden], .tpcon-t[hidden], .tpcon-grupo[hidden]').forEach(function (el) { antes.escondidos.push(el); el.hidden = false; });
+    document.body.classList.add('tpcon-imprimindo');
+  }
+  function desfazImpressao() {
+    if (!antes) return;
+    antes.abertas.forEach(function (d) { d.open = false; });
+    antes.escondidos.forEach(function (el) { el.hidden = true; });
+    antes = null;
+    document.body.classList.remove('tpcon-imprimindo');
+  }
+  window.addEventListener('beforeprint', preparaImpressao);
+  window.addEventListener('afterprint', desfazImpressao);
+  var caixaBaixar = raiz.querySelector('.tpcon-baixar');
+  if (caixaBaixar) caixaBaixar.hidden = false;
+  raiz.querySelectorAll('[data-tpcon-baixar]').forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-tpcon-baixar');
+      evento('concurso_baixar', { formato: f });
+      if (f === 'csv') { csv(); return; }
+      preparaImpressao();
+      window.print();
+    });
+  });
+
   // Cliques nas chamadas para o app
   raiz.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-tpcon-cta]');
