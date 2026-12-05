@@ -114,13 +114,13 @@ def so_nota_de_revogacao(u):
 
 
 def numero(rotulo):
-    m = re.match(r"Art\. (\d+)", rotulo)
-    return int(m.group(1)) if m else -1
+    m = re.match(r"Art\. (\d{1,3}(?:\.\d{3})*)", rotulo)  # CC: "Art. 1.000" (separador de milhar)
+    return int(m.group(1).replace(".", "")) if m else -1
 
 
 def slug_de(rotulo):
-    m = re.match(r"Art\. (\d+)(?:º)?((?:-[A-Z])*)", rotulo)
-    return f"art-{m.group(1)}{m.group(2).lower()}-comentado"
+    m = re.match(r"Art\. (\d{1,3}(?:\.\d{3})*)(?:º)?((?:-[A-Z])*)", rotulo)
+    return f"art-{m.group(1).replace('.', '')}{m.group(2).lower()}-comentado"
 
 
 # 0.40.0: julgado comentado do site ligado ao precedente, pela mesma regra do app (src/lib/commented.ts): CNOT do STJ,
