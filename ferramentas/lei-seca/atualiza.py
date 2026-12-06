@@ -118,6 +118,13 @@ def numero(rotulo):
     return int(m.group(1).replace(".", "")) if m else -1
 
 
+def rotulo_de(label):
+    """Rótulo do artigo sem o ponto final. A fonte da Câmara escreve um artigo do CC sem o ponto de milhar
+    ("Art. 1337."); aqui ele volta a "Art. 1.337", senão o --novos não o acha e a página o pula."""
+    r = label.rstrip(".")
+    return re.sub(r"^Art\. (\d)(\d{3})(?!\d)", r"Art. \1.\2", r)
+
+
 def slug_de(rotulo):
     m = re.match(r"Art\. (\d{1,3}(?:\.\d{3})*)(?!\d)(?:º)?((?:-[A-Z])*)", rotulo)
     return f"art-{m.group(1).replace('.', '')}{m.group(2).lower()}-comentado"
@@ -328,7 +335,7 @@ def gera_texto(doc, units, por, jl, destino, prec=None, com=None):
             for j in jj:
                 pj = (prec or {}).get(j["k"], {})
                 teses[j["k"]] = {"t": (pj.get("text") or "").strip(), "u": pj.get("url", "")}
-            arts.append({"unit": u["id"], "revisao": u.get("revision", ""), "rotulo": u["label"].rstrip("."), "rubrica": rubrica_de(u), "capitulo": cap or "",
+            arts.append({"unit": u["id"], "revisao": u.get("revision", ""), "rotulo": rotulo_de(u["label"]), "rubrica": rubrica_de(u), "capitulo": cap or "",
                          "texto": u["text"], "revogado": revogado(u), "questoes": len(por.get(u["id"], {})),
                          "julgados": len(jj), "jj": jj, "comentado": comentados.get(u["id"], "")})
         vivos = [a for a in arts if not a["revogado"]]
@@ -377,8 +384,8 @@ def main():
     if a.novos:
         de, ate = map(int, a.novos.split("-"))
         for u in units:
-            if de <= numero(u["label"]) <= ate and u["id"] not in ja and not revogado(u):
-                arts.append({"unit": u["id"], "slug": slug_de(u["label"]), "rotulo": u["label"].rstrip("."), "tema": rubrica_de(u),
+            if de <= numero(rotulo_de(u["label"])) <= ate and u["id"] not in ja and not revogado(u):
+                arts.append({"unit": u["id"], "slug": slug_de(rotulo_de(u["label"])), "rotulo": rotulo_de(u["label"]), "tema": rubrica_de(u),
                              "resumo": "", "blocos": [], "juris": []})
     ordem = {u["id"]: i for i, u in enumerate(units)}
     arts.sort(key=lambda x: ordem.get(x["unit"], 10**6))
