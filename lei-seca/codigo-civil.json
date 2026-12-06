@@ -23405,7 +23405,7 @@
     {
      "tipo": "texto",
      "titulo": "Na jurisprudência do STF",
-     "texto": "É inconstitucional o art. 13 da Lei 8.620/1993, na parte em que estabelece que os sócios de empresas por cotas de responsabilidade limitada respondem solidariamente, com seus bens pessoais, por débitos junto à Seguridade Social (STF, Tema 13 da repercussão geral)."
+     "texto": "É inconstitucional o art. 13 da Lei 8.620/1993, na parte em que estabelece que os sócios de empresas por cotas de responsabilidade limitada respondem solidariamente, com seus bens pessoais, por débitos junto à Seguridade Social (STF, Tema 13 de repercussão geral)."
     },
     {
      "tipo": "pegadinha",
@@ -24886,9 +24886,26 @@
    "unit": "n10406-2002-art-1-088",
    "slug": "art-1088-comentado",
    "rotulo": "Art. 1.088",
-   "tema": "Da Caracterização",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sociedade anônima",
+   "resumo": "Na sociedade anônima ou companhia, o capital divide-se em ações, obrigando-se cada sócio ou acionista somente pelo preço de emissão das ações que subscrever ou adquirir.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo traz os dois traços da sociedade anônima, também chamada companhia. O capital se divide em ações, e não em quotas. A responsabilidade do acionista se limita ao preço de emissão das ações que ele subscreveu ou adquiriu. Diferentemente da limitada, em que todos os sócios respondem solidariamente pela integralização do capital (art. 1.052), o acionista responde só pelas suas próprias ações."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana subscreveu mil ações ao preço de emissão de R$ 10 cada e pagou R$ 6 mil. Ela deve à companhia os R$ 4 mil restantes. Não responde pelas ações que outros acionistas deixaram de pagar."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Limitada (art. 1.052): responsabilidade restrita ao valor das quotas, mas todos respondem solidariamente pela integralização do capital. Sociedade anônima (art. 1.088): cada acionista se obriga somente pelo preço de emissão das ações que subscrever ou adquirir."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que os acionistas respondem solidariamente pela integralização de todo o capital, como na limitada."
+    }
+   ],
    "juris": [],
    "revisao": "a6942acab494",
    "rubrica": "Da Caracterização",
@@ -24896,15 +24913,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-civil-0142"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-089",
    "slug": "art-1089-comentado",
    "rotulo": "Art. 1.089",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Regência da sociedade anônima",
+   "resumo": "A sociedade anônima rege-se por lei especial, aplicando-se-lhe, nos casos omissos, as disposições deste Código.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O Código Civil não disciplina por inteiro a sociedade anônima: ela se rege por lei especial, a Lei das Sociedades por Ações. As disposições do Código só se aplicam nos casos em que essa lei for omissa. A relação é inversa à da limitada, em que o Código é a regra e as normas da anônima só entram se o contrato as escolher como regime supletivo (art. 1.053, parágrafo único)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma questão sobre a convocação da assembleia de uma companhia se resolve pela lei especial das sociedades por ações. O Código Civil só será aplicado se essa lei nada disser."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a sociedade anônima se rege pelo Código Civil e, nas omissões, pela lei especial."
+    }
+   ],
    "juris": [],
    "revisao": "c3fc2dec6a90",
    "rubrica": "",
@@ -24913,15 +24944,29 @@
    "questoes_ids": [
     "q-ls-36832",
     "q-ls-36833"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-090",
    "slug": "art-1090-comentado",
    "rotulo": "Art. 1.090",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sociedade em comandita por ações",
+   "resumo": "A sociedade em comandita por ações tem o capital dividido em ações, rege-se pelas normas da sociedade anônima, sem prejuízo das modificações deste Capítulo, e opera sob firma ou denominação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A comandita por ações tem capital dividido em ações e segue as normas da sociedade anônima, com as modificações dos arts. 1.091 e 1.092. A principal delas está na administração: só acionistas administram, e os diretores respondem subsidiária e ilimitadamente pelas obrigações sociais. Diferentemente da sociedade anônima, que opera sob denominação (art. 1.160), a comandita por ações pode adotar firma ou denominação."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma comandita por ações pode usar a firma \"Souza & Cia., Comandita por Ações\", com o nome do acionista diretor, ou uma denominação baseada no objeto social."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a comandita por ações tem o capital dividido em quotas, ou que só pode operar sob denominação."
+    }
+   ],
    "juris": [],
    "revisao": "be5baf33361e",
    "rubrica": "",
@@ -24929,15 +24974,50 @@
    "questoes": 1,
    "questoes_ids": [
     "q-civil-0160"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-091",
    "slug": "art-1091-comentado",
    "rotulo": "Art. 1.091",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Diretores da comandita por ações",
+   "resumo": "Somente o acionista pode administrar a sociedade e, como diretor, responde subsidiária e ilimitadamente pelas obrigações sociais. Havendo mais de um diretor, respondem solidariamente, depois de esgotados os bens sociais. Os diretores são nomeados no ato constitutivo, sem limitação de tempo, e só podem ser destituídos por acionistas que representem no mínimo dois terços do capital. O diretor destituído ou exonerado responde por dois anos pelas obrigações contraídas sob sua gestão.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na comandita por ações, só acionista pode ser administrador, e o acionista diretor responde de forma subsidiária e ilimitada pelas obrigações sociais. Os demais acionistas respondem apenas pelo preço de emissão das ações (art. 1.088, aplicável pelo art. 1.090). Com mais de um diretor, a responsabilidade entre eles é solidária, mas só depois de esgotados os bens sociais (§ 1º). Os diretores são nomeados no ato constitutivo, sem prazo, e a destituição exige acionistas com no mínimo dois terços do capital (§ 2º). Destituído ou exonerado, o diretor continua responsável por dois anos pelas obrigações contraídas na sua gestão (§ 3º)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Ponto",
+      "Regra"
+     ],
+     "linhas": [
+      [
+       "Quem administra",
+       "Somente acionista"
+      ],
+      [
+       "Responsabilidade do diretor",
+       "Subsidiária e ilimitada"
+      ],
+      [
+       "Destituição",
+       "No mínimo 2/3 do capital"
+      ],
+      [
+       "Após a saída",
+       "Responde por 2 anos"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a comandita por ações pode ter diretor não acionista, que os diretores têm mandato de prazo determinado, ou que a destituição exige maioria simples do capital."
+    }
+   ],
    "juris": [],
    "revisao": "bd307a1dfbd4",
    "rubrica": "",
@@ -24951,15 +25031,29 @@
     "q-ls-36838",
     "q-ls-36839",
     "q-prof-2126"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-092",
    "slug": "art-1092-comentado",
    "rotulo": "Art. 1.092",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Matérias que dependem do consentimento dos diretores",
+   "resumo": "A assembleia geral não pode, sem o consentimento dos diretores, mudar o objeto essencial da sociedade, prorrogar-lhe o prazo de duração, aumentar ou diminuir o capital social, criar debêntures ou partes beneficiárias.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo dá aos diretores da comandita por ações um poder de veto sobre cinco matérias: mudança do objeto essencial, prorrogação do prazo de duração, aumento ou redução do capital, criação de debêntures e criação de partes beneficiárias. Nessas matérias, a deliberação da assembleia geral depende do consentimento dos diretores, que respondem subsidiária e ilimitadamente pelas obrigações sociais (art. 1.091)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A assembleia geral aprova, por ampla maioria, a emissão de debêntures. Sem o consentimento dos diretores, a deliberação não pode ser implementada."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a assembleia geral pode aumentar o capital ou criar debêntures independentemente do consentimento dos diretores."
+    }
+   ],
    "juris": [],
    "revisao": "1675547d4bd5",
    "rubrica": "",
@@ -24968,16 +25062,48 @@
    "questoes_ids": [
     "q-ls-36840",
     "q-ls-36841"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-093",
    "slug": "art-1093-comentado",
    "rotulo": "Art. 1.093",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Regência da sociedade cooperativa",
+   "resumo": "A sociedade cooperativa reger-se-á pelo disposto no presente Capítulo, ressalvada a legislação especial.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A cooperativa segue as regras do Código Civil (arts. 1.093 a 1.096), ressalvada a legislação especial sobre cooperativas, que continua aplicável. Nas omissões da lei, aplicam-se as normas da sociedade simples, respeitadas as características do art. 1.094 (art. 1.096). O STJ aplica o Código de Defesa do Consumidor aos empreendimentos habitacionais de cooperativas e equipara as cooperativas de crédito às instituições financeiras, para o mesmo fim."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma cooperativa habitacional atrasa a entrega das unidades a seus cooperados. Na ação, aplica-se o Código de Defesa do Consumidor, conforme a Súmula 602 do STJ."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Na jurisprudência do STJ",
+     "texto": "O Código de Defesa do Consumidor é aplicável aos empreendimentos habitacionais promovidos pelas sociedades cooperativas (Súmula 602 do STJ). As cooperativas de crédito são equiparadas às instituições financeiras, aplicando-se-lhes o Código de Defesa do Consumidor (STJ, Jurisprudência em Teses 83.4)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o Código Civil revogou a legislação especial das cooperativas, ou que o CDC não se aplica aos empreendimentos habitacionais de cooperativas."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stj-sum-602",
+     "quem": "Súmula 602 do STJ",
+     "texto": "O Código de Defesa do Consumidor é aplicável aos empreendimentos habitacionais promovidos pelas sociedades cooperativas.",
+     "url": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=@NUM='602'&b=SUMU&thesaurus=JURIDICO&p=true"
+    },
+    {
+     "k": "stj-jt-083-04",
+     "quem": "STJ, Jurisprudência em Teses 83.4",
+     "texto": "As cooperativas de crédito são equiparadas às instituições financeiras, aplicandose- lhes o Código de Defesa do Consumidor, nos termos da Súmula n. 297/STJ.",
+     "url": "https://scon.stj.jus.br/SCON/jt/doc.jsp?livre=%2783%27+INPATH%28TIT%29"
+    }
+   ],
    "revisao": "9fe136ecbf5f",
    "rubrica": "",
    "texto": "Art. 1.093. A sociedade cooperativa reger-se-á pelo disposto no presente Capítulo, ressalvada a legislação especial.",
@@ -24987,15 +25113,50 @@
     "q-ls-36842",
     "q-ls-36843",
     "q-prof-2123"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-094",
    "slug": "art-1094-comentado",
    "rotulo": "Art. 1.094",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Características da cooperativa",
+   "resumo": "São características da cooperativa: capital variável ou dispensado; número mínimo de sócios para compor a administração, sem máximo; limite de quotas por sócio; quotas intransferíveis a estranhos, ainda que por herança; quórum pelo número de sócios presentes, e não pelo capital; um voto por sócio; resultados distribuídos conforme as operações de cada sócio, admitido juro fixo ao capital realizado; e fundo de reserva indivisível, mesmo na dissolução.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo lista oito características. A cooperativa pode ter capital variável ou nem ter capital (I). Exige o número mínimo de sócios necessário para compor a administração, sem limite máximo (II). Há teto para a soma de quotas que cada sócio pode ter (III). As quotas não se transferem a estranhos, nem por herança (IV). O quórum da assembleia se conta pelo número de sócios presentes, e não pelo capital (V). Cada sócio tem um só voto, qualquer que seja a sua participação (VI). Os resultados se distribuem na proporção das operações feitas pelo sócio com a cooperativa, podendo haver juro fixo sobre o capital realizado (VII). O fundo de reserva é indivisível entre os sócios, mesmo na dissolução (VIII)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Ponto",
+      "Cooperativa (art. 1.094)"
+     ],
+     "linhas": [
+      [
+       "Voto",
+       "Um por sócio, qualquer que seja a participação"
+      ],
+      [
+       "Quórum",
+       "Número de sócios presentes"
+      ],
+      [
+       "Resultados",
+       "Proporcionais às operações com a cooperativa"
+      ],
+      [
+       "Fundo de reserva",
+       "Indivisível, mesmo na dissolução"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, na cooperativa, o voto é proporcional às quotas, que os resultados se distribuem pelo capital de cada sócio, que as quotas se transmitem por herança a estranhos ou que o fundo de reserva é partilhado na dissolução."
+    }
+   ],
    "juris": [],
    "revisao": "00706a7158c2",
    "rubrica": "",
@@ -25016,15 +25177,42 @@
     "q-ls-36854",
     "q-ls-36855",
     "q-ls-36856"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-095",
    "slug": "art-1095-comentado",
    "rotulo": "Art. 1.095",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Responsabilidade dos sócios da cooperativa",
+   "resumo": "Na cooperativa, a responsabilidade dos sócios pode ser limitada ou ilimitada. É limitada quando o sócio responde somente pelo valor de suas quotas e pelo prejuízo verificado nas operações sociais, na proporção de sua participação nessas operações. É ilimitada quando o sócio responde solidária e ilimitadamente pelas obrigações sociais.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A cooperativa admite os dois regimes de responsabilidade. Na de responsabilidade limitada, o sócio responde pelo valor das suas quotas e também pelo prejuízo verificado nas operações sociais, na proporção da sua participação nessas operações (§ 1º). Na de responsabilidade ilimitada, o sócio responde solidária e ilimitadamente pelas obrigações sociais (§ 2º). Mesmo a responsabilidade limitada vai além do valor das quotas, porque inclui o prejuízo das operações."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Cooperativa",
+      "O sócio responde"
+     ],
+     "linhas": [
+      [
+       "Responsabilidade limitada",
+       "Valor das quotas + prejuízo das operações, na proporção da participação nelas"
+      ],
+      [
+       "Responsabilidade ilimitada",
+       "Solidária e ilimitadamente pelas obrigações sociais"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, na cooperativa de responsabilidade limitada, o sócio responde só pelo valor das suas quotas, ou que a cooperativa admite apenas a responsabilidade limitada."
+    }
+   ],
    "juris": [],
    "revisao": "7fa7ade98057",
    "rubrica": "",
@@ -25036,15 +25224,29 @@
     "q-ls-36859",
     "q-ls-37086",
     "q-prof-2127"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-096",
    "slug": "art-1096-comentado",
    "rotulo": "Art. 1.096",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Regência supletiva da cooperativa",
+   "resumo": "No que a lei for omissa, aplicam-se as disposições referentes à sociedade simples, resguardadas as características estabelecidas no art. 1.094.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Nas omissões da lei, a cooperativa se rege pelas normas da sociedade simples, coerente com o art. 982, parágrafo único, que a classifica sempre como sociedade simples. A aplicação supletiva tem limite: as características do art. 1.094 ficam preservadas. Assim, por exemplo, a regra da sociedade simples de voto pelo valor das quotas (art. 1.010) não se aplica, porque na cooperativa cada sócio tem um só voto."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A lei das cooperativas e o capítulo do Código são omissos sobre certo ponto da prestação de contas dos administradores. Aplica-se a sociedade simples (art. 1.020), desde que a solução não contrarie o art. 1.094."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, nas omissões, a cooperativa se rege pelas normas da sociedade anônima ou da limitada."
+    }
+   ],
    "juris": [],
    "revisao": "79dde0ff1d19",
    "rubrica": "",
@@ -25053,15 +25255,46 @@
    "questoes_ids": [
     "q-ls-36860",
     "q-ls-36861"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-097",
    "slug": "art-1097-comentado",
    "rotulo": "Art. 1.097",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sociedades coligadas",
+   "resumo": "Consideram-se coligadas as sociedades que, em suas relações de capital, são controladas, filiadas, ou de simples participação, na forma dos artigos seguintes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo usa \"coligadas\" como gênero, que abrange três espécies definidas nos artigos seguintes: a sociedade controlada (art. 1.098), a filiada (art. 1.099, que também a chama de coligada) e a de simples participação (art. 1.100). O critério é a relação de capital entre as sociedades."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Espécie",
+      "Critério"
+     ],
+     "linhas": [
+      [
+       "Controlada (art. 1.098)",
+       "Outra tem a maioria dos votos e elege a maioria dos administradores"
+      ],
+      [
+       "Filiada (art. 1.099)",
+       "Outra participa com 10% ou mais do capital, sem controlar"
+      ],
+      [
+       "Simples participação (art. 1.100)",
+       "Outra tem menos de 10% do capital votante"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que \"coligadas\" designa apenas as sociedades controladas, ou que o critério é o objeto social comum."
+    }
+   ],
    "juris": [],
    "revisao": "5152bb6bc972",
    "rubrica": "",
@@ -25069,15 +25302,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-civil-0162"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-098",
    "slug": "art-1098-comentado",
    "rotulo": "Art. 1.098",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sociedade controlada",
+   "resumo": "É controlada a sociedade de cujo capital outra possua a maioria dos votos nas deliberações dos quotistas ou da assembleia geral e o poder de eleger a maioria dos administradores; e a sociedade cujo controle esteja em poder de outra, por meio de ações ou quotas de sociedades por esta já controladas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O inciso I define o controle direto com dois requisitos cumulativos: a maioria dos votos nas deliberações e o poder de eleger a maioria dos administradores. O inciso II trata do controle indireto: a sociedade controladora exerce o mesmo controle por meio de ações ou quotas que pertencem a sociedades que ela já controla."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A sociedade A tem 70% dos votos de B e elege a maioria dos administradores dela: B é controlada direta de A. B, por sua vez, tem 60% dos votos de C e elege a maioria da sua administração: C é controlada indireta de A."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que basta a maioria dos votos, sem o poder de eleger a maioria dos administradores, ou que o controle só pode ser direto."
+    }
+   ],
    "juris": [],
    "revisao": "08b2efbd4097",
    "rubrica": "",
@@ -25088,15 +25335,29 @@
     "q-ls-36863",
     "q-ls-36864",
     "q-ls-37611"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-099",
    "slug": "art-1099-comentado",
    "rotulo": "Art. 1.099",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sociedade coligada ou filiada",
+   "resumo": "Diz-se coligada ou filiada a sociedade de cujo capital outra sociedade participa com dez por cento ou mais, sem controlá-la.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A filiada é a sociedade em cujo capital outra tem participação de 10% ou mais, sem chegar ao controle. Abaixo de 10%, a relação é de simples participação (art. 1.100); com controle, a sociedade é controlada (art. 1.098). O piso de 10% é inclusivo: participação de exatamente 10% já caracteriza a filiada."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A sociedade A tem 15% do capital de B e não elege a maioria dos administradores. B é coligada ou filiada de A."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a filiada exige participação superior a 10%, ou que a participação de 10% sem controle caracteriza simples participação."
+    }
+   ],
    "juris": [],
    "revisao": "4ef8df0ce811",
    "rubrica": "",
@@ -25105,15 +25366,29 @@
    "questoes_ids": [
     "q-lotec-104-015",
     "q-prof-2128"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-100",
    "slug": "art-1100-comentado",
    "rotulo": "Art. 1.100",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sociedade de simples participação",
+   "resumo": "É de simples participação a sociedade de cujo capital outra sociedade possua menos de dez por cento do capital com direito de voto.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A simples participação é a relação mais tênue entre as coligadas: outra sociedade tem menos de 10% do capital com direito de voto. A partir de 10%, sem controle, a sociedade passa a ser filiada (art. 1.099). O artigo mede a participação pelo capital com direito de voto."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A sociedade A detém 8% do capital votante de B. B é sociedade de simples participação em relação a A."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a simples participação vai até 10% inclusive, ou que se mede pelo capital total, sem referência ao direito de voto."
+    }
+   ],
    "juris": [],
    "revisao": "45b09f18e1be",
    "rubrica": "",
@@ -25121,15 +25396,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-2129"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-101",
    "slug": "art-1101-comentado",
    "rotulo": "Art. 1.101",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Participação recíproca",
+   "resumo": "Salvo disposição especial de lei, a sociedade não pode participar de outra, que seja sua sócia, por montante superior, segundo o balanço, ao das próprias reservas, excluída a reserva legal. Aprovado balanço em que se verifique o excesso, a sociedade não pode votar com as ações ou quotas em excesso, que devem ser alienadas nos 180 dias seguintes à aprovação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo limita a participação recíproca, situação em que a sociedade A participa de B e B é sócia de A. Salvo lei especial, a participação de A em B não pode superar o valor das reservas de A, segundo o balanço, excluída a reserva legal. Se o balanço aprovado mostrar o excesso, há duas consequências: as ações ou quotas em excesso ficam sem direito de voto, e devem ser alienadas em 180 dias da aprovação do balanço."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A sociedade A, sócia de B, tem reservas de R$ 1 milhão, sem contar a reserva legal, e participação de R$ 1,3 milhão em B. Aprovado o balanço, A não vota com a parte excedente de R$ 300 mil e deve aliená-la em 180 dias."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a reserva legal entra no cálculo do limite, que o prazo de alienação é de 90 dias, ou que as quotas em excesso mantêm o direito de voto até serem alienadas."
+    }
+   ],
    "juris": [],
    "revisao": "f67fc46203bd",
    "rubrica": "",
@@ -25140,15 +25429,29 @@
     "q-ls-36866",
     "q-ls-36867",
     "q-ls-36868"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-102",
    "slug": "art-1102-comentado",
    "rotulo": "Art. 1.102",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Início da liquidação",
+   "resumo": "Dissolvida a sociedade e nomeado o liquidante, procede-se à liquidação conforme este Capítulo, ressalvado o disposto no ato constitutivo ou no instrumento da dissolução. O liquidante que não seja administrador da sociedade investe-se nas funções com a averbação da sua nomeação no registro próprio.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A liquidação é a fase que se segue à dissolução: apura o ativo, paga o passivo e partilha o que sobrar. Dissolvida a sociedade e nomeado o liquidante (art. 1.038), aplicam-se as regras deste capítulo, salvo o que dispuserem o ato constitutivo ou o instrumento de dissolução. O parágrafo único exige, para o liquidante que não era administrador da sociedade, a averbação da nomeação no registro próprio para se investir nas funções."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Dissolvida a limitada, os sócios elegem como liquidante um contador que não era administrador. Ele só se investe nas funções depois de averbada a sua nomeação na Junta Comercial."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o liquidante que era administrador também depende da averbação para se investir, ou que as regras do capítulo prevalecem sobre o disposto no ato constitutivo."
+    }
+   ],
    "juris": [],
    "revisao": "4526fddea2e2",
    "rubrica": "",
@@ -25159,15 +25462,42 @@
     "q-ls-41801",
     "q-ls-41802",
     "q-ls-41803"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-103",
    "slug": "art-1103-comentado",
    "rotulo": "Art. 1.103",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Deveres do liquidante",
+   "resumo": "O liquidante deve averbar e publicar a dissolução; arrecadar bens, livros e documentos; fazer inventário e balanço em 15 dias da investidura; ultimar os negócios, realizar o ativo, pagar o passivo e partilhar o resto; exigir dos quotistas a integralização e quantias necessárias, se o ativo não bastar; convocar assembleia a cada seis meses; confessar a falência e pedir concordata; prestar contas finais; e averbar o encerramento. Usa o nome social seguido de \"em liquidação\".",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os deveres seguem a ordem da liquidação. No início: averbar e publicar o ato de dissolução (I), arrecadar bens, livros e documentos onde estiverem (II) e, em 15 dias da investidura, com a assistência dos administradores sempre que possível, elaborar o inventário e o balanço geral (III). Durante: ultimar os negócios, realizar o ativo, pagar o passivo e partilhar o remanescente (IV); se o ativo não bastar, exigir dos quotistas a integralização e as quantias necessárias, nos limites da responsabilidade de cada um e na proporção das perdas, rateando entre os solventes a parte do insolvente (V); convocar assembleia a cada seis meses, ou sempre que necessário, para relatório e balanço (VI); confessar a falência e pedir concordata, conforme o tipo (VII). No fim: apresentar relatório e contas finais (VIII) e averbar o ato que encerra a liquidação (IX). Em todos os atos, usa a firma ou denominação seguida de \"em liquidação\", com sua assinatura e a declaração da sua qualidade."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Prazo",
+      "Dever"
+     ],
+     "linhas": [
+      [
+       "15 dias da investidura",
+       "Inventário e balanço geral"
+      ],
+      [
+       "A cada 6 meses",
+       "Assembleia com relatório e balanço"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o inventário deve ser feito em 30 dias, que a assembleia de acompanhamento é anual, ou que a parte do sócio insolvente fica perdida, sem rateio entre os solventes."
+    }
+   ],
    "juris": [],
    "revisao": "266e95855cfb",
    "rubrica": "",
@@ -25186,15 +25516,29 @@
     "q-ls-41813",
     "q-ls-41814",
     "q-ls-41815"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-104",
    "slug": "art-1104-comentado",
    "rotulo": "Art. 1.104",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Responsabilidade do liquidante",
+   "resumo": "As obrigações e a responsabilidade do liquidante regem-se pelos preceitos peculiares às dos administradores da sociedade liquidanda.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O liquidante tem as mesmas obrigações e a mesma responsabilidade dos administradores do tipo de sociedade em liquidação. Na sociedade simples e na limitada, isso inclui o dever de diligência (art. 1.011) e a responsabilidade solidária perante a sociedade e os terceiros prejudicados por culpa no desempenho das funções (art. 1.016). O artigo remete às regras \"peculiares\" de cada tipo: na comandita por ações, por exemplo, valem as regras dos seus administradores."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O liquidante de uma limitada, por descuido, deixa prescrever um crédito da sociedade. Responde como responderia um administrador da limitada: por culpa no desempenho das funções."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o liquidante responde objetivamente por todos os prejuízos da liquidação, ou que segue regras próprias, sem relação com as dos administradores."
+    }
+   ],
    "juris": [],
    "revisao": "204757685a19",
    "rubrica": "",
@@ -25203,15 +25547,50 @@
    "questoes_ids": [
     "q-ls-41816",
     "q-ls-41817"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-105",
    "slug": "art-1105-comentado",
    "rotulo": "Art. 1.105",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Poderes do liquidante",
+   "resumo": "Compete ao liquidante representar a sociedade e praticar todos os atos necessários à liquidação, inclusive alienar bens móveis ou imóveis, transigir, receber e dar quitação. Sem autorização expressa do contrato ou da maioria dos sócios, não pode gravar bens com ônus reais, contrair empréstimos, salvo os indispensáveis ao pagamento de obrigações inadiáveis, nem prosseguir na atividade social.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O caput dá ao liquidante amplos poderes: representar a sociedade e praticar os atos necessários à liquidação, inclusive vender móveis e imóveis, transigir, receber e dar quitação. O parágrafo único lista três atos que exigem autorização expressa do contrato social ou do voto da maioria dos sócios: gravar bens com ônus reais, contrair empréstimos e prosseguir na atividade social, ainda que para facilitar a liquidação. Quanto aos empréstimos, a autorização é dispensada quando indispensáveis ao pagamento de obrigações inadiáveis."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Ato do liquidante",
+      "Precisa de autorização?"
+     ],
+     "linhas": [
+      [
+       "Vender imóvel, transigir, dar quitação",
+       "Não"
+      ],
+      [
+       "Gravar bens com ônus reais",
+       "Sim"
+      ],
+      [
+       "Empréstimo",
+       "Sim, salvo para obrigação inadiável"
+      ],
+      [
+       "Continuar a atividade social",
+       "Sim"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o liquidante precisa de autorização dos sócios para vender imóveis, ou que pode prosseguir na atividade social sem autorização quando isso facilitar a liquidação."
+    }
+   ],
    "juris": [],
    "revisao": "ef4ab50e2732",
    "rubrica": "",
@@ -25223,15 +25602,29 @@
     "q-ls-41820",
     "q-ls-41821",
     "q-ls-41822"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-106",
    "slug": "art-1106-comentado",
    "rotulo": "Art. 1.106",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento das dívidas na liquidação",
+   "resumo": "Respeitados os direitos dos credores preferenciais, o liquidante paga as dívidas sociais proporcionalmente, sem distinção entre vencidas e vincendas, mas, quanto a estas, com desconto. Se o ativo for superior ao passivo, pode, sob sua responsabilidade pessoal, pagar integralmente as dívidas vencidas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Ressalvados os credores preferenciais, o pagamento na liquidação é proporcional e não distingue dívidas vencidas de vincendas; as vincendas, porém, são pagas com desconto. O parágrafo único abre uma exceção: se o ativo superar o passivo, o liquidante pode pagar integralmente as dívidas vencidas, mas o faz sob sua responsabilidade pessoal."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Na liquidação, há uma dívida vencida de R$ 100 mil e outra que vence daqui a um ano. O liquidante paga ambas proporcionalmente, aplicando desconto sobre a vincenda. Se o ativo superar o passivo, pode quitar a vencida por inteiro, sob sua responsabilidade pessoal."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que as dívidas vencidas têm preferência sobre as vincendas, ou que as vincendas são pagas pelo valor integral, sem desconto."
+    }
+   ],
    "juris": [],
    "revisao": "002dc069bb54",
    "rubrica": "",
@@ -25242,15 +25635,29 @@
     "q-ls-41824",
     "q-ls-41825",
     "q-ls-41826"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-107",
    "slug": "art-1107-comentado",
    "rotulo": "Art. 1.107",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Rateio antecipado da partilha",
+   "resumo": "Os sócios podem resolver, por maioria de votos, antes de ultimada a liquidação, mas depois de pagos os credores, que o liquidante faça rateios por antecipação da partilha, à medida que se apurem os haveres sociais.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Normalmente, a partilha entre os sócios vem ao fim da liquidação. O artigo permite antecipá-la por rateios parciais, à medida que os haveres forem apurados, com três condições: deliberação por maioria de votos dos sócios, liquidação ainda não ultimada e credores já pagos."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Pagos todos os credores, ainda falta vender um imóvel da sociedade. Os sócios decidem, por maioria, que o dinheiro já apurado seja rateado entre eles desde logo, sem esperar a venda."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o rateio antecipado pode ocorrer antes do pagamento dos credores, ou que depende de decisão unânime dos sócios."
+    }
+   ],
    "juris": [],
    "revisao": "29fc2f06d4aa",
    "rubrica": "",
@@ -25260,15 +25667,29 @@
     "q-ls-41827",
     "q-ls-41828",
     "q-ls-41829"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-108",
    "slug": "art-1108-comentado",
    "rotulo": "Art. 1.108",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Prestação final de contas",
+   "resumo": "Pago o passivo e partilhado o remanescente, o liquidante convocará assembleia dos sócios para a prestação final de contas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Concluídas as duas etapas centrais da liquidação, o pagamento do passivo e a partilha do remanescente, o liquidante convoca a assembleia dos sócios para prestar as contas finais. É a etapa que antecede o encerramento: aprovadas as contas, a liquidação se encerra e a sociedade se extingue com a averbação da ata (art. 1.109)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O liquidante vendeu os bens, pagou todos os credores e distribuiu o saldo entre os sócios. Em seguida, convoca a assembleia para apresentar as contas finais da liquidação."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a prestação final de contas ocorre antes do pagamento do passivo, ou que é feita ao juiz, e não à assembleia dos sócios."
+    }
+   ],
    "juris": [],
    "revisao": "3db4423fd1cd",
    "rubrica": "",
@@ -25277,16 +25698,42 @@
    "questoes_ids": [
     "q-ls-41830",
     "q-ls-41831"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-109",
    "slug": "art-1109-comentado",
    "rotulo": "Art. 1.109",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Encerramento da liquidação e extinção da sociedade",
+   "resumo": "Aprovadas as contas, encerra-se a liquidação, e a sociedade se extingue ao ser averbada no registro próprio a ata da assembleia. O dissidente tem 30 dias, contados da publicação da ata averbada, para promover a ação que couber.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Aprovadas as contas finais, a liquidação se encerra. A extinção da sociedade, com o fim da personalidade jurídica, ocorre com a averbação da ata da assembleia no registro próprio. O sócio que discordou tem 30 dias, contados da publicação da ata averbada, para promover a ação cabível. Para o STJ, a sucessão processual da sociedade empresária pelos sócios exige prova da dissolução e da extinção da personalidade jurídica; não bastam a mudança de endereço ou a situação de inapta no CNPJ."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Num processo contra uma limitada, o autor pede que os sócios assumam o polo passivo porque a empresa mudou de endereço e consta como inapta no CNPJ. Sem prova da dissolução e da extinção, não há sucessão processual."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Na jurisprudência do STJ",
+     "texto": "Para que haja a sucessão processual da sociedade empresária por seus sócios, é imprescindível a comprovação da dissolução e da extinção da personalidade jurídica, não sendo suficientes a mera mudança de endereço ou a condição de inapta no CNPJ (STJ, Informativo 861)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a sociedade se extingue com a simples aprovação das contas, antes da averbação da ata, ou que o prazo do dissidente é de 90 dias."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stj-inf-0861-021792",
+     "quem": "STJ, Informativo 861",
+     "texto": "Para que haja a sucessão processual da sociedade empresária por seus sócios, é imprescindível a comprovação da dissolução e da extinção da personalidade jurídica, não sendo suficientes, para esse fim, a mera mudança de endereço ou a condição de inapta no CNPJ.",
+     "url": "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=021792"
+    }
+   ],
    "revisao": "7feafc631635",
    "rubrica": "",
    "texto": "Art. 1.109. Aprovadas as contas, encerra-se a liquidação, e a sociedade se extingue, ao ser averbada no registro próprio a ata da assembléia.\n\nParágrafo único. O dissidente tem o prazo de trinta dias, a contar da publicação da ata, devidamente averbada, para promover a ação que couber.",
@@ -25296,15 +25743,29 @@
     "q-ls-41833",
     "q-ls-41834",
     "q-ls-41835"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-110",
    "slug": "art-1110-comentado",
    "rotulo": "Art. 1.110",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Credor não satisfeito após a liquidação",
+   "resumo": "Encerrada a liquidação, o credor não satisfeito só tem direito a exigir dos sócios, individualmente, o pagamento do seu crédito, até o limite da soma por eles recebida em partilha, e a propor contra o liquidante ação de perdas e danos.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Extinta a sociedade, o credor que não recebeu tem dois caminhos. Pode cobrar dos sócios, individualmente, até o limite do que cada um recebeu na partilha. E pode propor ação de perdas e danos contra o liquidante. A cobrança dos sócios não é solidária nem ilimitada: cada um responde só até a soma que recebeu."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Encerrada a liquidação, aparece um credor de R$ 90 mil. Ana recebeu R$ 30 mil na partilha e Bruno R$ 50 mil. O credor pode cobrar de Ana até R$ 30 mil e de Bruno até R$ 50 mil, e processar o liquidante por perdas e danos."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o credor não satisfeito pode cobrar de qualquer sócio o valor integral do crédito, ou que só pode agir contra o liquidante."
+    }
+   ],
    "juris": [],
    "revisao": "62e31719a942",
    "rubrica": "",
@@ -25314,15 +25775,29 @@
     "q-ls-41836",
     "q-ls-41837",
     "q-ls-41838"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-111",
    "slug": "art-1111-comentado",
    "rotulo": "Art. 1.111",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Liquidação judicial",
+   "resumo": "No caso de liquidação judicial, será observado o disposto na lei processual.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "As regras deste capítulo descrevem a liquidação feita pelo liquidante eleito ou designado. Quando a liquidação é judicial, como nos casos dos arts. 1.036, parágrafo único, e 1.037, o procedimento segue a lei processual. O Código Civil mantém, para esse caso, a regra do art. 1.112 sobre as assembleias convocadas e presididas pelo juiz."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Dissolvida de pleno direito a sociedade, um sócio requer desde logo a liquidação judicial (art. 1.036, parágrafo único). O procedimento passa a seguir a lei processual."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a liquidação judicial segue exclusivamente os arts. 1.102 a 1.110, sem aplicação da lei processual."
+    }
+   ],
    "juris": [],
    "revisao": "7b0bbcee6140",
    "rubrica": "",
@@ -25331,15 +25806,29 @@
    "questoes_ids": [
     "q-ls-41839",
     "q-ls-41840"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-112",
    "slug": "art-1112-comentado",
    "rotulo": "Art. 1.112",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Assembleias na liquidação judicial",
+   "resumo": "No curso da liquidação judicial, o juiz convocará, se necessário, reunião ou assembleia para deliberar sobre os interesses da liquidação, e as presidirá, resolvendo sumariamente as questões suscitadas. As atas serão apensadas ao processo em cópia autêntica.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na liquidação judicial, o juiz pode convocar, se necessário, reunião ou assembleia dos sócios para deliberar sobre os interesses da liquidação. Ele mesmo as preside e resolve sumariamente as questões levantadas. As atas, em cópia autêntica, são juntadas ao processo judicial."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Durante a liquidação judicial, surge dúvida sobre a venda de um imóvel. O juiz convoca assembleia dos sócios, preside-a, decide sumariamente as questões e manda apensar a ata ao processo."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, na liquidação judicial, a assembleia é presidida pelo liquidante, ou que as questões suscitadas exigem ação própria."
+    }
+   ],
    "juris": [],
    "revisao": "f1385417305d",
    "rubrica": "",
@@ -25349,15 +25838,29 @@
     "q-ls-41841",
     "q-ls-41842",
     "q-ls-41843"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-113",
    "slug": "art-1113-comentado",
    "rotulo": "Art. 1.113",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Transformação da sociedade",
+   "resumo": "O ato de transformação independe de dissolução ou liquidação da sociedade, e obedecerá aos preceitos reguladores da constituição e inscrição próprios do tipo em que vai converter-se.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Transformação é a mudança de tipo societário, como de sociedade simples para limitada ou de limitada para anônima. A sociedade não se dissolve nem se liquida: continua a mesma pessoa jurídica, só que sob outro tipo. O ato de transformação segue as regras de constituição e de inscrição do tipo novo."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma limitada se transforma em sociedade anônima. Não há dissolução nem liquidação; a companhia segue as regras de constituição e inscrição da sociedade anônima."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a transformação exige a prévia dissolução e liquidação da sociedade, ou que segue as regras de constituição do tipo anterior."
+    }
+   ],
    "juris": [],
    "revisao": "bdcb3f288047",
    "rubrica": "",
@@ -25365,15 +25868,42 @@
    "questoes": 1,
    "questoes_ids": [
     "q-civil-0163"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-114",
    "slug": "art-1114-comentado",
    "rotulo": "Art. 1.114",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Consentimento para a transformação",
+   "resumo": "A transformação depende do consentimento de todos os sócios, salvo se prevista no ato constitutivo, caso em que o dissidente poderá retirar-se da sociedade, aplicando-se, no silêncio do estatuto ou do contrato social, o art. 1.031.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A regra é a unanimidade: a transformação depende do consentimento de todos os sócios. A exceção é a transformação já prevista no ato constitutivo; nesse caso, ela pode ser decidida sem unanimidade, e o sócio que discordar tem o direito de se retirar. Os haveres do dissidente seguem o estatuto ou o contrato social e, no silêncio deles, o art. 1.031."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Ato constitutivo",
+      "Transformação"
+     ],
+     "linhas": [
+      [
+       "Não prevê",
+       "Exige consentimento de todos os sócios"
+      ],
+      [
+       "Prevê",
+       "Dissidente pode retirar-se, com haveres pelo art. 1.031 no silêncio do contrato"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a transformação depende só da maioria do capital, mesmo sem previsão no ato constitutivo, ou que o dissidente não tem direito de retirada."
+    }
+   ],
    "juris": [],
    "revisao": "dba4fcc0b847",
    "rubrica": "",
@@ -25382,15 +25912,29 @@
    "questoes_ids": [
     "q-lotec-104-016",
     "q-prof-3043"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-115",
    "slug": "art-1115-comentado",
    "rotulo": "Art. 1.115",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Transformação e direitos dos credores",
+   "resumo": "A transformação não modificará nem prejudicará, em qualquer caso, os direitos dos credores. A falência da sociedade transformada só produzirá efeitos em relação aos sócios que, no tipo anterior, a eles estariam sujeitos, se o pedirem os titulares de créditos anteriores à transformação, e somente a estes beneficiará.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os credores da sociedade mantêm intactos os seus direitos após a transformação, em qualquer caso. O parágrafo único resolve a falência da sociedade transformada: os efeitos da falência alcançam os sócios que, no tipo anterior, a eles estariam sujeitos, se os credores anteriores à transformação o pedirem, e só esses credores se beneficiam disso."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma sociedade em nome coletivo, em que todos os sócios respondem ilimitadamente, transforma-se em limitada e depois vai à falência. Os credores anteriores à transformação podem pedir que os efeitos da falência atinjam os sócios como no tipo antigo. Credores posteriores não se beneficiam."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a transformação pode reduzir as garantias dos credores anteriores, ou que a extensão dos efeitos da falência beneficia também os credores posteriores à transformação."
+    }
+   ],
    "juris": [],
    "revisao": "525a83cad6a9",
    "rubrica": "",
@@ -25401,15 +25945,29 @@
     "q-ls-41845",
     "q-ls-41846",
     "q-ls-41847"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-116",
    "slug": "art-1116-comentado",
    "rotulo": "Art. 1.116",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Incorporação",
+   "resumo": "Na incorporação, uma ou várias sociedades são absorvidas por outra, que lhes sucede em todos os direitos e obrigações, devendo todas aprová-la, na forma estabelecida para os respectivos tipos.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na incorporação, a sociedade incorporadora absorve uma ou mais sociedades incorporadas e lhes sucede em todos os direitos e obrigações. As incorporadas deixam de existir (art. 1.118); a incorporadora continua. Todas as sociedades envolvidas devem aprovar a operação, cada uma na forma prevista para o seu tipo."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Incorporação (art. 1.116): uma sociedade absorve outra e continua existindo. Fusão (art. 1.119): as sociedades que se unem se extinguem e formam uma sociedade nova."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, na incorporação, todas as sociedades se extinguem para formar uma nova, ou que só a incorporadora precisa aprovar a operação."
+    }
+   ],
    "juris": [],
    "revisao": "c3f9e93cd056",
    "rubrica": "",
@@ -25417,15 +25975,42 @@
    "questoes": 1,
    "questoes_ids": [
     "q-civil-0164"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-117",
    "slug": "art-1117-comentado",
    "rotulo": "Art. 1.117",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Deliberação sobre a incorporação",
+   "resumo": "A deliberação dos sócios da sociedade incorporada deverá aprovar as bases da operação e o projeto de reforma do ato constitutivo. A sociedade a ser incorporada, se aprovar, autorizará os administradores a praticar o necessário à incorporação, inclusive a subscrição em bens pelo valor da diferença entre o ativo e o passivo. A deliberação da incorporadora compreenderá a nomeação dos peritos para avaliar o patrimônio líquido da incorporada.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Pelo caput, a deliberação dos sócios da sociedade incorporada aprova as bases da operação e o projeto de reforma do ato constitutivo. A sociedade a ser incorporada toma conhecimento da operação e, se a aprovar, autoriza seus administradores a praticar os atos necessários, inclusive a subscrição em bens pelo valor da diferença entre ativo e passivo (§ 1º). A incorporadora, na sua deliberação, nomeia os peritos que vão avaliar o patrimônio líquido da sociedade a ser incorporada (§ 2º)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Sociedade",
+      "O que delibera"
+     ],
+     "linhas": [
+      [
+       "A ser incorporada",
+       "Aprova a operação e autoriza os administradores, inclusive a subscrição em bens"
+      ],
+      [
+       "Incorporadora",
+       "Nomeia os peritos para avaliar o patrimônio líquido da incorporada"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que os peritos são nomeados pela sociedade a ser incorporada, ou que a subscrição em bens se faz pelo valor do ativo, sem deduzir o passivo."
+    }
+   ],
    "juris": [],
    "revisao": "b4ea0f306662",
    "rubrica": "",
@@ -25436,15 +26021,29 @@
     "q-ls-41849",
     "q-ls-41850",
     "q-ls-41851"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-118",
    "slug": "art-1118-comentado",
    "rotulo": "Art. 1.118",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Extinção da incorporada",
+   "resumo": "Aprovados os atos da incorporação, a incorporadora declarará extinta a incorporada, e promoverá a respectiva averbação no registro próprio.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Concluída a aprovação dos atos da incorporação, cabe à incorporadora, e não à incorporada, declarar extinta a sociedade absorvida e promover a averbação no registro próprio. A incorporadora sucede a incorporada em todos os direitos e obrigações (art. 1.116)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A Alfa Ltda. incorpora a Beta Ltda. Aprovados os atos, a Alfa declara extinta a Beta e averba a extinção na Junta Comercial."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a própria incorporada declara a sua extinção e promove a averbação, ou que a incorporada continua existindo como filial."
+    }
+   ],
    "juris": [],
    "revisao": "a57fccd18e7f",
    "rubrica": "",
@@ -25453,15 +26052,29 @@
    "questoes_ids": [
     "q-ls-41852",
     "q-ls-41853"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-119",
    "slug": "art-1119-comentado",
    "rotulo": "Art. 1.119",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Fusão",
+   "resumo": "A fusão determina a extinção das sociedades que se unem, para formar sociedade nova, que a elas sucederá nos direitos e obrigações.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na fusão, duas ou mais sociedades se unem e todas se extinguem, dando origem a uma sociedade nova. Essa sociedade nova sucede as fundidas em seus direitos e obrigações. Nenhuma das sociedades originais sobrevive, ao contrário da incorporação, em que a incorporadora continua (art. 1.116)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A Alfa Ltda. e a Beta Ltda. se fundem e criam a Gama S.A. Alfa e Beta se extinguem, e a Gama assume os direitos e as obrigações de ambas."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, na fusão, uma das sociedades sobrevive e absorve a outra, ou que a sociedade nova não sucede as fundidas nas obrigações."
+    }
+   ],
    "juris": [],
    "revisao": "2540efdbd23b",
    "rubrica": "",
@@ -25469,15 +26082,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-civil-0165"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-120",
    "slug": "art-1120-comentado",
    "rotulo": "Art. 1.120",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Procedimento da fusão",
+   "resumo": "A fusão é decidida, na forma de cada tipo, pelas sociedades que pretendam unir-se. Deliberada a fusão e aprovados o projeto do ato constitutivo da nova sociedade e o plano de distribuição do capital, nomeiam-se peritos para avaliar o patrimônio. Apresentados os laudos, os administradores convocam reunião ou assembleia para decidir a constituição definitiva. É vedado aos sócios votar o laudo de avaliação da própria sociedade.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Cada sociedade decide a fusão segundo as regras do seu tipo. O procedimento tem duas etapas. Na primeira, em reunião ou assembleia de cada sociedade, delibera-se a fusão, aprovam-se o projeto do ato constitutivo da nova sociedade e o plano de distribuição do capital, e nomeiam-se os peritos (§ 1º). Na segunda, com os laudos prontos, os administradores convocam nova reunião ou assembleia, que decide a constituição definitiva (§ 2º). O § 3º proíbe o sócio de votar o laudo de avaliação do patrimônio da sociedade de que faz parte."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Na assembleia que examina os laudos, os sócios da Alfa votam o laudo da Beta, e os sócios da Beta votam o laudo da Alfa. Nenhum vota o laudo da própria sociedade."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o sócio pode votar o laudo de avaliação da sociedade de que faz parte, ou que a fusão é decidida por uma assembleia única de todas as sociedades."
+    }
+   ],
    "juris": [],
    "revisao": "b9bf128054c7",
    "rubrica": "",
@@ -25489,15 +26116,29 @@
     "q-ls-41856",
     "q-ls-41857",
     "q-ls-41858"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-121",
    "slug": "art-1121-comentado",
    "rotulo": "Art. 1.121",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Inscrição da sociedade resultante da fusão",
+   "resumo": "Constituída a nova sociedade, aos administradores incumbe fazer inscrever, no registro próprio da sede, os atos relativos à fusão.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Com a constituição da sociedade nova (art. 1.120, § 2º), os administradores devem inscrever os atos da fusão no registro próprio da sede. A inscrição é o passo que encerra o procedimento. O dever é atribuído aos administradores."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Constituída a Gama S.A. pela fusão de Alfa e Beta, os administradores da Gama inscrevem os atos da fusão na Junta Comercial do lugar da sede."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a inscrição dos atos da fusão cabe aos peritos avaliadores, ou que é feita no registro da sede de cada sociedade extinta."
+    }
+   ],
    "juris": [],
    "revisao": "6416d5e27032",
    "rubrica": "",
@@ -25506,15 +26147,50 @@
    "questoes_ids": [
     "q-ls-41859",
     "q-ls-41860"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-122",
    "slug": "art-1122-comentado",
    "rotulo": "Art. 1.122",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Proteção dos credores na incorporação, fusão e cisão",
+   "resumo": "Até 90 dias após publicados os atos de incorporação, fusão ou cisão, o credor anterior prejudicado pode promover judicialmente a anulação deles. A consignação em pagamento prejudica a anulação. Sendo ilíquida a dívida, a sociedade pode garantir a execução, suspendendo-se o processo. Ocorrendo, nesse prazo, a falência da incorporadora, da nova ou da cindida, qualquer credor anterior pode pedir a separação dos patrimônios.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O credor anterior à operação, se for prejudicado por ela, tem 90 dias contados da publicação dos atos para pedir em juízo a anulação da incorporação, fusão ou cisão. A consignação em pagamento prejudica a anulação (§ 1º); se a dívida for ilíquida, a sociedade pode garantir a execução, o que suspende o processo de anulação (§ 2º). O § 3º trata da falência da incorporadora, da sociedade nova ou da cindida nesse mesmo prazo: qualquer credor anterior pode pedir a separação dos patrimônios, para que os créditos sejam pagos pelos bens das respectivas massas."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Situação",
+      "Consequência"
+     ],
+     "linhas": [
+      [
+       "Credor anterior prejudicado",
+       "Ação anulatória em 90 dias da publicação"
+      ],
+      [
+       "Consignação em pagamento",
+       "Prejudica a anulação"
+      ],
+      [
+       "Dívida ilíquida garantida",
+       "Suspende o processo"
+      ],
+      [
+       "Falência no prazo",
+       "Separação dos patrimônios"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o prazo é de 30 ou 60 dias, que qualquer credor, inclusive posterior, pode pedir a anulação, ou que a garantia da dívida ilíquida extingue o processo."
+    }
+   ],
    "juris": [],
    "revisao": "742f901c7766",
    "rubrica": "",
@@ -25527,15 +26203,29 @@
     "q-ls-41863",
     "q-ls-41864",
     "q-ls-41865"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-123",
    "slug": "art-1123-comentado",
    "rotulo": "Art. 1.123",
-   "tema": "Disposições Gerais",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sociedade dependente de autorização",
+   "resumo": "A sociedade que dependa de autorização do Poder Executivo para funcionar rege-se por este título, sem prejuízo do disposto em lei especial. A competência para a autorização é sempre do Poder Executivo federal.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Algumas sociedades só podem funcionar com autorização do Poder Executivo. Elas se regem pelo título do Código que trata da sociedade (arts. 981 a 1.141), sem prejuízo da lei especial que trate da atividade. O parágrafo único fixa a competência: a autorização é sempre do Poder Executivo federal, e não de estados ou municípios. A extinção dessa autorização é causa de dissolução de pleno direito (art. 1.033, V)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma sociedade cuja atividade depende de autorização para funcionar pede a licença ao governo do seu estado. O pedido está errado: a competência é sempre do Poder Executivo federal."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a competência para autorizar o funcionamento pode ser estadual ou municipal, conforme a atividade."
+    }
+   ],
    "juris": [],
    "revisao": "faadf6f12b65",
    "rubrica": "Disposições Gerais",
@@ -25545,15 +26235,29 @@
     "q-civil-0167",
     "q-ls-41866",
     "q-ls-41867"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-124",
    "slug": "art-1124-comentado",
    "rotulo": "Art. 1.124",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Caducidade da autorização",
+   "resumo": "Na falta de prazo estipulado em lei ou em ato do poder público, será considerada caduca a autorização se a sociedade não entrar em funcionamento nos doze meses seguintes à respectiva publicação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A autorização tem prazo para ser usada. A lei ou o próprio ato do poder público podem fixá-lo; se não o fizerem, vale o prazo supletivo do artigo: a sociedade deve entrar em funcionamento nos 12 meses seguintes à publicação da autorização. Passado esse prazo sem funcionamento, a autorização caduca."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A autorização foi publicada em 1º de março de 2025, sem prazo próprio. Se a sociedade não começar a funcionar até 1º de março de 2026, a autorização caduca."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o prazo supletivo é de seis meses ou de dois anos, ou que ele corre da data do requerimento, e não da publicação."
+    }
+   ],
    "juris": [],
    "revisao": "637c215b500b",
    "rubrica": "",
@@ -25563,15 +26267,29 @@
     "q-ls-41868",
     "q-ls-41869",
     "q-ls-41870"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-125",
    "slug": "art-1125-comentado",
    "rotulo": "Art. 1.125",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Cassação da autorização",
+   "resumo": "Ao Poder Executivo é facultado, a qualquer tempo, cassar a autorização concedida a sociedade nacional ou estrangeira que infringir disposição de ordem pública ou praticar atos contrários aos fins declarados no seu estatuto.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O Poder Executivo pode cassar a autorização a qualquer tempo, com duas causas: infração a disposição de ordem pública ou prática de atos contrários aos fins declarados no estatuto. A regra vale tanto para a sociedade nacional quanto para a estrangeira. Para a sociedade nacional, a extinção da autorização leva à dissolução de pleno direito (art. 1.033, V)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma sociedade autorizada a funcionar passa a exercer atividade alheia aos fins declarados no seu estatuto. O Poder Executivo pode cassar a autorização."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a cassação só se aplica à sociedade estrangeira, ou que depende de decisão judicial."
+    }
+   ],
    "juris": [],
    "revisao": "b56ed6430bb8",
    "rubrica": "",
@@ -25579,15 +26297,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-3044"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-126",
    "slug": "art-1126-comentado",
    "rotulo": "Art. 1.126",
-   "tema": "Da Sociedade Nacional",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sociedade nacional",
+   "resumo": "É nacional a sociedade organizada de conformidade com a lei brasileira e que tenha no País a sede de sua administração. Quando a lei exigir sócios brasileiros, as ações da sociedade anônima serão, no silêncio da lei, nominativas, e a sede arquivará cópia autêntica da prova da nacionalidade dos sócios.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O caput fixa dois requisitos cumulativos para a sociedade ser nacional: organizar-se segundo a lei brasileira e ter no País a sede da administração. A nacionalidade dos sócios não entra no critério. O parágrafo único trata dos casos em que a lei exige sócios brasileiros: as ações da sociedade anônima serão nominativas, no silêncio da lei, e, em qualquer tipo, a sede guarda cópia autêntica do documento que prova a nacionalidade dos sócios."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma limitada constituída segundo a lei brasileira, com sede da administração em São Paulo e todos os sócios estrangeiros, é sociedade nacional."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a sociedade nacional exige sócios brasileiros, ou que basta organizar-se segundo a lei brasileira, com sede da administração no exterior."
+    }
+   ],
    "juris": [],
    "revisao": "4bc80cffdb0e",
    "rubrica": "Da Sociedade Nacional",
@@ -25598,15 +26330,29 @@
     "q-ls-41872",
     "q-ls-41873",
     "q-ls-41874"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-127",
    "slug": "art-1127-comentado",
    "rotulo": "Art. 1.127",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Mudança de nacionalidade",
+   "resumo": "Não haverá mudança de nacionalidade de sociedade brasileira sem o consentimento unânime dos sócios ou acionistas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A mudança de nacionalidade da sociedade brasileira exige o consentimento de todos os sócios ou acionistas. Não basta maioria, ainda que qualificada. A regra se aplica a qualquer tipo societário, inclusive à sociedade anônima."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Acionistas com 95% do capital de uma companhia brasileira querem transferir a sede e mudar a nacionalidade. Um acionista minoritário discorda. A mudança não pode ocorrer."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a mudança de nacionalidade pode ser aprovada por maioria qualificada de três quartos do capital."
+    }
+   ],
    "juris": [],
    "revisao": "969a61c857f0",
    "rubrica": "",
@@ -25615,15 +26361,46 @@
    "questoes_ids": [
     "q-ls-41875",
     "q-ls-41876"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-128",
    "slug": "art-1128-comentado",
    "rotulo": "Art. 1.128",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Requerimento de autorização da sociedade nacional",
+   "resumo": "O requerimento de autorização de sociedade nacional deve vir acompanhado de cópia do contrato, assinada por todos os sócios, ou, na sociedade anônima, de cópia dos documentos exigidos pela lei especial, autenticada pelos fundadores. Se a sociedade foi constituída por escritura pública, basta a certidão.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O documento que instrui o pedido de autorização varia com o tipo. Nas sociedades contratuais, junta-se cópia do contrato assinada por todos os sócios. Na sociedade anônima, junta-se cópia dos documentos exigidos pela lei especial, autenticada pelos fundadores. Se a sociedade foi constituída por escritura pública, basta a certidão dela (parágrafo único)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Sociedade",
+      "Documento"
+     ],
+     "linhas": [
+      [
+       "Contratual",
+       "Cópia do contrato assinada por todos os sócios"
+      ],
+      [
+       "Anônima",
+       "Documentos da lei especial, autenticados pelos fundadores"
+      ],
+      [
+       "Constituída por escritura pública",
+       "Certidão da escritura"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a cópia do contrato pode ser assinada só pelos administradores, ou que a sociedade constituída por escritura pública deve juntar o contrato assinado por todos."
+    }
+   ],
    "juris": [],
    "revisao": "3e8f1d886195",
    "rubrica": "",
@@ -25633,15 +26410,29 @@
     "q-ls-41877",
     "q-ls-41878",
     "q-ls-41879"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-129",
    "slug": "art-1129-comentado",
    "rotulo": "Art. 1.129",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Alterações exigidas pelo Poder Executivo",
+   "resumo": "Ao Poder Executivo é facultado exigir alterações ou aditamento no contrato ou no estatuto, devendo os sócios, ou, na sociedade anônima, os fundadores, cumprir as formalidades legais de revisão dos atos constitutivos e juntar ao processo prova regular.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Ao analisar o pedido de autorização, o Poder Executivo pode exigir mudanças ou acréscimos no contrato ou no estatuto. Quem cumpre a exigência são os sócios ou, na sociedade anônima, os fundadores, observando as formalidades legais de revisão dos atos constitutivos e juntando a prova ao processo. Os atos assim alterados serão publicados após o decreto de autorização (art. 1.131)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "No processo de autorização, o Poder Executivo exige que a cláusula de objeto social seja detalhada. Os sócios alteram o contrato com as formalidades legais e juntam a prova ao processo."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o Poder Executivo deve aprovar ou recusar o contrato como apresentado, sem poder exigir alterações."
+    }
+   ],
    "juris": [],
    "revisao": "9bbb181b0e62",
    "rubrica": "",
@@ -25650,15 +26441,29 @@
    "questoes_ids": [
     "q-ls-41880",
     "q-ls-41881"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-130",
    "slug": "art-1130-comentado",
    "rotulo": "Art. 1.130",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Recusa da autorização",
+   "resumo": "Ao Poder Executivo é facultado recusar a autorização, se a sociedade não atender às condições econômicas, financeiras ou jurídicas especificadas em lei.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O Poder Executivo pode negar a autorização quando a sociedade não cumprir as condições econômicas, financeiras ou jurídicas que a lei especifica. O artigo vincula a recusa a essas condições legais: o fundamento da negativa deve ser o descumprimento de alguma delas."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A lei da atividade exige capital mínimo, e a sociedade requerente tem capital inferior. O Poder Executivo pode recusar a autorização por falta de condição econômica especificada em lei."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o Poder Executivo é obrigado a conceder a autorização sempre que o pedido estiver instruído com os documentos, mesmo sem as condições legais."
+    }
+   ],
    "juris": [],
    "revisao": "7f9653bb4e8c",
    "rubrica": "",
@@ -25667,15 +26472,45 @@
    "questoes_ids": [
     "q-ls-41882",
     "q-ls-41883"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-131",
    "slug": "art-1131-comentado",
    "rotulo": "Art. 1.131",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Publicação após a autorização",
+   "resumo": "Expedido o decreto de autorização, a sociedade publicará os atos dos arts. 1.128 e 1.129, em 30 dias, no órgão oficial da União, cujo exemplar servirá de prova para a inscrição dos atos constitutivos. Também em 30 dias e no mesmo órgão, publicará o termo de inscrição.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Há duas publicações, ambas no órgão oficial da União e no prazo de 30 dias. A primeira, após o decreto de autorização, reproduz os atos que instruíram o pedido e as alterações exigidas (arts. 1.128 e 1.129); o exemplar publicado serve de prova para a inscrição dos atos constitutivos no registro próprio. A segunda, prevista no parágrafo único, publica o termo de inscrição."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Publicação",
+      "Prazo",
+      "Onde"
+     ],
+     "linhas": [
+      [
+       "Atos dos arts. 1.128 e 1.129",
+       "30 dias do decreto",
+       "Órgão oficial da União"
+      ],
+      [
+       "Termo de inscrição",
+       "30 dias",
+       "Órgão oficial da União"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a publicação se faz no órgão oficial do estado da sede, ou que o prazo é de 60 dias."
+    }
+   ],
    "juris": [],
    "revisao": "3e840f7fdb5b",
    "rubrica": "",
@@ -25686,15 +26521,29 @@
     "q-ls-41885",
     "q-ls-41886",
     "q-ls-41887"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-132",
    "slug": "art-1132-comentado",
    "rotulo": "Art. 1.132",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sociedade anônima com subscrição pública",
+   "resumo": "As sociedades anônimas nacionais que dependam de autorização para funcionar não se constituirão sem obtê-la, quando os fundadores pretenderem recorrer a subscrição pública para formar o capital. Os fundadores juntam ao requerimento cópias autênticas do projeto do estatuto e do prospecto. Obtida a autorização e constituída a sociedade, inscrevem-se os atos constitutivos.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quando a sociedade anônima depende de autorização e os fundadores pretendem buscar o capital por subscrição pública, a autorização é prévia: a companhia não se constitui sem ela. Ao requerimento, os fundadores juntam cópias autênticas do projeto do estatuto e do prospecto (§ 1º). A ordem é: autorização, constituição e, depois, inscrição dos atos constitutivos (§ 2º)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Fundadores de uma companhia de atividade sujeita a autorização querem captar o capital com o público. Antes de constituí-la, pedem a autorização, juntando o projeto do estatuto e o prospecto."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a companhia pode constituir-se por subscrição pública e só depois pedir a autorização, ou que o requerimento dispensa o prospecto."
+    }
+   ],
    "juris": [],
    "revisao": "259099c1a4aa",
    "rubrica": "",
@@ -25705,15 +26554,29 @@
     "q-ls-41889",
     "q-ls-41890",
     "q-ls-41891"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-133",
    "slug": "art-1133-comentado",
    "rotulo": "Art. 1.133",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Modificação do contrato de sociedade autorizada",
+   "resumo": "Dependem de aprovação as modificações do contrato ou do estatuto de sociedade sujeita a autorização do Poder Executivo, salvo se decorrerem de aumento do capital social em virtude de utilização de reservas ou reavaliação do ativo.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na sociedade que depende de autorização, as modificações do contrato ou do estatuto também precisam de aprovação do Poder Executivo. A exceção é o aumento do capital que decorra do uso de reservas ou da reavaliação do ativo: nesse caso, a modificação dispensa a aprovação."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma sociedade autorizada aumenta o capital incorporando reservas e quer também mudar o objeto social. O aumento por reservas dispensa aprovação; a mudança do objeto depende dela."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que qualquer aumento de capital dispensa a aprovação, inclusive o feito com dinheiro novo dos sócios, ou que nenhuma modificação depende de aprovação."
+    }
+   ],
    "juris": [],
    "revisao": "125f7788dbe0",
    "rubrica": "",
@@ -25723,15 +26586,42 @@
     "q-ls-41892",
     "q-ls-41893",
     "q-ls-41894"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-134",
    "slug": "art-1134-comentado",
    "rotulo": "Art. 1.134",
-   "tema": "Da Sociedade Estrangeira",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Autorização da sociedade estrangeira",
+   "resumo": "A sociedade estrangeira, qualquer que seja o objeto, não pode funcionar no País sem autorização do Poder Executivo, ainda que por estabelecimentos subordinados, mas pode, ressalvados os casos expressos em lei, ser acionista de sociedade anônima brasileira. O requerimento traz prova da constituição, inteiro teor do contrato ou estatuto, relação dos administradores, ato que autorizou o funcionamento no Brasil e fixou o capital, nomeação de representante e último balanço, autenticados, legalizados no consulado e traduzidos.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O caput tem duas regras. A sociedade estrangeira precisa de autorização do Poder Executivo para funcionar no Brasil, qualquer que seja o objeto, mesmo que atue por filial, sucursal ou agência. Mas ela pode, sem essa autorização, ser acionista de sociedade anônima brasileira, ressalvados os casos expressos em lei. O § 1º lista os documentos do requerimento: prova da constituição conforme a lei do seu país, inteiro teor do contrato ou do estatuto, relação dos membros dos órgãos de administração, cópia do ato que autorizou o funcionamento no Brasil e fixou o capital destinado ao País, prova da nomeação do representante e último balanço. O § 2º exige autenticação conforme a lei nacional da sociedade, legalização no consulado brasileiro e tradução."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Situação",
+      "Precisa de autorização?"
+     ],
+     "linhas": [
+      [
+       "Funcionar no Brasil, inclusive por filial",
+       "Sim"
+      ],
+      [
+       "Ser acionista de S.A. brasileira",
+       "Não, ressalvados os casos em lei"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a sociedade estrangeira precisa de autorização para ser acionista de sociedade anônima brasileira, ou que a atuação por filial dispensa a autorização."
+    }
+   ],
    "juris": [],
    "revisao": "a9dc793b7295",
    "rubrica": "Da Sociedade Estrangeira",
@@ -25748,15 +26638,29 @@
     "q-ls-41902",
     "q-ls-41903",
     "q-ls-41904"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-135",
    "slug": "art-1135-comentado",
    "rotulo": "Art. 1.135",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Condições e decreto de autorização da estrangeira",
+   "resumo": "Para conceder a autorização, o Poder Executivo pode estabelecer condições convenientes à defesa dos interesses nacionais. Aceitas as condições, expede decreto de autorização com o montante de capital destinado às operações no País, e a sociedade promove a publicação dos atos do art. 1.131 e do § 1º do art. 1.134.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O Poder Executivo pode condicionar a autorização da sociedade estrangeira a exigências voltadas à defesa dos interesses nacionais. Aceitas as condições, expede o decreto de autorização, que fixa o capital destinado às operações no País. Cabe à sociedade publicar os atos referidos no art. 1.131 e os documentos do § 1º do art. 1.134. Essa publicação instruirá o requerimento de inscrição (art. 1.136, § 1º)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O Poder Executivo condiciona a autorização a que a sociedade estrangeira mantenha certo capital no Brasil. A sociedade aceita, o decreto é expedido com o montante do capital, e ela publica os atos exigidos."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o Poder Executivo não pode impor condições à autorização, ou que o decreto não precisa indicar o capital destinado às operações no País."
+    }
+   ],
    "juris": [],
    "revisao": "3fa1a26ff1d4",
    "rubrica": "",
@@ -25767,15 +26671,29 @@
     "q-ls-41906",
     "q-ls-41907",
     "q-ls-41908"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-136",
    "slug": "art-1136-comentado",
    "rotulo": "Art. 1.136",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Inscrição da sociedade estrangeira",
+   "resumo": "A sociedade autorizada não pode iniciar a atividade antes de inscrita no registro próprio do lugar em que se deva estabelecer. O requerimento traz a publicação do art. 1.135 e o comprovante do depósito em dinheiro, em banco oficial, do capital ali mencionado. A inscrição é feita por termo em livro especial, com nome, objeto, duração e sede, lugar da filial, decreto, capital e representante, e depois publicada.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Autorizada, a sociedade estrangeira ainda não pode começar a atuar: precisa inscrever-se no registro próprio do lugar onde vai se estabelecer. O requerimento leva o exemplar da publicação do art. 1.135, parágrafo único, e o comprovante do depósito em dinheiro, em banco oficial, do capital fixado no decreto (§ 1º). A inscrição se faz por termo em livro especial para sociedades estrangeiras, com numeração contínua, e o termo indica nome, objeto, duração e sede no exterior, lugar da sucursal, filial ou agência no País, data e número do decreto, capital destinado ao País e o representante permanente (§ 2º). Feita a inscrição, publica-se o termo (§ 3º)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma sociedade estrangeira obtém o decreto de autorização para abrir filial em Recife. Antes de começar a operar, deposita o capital em banco oficial e requer a inscrição no registro próprio de Recife."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a sociedade autorizada pode iniciar a atividade desde a publicação do decreto, antes da inscrição, ou que o depósito do capital pode ser feito em qualquer banco."
+    }
+   ],
    "juris": [],
    "revisao": "4fb629c9e80c",
    "rubrica": "",
@@ -25792,15 +26710,29 @@
     "q-ls-41916",
     "q-ls-41917",
     "q-ls-41918"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-137",
    "slug": "art-1137-comentado",
    "rotulo": "Art. 1.137",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Lei aplicável e nome da sociedade estrangeira",
+   "resumo": "A sociedade estrangeira autorizada a funcionar fica sujeita às leis e aos tribunais brasileiros quanto aos atos ou operações praticados no Brasil. Funciona no território nacional com o nome que tiver em seu país de origem, podendo acrescentar as palavras \"do Brasil\" ou \"para o Brasil\".",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Pelos atos e operações praticados no Brasil, a sociedade estrangeira autorizada responde perante as leis e os tribunais brasileiros. O parágrafo único trata do nome: ela usa no País o mesmo nome do país de origem, com a faculdade de acrescentar \"do Brasil\" ou \"para o Brasil\"."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A \"Northwind Trading Ltd.\" é autorizada a funcionar no Brasil. Pode operar com esse nome ou como \"Northwind Trading Ltd. do Brasil\", e os contratos que fizer aqui se sujeitam à lei e aos tribunais brasileiros."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a sociedade estrangeira deve adotar nome em português, ou que os atos praticados no Brasil se regem pela lei do país de origem."
+    }
+   ],
    "juris": [],
    "revisao": "e07cb1ac386b",
    "rubrica": "",
@@ -25811,15 +26743,29 @@
     "q-ls-41920",
     "q-ls-41921",
     "q-ls-41922"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-138",
    "slug": "art-1138-comentado",
    "rotulo": "Art. 1.138",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Representante da sociedade estrangeira",
+   "resumo": "A sociedade estrangeira autorizada a funcionar é obrigada a ter, permanentemente, representante no Brasil, com poderes para resolver quaisquer questões e receber citação judicial pela sociedade. O representante só pode agir perante terceiros depois de arquivado e averbado o instrumento de sua nomeação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A sociedade estrangeira autorizada deve manter, de forma permanente, um representante no Brasil, com poderes para resolver quaisquer questões e para receber citação judicial em nome dela. O parágrafo único condiciona a atuação desse representante perante terceiros ao arquivamento e à averbação do instrumento de nomeação."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um fornecedor ajuíza ação contra a sociedade estrangeira autorizada. A citação pode ser recebida pelo representante permanente no Brasil."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o representante pode agir perante terceiros antes de arquivado e averbado o instrumento de nomeação, ou que ele não tem poderes para receber citação."
+    }
+   ],
    "juris": [],
    "revisao": "f8250bd158bc",
    "rubrica": "",
@@ -25830,15 +26776,29 @@
     "q-ls-41924",
     "q-ls-41925",
     "q-ls-41926"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-139",
    "slug": "art-1139-comentado",
    "rotulo": "Art. 1.139",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Modificação do contrato da sociedade estrangeira",
+   "resumo": "Qualquer modificação no contrato ou no estatuto dependerá da aprovação do Poder Executivo, para produzir efeitos no território nacional.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Qualquer alteração no contrato ou no estatuto da sociedade estrangeira autorizada depende de aprovação do Poder Executivo para produzir efeitos no Brasil. Diferentemente do art. 1.133, aplicável às sociedades nacionais, o artigo não traz exceção para o aumento de capital com reservas."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A matriz no exterior muda o objeto social da sociedade estrangeira autorizada. Para que a mudança produza efeitos no Brasil, precisa da aprovação do Poder Executivo."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que as modificações do estatuto da sociedade estrangeira produzem efeitos no Brasil independentemente de aprovação, bastando o registro."
+    }
+   ],
    "juris": [],
    "revisao": "7074ccc9decb",
    "rubrica": "",
@@ -25847,15 +26807,29 @@
    "questoes_ids": [
     "q-ls-41927",
     "q-ls-41928"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-140",
    "slug": "art-1140-comentado",
    "rotulo": "Art. 1.140",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Publicações obrigatórias da sociedade estrangeira",
+   "resumo": "Sob pena de cassação da autorização, a sociedade estrangeira deve reproduzir no órgão oficial da União, e do Estado, se for o caso, as publicações que a sua lei nacional exige sobre os balanços e os atos de sua administração, e publicar o balanço patrimonial e o de resultado econômico das sucursais, filiais ou agências no País.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo impõe duas obrigações de publicidade, ambas sob pena de cassação da autorização. A primeira é reproduzir no órgão oficial da União, e do Estado quando for o caso, as publicações que a lei do país de origem exige sobre o balanço patrimonial, o balanço de resultado econômico e os atos de administração. A segunda, do parágrafo único, é publicar os balanços das sucursais, filiais ou agências que tem no Brasil."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A lei do país de origem obriga a sociedade a publicar seu balanço anual. Ela deve reproduzir essa publicação no órgão oficial da União e publicar também os balanços da filial brasileira."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a falta dessas publicações gera apenas multa, ou que basta publicar os balanços da matriz, sem os das filiais no País."
+    }
+   ],
    "juris": [],
    "revisao": "a77d2ff58ad6",
    "rubrica": "",
@@ -25867,15 +26841,29 @@
     "q-ls-41931",
     "q-ls-41932",
     "q-ls-42821"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-141",
    "slug": "art-1141-comentado",
    "rotulo": "Art. 1.141",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Nacionalização da sociedade estrangeira",
+   "resumo": "Mediante autorização do Poder Executivo, a sociedade estrangeira admitida a funcionar no País pode nacionalizar-se, transferindo sua sede para o Brasil. O requerimento traz os documentos do art. 1.134, a prova da realização do capital e do ato que deliberou a nacionalização. O Poder Executivo pode impor condições e, aceitas pelo representante, expede o decreto, seguido da inscrição e da publicação do termo.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A sociedade estrangeira já autorizada pode tornar-se brasileira, transferindo a sede para o Brasil, desde que obtenha autorização do Poder Executivo. O requerimento, apresentado pelos representantes, reúne os documentos do art. 1.134, a prova da realização do capital na forma do contrato ou estatuto e a prova do ato que deliberou a nacionalização (§ 1º). O Poder Executivo pode impor condições convenientes à defesa dos interesses nacionais (§ 2º). Aceitas as condições pelo representante e expedido o decreto, faz-se a inscrição da sociedade e publica-se o termo (§ 3º)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma sociedade estrangeira com filial autorizada no Brasil decide transferir a sede para cá. Os representantes pedem a autorização com os documentos do art. 1.134, a prova do capital e a ata da deliberação."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a nacionalização independe de autorização do Poder Executivo, ou que basta transferir a sede para o Brasil."
+    }
+   ],
    "juris": [],
    "revisao": "f796a9b030b4",
    "rubrica": "",
@@ -25887,7 +26875,8 @@
     "q-ls-41935",
     "q-ls-41936",
     "q-ls-41937"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-225",
