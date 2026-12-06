@@ -22780,9 +22780,22 @@
    "unit": "n10406-2002-art-1-035",
    "slug": "art-1035-comentado",
    "rotulo": "Art. 1.035",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Causas contratuais de dissolução",
+   "resumo": "O contrato pode prever outras causas de dissolução, a serem verificadas judicialmente quando contestadas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Além das causas legais dos arts. 1.033 e 1.034, o contrato social pode criar outras causas de dissolução da sociedade. A lista legal, portanto, não é fechada para os sócios. Se a ocorrência da causa contratual for contestada por algum sócio, a verificação se faz em juízo; sem contestação, ela opera sem necessidade de processo."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O contrato prevê a dissolução se a sociedade tiver prejuízo por três exercícios seguidos. Ocorrido o terceiro prejuízo, um sócio nega que o balanço esteja correto. A verificação da causa passa a ser judicial."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que as causas de dissolução são só as previstas em lei, ou que a causa contratual sempre exige verificação judicial, mesmo sem contestação."
+    }
+   ],
    "juris": [],
    "revisao": "e065e50768fa",
    "rubrica": "",
@@ -22791,15 +22804,29 @@
    "questoes_ids": [
     "q-ls-36620",
     "q-ls-36621"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-036",
    "slug": "art-1036-comentado",
    "rotulo": "Art. 1.036",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Deveres dos administradores após a dissolução",
+   "resumo": "Ocorrida a dissolução, os administradores devem providenciar imediatamente a investidura do liquidante e restringir a gestão aos negócios inadiáveis, vedadas novas operações, pelas quais responderão solidária e ilimitadamente. Dissolvida de pleno direito a sociedade, o sócio pode requerer desde logo a liquidação judicial.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A dissolução não extingue a sociedade de imediato: abre a fase de liquidação. Nessa transição, os administradores têm dois deveres: providenciar logo a investidura do liquidante e limitar a gestão aos negócios inadiáveis. Novas operações são vedadas, e por elas os administradores respondem solidária e ilimitadamente. O parágrafo único permite a qualquer sócio, na dissolução de pleno direito, requerer desde logo a liquidação judicial."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O prazo da sociedade venceu e os sócios se opuseram à prorrogação. O administrador, em vez de providenciar o liquidante, fecha um novo contrato de fornecimento por dois anos. Por essa nova operação, responde solidária e ilimitadamente."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, dissolvida a sociedade, os administradores continuam livres para novas operações até a nomeação do liquidante, ou que o sócio só pode pedir a liquidação judicial depois de esgotada a via extrajudicial."
+    }
+   ],
    "juris": [],
    "revisao": "ddfa3c8e7b25",
    "rubrica": "",
@@ -22810,15 +22837,45 @@
     "q-ls-36623",
     "q-ls-36624",
     "q-ls-36625"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-037",
    "slug": "art-1037-comentado",
    "rotulo": "Art. 1.037",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Liquidação por extinção da autorização para funcionar",
+   "resumo": "Extinta a autorização para funcionar (art. 1.033, V), o Ministério Público, comunicado pela autoridade competente, promoverá a liquidação judicial se os administradores não o fizerem em 30 dias da perda da autorização, ou se o sócio não a tiver requerido. Se o Ministério Público não a promover em 15 dias do recebimento da comunicação, a autoridade nomeará interventor.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo trata da sociedade que depende de autorização para funcionar e a perde (art. 1.033, V). A liquidação judicial cabe ao Ministério Público, tão logo a autoridade competente o comunique, em duas situações: se os administradores não a promoverem nos 30 dias seguintes à perda da autorização, ou se nenhum sócio tiver usado a faculdade de pedir a liquidação judicial (art. 1.036, parágrafo único). Se o Ministério Público não agir nos 15 dias seguintes ao recebimento da comunicação, a autoridade que concede a autorização nomeia interventor, com poderes para requerer a medida e administrar a sociedade até a nomeação do liquidante."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Prazo",
+      "Contado de",
+      "Consequência"
+     ],
+     "linhas": [
+      [
+       "30 dias",
+       "Perda da autorização",
+       "MP promove a liquidação judicial"
+      ],
+      [
+       "15 dias",
+       "Comunicação recebida pelo MP",
+       "Autoridade nomeia interventor"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Trocar os prazos (15 dias para os administradores e 30 para o Ministério Público), ou dizer que o interventor é nomeado pelo juiz."
+    }
+   ],
    "juris": [],
    "revisao": "6416769b2cd7",
    "rubrica": "",
@@ -22829,15 +22886,42 @@
     "q-ls-36627",
     "q-ls-36628",
     "q-ls-36629"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-038",
    "slug": "art-1038-comentado",
    "rotulo": "Art. 1.038",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Escolha e destituição do liquidante",
+   "resumo": "Se não estiver designado no contrato social, o liquidante será eleito por deliberação dos sócios, podendo recair em pessoa estranha à sociedade. Pode ser destituído a todo tempo: se eleito pelos sócios, por deliberação deles; em qualquer caso, judicialmente, a requerimento de um ou mais sócios, havendo justa causa. A liquidação segue o Capítulo IX.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O liquidante pode vir designado no contrato social. Se não estiver, os sócios o elegem, e a escolha pode recair em quem não é sócio. A destituição pode ocorrer a todo tempo, por dois caminhos: o liquidante eleito pelos sócios pode ser destituído por deliberação deles; e qualquer liquidante, inclusive o designado no contrato, pode ser destituído judicialmente, a pedido de um ou mais sócios, se houver justa causa. O § 2º remete o procedimento ao capítulo da liquidação (arts. 1.102 a 1.112)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Liquidante",
+      "Destituição"
+     ],
+     "linhas": [
+      [
+       "Eleito pelos sócios",
+       "Deliberação dos sócios ou via judicial com justa causa"
+      ],
+      [
+       "Designado no contrato",
+       "Via judicial, com justa causa"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o liquidante deve ser sócio, ou que o designado no contrato social pode ser destituído por simples deliberação dos sócios."
+    }
+   ],
    "juris": [],
    "revisao": "ecc28b53c047",
    "rubrica": "",
@@ -22850,15 +22934,29 @@
     "q-ls-36633",
     "q-ls-36634",
     "q-ls-36635"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-039",
    "slug": "art-1039-comentado",
    "rotulo": "Art. 1.039",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sociedade em nome coletivo",
+   "resumo": "Somente pessoas físicas podem tomar parte na sociedade em nome coletivo, respondendo todos os sócios, solidária e ilimitadamente, pelas obrigações sociais. Sem prejuízo da responsabilidade perante terceiros, os sócios podem, no ato constitutivo ou por unânime convenção posterior, limitar entre si a responsabilidade de cada um.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na sociedade em nome coletivo, só pessoas físicas podem ser sócias, e todas respondem solidária e ilimitadamente pelas obrigações sociais. O parágrafo único permite que os sócios limitem a responsabilidade de cada um, mas só entre eles, no ato constitutivo ou por convenção posterior unânime. Perante terceiros, a responsabilidade continua solidária e ilimitada; a limitação serve para o acerto interno entre os sócios."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana e Bruno, sócios em nome coletivo, combinam que Bruno só arcará com 20% das dívidas. Um credor cobra tudo de Bruno, que paga. Bruno não pode opor o acordo ao credor, mas pode cobrar de Ana o que pagou além da sua parte."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que pessoa jurídica pode ser sócia em nome coletivo, ou que a limitação convencionada entre os sócios pode ser oposta a terceiros."
+    }
+   ],
    "juris": [],
    "revisao": "af09d31fbd75",
    "rubrica": "",
@@ -22869,15 +22967,29 @@
     "q-ls-36636",
     "q-ls-36637",
     "q-ls-36638"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-040",
    "slug": "art-1040-comentado",
    "rotulo": "Art. 1.040",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Regência da sociedade em nome coletivo",
+   "resumo": "A sociedade em nome coletivo se rege pelas normas deste Capítulo e, no que seja omisso, pelas do Capítulo antecedente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo define a fonte das regras da sociedade em nome coletivo. Primeiro se aplicam as normas do capítulo próprio (arts. 1.039 a 1.044). Nas omissões, aplica-se o capítulo antecedente, que é o da sociedade simples (arts. 997 a 1.038). A sociedade simples funciona, assim, como regime supletivo do nome coletivo."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O capítulo do nome coletivo não trata da retirada do sócio. Aplica-se, então, o art. 1.029, da sociedade simples: notificação com antecedência mínima de 60 dias, se a sociedade for de prazo indeterminado."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, nas omissões, a sociedade em nome coletivo se rege pelas normas da sociedade anônima ou da sociedade limitada."
+    }
+   ],
    "juris": [],
    "revisao": "fcba86714af0",
    "rubrica": "",
@@ -22886,15 +22998,29 @@
    "questoes_ids": [
     "q-ls-36639",
     "q-ls-36640"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-041",
    "slug": "art-1041-comentado",
    "rotulo": "Art. 1.041",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Contrato da sociedade em nome coletivo",
+   "resumo": "O contrato deve mencionar, além das indicações referidas no art. 997, a firma social.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O contrato da sociedade em nome coletivo traz tudo o que o art. 997 exige do contrato da sociedade simples (qualificação dos sócios, denominação, objeto, sede e prazo, capital, quotas, administração, participação nos lucros e perdas, responsabilidade subsidiária) e acrescenta a firma social. A firma é o nome empresarial formado com o nome de sócios (art. 1.157)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana Souza e Bruno Lima constituem sociedade em nome coletivo. O contrato, além das cláusulas do art. 997, adota a firma \"Souza, Lima & Cia.\"."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a sociedade em nome coletivo opera sob denominação, sem firma, ou que seu contrato dispensa as indicações do art. 997."
+    }
+   ],
    "juris": [],
    "revisao": "c64e2aa36de9",
    "rubrica": "",
@@ -22903,15 +23029,29 @@
    "questoes_ids": [
     "q-ls-36641",
     "q-ls-36642"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-042",
    "slug": "art-1042-comentado",
    "rotulo": "Art. 1.042",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Administração na sociedade em nome coletivo",
+   "resumo": "A administração da sociedade compete exclusivamente a sócios, sendo o uso da firma, nos limites do contrato, privativo dos que tenham os necessários poderes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na sociedade em nome coletivo, só sócios podem ser administradores; não se admite administrador estranho ao quadro social, diferentemente da limitada, que admite administrador não sócio (art. 1.061). O uso da firma, nos limites do contrato, é privativo dos sócios que tenham os poderes necessários."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Os sócios de uma sociedade em nome coletivo querem contratar um gestor profissional como administrador. Não é possível: a administração compete exclusivamente a sócios."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a sociedade em nome coletivo pode ser administrada por pessoa estranha ao quadro social, ou que qualquer sócio pode usar a firma, mesmo sem poderes."
+    }
+   ],
    "juris": [],
    "revisao": "fc337689806e",
    "rubrica": "",
@@ -22920,15 +23060,46 @@
    "questoes_ids": [
     "q-ls-36643",
     "q-ls-36644"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-043",
    "slug": "art-1043-comentado",
    "rotulo": "Art. 1.043",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Credor particular do sócio no nome coletivo",
+   "resumo": "O credor particular de sócio não pode, antes de dissolver-se a sociedade, pretender a liquidação da quota do devedor. Pode fazê-lo se a sociedade tiver sido prorrogada tacitamente, ou se, havendo prorrogação contratual, for acolhida em juízo a oposição do credor, levantada em 90 dias da publicação do ato dilatório.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo afasta, para o nome coletivo, a regra do art. 1.026, parágrafo único, que permite ao credor particular do sócio pedir a liquidação da quota. Aqui, enquanto a sociedade não se dissolve, o credor não pode exigi-la. Há duas exceções: a prorrogação tácita da sociedade (inciso I) e a prorrogação contratual contra a qual o credor se opõe em 90 dias da publicação do ato dilatório, com a oposição acolhida em juízo (inciso II)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Situação",
+      "Pode liquidar a quota?"
+     ],
+     "linhas": [
+      [
+       "Sociedade não dissolvida (regra)",
+       "Não"
+      ],
+      [
+       "Prorrogação tácita",
+       "Sim"
+      ],
+      [
+       "Prorrogação contratual + oposição acolhida em juízo",
+       "Sim, se a oposição vier em 90 dias"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, no nome coletivo, o credor particular pode pedir a liquidação da quota a qualquer tempo, como na sociedade simples, ou que o prazo da oposição é de 30 dias."
+    }
+   ],
    "juris": [],
    "revisao": "146c77ba6f59",
    "rubrica": "",
@@ -22940,15 +23111,29 @@
     "q-ls-36647",
     "q-ls-36648",
     "q-ls-36649"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-044",
    "slug": "art-1044-comentado",
    "rotulo": "Art. 1.044",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Dissolução da sociedade em nome coletivo",
+   "resumo": "A sociedade se dissolve de pleno direito por qualquer das causas enumeradas no art. 1.033 e, se empresária, também pela declaração da falência.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A sociedade em nome coletivo se dissolve de pleno direito pelas mesmas causas da sociedade simples (art. 1.033): vencimento do prazo sem prorrogação, consenso unânime, maioria absoluta na sociedade de prazo indeterminado e extinção da autorização para funcionar. Se for empresária, soma-se a declaração da falência. Esta lista é a referência também para a comandita simples (art. 1.051, I) e para a limitada (art. 1.087)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma sociedade em nome coletivo empresária tem a falência decretada. A decretação a dissolve de pleno direito, sem necessidade de deliberação dos sócios."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a falência dissolve qualquer sociedade em nome coletivo, inclusive a não empresária, ou que as causas do art. 1.033 não se aplicam a ela."
+    }
+   ],
    "juris": [],
    "revisao": "b30ed8a67f7d",
    "rubrica": "",
@@ -22957,15 +23142,45 @@
    "questoes_ids": [
     "q-ls-36650",
     "q-ls-36651"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-045",
    "slug": "art-1045-comentado",
    "rotulo": "Art. 1.045",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sociedade em comandita simples",
+   "resumo": "Na comandita simples há sócios de duas categorias: os comanditados, pessoas físicas, responsáveis solidária e ilimitadamente pelas obrigações sociais; e os comanditários, obrigados somente pelo valor de sua quota. O contrato deve discriminar uns e outros.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A comandita simples combina duas categorias de sócios. Os comanditados são pessoas físicas e respondem solidária e ilimitadamente pelas obrigações sociais. Os comanditários respondem só pelo valor da sua quota. O artigo exige pessoa física apenas para o comanditado; para o comanditário, não faz essa exigência. O parágrafo único impõe que o contrato identifique quem é comanditado e quem é comanditário."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Sócio",
+      "Quem pode ser",
+      "Responsabilidade"
+     ],
+     "linhas": [
+      [
+       "Comanditado",
+       "Pessoa física",
+       "Solidária e ilimitada"
+      ],
+      [
+       "Comanditário",
+       "Sem restrição no artigo",
+       "Só pelo valor da quota"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Inverter as categorias (comanditário com responsabilidade ilimitada), ou dizer que o comanditado pode ser pessoa jurídica."
+    }
+   ],
    "juris": [],
    "revisao": "1f7f1763d140",
    "rubrica": "",
@@ -22975,15 +23190,29 @@
     "q-civil-0139",
     "q-ls-36652",
     "q-ls-36653"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-046",
    "slug": "art-1046-comentado",
    "rotulo": "Art. 1.046",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Regência da comandita simples",
+   "resumo": "Aplicam-se à sociedade em comandita simples as normas da sociedade em nome coletivo, no que forem compatíveis com as deste Capítulo. Aos comanditados cabem os mesmos direitos e obrigações dos sócios da sociedade em nome coletivo.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A comandita simples tem regras próprias (arts. 1.045 a 1.051) e, no que forem compatíveis, recebe as da sociedade em nome coletivo. Como o nome coletivo, por sua vez, se rege supletivamente pela sociedade simples (art. 1.040), forma-se uma cadeia: comandita simples, nome coletivo, sociedade simples. O parágrafo único equipara os comanditados aos sócios do nome coletivo em direitos e obrigações."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O capítulo da comandita simples não trata do credor particular do sócio. Aplica-se, no que for compatível, o art. 1.043, do nome coletivo."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a comandita simples se rege supletivamente pelas normas da sociedade limitada, ou que os comanditários têm os mesmos direitos dos sócios do nome coletivo."
+    }
+   ],
    "juris": [],
    "revisao": "4d224e8493cd",
    "rubrica": "",
@@ -22994,15 +23223,29 @@
     "q-ls-36655",
     "q-ls-36656",
     "q-ls-36657"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-047",
    "slug": "art-1047-comentado",
    "rotulo": "Art. 1.047",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Limites de atuação do comanditário",
+   "resumo": "Sem prejuízo da faculdade de participar das deliberações e de fiscalizar as operações, o comanditário não pode praticar ato de gestão nem ter o nome na firma social, sob pena de ficar sujeito às responsabilidades de sócio comanditado. Pode ser constituído procurador da sociedade, para negócio determinado e com poderes especiais.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O comanditário participa das deliberações e fiscaliza as operações, mas tem duas proibições: não pode praticar atos de gestão e não pode ter o nome na firma social. Se violar qualquer delas, fica sujeito às responsabilidades de sócio comanditado, ou seja, passa a responder solidária e ilimitadamente. O parágrafo único admite que ele seja procurador da sociedade, desde que para negócio determinado e com poderes especiais."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um sócio comanditário passa a negociar e assinar contratos com fornecedores em nome da sociedade, sem procuração para negócio determinado. Ao praticar atos de gestão, fica sujeito às responsabilidades de comanditado."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o comanditário não pode participar das deliberações nem fiscalizar as operações, ou que pode ser procurador da sociedade com poderes gerais."
+    }
+   ],
    "juris": [],
    "revisao": "434a6a84fb57",
    "rubrica": "",
@@ -23012,15 +23255,29 @@
     "q-ls-36658",
     "q-ls-36659",
     "q-prof-2125"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-048",
    "slug": "art-1048-comentado",
    "rotulo": "Art. 1.048",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Redução da quota do comanditário",
+   "resumo": "Somente após averbada a modificação do contrato produz efeito, quanto a terceiros, a diminuição da quota do comanditário em consequência da redução do capital social, sempre sem prejuízo dos credores preexistentes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A quota do comanditário define o limite da sua responsabilidade (art. 1.045). Se o capital social é reduzido e a quota dele diminui, essa diminuição só produz efeitos perante terceiros depois de averbada a modificação do contrato. Mesmo averbada, a redução não prejudica os credores preexistentes."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A quota do comanditário cai de R$ 100 mil para R$ 60 mil com a redução do capital, averbada em maio. Um credor cujo crédito surgiu em março não é prejudicado pela redução."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a redução da quota produz efeitos perante terceiros desde a deliberação dos sócios, ou que, averbada, ela alcança também os credores preexistentes."
+    }
+   ],
    "juris": [],
    "revisao": "69ed1bbbfef4",
    "rubrica": "",
@@ -23029,15 +23286,29 @@
    "questoes_ids": [
     "q-ls-36660",
     "q-ls-36661"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-049",
    "slug": "art-1049-comentado",
    "rotulo": "Art. 1.049",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Lucros recebidos pelo comanditário",
+   "resumo": "O sócio comanditário não é obrigado à reposição de lucros recebidos de boa-fé e de acordo com o balanço. Diminuído o capital social por perdas supervenientes, não pode o comanditário receber quaisquer lucros antes de reintegrado o capital.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O caput protege o comanditário que recebeu lucros com dois requisitos: boa-fé e conformidade com o balanço. Nessa situação, ele não precisa devolvê-los. O parágrafo único traz uma trava: se o capital social diminuir por perdas supervenientes, o comanditário não recebe lucro nenhum enquanto o capital não for reintegrado."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Em 2025, o comanditário recebeu de boa-fé lucros apurados em balanço regular. Em 2026, a sociedade tem prejuízo que reduz o capital. Ele não devolve os lucros de 2025, mas não recebe novos lucros até a reintegração do capital."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o comanditário deve repor lucros recebidos de boa-fé e de acordo com o balanço se a sociedade sofrer perdas depois."
+    }
+   ],
    "juris": [],
    "revisao": "47094f949f84",
    "rubrica": "",
@@ -23048,15 +23319,29 @@
     "q-ls-36663",
     "q-ls-36664",
     "q-ls-36665"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-050",
    "slug": "art-1050-comentado",
    "rotulo": "Art. 1.050",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Morte do comanditário",
+   "resumo": "No caso de morte de sócio comanditário, a sociedade, salvo disposição do contrato, continuará com os seus sucessores, que designarão quem os represente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A regra é oposta à da sociedade simples. Lá, a morte do sócio leva, em regra, à liquidação da quota (art. 1.028). Na comandita simples, a morte do comanditário não interrompe a sociedade: ela continua com os sucessores, que designam um representante. O contrato pode dispor de outro modo."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Morte do sócio na sociedade simples (art. 1.028): liquida-se a quota, salvo as exceções. Morte do comanditário (art. 1.050): a sociedade continua com os sucessores, salvo disposição do contrato."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a morte do comanditário leva à liquidação da sua quota, como regra, ou que os sucessores exercem os direitos de sócio individualmente, sem representante."
+    }
+   ],
    "juris": [],
    "revisao": "80f67edab4ba",
    "rubrica": "",
@@ -23065,15 +23350,29 @@
    "questoes_ids": [
     "q-ls-36666",
     "q-ls-36667"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-051",
    "slug": "art-1051-comentado",
    "rotulo": "Art. 1.051",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Dissolução da comandita simples",
+   "resumo": "Dissolve-se de pleno direito a comandita simples por qualquer das causas do art. 1.044 e quando, por mais de 180 dias, perdurar a falta de uma das categorias de sócio. Na falta de comanditado, os comanditários nomeiam administrador provisório para praticar, nesse período e sem assumir a condição de sócio, os atos de administração.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Além das causas do nome coletivo (art. 1.044, que remete ao art. 1.033 e, na empresária, à falência), a comandita simples tem causa própria: a falta de uma das categorias de sócio por mais de 180 dias. Sem comanditado, a sociedade fica sem quem administre, porque o comanditário não pode praticar atos de gestão (art. 1.047). Por isso o parágrafo único manda os comanditários nomearem administrador provisório, que atua durante os 180 dias sem assumir a condição de sócio."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O único comanditado morre. Os comanditários nomeiam um administrador provisório. Se a falta de comanditado perdurar por mais de 180 dias, a sociedade se dissolve de pleno direito."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o prazo é de 90 dias, ou que o administrador provisório assume a condição de sócio comanditado."
+    }
+   ],
    "juris": [],
    "revisao": "e79196c294fc",
    "rubrica": "",
@@ -23085,16 +23384,42 @@
     "q-ls-36670",
     "q-ls-36671",
     "q-ls-36672"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-052",
    "slug": "art-1052-comentado",
    "rotulo": "Art. 1.052",
-   "tema": "Disposições Preliminares",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Sociedade limitada e responsabilidade dos sócios",
+   "resumo": "Na sociedade limitada, a responsabilidade de cada sócio é restrita ao valor de suas quotas, mas todos respondem solidariamente pela integralização do capital social. A limitada pode ser constituída por uma ou mais pessoas e, se unipessoal, aplicam-se ao documento de constituição, no que couber, as disposições sobre o contrato social.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O caput tem duas partes. Cada sócio responde só pelo valor das suas quotas; mas, enquanto o capital não estiver totalmente integralizado, todos respondem solidariamente pela parte que falta. Integralizado o capital, a regra é que o patrimônio pessoal dos sócios não responde pelas dívidas sociais. Os §§ 1º e 2º, incluídos pela Lei nº 13.874/2019, admitem a limitada unipessoal: o documento de constituição do sócio único segue, no que couber, as regras do contrato social. Para o STF, é inconstitucional a lei que tornava os sócios de limitada solidariamente responsáveis, com bens pessoais, por débitos com a Seguridade Social."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Capital de R$ 100 mil: Ana subscreveu R$ 60 mil e integralizou tudo; Bruno subscreveu R$ 40 mil e integralizou R$ 10 mil. Ana, embora tenha integralizado a sua quota, responde solidariamente com Bruno pelos R$ 30 mil que faltam para integralizar o capital."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Na jurisprudência do STF",
+     "texto": "É inconstitucional o art. 13 da Lei 8.620/1993, na parte em que estabelece que os sócios de empresas por cotas de responsabilidade limitada respondem solidariamente, com seus bens pessoais, por débitos junto à Seguridade Social (STF, Tema 13 da repercussão geral)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o sócio que integralizou a sua quota não responde pela parte não integralizada dos demais, ou que a limitada exige no mínimo dois sócios."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-rg-13",
+     "quem": "STF, Tema 13 de repercussão geral",
+     "texto": "É inconstitucional o art. 13 da Lei 8.620/1993, na parte em que estabelece que os sócios de empresas por cotas de responsabilidade limitada respondem solidariamente, com seus bens pessoais, por débitos junto à Seguridade Social.",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=13"
+    }
+   ],
    "revisao": "1ca5ac2b9af0",
    "rubrica": "Disposições Preliminares",
    "texto": "Art. 1.052. Na sociedade limitada, a responsabilidade de cada sócio é restrita ao valor de suas quotas, mas todos respondem solidariamente pela integralização do capital social.\n\n§ 1º A sociedade limitada pode ser constituída por 1 (uma) ou mais pessoas. (Parágrafo acrescido pela Lei nº 13.874, de 20/9/2019)\n\n§ 2º Se for unipessoal, aplicar-se-ão ao documento de constituição do sócio único, no que couber, as disposições sobre o contrato social. (Parágrafo acrescido pela Lei nº 13.874, de 20/9/2019)",
@@ -23105,15 +23430,42 @@
     "q-ls-36673",
     "q-ls-36674",
     "q-prof-2669"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-053",
    "slug": "art-1053-comentado",
    "rotulo": "Art. 1.053",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Regência supletiva da limitada",
+   "resumo": "A sociedade limitada rege-se, nas omissões deste Capítulo, pelas normas da sociedade simples. O contrato social poderá prever a regência supletiva pelas normas da sociedade anônima.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Nas omissões do capítulo da limitada (arts. 1.052 a 1.087), a regra é aplicar as normas da sociedade simples. O parágrafo único abre uma opção: o próprio contrato social pode escolher a sociedade anônima como regime supletivo. Sem essa cláusula, prevalece a sociedade simples."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Contrato social",
+      "Regência supletiva"
+     ],
+     "linhas": [
+      [
+       "Silente",
+       "Normas da sociedade simples"
+      ],
+      [
+       "Prevê a sociedade anônima",
+       "Normas da sociedade anônima"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a limitada se rege supletivamente pelas normas da sociedade anônima, mesmo sem previsão no contrato."
+    }
+   ],
    "juris": [],
    "revisao": "0d9cdf5852a8",
    "rubrica": "",
@@ -23123,15 +23475,29 @@
     "q-civil-0170",
     "q-ls-36675",
     "q-ls-36676"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-054",
    "slug": "art-1054-comentado",
    "rotulo": "Art. 1.054",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Contrato social da limitada",
+   "resumo": "O contrato mencionará, no que couber, as indicações do art. 997, e, se for o caso, a firma social.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O contrato da limitada segue, no que couber, o conteúdo do contrato da sociedade simples (art. 997). A menção à firma social depende do caso, porque a limitada pode adotar firma ou denominação, integradas pela palavra final \"limitada\" ou sua abreviatura (art. 1.158). Diferentemente do nome coletivo (art. 1.041), a firma não é obrigatória."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma limitada adota a denominação \"Alfa Tecnologia Ltda.\". O contrato traz as indicações do art. 997 que couberem, sem precisar de firma social."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o contrato da limitada deve sempre mencionar a firma social, ou que ele dispensa as indicações do art. 997."
+    }
+   ],
    "juris": [],
    "revisao": "73b69e6365a3",
    "rubrica": "",
@@ -23140,15 +23506,33 @@
    "questoes_ids": [
     "q-ls-36677",
     "q-ls-36678"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-055",
    "slug": "art-1055-comentado",
    "rotulo": "Art. 1.055",
-   "tema": "Das Quotas",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Capital social e quotas da limitada",
+   "resumo": "O capital social divide-se em quotas, iguais ou desiguais, cabendo uma ou diversas a cada sócio. Pela exata estimação de bens conferidos ao capital respondem solidariamente todos os sócios, até cinco anos da data do registro. É vedada contribuição que consista em prestação de serviços.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O capital da limitada se divide em quotas, que podem ser iguais ou desiguais, e cada sócio pode ter uma ou várias. O § 1º trata do sócio que integraliza com bens: todos os sócios respondem solidariamente pela exata estimação desses bens, até cinco anos da data do registro da sociedade. O § 2º proíbe o sócio de serviços na limitada, diferentemente da sociedade simples (art. 1.006)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno integraliza a quota com um imóvel avaliado em R$ 500 mil, que vale na verdade R$ 300 mil. Até cinco anos do registro, todos os sócios respondem solidariamente pela diferença de R$ 200 mil."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Sociedade simples: admite sócio cuja contribuição consiste em serviços (art. 1.006). Limitada: é vedada contribuição que consista em prestação de serviços (art. 1.055, § 2º)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o prazo da responsabilidade pela estimação dos bens é de dois ou três anos, que ele corre da integralização, ou que a limitada admite sócio de serviços."
+    }
+   ],
    "juris": [],
    "revisao": "ae0c80051622",
    "rubrica": "Das Quotas",
@@ -23159,15 +23543,29 @@
     "q-civil-0169",
     "q-ls-36679",
     "q-ls-36680"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-056",
    "slug": "art-1056-comentado",
    "rotulo": "Art. 1.056",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Indivisibilidade da quota e condomínio de quota",
+   "resumo": "A quota é indivisível em relação à sociedade, salvo para efeito de transferência (art. 1.057). No condomínio de quota, os direitos a ela inerentes só podem ser exercidos pelo condômino representante, ou pelo inventariante do espólio de sócio falecido. Os condôminos de quota indivisa respondem solidariamente pelas prestações necessárias à sua integralização.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Perante a sociedade, a quota é uma unidade: não se divide, salvo para ser transferida, caso em que se aplica o art. 1.057. Quando a quota pertence a várias pessoas (condomínio), os direitos inerentes a ela são exercidos por uma só pessoa: o condômino representante ou, se o sócio morreu, o inventariante do espólio. O § 2º torna os condôminos solidariamente responsáveis pelas prestações que faltam para integralizar a quota, sem prejuízo da solidariedade de todos os sócios do art. 1.052."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O sócio morre e deixa a quota para três filhos. Enquanto corre o inventário, quem vota nas deliberações é o inventariante. Se a quota não estiver integralizada, os três respondem solidariamente pelo que falta."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que cada condômino exerce os direitos da quota na proporção da sua fração, ou que a quota é divisível perante a sociedade em qualquer hipótese."
+    }
+   ],
    "juris": [],
    "revisao": "9d50bcd1d11e",
    "rubrica": "",
@@ -23180,15 +23578,46 @@
     "q-ls-36684",
     "q-ls-36685",
     "q-ls-36686"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-057",
    "slug": "art-1057-comentado",
    "rotulo": "Art. 1.057",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Cessão de quotas na limitada",
+   "resumo": "Na omissão do contrato, o sócio pode ceder sua quota, total ou parcialmente, a quem seja sócio, independentemente de audiência dos outros, ou a estranho, se não houver oposição de titulares de mais de um quarto do capital. A cessão tem eficácia quanto à sociedade e terceiros, inclusive para o art. 1.003, parágrafo único, a partir da averbação do instrumento, subscrito pelos sócios anuentes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A regra vale só no silêncio do contrato social. A cessão a outro sócio é livre, sem ouvir os demais. A cessão a estranho é possível, salvo se titulares de mais de um quarto do capital se opuserem. O parágrafo único condiciona a eficácia da cessão, perante a sociedade e terceiros, à averbação do instrumento assinado pelos sócios anuentes. A partir da averbação corre também o prazo de dois anos em que o cedente responde solidariamente com o cessionário (art. 1.003, parágrafo único)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Cessionário",
+      "Requisito (contrato omisso)"
+     ],
+     "linhas": [
+      [
+       "Outro sócio",
+       "Nenhum: independe de audiência dos demais"
+      ],
+      [
+       "Estranho",
+       "Falta de oposição de mais de 1/4 do capital"
+      ]
+     ]
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Sociedade simples (art. 1.003): a cessão total ou parcial da quota depende do consentimento dos demais sócios, com modificação do contrato. Limitada omissa (art. 1.057): livre entre sócios; a estranho, basta não haver oposição de mais de um quarto do capital."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a cessão a estranho exige a anuência de três quartos do capital, ou que a cessão a outro sócio depende da concordância dos demais."
+    }
+   ],
    "juris": [],
    "revisao": "9a9577da3b2b",
    "rubrica": "",
@@ -23200,15 +23629,29 @@
     "q-ls-36689",
     "q-ls-36690",
     "q-ls-36691"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-058",
    "slug": "art-1058-comentado",
    "rotulo": "Art. 1.058",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sócio remisso na limitada",
+   "resumo": "Não integralizada a quota de sócio remisso, os outros sócios podem, sem prejuízo do art. 1.004, tomá-la para si ou transferi-la a terceiros, excluindo o primitivo titular e devolvendo-lhe o que houver pago, deduzidos os juros da mora, as prestações estabelecidas no contrato e as despesas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O sócio remisso é o que não integraliza a quota no prazo. Além das opções do art. 1.004 (indenização, exclusão ou redução da quota ao montante já realizado), os demais sócios da limitada podem tomar a quota para si ou transferi-la a terceiros. Nesse caso, excluem o sócio remisso e lhe devolvem o que ele pagou, com três deduções: os juros da mora, as prestações estabelecidas no contrato e as despesas."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Carlos subscreveu R$ 50 mil, pagou R$ 20 mil e parou. Os demais sócios transferem a quota a um investidor e excluem Carlos. Ele recebe os R$ 20 mil pagos, menos juros da mora, prestações previstas no contrato e despesas."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o sócio remisso excluído perde tudo o que pagou, ou que recebe o valor integral, sem deduções."
+    }
+   ],
    "juris": [],
    "revisao": "7e3479e644ca",
    "rubrica": "",
@@ -23217,15 +23660,29 @@
    "questoes_ids": [
     "q-ls-36692",
     "q-ls-36693"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-059",
    "slug": "art-1059-comentado",
    "rotulo": "Art. 1.059",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Reposição de lucros distribuídos com prejuízo do capital",
+   "resumo": "Os sócios serão obrigados à reposição dos lucros e das quantias retiradas, a qualquer título, ainda que autorizados pelo contrato, quando tais lucros ou quantias se distribuírem com prejuízo do capital.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo obriga os sócios da limitada a devolver lucros e quantias retiradas, a qualquer título, quando a distribuição tiver prejudicado o capital social. A autorização do contrato social não afasta o dever de repor. A regra se soma à do art. 1.009, que responsabiliza solidariamente, pela distribuição de lucros ilícitos ou fictícios, os administradores que a realizarem e os sócios que os receberem conhecendo ou devendo conhecer a ilegitimidade."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O contrato autoriza retiradas mensais dos sócios. A sociedade não tem lucro, e as retiradas passam a ser pagas com o próprio capital. Os sócios devem repor esses valores, mesmo com a autorização contratual."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a autorização do contrato social dispensa os sócios de repor as quantias retiradas com prejuízo do capital."
+    }
+   ],
    "juris": [],
    "revisao": "41beca9c1427",
    "rubrica": "",
@@ -23234,15 +23691,29 @@
    "questoes_ids": [
     "q-lotec-104-013",
     "q-prof-3038"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-060",
    "slug": "art-1060-comentado",
    "rotulo": "Art. 1.060",
-   "tema": "Da Administração",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Administração da limitada",
+   "resumo": "A sociedade limitada é administrada por uma ou mais pessoas designadas no contrato social ou em ato separado. A administração atribuída no contrato a todos os sócios não se estende de pleno direito aos que posteriormente adquiram essa qualidade.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os administradores da limitada são designados no próprio contrato social ou em ato separado, e podem ser um ou vários. O artigo não exige que sejam sócios; a designação de não sócios segue o quórum do art. 1.061. O parágrafo único trata da cláusula que atribui a administração a todos os sócios: ela não alcança automaticamente quem se torna sócio depois."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O contrato diz que a administração cabe a todos os sócios. Anos depois, Diana compra quotas e entra na sociedade. Ela não se torna administradora de pleno direito; precisa ser designada."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a cláusula que atribui a administração a todos os sócios alcança automaticamente os sócios que ingressarem depois."
+    }
+   ],
    "juris": [],
    "revisao": "547c213e0dc0",
    "rubrica": "Da Administração",
@@ -23253,15 +23724,42 @@
     "q-ls-36695",
     "q-ls-36696",
     "q-ls-36697"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-061",
    "slug": "art-1061-comentado",
    "rotulo": "Art. 1.061",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Administrador não sócio na limitada",
+   "resumo": "A designação de administradores não sócios dependerá da aprovação de, no mínimo, 2/3 dos sócios, enquanto o capital não estiver integralizado, e da aprovação de titulares de quotas correspondentes a mais da metade do capital social, após a integralização.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O quórum para designar administrador que não é sócio depende de o capital estar ou não integralizado. Com capital ainda não integralizado, exigem-se no mínimo 2/3 dos sócios. Integralizado o capital, basta a aprovação de titulares de mais da metade do capital. A redação atual é da Lei nº 14.451/2022."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Capital",
+      "Quórum para administrador não sócio"
+     ],
+     "linhas": [
+      [
+       "Não integralizado",
+       "No mínimo 2/3 dos sócios"
+      ],
+      [
+       "Integralizado",
+       "Mais da metade do capital"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, após a integralização, a designação exige a unanimidade ou 2/3 do capital, ou que o administrador da limitada deve ser sócio."
+    }
+   ],
    "juris": [],
    "revisao": "975aa155aae3",
    "rubrica": "",
@@ -23270,15 +23768,45 @@
    "questoes_ids": [
     "q-lotec-104-014",
     "q-prof-2135"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-062",
    "slug": "art-1062-comentado",
    "rotulo": "Art. 1.062",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Posse e averbação do administrador designado em ato separado",
+   "resumo": "O administrador designado em ato separado investe-se no cargo mediante termo de posse no livro de atas da administração. Se o termo não for assinado em 30 dias da designação, esta fica sem efeito. Nos 10 dias seguintes à investidura, o administrador deve requerer a averbação da nomeação no registro competente, com seus dados, o ato, a data da nomeação e o prazo de gestão.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Para o administrador designado em ato separado, a investidura se dá pela assinatura do termo de posse no livro de atas da administração. Há dois prazos. O termo deve ser assinado em 30 dias da designação, sob pena de esta ficar sem efeito (§ 1º). Depois da investidura, o administrador tem 10 dias para requerer a averbação da nomeação no registro competente, informando nome, nacionalidade, estado civil, residência, documento de identidade, o ato e a data da nomeação e o prazo de gestão (§ 2º)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Prazo",
+      "Contado de",
+      "Ato"
+     ],
+     "linhas": [
+      [
+       "30 dias",
+       "Designação",
+       "Assinar o termo de posse"
+      ],
+      [
+       "10 dias",
+       "Investidura",
+       "Requerer a averbação"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Trocar os prazos (10 dias para a posse e 30 para a averbação), ou dizer que a falta de posse no prazo gera apenas multa."
+    }
+   ],
    "juris": [],
    "revisao": "a222a720f41d",
    "rubrica": "",
@@ -23291,15 +23819,46 @@
     "q-ls-36701",
     "q-ls-36702",
     "q-ls-36703"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-063",
    "slug": "art-1063-comentado",
    "rotulo": "Art. 1.063",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Cessação do cargo de administrador da limitada",
+   "resumo": "O exercício do cargo de administrador cessa pela destituição, em qualquer tempo, ou pelo término do prazo sem recondução. A destituição do sócio nomeado administrador no contrato exige titulares de mais da metade do capital, salvo disposição contratual diversa. A cessação deve ser averbada em 10 dias. A renúncia é eficaz perante a sociedade desde que esta conhece a comunicação escrita, e perante terceiros após averbação e publicação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O cargo cessa por destituição, possível em qualquer tempo, ou pelo término do prazo de gestão fixado no contrato ou em ato separado, se não houver recondução. Para o sócio nomeado administrador no próprio contrato, o § 1º exige quórum: titulares de mais da metade do capital, salvo disposição contratual diversa (redação da Lei nº 13.792/2019). O § 2º impõe requerer a averbação da cessação em 10 dias. O § 3º separa a eficácia da renúncia: perante a sociedade, desde que ela toma conhecimento da comunicação escrita; perante terceiros, só após averbação e publicação."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Renúncia do administrador",
+      "Eficaz a partir de"
+     ],
+     "linhas": [
+      [
+       "Perante a sociedade",
+       "Conhecimento da comunicação escrita"
+      ],
+      [
+       "Perante terceiros",
+       "Averbação e publicação"
+      ]
+     ]
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Sociedade simples (art. 1.019): o sócio nomeado administrador no contrato tem poderes irrevogáveis, salvo justa causa reconhecida em juízo. Limitada (art. 1.063, § 1º): o sócio nomeado no contrato pode ser destituído por mais da metade do capital, salvo disposição contratual diversa."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a destituição do sócio administrador nomeado no contrato exige dois terços ou três quartos do capital, ou que a renúncia só é eficaz perante a sociedade após a averbação."
+    }
+   ],
    "juris": [],
    "revisao": "e99228f7f4d9",
    "rubrica": "",
@@ -23314,15 +23873,29 @@
     "q-ls-36709",
     "q-ls-36710",
     "q-ls-36711"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-064",
    "slug": "art-1064-comentado",
    "rotulo": "Art. 1.064",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Uso da firma ou denominação na limitada",
+   "resumo": "O uso da firma ou denominação social é privativo dos administradores que tenham os necessários poderes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na limitada, só os administradores com os poderes necessários podem usar a firma ou a denominação social, isto é, assinar pela sociedade. Ser sócio, por si só, não dá esse direito. O artigo menciona firma ou denominação porque a limitada pode adotar uma ou outra (art. 1.158)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno é sócio com 40% do capital, mas não é administrador. Ele não pode assinar contratos em nome da \"Alfa Tecnologia Ltda.\": o uso da denominação é privativo dos administradores com poderes."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que qualquer sócio da limitada pode usar a firma ou a denominação social, ou que o uso é privativo do sócio majoritário."
+    }
+   ],
    "juris": [],
    "revisao": "8c4754d9bea3",
    "rubrica": "",
@@ -23331,15 +23904,29 @@
    "questoes_ids": [
     "q-ls-36712",
     "q-ls-36713"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-065",
    "slug": "art-1065-comentado",
    "rotulo": "Art. 1.065",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Demonstrações ao fim do exercício",
+   "resumo": "Ao término de cada exercício social, proceder-se-á à elaboração do inventário, do balanço patrimonial e do balanço de resultado econômico.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Ao fim de cada exercício social, a limitada deve elaborar três documentos: o inventário, o balanço patrimonial e o balanço de resultado econômico. São esses balanços que os administradores levam à assembleia anual, que toma as contas e delibera sobre eles (art. 1.078, I). A regra corresponde ao dever do art. 1.020, na sociedade simples."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O exercício social da limitada termina em 31 de dezembro. A partir daí elaboram-se o inventário e os dois balanços, que serão apreciados na assembleia anual, a realizar-se nos quatro meses seguintes."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a limitada só elabora balanço quando o contrato o exigir, ou que basta o balanço patrimonial, sem o de resultado econômico."
+    }
+   ],
    "juris": [],
    "revisao": "9c55c804d5ed",
    "rubrica": "",
@@ -23348,15 +23935,29 @@
    "questoes_ids": [
     "q-ls-36714",
     "q-ls-36715"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-066",
    "slug": "art-1066-comentado",
    "rotulo": "Art. 1.066",
-   "tema": "Do Conselho Fiscal",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Conselho fiscal da limitada",
+   "resumo": "Sem prejuízo dos poderes da assembleia, o contrato pode instituir conselho fiscal de três ou mais membros e suplentes, sócios ou não, residentes no País, eleitos na assembleia anual. Não podem integrá-lo os inelegíveis do art. 1.011, § 1º, membros de outros órgãos da sociedade ou de controlada, empregados e o cônjuge ou parente dos administradores até o terceiro grau. Minoritários com pelo menos um quinto do capital elegem separadamente um membro e o suplente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O conselho fiscal da limitada é facultativo: o contrato pode instituí-lo. Se instituído, tem três ou mais membros e respectivos suplentes, sócios ou não, residentes no País, eleitos na assembleia anual (art. 1.078). O § 1º lista os impedidos: os inelegíveis para administrador (art. 1.011, § 1º), os membros de outros órgãos da sociedade ou de sociedade controlada, os empregados dessas sociedades ou de seus administradores, e o cônjuge ou parente destes até o terceiro grau. O § 2º garante aos minoritários que representem pelo menos um quinto do capital o direito de eleger, em separado, um membro e o suplente."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Os sócios minoritários, juntos, têm 20% do capital. Eles podem eleger separadamente um membro do conselho fiscal e o seu suplente, porque atingem um quinto do capital."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o conselho fiscal é obrigatório na limitada, que seus membros devem ser sócios, ou que os minoritários precisam de um terço do capital para eleger um membro."
+    }
+   ],
    "juris": [],
    "revisao": "e75e8229dafa",
    "rubrica": "Do Conselho Fiscal",
@@ -23369,15 +23970,29 @@
     "q-ls-36719",
     "q-ls-36720",
     "q-ls-36721"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-067",
    "slug": "art-1067-comentado",
    "rotulo": "Art. 1.067",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Posse dos membros do conselho fiscal",
+   "resumo": "O membro ou suplente eleito fica investido assinando termo de posse no livro de atas e pareceres do conselho fiscal, com seu nome, nacionalidade, estado civil, residência e a data da escolha, e exerce a função, salvo cessação anterior, até a assembleia anual seguinte. Se o termo não for assinado em 30 dias da eleição, esta fica sem efeito.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A investidura no conselho fiscal se faz pelo termo de posse lavrado no livro de atas e pareceres do conselho, com os dados do eleito e a data da escolha. O mandato vai até a assembleia anual seguinte, salvo cessação anterior. O parágrafo único fixa 30 dias da eleição para a assinatura do termo; passado o prazo, a eleição fica sem efeito. É o mesmo prazo previsto para a posse do administrador designado em ato separado (art. 1.062, § 1º)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Eleita em 20 de abril, a conselheira só aparece para assinar o termo de posse em 25 de maio. A eleição ficou sem efeito, porque o termo não foi assinado nos 30 dias seguintes."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o mandato do conselheiro fiscal é de dois ou três anos, ou que o prazo para assinar o termo de posse é de 10 dias."
+    }
+   ],
    "juris": [],
    "revisao": "d4ea309f890a",
    "rubrica": "",
@@ -23388,15 +24003,29 @@
     "q-ls-36723",
     "q-ls-36724",
     "q-ls-36725"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-068",
    "slug": "art-1068-comentado",
    "rotulo": "Art. 1.068",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Remuneração do conselho fiscal",
+   "resumo": "A remuneração dos membros do conselho fiscal será fixada, anualmente, pela assembleia dos sócios que os eleger.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A remuneração dos conselheiros fiscais é fixada pela própria assembleia que os elege, e a fixação é anual. O artigo atribui a fixação à assembleia dos sócios, e não aos administradores."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Na assembleia anual, os sócios elegem três conselheiros fiscais e, na mesma assembleia, fixam a remuneração deles para o período."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a remuneração do conselho fiscal é fixada pelos administradores, ou que é definida uma única vez no contrato social."
+    }
+   ],
    "juris": [],
    "revisao": "32670bf0a565",
    "rubrica": "",
@@ -23405,15 +24034,50 @@
    "questoes_ids": [
     "q-ls-36726",
     "q-ls-36727"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-069",
    "slug": "art-1069-comentado",
    "rotulo": "Art. 1.069",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Deveres do conselho fiscal",
+   "resumo": "Além de outras atribuições legais ou contratuais, incumbem aos membros do conselho fiscal, individual ou conjuntamente: examinar ao menos trimestralmente livros, papéis, caixa e carteira; lavrar o resultado no livro de atas e pareceres; dar parecer à assembleia anual; denunciar erros, fraudes ou crimes; convocar a assembleia se a diretoria retardar por mais de 30 dias a convocação anual ou houver motivos graves e urgentes; e exercer essas funções na liquidação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os deveres podem ser exercidos individual ou conjuntamente pelos conselheiros. O exame dos livros, papéis, caixa e carteira é feito pelo menos a cada trimestre, e os administradores ou liquidantes devem prestar as informações pedidas (inciso I). O resultado vai para o livro de atas e pareceres (inciso II). Na assembleia anual, o conselho apresenta parecer sobre os negócios do exercício, com base nos balanços (inciso III). Erros, fraudes ou crimes descobertos devem ser denunciados, com sugestão de providências (inciso IV). O conselho convoca a assembleia se a diretoria retardar a convocação anual por mais de 30 dias, ou se houver motivos graves e urgentes (inciso V). Na liquidação, os deveres continuam (inciso VI)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Dever",
+      "Detalhe"
+     ],
+     "linhas": [
+      [
+       "Examinar livros, caixa e carteira",
+       "Pelo menos trimestralmente"
+      ],
+      [
+       "Parecer",
+       "À assembleia anual, com base nos balanços"
+      ],
+      [
+       "Convocar a assembleia",
+       "Retardo de mais de 30 dias ou motivos graves e urgentes"
+      ],
+      [
+       "Liquidação",
+       "Os deveres continuam"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o exame dos livros é semestral ou anual, que os conselheiros só agem em conjunto, ou que o conselho só pode convocar a assembleia após 60 dias de retardo."
+    }
+   ],
    "juris": [],
    "revisao": "925c83fa4164",
    "rubrica": "",
@@ -23430,15 +24094,29 @@
     "q-ls-36735",
     "q-ls-36736",
     "q-ls-37085"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-070",
    "slug": "art-1070-comentado",
    "rotulo": "Art. 1.070",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Indelegabilidade e responsabilidade do conselho fiscal",
+   "resumo": "As atribuições e poderes conferidos pela lei ao conselho fiscal não podem ser outorgados a outro órgão da sociedade, e a responsabilidade de seus membros obedece à regra dos administradores (art. 1.016). O conselho pode escolher contabilista legalmente habilitado para assisti-lo, com remuneração aprovada pela assembleia.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O caput traz duas regras. As atribuições legais do conselho fiscal são indelegáveis: não podem ser transferidas a outro órgão da sociedade. E os conselheiros respondem como os administradores: solidariamente, perante a sociedade e os terceiros prejudicados, por culpa no desempenho das funções (art. 1.016). O parágrafo único permite contratar contabilista legalmente habilitado para auxiliar no exame dos livros, balanços e contas; a remuneração é aprovada pela assembleia dos sócios."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O contrato social transfere à diretoria as atribuições legais do conselho fiscal. A cláusula contraria o art. 1.070, porque essas atribuições não podem ser outorgadas a outro órgão."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a responsabilidade dos conselheiros fiscais é objetiva, ou que a remuneração do contabilista é fixada pelo próprio conselho."
+    }
+   ],
    "juris": [],
    "revisao": "d9d7c714b9b4",
    "rubrica": "",
@@ -23449,15 +24127,55 @@
     "q-ls-36738",
     "q-ls-36739",
     "q-ls-36740"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-071",
    "slug": "art-1071-comentado",
    "rotulo": "Art. 1.071",
-   "tema": "Das Deliberações dos Sócios",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Matérias que dependem de deliberação dos sócios",
+   "resumo": "Dependem da deliberação dos sócios, além de outras matérias indicadas na lei ou no contrato: aprovação das contas da administração; designação de administradores em ato separado; destituição de administradores; modo de remuneração, se não previsto no contrato; modificação do contrato social; incorporação, fusão, dissolução ou cessação do estado de liquidação; nomeação e destituição de liquidantes e julgamento das suas contas; e pedido de concordata.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo lista matérias reservadas aos sócios na limitada; a lista não é fechada, porque a lei e o contrato podem indicar outras. O quórum de cada matéria está no art. 1.076: os incisos II, III, IV, V, VI e VIII exigem votos de mais da metade do capital; os incisos I e VII seguem a maioria dos votos dos presentes, se o contrato não exigir maioria mais elevada. A designação de administrador não sócio tem quórum próprio (art. 1.061)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Inciso",
+      "Matéria",
+      "Quórum (art. 1.076)"
+     ],
+     "linhas": [
+      [
+       "I",
+       "Contas da administração",
+       "Maioria dos presentes"
+      ],
+      [
+       "II a VI",
+       "Administradores, remuneração, contrato, incorporação, fusão, dissolução",
+       "Mais da metade do capital"
+      ],
+      [
+       "VII",
+       "Liquidantes e suas contas",
+       "Maioria dos presentes"
+      ],
+      [
+       "VIII",
+       "Pedido de concordata",
+       "Mais da metade do capital"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a lista do art. 1.071 é taxativa, ou que a aprovação das contas da administração exige mais da metade do capital."
+    }
+   ],
    "juris": [],
    "revisao": "bc9988a7d2c0",
    "rubrica": "Das Deliberações dos Sócios",
@@ -23477,15 +24195,46 @@
     "q-ls-37592",
     "q-ls-37593",
     "q-ls-37594"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-072",
    "slug": "art-1072-comentado",
    "rotulo": "Art. 1.072",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Reunião e assembleia de sócios",
+   "resumo": "As deliberações dos sócios, obedecido o art. 1.010, são tomadas em reunião ou assembleia, conforme o contrato, convocadas pelos administradores. A assembleia é obrigatória com mais de dez sócios. Dispensam-se as formalidades de convocação se todos comparecerem ou se declararem cientes por escrito, e a reunião ou assembleia se todos decidirem por escrito. As deliberações conformes à lei e ao contrato vinculam todos, ainda que ausentes ou dissidentes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os sócios deliberam em reunião ou em assembleia, conforme o contrato, e os votos se contam pelo valor das quotas (art. 1.010). A assembleia é obrigatória se a sociedade tiver mais de dez sócios (§ 1º). Há duas dispensas: as formalidades de convocação do art. 1.152, § 3º, quando todos os sócios comparecem ou se declaram, por escrito, cientes de local, data, hora e ordem do dia (§ 2º); e a própria reunião ou assembleia, quando todos decidem por escrito sobre a matéria (§ 3º). O § 4º permite aos administradores, havendo urgência e autorização de titulares de mais da metade do capital, requerer concordata preventiva. O § 5º vincula todos os sócios, inclusive ausentes e dissidentes. O § 6º aplica à reunião, nas omissões do contrato, as regras da assembleia."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Situação",
+      "Consequência"
+     ],
+     "linhas": [
+      [
+       "Mais de dez sócios",
+       "Assembleia obrigatória"
+      ],
+      [
+       "Todos comparecem ou se declaram cientes por escrito",
+       "Dispensa das formalidades de convocação"
+      ],
+      [
+       "Todos decidem por escrito",
+       "Dispensa da reunião ou assembleia"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a assembleia é obrigatória a partir de dez sócios (a lei diz mais de dez), ou que a decisão por escrito dispensa a assembleia mesmo sem a participação de todos os sócios."
+    }
+   ],
    "juris": [],
    "revisao": "2b4df00dc9bf",
    "rubrica": "",
@@ -23503,15 +24252,46 @@
     "q-ls-36759",
     "q-ls-36760",
     "q-ls-36761"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-073",
    "slug": "art-1073-comentado",
    "rotulo": "Art. 1.073",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Convocação por sócio ou pelo conselho fiscal",
+   "resumo": "A reunião ou assembleia também pode ser convocada: por sócio, quando os administradores retardarem a convocação por mais de 60 dias, nos casos previstos em lei ou no contrato, ou por titulares de mais de um quinto do capital, quando não atendido em 8 dias pedido de convocação fundamentado; e pelo conselho fiscal, se houver, nos casos do art. 1.069, V.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A convocação cabe, em regra, aos administradores (art. 1.072). O artigo prevê convocações supletivas. Qualquer sócio pode convocar se os administradores retardarem por mais de 60 dias a convocação devida por lei ou pelo contrato. Titulares de mais de um quinto do capital podem convocar se pedirem a convocação de forma fundamentada, com as matérias, e não forem atendidos em 8 dias. O conselho fiscal, se existir, convoca nos casos do art. 1.069, V: retardo da convocação anual por mais de 30 dias ou motivos graves e urgentes."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Quem convoca",
+      "Quando"
+     ],
+     "linhas": [
+      [
+       "Qualquer sócio",
+       "Retardo dos administradores por mais de 60 dias"
+      ],
+      [
+       "Titulares de mais de 1/5 do capital",
+       "Pedido fundamentado não atendido em 8 dias"
+      ],
+      [
+       "Conselho fiscal",
+       "Retardo da anual por mais de 30 dias ou motivo grave e urgente"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Trocar os números: dizer que o sócio pode convocar após 30 dias de retardo, ou que o pedido de convocação exige titulares de um quarto do capital."
+    }
+   ],
    "juris": [],
    "revisao": "d16aefc3c01f",
    "rubrica": "",
@@ -23523,15 +24303,29 @@
     "q-ls-36764",
     "q-ls-36765",
     "q-ls-36766"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-074",
    "slug": "art-1074-comentado",
    "rotulo": "Art. 1.074",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Instalação da assembleia, representação e impedimento de voto",
+   "resumo": "A assembleia dos sócios instala-se, em primeira convocação, com titulares de no mínimo três quartos do capital e, em segunda, com qualquer número. O sócio pode ser representado por outro sócio ou por advogado, com mandato que especifique os atos autorizados, levado a registro com a ata. Nenhum sócio, por si ou como mandatário, pode votar matéria que lhe diga respeito diretamente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O quórum de instalação é de três quartos do capital na primeira convocação; na segunda, qualquer número basta. Instalação não se confunde com deliberação: os quóruns de aprovação estão no art. 1.076. O § 1º restringe a representação: só outro sócio ou advogado, com mandato que especifique os atos autorizados, e o instrumento vai a registro junto com a ata. O § 2º impede o sócio de votar, em nome próprio ou como mandatário, matéria que lhe diga respeito diretamente."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A assembleia vai fixar a remuneração de Ana como administradora. Ana pode comparecer, mas não vota essa matéria, nem como procuradora de outro sócio, porque ela lhe diz respeito diretamente."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, em segunda convocação, a assembleia exige a maioria do capital, ou que o sócio pode ser representado por qualquer pessoa de sua confiança."
+    }
+   ],
    "juris": [],
    "revisao": "098ac9c3989b",
    "rubrica": "",
@@ -23544,15 +24338,29 @@
     "q-ls-36770",
     "q-ls-36771",
     "q-ls-36772"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-075",
    "slug": "art-1075-comentado",
    "rotulo": "Art. 1.075",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Mesa, ata e registro da assembleia",
+   "resumo": "A assembleia é presidida e secretariada por sócios escolhidos entre os presentes. Lavra-se ata no livro de atas da assembleia, assinada pelos membros da mesa e por sócios participantes, quantos bastem à validade das deliberações. Cópia autenticada da ata é apresentada ao Registro Público de Empresas Mercantis em 20 dias, e entregue ao sócio que a solicitar.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A mesa da assembleia é formada por sócios presentes: um preside e outro secretaria. Dos trabalhos se lavra ata no livro próprio, assinada pelos membros da mesa e por tantos sócios quantos bastem à validade das deliberações; os demais podem assinar, se quiserem. Cópia da ata, autenticada pelos administradores ou pela mesa, deve ser apresentada ao Registro Público de Empresas Mercantis nos 20 dias seguintes à reunião, para arquivamento e averbação. O sócio que pedir recebe cópia autenticada."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A assembleia ocorreu em 10 de abril. A cópia autenticada da ata deve ser apresentada à Junta Comercial até 30 de abril, nos 20 dias seguintes."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a mesa pode ser composta por administrador não sócio, que a ata deve ser assinada por todos os presentes, ou que o prazo para o registro é de 30 dias."
+    }
+   ],
    "juris": [],
    "revisao": "35f6f3e8c13f",
    "rubrica": "",
@@ -23566,15 +24374,46 @@
     "q-ls-36777",
     "q-ls-36778",
     "q-ls-36779"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-076",
    "slug": "art-1076-comentado",
    "rotulo": "Art. 1.076",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Quóruns de deliberação na limitada",
+   "resumo": "Ressalvado o art. 1.061, as deliberações dos sócios são tomadas pelos votos correspondentes a mais da metade do capital social nos casos dos incisos II, III, IV, V, VI e VIII do art. 1.071, e pela maioria de votos dos presentes nos demais casos, se o contrato não exigir maioria mais elevada. O inciso I foi revogado pela Lei nº 14.451/2022.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A Lei nº 14.451/2022 revogou o inciso I, que exigia três quartos do capital, entre outras matérias, para modificar o contrato. Hoje há dois quóruns. Mais da metade do capital: designação de administradores em ato separado, destituição, remuneração, modificação do contrato, incorporação, fusão, dissolução ou cessação da liquidação, e pedido de concordata (art. 1.071, II a VI e VIII). Maioria de votos dos presentes, se o contrato não exigir mais: os demais casos, como a aprovação das contas e a matéria dos liquidantes (art. 1.071, I e VII). A ressalva do caput preserva o quórum próprio do administrador não sócio (art. 1.061)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Matéria",
+      "Quórum"
+     ],
+     "linhas": [
+      [
+       "Art. 1.071, II a VI e VIII",
+       "Mais da metade do capital"
+      ],
+      [
+       "Demais casos (ex.: contas, liquidantes)",
+       "Maioria dos presentes, salvo contrato"
+      ],
+      [
+       "Administrador não sócio",
+       "Art. 1.061"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a modificação do contrato social da limitada ainda exige três quartos do capital, ou que a aprovação das contas exige mais da metade do capital."
+    }
+   ],
    "juris": [],
    "revisao": "d83c6a28d1bf",
    "rubrica": "",
@@ -23585,15 +24424,29 @@
     "q-ls-36781",
     "q-ls-36782",
     "q-ls-36783"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-077",
    "slug": "art-1077-comentado",
    "rotulo": "Art. 1.077",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Direito de recesso na limitada",
+   "resumo": "Quando houver modificação do contrato, fusão da sociedade, incorporação de outra, ou dela por outra, o sócio que dissentiu pode retirar-se nos 30 dias seguintes à reunião, aplicando-se, no silêncio do contrato social antes vigente, o art. 1.031.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo garante o direito de recesso ao sócio que dissentiu de quatro deliberações: modificação do contrato, fusão, incorporação de outra sociedade e incorporação da sociedade por outra. O prazo para se retirar é de 30 dias contados da reunião. Os haveres seguem o contrato social antes vigente; no silêncio dele, aplica-se o art. 1.031 (balanço especial na data da resolução, pagamento em dinheiro em 90 dias)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Os sócios aprovam, contra o voto de Carla, a mudança do objeto social. Carla pode retirar-se nos 30 dias seguintes à reunião, com apuração dos haveres pelo art. 1.031 se o contrato antigo nada disser."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o prazo para o recesso é de 60 ou 90 dias, ou que o direito de retirada cabe também ao sócio que votou a favor da modificação."
+    }
+   ],
    "juris": [],
    "revisao": "9bbf31e4091d",
    "rubrica": "",
@@ -23602,15 +24455,46 @@
    "questoes_ids": [
     "q-ls-36784",
     "q-ls-36785"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-078",
    "slug": "art-1078-comentado",
    "rotulo": "Art. 1.078",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Assembleia anual da limitada",
+   "resumo": "A assembleia dos sócios deve realizar-se ao menos uma vez por ano, nos quatro meses seguintes ao término do exercício, para tomar as contas, deliberar sobre os balanços e designar administradores. Os documentos ficam à disposição dos sócios não administradores até 30 dias antes. Os administradores e conselheiros fiscais não votam as contas. A aprovação sem reserva exonera-os, salvo erro, dolo ou simulação, e o direito de anulá-la se extingue em dois anos.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A assembleia anual ocorre nos quatro meses seguintes ao fim do exercício. Seus objetos: tomar as contas e deliberar sobre o balanço patrimonial e o de resultado econômico, designar administradores quando for o caso e tratar de outros assuntos da ordem do dia. Até 30 dias antes, os documentos das contas devem ser postos à disposição dos sócios que não administram, por escrito e com prova de recebimento (§ 1º). Na votação, não participam os administradores nem os conselheiros fiscais (§ 2º). A aprovação sem reserva dos balanços exonera de responsabilidade administradores e conselheiros, salvo erro, dolo ou simulação (§ 3º). O direito de anular essa aprovação se extingue em dois anos (§ 4º)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Prazo",
+      "Regra"
+     ],
+     "linhas": [
+      [
+       "4 meses após o exercício",
+       "Realização da assembleia anual"
+      ],
+      [
+       "30 dias antes",
+       "Documentos à disposição dos sócios"
+      ],
+      [
+       "2 anos",
+       "Extinção do direito de anular a aprovação"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a aprovação sem reserva exonera os administradores mesmo em caso de dolo, que o prazo para anulá-la é de quatro anos, ou que o administrador sócio vota as próprias contas."
+    }
+   ],
    "juris": [],
    "revisao": "bcd70520489a",
    "rubrica": "",
@@ -23631,15 +24515,29 @@
     "q-ls-36797",
     "q-ls-37637",
     "q-ls-37638"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-079",
    "slug": "art-1079-comentado",
    "rotulo": "Art. 1.079",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Regras da assembleia aplicadas à reunião",
+   "resumo": "Aplica-se às reuniões dos sócios, nos casos omissos no contrato, o estabelecido nesta Seção sobre a assembleia, obedecido o disposto no § 1º do art. 1.072.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na limitada com até dez sócios, o contrato pode adotar a reunião em vez da assembleia, porque esta só é obrigatória acima de dez sócios (art. 1.072, § 1º). O que o contrato não disciplinar sobre a reunião segue as regras da assembleia (arts. 1.072 a 1.078): convocação, quórum de instalação, ata, assembleia anual. A remissão ao § 1º do art. 1.072 lembra que a reunião não substitui a assembleia quando os sócios forem mais de dez."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma limitada com cinco sócios adota a reunião, e o contrato nada diz sobre o quórum de instalação. Aplica-se o art. 1.074: três quartos do capital em primeira convocação e qualquer número em segunda."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, nos casos omissos, a reunião de sócios se rege pelas normas da sociedade anônima, ou que pode substituir a assembleia em sociedade com mais de dez sócios."
+    }
+   ],
    "juris": [],
    "revisao": "9896ab5ee2f9",
    "rubrica": "",
@@ -23648,15 +24546,29 @@
    "questoes_ids": [
     "q-ls-36798",
     "q-ls-36799"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-080",
    "slug": "art-1080-comentado",
    "rotulo": "Art. 1.080",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Deliberação contrária à lei ou ao contrato",
+   "resumo": "As deliberações infringentes do contrato ou da lei tornam ilimitada a responsabilidade dos que expressamente as aprovaram.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A regra da limitada é a responsabilidade restrita ao valor das quotas (art. 1.052). O artigo abre uma exceção: o sócio que aprova expressamente deliberação contrária ao contrato ou à lei passa a responder de forma ilimitada. A ampliação atinge só quem aprovou expressamente; não alcança o sócio que votou contra, se absteve ou não compareceu."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Os sócios A e B votam a favor de distribuir o capital social entre eles, contra o contrato e a lei; C vota contra. A responsabilidade de A e B torna-se ilimitada; a de C continua restrita ao valor das quotas."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a deliberação ilegal torna ilimitada a responsabilidade de todos os sócios, inclusive dos que votaram contra ou se ausentaram."
+    }
+   ],
    "juris": [],
    "revisao": "2b625adb0446",
    "rubrica": "",
@@ -23665,15 +24577,29 @@
    "questoes_ids": [
     "q-ls-36800",
     "q-ls-36801"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-080-a",
    "slug": "art-1080-a-comentado",
    "rotulo": "Art. 1.080-A",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Participação e voto a distância",
+   "resumo": "O sócio pode participar e votar a distância em reunião ou assembleia, nos termos do regulamento do órgão competente do Poder Executivo federal. A reunião ou a assembleia pode ser realizada de forma digital, respeitados os direitos legais de participação e de manifestação dos sócios e os requisitos regulamentares.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo, incluído pela Lei nº 14.030/2020 (conversão da Medida Provisória nº 931/2020), autoriza o sócio da limitada a participar e votar a distância, conforme regulamento do órgão competente do Poder Executivo federal. O parágrafo único admite a reunião ou a assembleia inteiramente digital, com duas condições: respeitar os direitos legais de participação e de manifestação dos sócios e cumprir os demais requisitos do regulamento."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um sócio que mora em outro estado participa e vota pela internet na assembleia anual, nos termos da regulamentação federal. A própria assembleia pode ocorrer de forma totalmente digital."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a assembleia digital dispensa o respeito aos direitos de participação e manifestação dos sócios, ou que o voto a distância depende de previsão no contrato social."
+    }
+   ],
    "juris": [],
    "revisao": "304cbd5effac",
    "rubrica": "",
@@ -23684,15 +24610,29 @@
     "q-ls-36803",
     "q-ls-36804",
     "q-ls-36805"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-081",
    "slug": "art-1081-comentado",
    "rotulo": "Art. 1.081",
-   "tema": "Do Aumento e da Redução do Capital",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Aumento do capital da limitada",
+   "resumo": "Ressalvado o disposto em lei especial, integralizadas as quotas, o capital pode ser aumentado, com a modificação do contrato. Até 30 dias após a deliberação, os sócios têm preferência para participar do aumento, na proporção das suas quotas. A cessão da preferência segue o art. 1.057, caput. Decorrido o prazo e assumido todo o aumento, a reunião ou assembleia aprova a modificação do contrato.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O aumento do capital pressupõe quotas integralizadas, ressalvada lei especial, e exige modificação do contrato. Os sócios têm direito de preferência por 30 dias após a deliberação, na proporção das quotas que têm (§ 1º). Esse direito pode ser cedido, nas condições do art. 1.057, caput: livremente a outro sócio e, a estranho, se não houver oposição de titulares de mais de um quarto do capital (§ 2º). Vencido o prazo e assumido todo o aumento, por sócios ou terceiros, a reunião ou assembleia aprova a modificação do contrato (§ 3º)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana tem 60% e Bruno 40% das quotas, todas integralizadas. Delibera-se aumentar o capital em R$ 100 mil. Nos 30 dias seguintes, Ana pode subscrever até R$ 60 mil e Bruno até R$ 40 mil do aumento."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o capital pode ser aumentado antes de integralizadas as quotas, ou que a preferência dos sócios é igual para todos, independentemente da participação."
+    }
+   ],
    "juris": [],
    "revisao": "2e570c37fa8b",
    "rubrica": "Do Aumento e da Redução do Capital",
@@ -23706,15 +24646,45 @@
     "q-ls-36810",
     "q-ls-36811",
     "q-ls-36812"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-082",
    "slug": "art-1082-comentado",
    "rotulo": "Art. 1.082",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Hipóteses de redução do capital",
+   "resumo": "A sociedade pode reduzir o capital, mediante a correspondente modificação do contrato, depois de integralizado, se houver perdas irreparáveis, ou se excessivo em relação ao objeto da sociedade.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo prevê duas causas de redução do capital, sempre com modificação do contrato. Na primeira, o capital já integralizado não corresponde mais ao patrimônio por causa de perdas irreparáveis (inciso I); o procedimento está no art. 1.083. Na segunda, o capital é excessivo em relação ao objeto social (inciso II); o procedimento está no art. 1.084, com a possibilidade de oposição dos credores."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Hipótese",
+      "Requisito",
+      "Procedimento"
+     ],
+     "linhas": [
+      [
+       "Perdas irreparáveis",
+       "Capital integralizado",
+       "Art. 1.083"
+      ],
+      [
+       "Capital excessivo ao objeto",
+       "Não exige integralização",
+       "Art. 1.084"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a redução por perdas irreparáveis dispensa a integralização do capital, ou que a redução dispensa a modificação do contrato."
+    }
+   ],
    "juris": [],
    "revisao": "690087a62bfd",
    "rubrica": "",
@@ -23725,15 +24695,29 @@
     "q-ls-36814",
     "q-ls-36815",
     "q-ls-37609"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-083",
    "slug": "art-1083-comentado",
    "rotulo": "Art. 1.083",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Redução do capital por perdas",
+   "resumo": "Na redução por perdas irreparáveis (art. 1.082, I), o capital é reduzido com a diminuição proporcional do valor nominal das quotas, e a redução se torna efetiva a partir da averbação, no Registro Público de Empresas Mercantis, da ata da assembleia que a aprovou.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quando a causa são perdas irreparáveis, a redução se faz diminuindo proporcionalmente o valor nominal das quotas de todos os sócios. A redução só se torna efetiva com a averbação, no Registro Público de Empresas Mercantis, da ata da assembleia que a aprovou. Diferentemente do art. 1.084, o artigo não prevê prazo de oposição dos credores."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Capital de R$ 200 mil, integralizado, com perdas irreparáveis de R$ 50 mil. A assembleia reduz o capital para R$ 150 mil, e cada quota perde 25% do valor nominal. A redução vale a partir da averbação da ata na Junta Comercial."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a redução por perdas é feita restituindo parte do valor das quotas aos sócios, ou que ela é efetiva desde a deliberação."
+    }
+   ],
    "juris": [],
    "revisao": "b99ee5edb63a",
    "rubrica": "",
@@ -23742,15 +24726,29 @@
    "questoes_ids": [
     "q-ls-36816",
     "q-ls-36817"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-084",
    "slug": "art-1084-comentado",
    "rotulo": "Art. 1.084",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Redução do capital excessivo e oposição de credores",
+   "resumo": "Na redução por capital excessivo (art. 1.082, II), restitui-se parte do valor das quotas ou dispensam-se as prestações ainda devidas, com diminuição proporcional do valor nominal. Em 90 dias da publicação da ata, o credor quirografário por título líquido anterior pode opor-se. A redução só é eficaz se não houver impugnação no prazo, ou se provado o pagamento da dívida ou o depósito judicial do valor, e então se averba a ata.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se o capital é excessivo, a redução se faz de dois modos: restituindo aos sócios parte do valor das quotas ou dispensando as prestações que ainda deviam; em ambos, o valor nominal das quotas diminui proporcionalmente. O § 1º dá ao credor quirografário, com título líquido anterior à publicação da ata, 90 dias para se opor. A redução só é eficaz se não houver impugnação no prazo, ou se a sociedade provar o pagamento da dívida ou o depósito judicial do valor (§ 2º). Cumpridas essas condições, averba-se a ata no Registro Público de Empresas Mercantis (§ 3º)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A limitada reduz o capital de R$ 1 milhão para R$ 400 mil e devolve a diferença aos sócios. Um fornecedor com duplicata vencida antes da publicação da ata se opõe em 60 dias. A redução só será eficaz se a sociedade pagar a dívida ou depositá-la em juízo."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o prazo de oposição é de 30 dias, que qualquer credor, inclusive com título posterior à publicação, pode opor-se, ou que a oposição impede a redução mesmo com o depósito judicial do valor."
+    }
+   ],
    "juris": [],
    "revisao": "c310245dcb07",
    "rubrica": "",
@@ -23764,15 +24762,50 @@
     "q-ls-36822",
     "q-ls-36823",
     "q-ls-36824"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-085",
    "slug": "art-1085-comentado",
    "rotulo": "Art. 1.085",
-   "tema": "Da Resolução da Sociedade em Relação a Sócios Minoritários",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Exclusão extrajudicial do sócio minoritário",
+   "resumo": "Ressalvado o art. 1.030, quando a maioria dos sócios, representativa de mais da metade do capital, entender que um ou mais sócios põem em risco a continuidade da empresa por atos de inegável gravidade, pode excluí-los por alteração do contrato social, desde que prevista neste a exclusão por justa causa. Salvo se houver apenas dois sócios, a exclusão só pode ser determinada em reunião ou assembleia especialmente convocada, ciente o acusado a tempo de comparecer e se defender.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo permite à limitada excluir sócio sem processo judicial, por alteração do contrato social, com quatro requisitos: deliberação da maioria dos sócios que represente mais da metade do capital; atos de inegável gravidade; risco à continuidade da empresa; e cláusula do contrato social que preveja a exclusão por justa causa. O parágrafo único, com redação da Lei nº 13.792/2019, exige reunião ou assembleia especialmente convocada, com ciência do acusado a tempo de comparecer e se defender, salvo se a sociedade tiver apenas dois sócios. A ressalva do art. 1.030 mantém a exclusão judicial por falta grave e a exclusão de pleno direito."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Requisito",
+      "Exigência"
+     ],
+     "linhas": [
+      [
+       "Quórum",
+       "Maioria dos sócios com mais da metade do capital"
+      ],
+      [
+       "Causa",
+       "Atos de inegável gravidade que põem em risco a empresa"
+      ],
+      [
+       "Contrato social",
+       "Previsão de exclusão por justa causa"
+      ],
+      [
+       "Procedimento",
+       "Reunião especial com defesa, salvo dois sócios"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a exclusão extrajudicial dispensa previsão no contrato social, ou que a reunião especial com direito de defesa é exigida também quando há apenas dois sócios."
+    }
+   ],
    "juris": [],
    "revisao": "d7cfd81dc739",
    "rubrica": "Da Resolução da Sociedade em Relação a Sócios Minoritários",
@@ -23784,15 +24817,29 @@
     "q-ls-36826",
     "q-ls-36827",
     "q-ls-37610"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-086",
    "slug": "art-1086-comentado",
    "rotulo": "Art. 1.086",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Efeitos da exclusão registrada",
+   "resumo": "Efetuado o registro da alteração contratual, aplicar-se-á o disposto nos arts. 1.031 e 1.032.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Registrada a alteração contratual que excluiu o sócio (art. 1.085), aplicam-se duas regras da sociedade simples. Pelo art. 1.031, os haveres do excluído são apurados em balanço especialmente levantado na data da resolução e pagos em dinheiro em 90 dias, salvo acordo ou contrato em contrário. Pelo art. 1.032, o excluído continua respondendo pelas obrigações sociais anteriores até dois anos após averbada a resolução."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Excluído por alteração contratual registrada em março, o sócio recebe os haveres apurados pelo art. 1.031 e continua respondendo, por dois anos após a averbação, pelas obrigações sociais anteriores à sua saída."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o sócio excluído perde o direito aos haveres, ou que fica imediatamente livre de toda responsabilidade pelas obrigações sociais."
+    }
+   ],
    "juris": [],
    "revisao": "ecdacdc4c9a6",
    "rubrica": "",
@@ -23801,15 +24848,29 @@
    "questoes_ids": [
     "q-ls-36828",
     "q-ls-36829"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-087",
    "slug": "art-1087-comentado",
    "rotulo": "Art. 1.087",
-   "tema": "Da Dissolução",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Dissolução da limitada",
+   "resumo": "A sociedade dissolve-se, de pleno direito, por qualquer das causas previstas no art. 1.044.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A limitada se dissolve de pleno direito pelas causas do art. 1.044, que por sua vez remete ao art. 1.033 e acrescenta a falência da sociedade empresária. Assim, são causas: vencimento do prazo sem prorrogação, consenso unânime, deliberação por maioria absoluta na sociedade de prazo indeterminado, extinção da autorização para funcionar e, se empresária, a declaração da falência."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma limitada empresária tem a falência decretada. A decretação a dissolve de pleno direito, pela remissão do art. 1.087 ao art. 1.044."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a falência não dissolve a limitada, ou que a dissolução da limitada segue apenas o art. 1.033, sem a falência."
+    }
+   ],
    "juris": [],
    "revisao": "606f9c2b7400",
    "rubrica": "Da Dissolução",
@@ -23818,7 +24879,8 @@
    "questoes_ids": [
     "q-ls-36830",
     "q-ls-36831"
-   ]
+   ],
+   "revisado_em": "2026-12-06"
   },
   {
    "unit": "n10406-2002-art-1-088",
