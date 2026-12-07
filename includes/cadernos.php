@@ -1320,13 +1320,38 @@ add_action( 'wp_head', function () {
 	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => array( $page, $art, $bc ) ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }, 30 );
 
-/* 0.29.6: title da página própria do tema na grafia buscada ("seo_titulo" no JSON), sem mudar o nome do tema. */
+/* 0.29.6: title da página própria do tema na grafia buscada ("seo_titulo" no JSON), sem mudar o nome do tema.
+   0.52.0 (07/12/2026): a página da disciplina sai com title de busca ("Resumo de X: teoria e questões de concurso")
+   em vez de "Caderno de X - Tchau Pobreza". Ubersuggest BR 07/12: "resumo de direito administrativo" 320/mês x
+   "apostila" 90; constitucional 260 x 110; penal 170; civil 140; "caderno de X" sem volume. H1 e URL não mudam;
+   "seo_titulo" no JSON da disciplina ainda vence o modelo. */
+function tpc_titulo_seo_disciplina( $d ) {
+	$n = trim( (string) ( $d['disciplina'] ?? '' ) );
+	if ( '' === $n ) {
+		return '';
+	}
+	$n = preg_replace( '/: (.+)$/u', ' ($1)', $n ); // "Direito Penal: Parte Geral" -> "Direito Penal (Parte Geral)"
+	foreach ( array( "Resumo de $n: teoria e questões de concurso", "Resumo de $n para concursos", "Resumo de $n" ) as $t ) {
+		if ( mb_strlen( $t ) <= 65 ) {
+			return $t;
+		}
+	}
+	return "Resumo de $n";
+}
 add_filter( 'rank_math/frontend/title', function ( $title ) {
 	if ( ! is_singular( 'caderno' ) ) {
 		return $title;
 	}
-	$d = tpc_dados( get_queried_object_id() );
-	return ! empty( $d['seo_titulo'] ) ? $d['seo_titulo'] : $title;
+	$id = get_queried_object_id();
+	$d  = tpc_dados( $id );
+	if ( ! empty( $d['seo_titulo'] ) ) {
+		return $d['seo_titulo'];
+	}
+	if ( tpc_eh_disciplina( $id ) ) {
+		$t = tpc_titulo_seo_disciplina( $d );
+		return '' !== $t ? $t : $title;
+	}
+	return $title;
 } );
 
 /* Descrição para o Rank Math quando ninguém escreveu uma no painel. */
