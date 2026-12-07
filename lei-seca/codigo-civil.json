@@ -10596,25 +10596,70 @@
    "unit": "n10406-2002-art-286",
    "slug": "art-286-comentado",
    "rotulo": "Art. 286",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Cessão de crédito",
+   "resumo": "O credor pode ceder o seu crédito, se a isso não se opuser a natureza da obrigação, a lei ou a convenção com o devedor. A cláusula proibitiva da cessão não pode ser oposta ao cessionário de boa-fé, se não constar do instrumento da obrigação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na cessão de crédito, o credor (cedente) transfere a um terceiro (cessionário) o seu crédito contra o devedor (cedido). A regra é a livre cessão, com três limites: a natureza da obrigação, a lei e a convenção com o devedor. A cláusula que proíbe a cessão só pode ser oposta ao cessionário de boa-fé se constar do instrumento da obrigação. O STJ admitiu a cessão de créditos do empréstimo compulsório de energia elétrica, por falta de impedimento legal, e considerou válida a cláusula que condiciona a cessão à anuência da administradora de consórcio."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana tem um crédito de R$ 10 mil contra Bruno e o cede a Carla. O contrato com Bruno proibia a cessão, mas a cláusula estava num acordo verbal, fora do instrumento. Carla, de boa-fé, não pode ter a cláusula oposta contra si."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Na jurisprudência do STJ",
+     "texto": "Os créditos decorrentes da obrigação de devolução do empréstimo compulsório, incidente sobre o consumo de energia elétrica, podem ser cedidos a terceiros, uma vez inexistente impedimento legal expresso à transferência ou à cessão (STJ, Tema 368 dos repetitivos). A cláusula contratual que condiciona a cessão de crédito à anuência da administradora de consórcio é válida e eficaz, ainda que se trate de cota cancelada (STJ, Informativo 887)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a cessão de crédito depende sempre do consentimento do devedor, ou que a cláusula proibitiva pode ser oposta ao cessionário de boa-fé mesmo sem constar do instrumento."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stj-rep-368",
+     "quem": "STJ, Tema repetitivo 368",
+     "texto": "Os créditos decorrentes da obrigação de devolução do empréstimo compulsório, incidente sobre o consumo de energia elétrica, podem ser cedidos a terceiros, uma vez inexistente impedimento legal expresso à transferência ou à cessão dos aludidos créditos, nada inibindo a incidência das normas de direito privado à espécie, notadamente o art. 286 do Código Civil.",
+     "url": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=368&cod_tema_final=368"
+    },
+    {
+     "k": "stj-inf-0887-022293",
+     "quem": "STJ, Informativo 887",
+     "texto": "A cláusula contratual que condiciona a cessão de crédito à anuência da administradora de consórcio é válida e eficaz, ainda que se trate de cota cancelada.",
+     "url": "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=022293"
+    }
+   ],
    "revisao": "c653b2ceac53",
    "rubrica": "",
    "texto": "Art. 286. O credor pode ceder o seu crédito, se a isso não se opuser a natureza da obrigação, a lei, ou a convenção com o devedor; a cláusula proibitiva da cessão não poderá ser oposta ao cessionário de boa-fé, se não constar do instrumento da obrigação.",
    "questoes": 1,
    "questoes_ids": [
     "q-prof-12061"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-287",
    "slug": "art-287-comentado",
    "rotulo": "Art. 287",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Acessórios na cessão de crédito",
+   "resumo": "Salvo disposição em contrário, na cessão de um crédito abrangem-se todos os seus acessórios.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O crédito cedido vai com os seus acessórios, como os juros, a cláusula penal e as garantias, salvo se as partes dispuserem de outro modo. A regra repete, para a cessão, o princípio de que o acessório segue o principal."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana cede a Carla um crédito garantido por fiança e com juros contratados. Sem cláusula em contrário, Carla passa a ter direito aos juros e à fiança."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que as garantias e os juros do crédito cedido só se transferem se houver menção expressa no instrumento de cessão."
+    }
+   ],
    "juris": [],
    "revisao": "6e7fdd6d34a9",
    "rubrica": "",
@@ -10623,15 +10668,29 @@
    "questoes_ids": [
     "q-ls-24981",
     "q-ls-24982"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-288",
    "slug": "art-288-comentado",
    "rotulo": "Art. 288",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Forma da cessão perante terceiros",
+   "resumo": "É ineficaz em relação a terceiros a transmissão de um crédito, se não for celebrada mediante instrumento público, ou instrumento particular revestido das solenidades do § 1º do art. 654.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Entre cedente e cessionário, a cessão vale pela vontade das partes. Para produzir efeitos perante terceiros, porém, precisa de forma: instrumento público ou instrumento particular com as solenidades do art. 654, § 1º, que trata dos requisitos do instrumento particular de mandato (lugar, qualificação, data, objeto)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana cede um crédito a Carla por mensagem de celular. Entre as duas, a cessão vale; mas um credor de Ana que penhore o crédito não é atingido por ela, por falta da forma exigida."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a cessão de crédito sem instrumento público ou particular solene é nula também entre cedente e cessionário."
+    }
+   ],
    "juris": [],
    "revisao": "a272f662fa79",
    "rubrica": "",
@@ -10639,15 +10698,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-ls-24983"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-289",
    "slug": "art-289-comentado",
    "rotulo": "Art. 289",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Cessão de crédito hipotecário",
+   "resumo": "O cessionário de crédito hipotecário tem o direito de fazer averbar a cessão no registro do imóvel.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Como a hipoteca acompanha o crédito cedido (art. 287), o cessionário passa a ser o credor hipotecário. O artigo lhe dá o direito de averbar a cessão no registro do imóvel, o que dá publicidade à mudança de credor."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O banco cede a uma securitizadora um crédito garantido por hipoteca de um apartamento. A securitizadora pode averbar a cessão na matrícula do imóvel."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a averbação da cessão do crédito hipotecário é ato privativo do cedente."
+    }
+   ],
    "juris": [],
    "revisao": "b1af9b521b94",
    "rubrica": "",
@@ -10655,15 +10728,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-ls-24984"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-290",
    "slug": "art-290-comentado",
    "rotulo": "Art. 290",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Notificação do devedor",
+   "resumo": "A cessão do crédito não tem eficácia em relação ao devedor senão quando a este notificada; mas por notificado se tem o devedor que, em escrito público ou particular, se declarou ciente da cessão feita.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A cessão não depende do consentimento do devedor, mas só produz efeitos em relação a ele depois de notificado. Sem notificação, o devedor que paga ao credor original fica liberado (art. 292). O artigo equipara à notificação a declaração do devedor, em escrito público ou particular, de que sabe da cessão."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana cede a Carla o crédito contra Bruno, mas ninguém avisa Bruno. Ele paga a Ana no vencimento e fica liberado. Carla terá de cobrar de Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a cessão de crédito só é válida com o consentimento do devedor, ou que produz efeitos contra ele independentemente de notificação."
+    }
+   ],
    "juris": [],
    "revisao": "c64f5bc83655",
    "rubrica": "",
@@ -10672,15 +10759,29 @@
    "questoes_ids": [
     "q-prof-12062",
     "q-sim-0191"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-291",
    "slug": "art-291-comentado",
    "rotulo": "Art. 291",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Várias cessões do mesmo crédito",
+   "resumo": "Ocorrendo várias cessões do mesmo crédito, prevalece a que se completar com a tradição do título do crédito cedido.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se o credor ceder o mesmo crédito a mais de uma pessoa, o artigo resolve o conflito entre os cessionários: prevalece a cessão completada com a entrega do título do crédito. O art. 292 trata da posição do devedor nesse cenário."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana cede a nota promissória a Carla e, depois, a Diana, mas entrega o título a Diana. Prevalece a cessão a Diana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, havendo várias cessões do mesmo crédito, prevalece sempre a primeira em data."
+    }
+   ],
    "juris": [],
    "revisao": "95668718721e",
    "rubrica": "",
@@ -10689,15 +10790,46 @@
    "questoes_ids": [
     "q-ls-24985",
     "q-ls-24986"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-292",
    "slug": "art-292-comentado",
    "rotulo": "Art. 292",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento pelo devedor e cessão",
+   "resumo": "Fica desobrigado o devedor que, antes de ter conhecimento da cessão, paga ao credor primitivo, ou que, havendo mais de uma cessão notificada, paga ao cessionário que lhe apresenta, com o título de cessão, o da obrigação cedida. Quando o crédito constar de escritura pública, prevalece a prioridade da notificação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo protege o devedor em duas situações. Se paga ao credor original antes de saber da cessão, fica liberado. Se recebeu notificação de mais de uma cessão, libera-se pagando ao cessionário que lhe apresentar o título da cessão e o título da obrigação cedida. Se o crédito constar de escritura pública, o critério muda: vale a ordem das notificações."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Situação",
+      "Pagamento que libera o devedor"
+     ],
+     "linhas": [
+      [
+       "Não sabia da cessão",
+       "Ao credor primitivo"
+      ],
+      [
+       "Várias cessões notificadas",
+       "Ao cessionário que apresenta o título da cessão e o da obrigação"
+      ],
+      [
+       "Crédito em escritura pública",
+       "Segundo a prioridade da notificação"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o devedor que, sem saber da cessão, paga ao credor primitivo deve pagar de novo ao cessionário."
+    }
+   ],
    "juris": [],
    "revisao": "8489113e20d7",
    "rubrica": "",
@@ -10705,15 +10837,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-sim-0190"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-293",
    "slug": "art-293-comentado",
    "rotulo": "Art. 293",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Atos conservatórios do cessionário",
+   "resumo": "Independentemente do conhecimento da cessão pelo devedor, pode o cessionário exercer os atos conservatórios do direito cedido.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Antes da notificação, a cessão não tem eficácia em relação ao devedor (art. 290). Mesmo assim, o cessionário já é titular do crédito e pode praticar atos para conservá-lo, como interromper a prescrição ou registrar uma garantia. Esses atos não dependem de o devedor saber da cessão."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Carla recebeu de Ana um crédito contra Bruno, prestes a prescrever. Antes de notificar Bruno, Carla pode promover a interrupção da prescrição."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o cessionário só pode praticar atos conservatórios depois de notificado o devedor."
+    }
+   ],
    "juris": [],
    "revisao": "570968271d5a",
    "rubrica": "",
@@ -10721,15 +10867,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-ls-24987"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-294",
    "slug": "art-294-comentado",
    "rotulo": "Art. 294",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Exceções do devedor contra o cessionário",
+   "resumo": "O devedor pode opor ao cessionário as exceções que lhe competirem, bem como as que, no momento em que veio a ter conhecimento da cessão, tinha contra o cedente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A cessão não piora a posição do devedor. Ele pode opor ao cessionário as defesas próprias contra este e também as que já tinha contra o cedente no momento em que soube da cessão. Defesas que surgirem contra o cedente depois desse momento não podem ser opostas ao cessionário."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno devia R$ 10 mil a Ana por um contrato que ela não cumpriu, e já sabia disso quando teve conhecimento da cessão a Carla. Cobrado por Carla, Bruno pode opor a ela a exceção de contrato não cumprido que tinha contra Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o devedor não pode opor ao cessionário nenhuma exceção que tinha contra o cedente."
+    }
+   ],
    "juris": [],
    "revisao": "06c3bd085f81",
    "rubrica": "",
@@ -10738,15 +10898,42 @@
    "questoes_ids": [
     "q-ls-24988",
     "q-ls-24989"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-295",
    "slug": "art-295-comentado",
    "rotulo": "Art. 295",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Responsabilidade pela existência do crédito",
+   "resumo": "Na cessão por título oneroso, o cedente, ainda que não se responsabilize, fica responsável ao cessionário pela existência do crédito ao tempo em que lhe cedeu. A mesma responsabilidade lhe cabe nas cessões sem contraprestação, se tiver procedido de má-fé.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O cedente garante que o crédito existe, e não que o devedor vai pagar. Na cessão onerosa, essa garantia existe mesmo que o contrato diga que o cedente não se responsabiliza. Na cessão sem contraprestação, o cedente só responde pela existência do crédito se agiu de má-fé. A responsabilidade pela solvência do devedor é outro tema, tratado no art. 296."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Cessão",
+      "Responde pela existência do crédito?"
+     ],
+     "linhas": [
+      [
+       "Onerosa",
+       "Sim, ainda que não se responsabilize"
+      ],
+      [
+       "Sem contraprestação",
+       "Só se agiu de má-fé"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, na cessão onerosa, o cedente pode se eximir da responsabilidade pela existência do crédito por cláusula contratual."
+    }
+   ],
    "juris": [],
    "revisao": "f01f143250b0",
    "rubrica": "",
@@ -10755,15 +10942,29 @@
    "questoes_ids": [
     "q-ls-24990",
     "q-ls-24991"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-296",
    "slug": "art-296-comentado",
    "rotulo": "Art. 296",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Solvência do devedor na cessão",
+   "resumo": "Salvo estipulação em contrário, o cedente não responde pela solvência do devedor.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O cedente garante a existência do crédito (art. 295), mas não que o devedor tenha condições de pagar. As partes podem estipular o contrário, e então o cedente passa a responder pela solvência, com os limites do art. 297."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana cede a Carla um crédito existente contra Bruno, que depois fica insolvente. Sem cláusula em contrário, Carla suporta o prejuízo e não pode cobrar de Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o cedente responde pela solvência do devedor como regra, independentemente de estipulação."
+    }
+   ],
    "juris": [],
    "revisao": "e1dcfd51b8c0",
    "rubrica": "",
@@ -10772,15 +10973,29 @@
    "questoes_ids": [
     "q-ls-24992",
     "q-ls-24993"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-297",
    "slug": "art-297-comentado",
    "rotulo": "Art. 297",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Limite da responsabilidade pela solvência",
+   "resumo": "O cedente responsável ao cessionário pela solvência do devedor não responde por mais do que daquele recebeu, com os respectivos juros; mas tem de ressarcir-lhe as despesas da cessão e as que o cessionário houver feito com a cobrança.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quando o cedente assume a solvência do devedor, sua responsabilidade tem teto: o que recebeu do cessionário, com juros. Além disso, ressarce as despesas da cessão e as que o cessionário teve com a cobrança. Ele não responde pelo valor de face do crédito, se recebeu menos por ele."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana cede a Carla, por R$ 8 mil, um crédito de R$ 10 mil, garantindo a solvência de Bruno. Bruno não paga. Ana responde por R$ 8 mil com juros, mais as despesas da cessão e da cobrança, e não pelos R$ 10 mil."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o cedente responsável pela solvência deve ao cessionário o valor integral do crédito cedido."
+    }
+   ],
    "juris": [],
    "revisao": "02a25474e67b",
    "rubrica": "",
@@ -10789,15 +11004,29 @@
    "questoes_ids": [
     "q-ls-24994",
     "q-ls-24995"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-298",
    "slug": "art-298-comentado",
    "rotulo": "Art. 298",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Crédito penhorado",
+   "resumo": "O crédito, uma vez penhorado, não pode mais ser transferido pelo credor que tiver conhecimento da penhora; mas o devedor que o pagar, não tendo notificação dela, fica exonerado, subsistindo somente contra o credor os direitos de terceiro.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Penhorado o crédito, o credor que sabe da penhora não pode mais cedê-lo. Já o devedor que paga sem ter sido notificado da penhora fica liberado; o terceiro interessado, como o exequente, passa a ter direitos apenas contra o credor que recebeu."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O crédito de Ana contra Bruno é penhorado numa execução movida por Diana. Bruno não foi notificado e paga a Ana. Bruno fica liberado, e Diana agirá contra Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o devedor que paga sem saber da penhora deve pagar de novo ao exequente."
+    }
+   ],
    "juris": [],
    "revisao": "fbab0e392e33",
    "rubrica": "",
@@ -10806,15 +11035,29 @@
    "questoes_ids": [
     "q-ls-24996",
     "q-ls-24997"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-299",
    "slug": "art-299-comentado",
    "rotulo": "Art. 299",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Assunção de dívida",
+   "resumo": "É facultado a terceiro assumir a obrigação do devedor, com o consentimento expresso do credor, ficando exonerado o devedor primitivo, salvo se aquele, ao tempo da assunção, era insolvente e o credor o ignorava. Qualquer das partes pode assinar prazo ao credor para consentir, interpretando-se o seu silêncio como recusa.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na assunção de dívida, um terceiro assume o lugar do devedor. Ao contrário da cessão de crédito, exige o consentimento expresso do credor, porque a pessoa do devedor importa para ele. Com a assunção, o devedor primitivo fica exonerado, salvo se o novo devedor já era insolvente e o credor não sabia. O parágrafo único permite fixar prazo para o credor se manifestar; o silêncio vale como recusa."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Cessão de crédito (art. 286): muda o credor; não depende do consentimento do devedor, só de notificação (art. 290). Assunção de dívida (art. 299): muda o devedor; depende do consentimento expresso do credor, e o silêncio vale recusa."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o silêncio do credor, no prazo fixado, vale como aceitação da assunção, ou que o devedor primitivo fica exonerado mesmo se o novo devedor já era insolvente e o credor ignorava."
+    }
+   ],
    "juris": [],
    "revisao": "e8d52cfb9627",
    "rubrica": "",
@@ -10822,15 +11065,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-12063"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-300",
    "slug": "art-300-comentado",
    "rotulo": "Art. 300",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Garantias na assunção de dívida",
+   "resumo": "Salvo assentimento expresso do devedor primitivo, consideram-se extintas, a partir da assunção da dívida, as garantias especiais por ele originariamente dadas ao credor.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "As garantias especiais que o devedor primitivo deu ao credor, como uma hipoteca sobre bem dele, extinguem-se com a assunção da dívida. Elas só permanecem se o devedor primitivo concordar expressamente."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno devia ao banco e deu em hipoteca a sua casa. Carla assume a dívida. A hipoteca sobre a casa de Bruno se extingue, salvo se ele concordar expressamente em mantê-la."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que as garantias especiais dadas pelo devedor primitivo se mantêm automaticamente após a assunção da dívida."
+    }
+   ],
    "juris": [],
    "revisao": "bb1441f601e4",
    "rubrica": "",
@@ -10839,15 +11096,29 @@
    "questoes_ids": [
     "q-ls-24998",
     "q-ls-24999"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-301",
    "slug": "art-301-comentado",
    "rotulo": "Art. 301",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Anulação da assunção de dívida",
+   "resumo": "Se a substituição do devedor vier a ser anulada, restaura-se o débito, com todas as suas garantias, salvo as garantias prestadas por terceiros, exceto se este conhecia o vício que inquinava a obrigação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Anulada a assunção, o devedor primitivo volta à obrigação, e a dívida se restaura com todas as garantias. A exceção são as garantias dadas por terceiros, como um fiador, que não renascem. Mas, se o terceiro conhecia o vício que levou à anulação, sua garantia também se restaura."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A assunção da dívida de Bruno por Carla é anulada por dolo. A dívida volta para Bruno com a hipoteca que ele dera. A fiança de Diana não se restaura, salvo se Diana sabia do dolo."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, anulada a assunção, as garantias prestadas por terceiros sempre se restauram."
+    }
+   ],
    "juris": [],
    "revisao": "4a765915388f",
    "rubrica": "",
@@ -10856,15 +11127,29 @@
    "questoes_ids": [
     "q-ls-25000",
     "q-ls-25001"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-302",
    "slug": "art-302-comentado",
    "rotulo": "Art. 302",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Exceções pessoais do devedor primitivo",
+   "resumo": "O novo devedor não pode opor ao credor as exceções pessoais que competiam ao devedor primitivo.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O novo devedor assume a dívida, mas não herda as defesas pessoais do devedor original, como um vício do consentimento na relação entre este e o credor."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno havia sido coagido ao contrair a dívida. Carla assume a dívida. Cobrada, Carla não pode alegar a coação sofrida por Bruno."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o novo devedor pode opor ao credor todas as exceções que o devedor primitivo tinha, inclusive as pessoais."
+    }
+   ],
    "juris": [],
    "revisao": "00b32417e341",
    "rubrica": "",
@@ -10872,15 +11157,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-ls-25002"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-303",
    "slug": "art-303-comentado",
    "rotulo": "Art. 303",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Adquirente de imóvel hipotecado",
+   "resumo": "O adquirente de imóvel hipotecado pode tomar a seu cargo o pagamento do crédito garantido; se o credor, notificado, não impugnar em 30 dias a transferência do débito, entende-se dado o assentimento.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo traz uma exceção à regra do art. 299. Quem compra imóvel hipotecado pode assumir a dívida garantida, e aqui o silêncio do credor vale como aceitação: notificado, se não impugnar em 30 dias, considera-se que consentiu."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Assunção comum (art. 299, parágrafo único): silêncio do credor vale recusa. Adquirente de imóvel hipotecado (art. 303): silêncio do credor por 30 dias após notificado vale assentimento."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, no caso do adquirente de imóvel hipotecado, o silêncio do credor vale recusa, ou que o prazo de impugnação é de 15 dias."
+    }
+   ],
    "juris": [],
    "revisao": "06f0d9278052",
    "rubrica": "",
@@ -10888,15 +11187,50 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-12064"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-304",
    "slug": "art-304-comentado",
    "rotulo": "Art. 304",
-   "tema": "De Quem Deve Pagar",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento por terceiro",
+   "resumo": "Qualquer interessado na extinção da dívida pode pagá-la, usando, se o credor se opuser, dos meios conducentes à exoneração do devedor. Igual direito cabe ao terceiro não interessado, se o fizer em nome e à conta do devedor, salvo oposição deste.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo abre o capítulo do pagamento tratando de quem pode pagar. O terceiro interessado, que pode ser atingido pelo não pagamento (como o fiador), pode pagar, e se o credor recusar pode usar os meios para exonerar o devedor, como a consignação. O terceiro não interessado (como um amigo) também pode pagar em nome e à conta do devedor, salvo se este se opuser."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Quem paga",
+      "Pode pagar?",
+      "Efeito"
+     ],
+     "linhas": [
+      [
+       "Terceiro interessado",
+       "Sim, mesmo contra a vontade do credor",
+       "Sub-roga-se (art. 346, III)"
+      ],
+      [
+       "Não interessado, em nome do devedor",
+       "Sim, salvo oposição do devedor",
+       "Extingue a dívida do devedor"
+      ],
+      [
+       "Não interessado, em nome próprio",
+       "Sim (art. 305)",
+       "Reembolso, sem sub-rogação"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que só o próprio devedor pode pagar a dívida, ou que o terceiro não interessado pode pagar em nome do devedor mesmo contra a oposição deste."
+    }
+   ],
    "juris": [],
    "revisao": "81c68e83d318",
    "rubrica": "De Quem Deve Pagar",
@@ -10905,15 +11239,29 @@
    "questoes_ids": [
     "q-conv-0032",
     "q-conv-0033"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-305",
    "slug": "art-305-comentado",
    "rotulo": "Art. 305",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Terceiro não interessado que paga em nome próprio",
+   "resumo": "O terceiro não interessado que paga a dívida em seu próprio nome tem direito a reembolsar-se do que pagar, mas não se sub-roga nos direitos do credor. Se pagar antes de vencida a dívida, só terá direito ao reembolso no vencimento.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O terceiro sem interesse jurídico que paga a dívida em seu próprio nome pode cobrar do devedor o que pagou, mas não assume a posição do credor: não recebe as garantias nem os privilégios do crédito. Se pagou antes do vencimento, só pode pedir o reembolso quando a dívida vencer."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O tio de Bruno paga, em seu próprio nome, a dívida de Bruno com o banco, garantida por hipoteca. Ele pode cobrar o valor de Bruno, mas não fica com a hipoteca."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o terceiro não interessado que paga em nome próprio se sub-roga nos direitos e garantias do credor."
+    }
+   ],
    "juris": [],
    "revisao": "06dcc5a3fe14",
    "rubrica": "",
@@ -10921,15 +11269,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-12065"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-306",
    "slug": "art-306-comentado",
    "rotulo": "Art. 306",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento por terceiro sem conhecimento do devedor",
+   "resumo": "O pagamento feito por terceiro, com desconhecimento ou oposição do devedor, não obriga a reembolsar aquele que pagou, se o devedor tinha meios para ilidir a ação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O devedor pode ter defesas contra a cobrança, como prescrição ou pagamento anterior. Se um terceiro paga sem que o devedor saiba, ou contra a vontade dele, e o devedor tinha meios para afastar a cobrança, não fica obrigado a reembolsar quem pagou."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A dívida de Bruno já estava prescrita. Um conhecido paga ao credor sem avisar Bruno. Bruno não precisa reembolsá-lo, porque poderia ter alegado a prescrição."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o devedor sempre deve reembolsar o terceiro que pagou, ainda que tivesse meios de afastar a cobrança."
+    }
+   ],
    "juris": [],
    "revisao": "9337ddb209b9",
    "rubrica": "",
@@ -10938,15 +11300,29 @@
    "questoes_ids": [
     "q-ls-25003",
     "q-ls-25004"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-307",
    "slug": "art-307-comentado",
    "rotulo": "Art. 307",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento que transmite propriedade",
+   "resumo": "Só terá eficácia o pagamento que importar transmissão da propriedade quando feito por quem possa alienar o objeto em que ele consistiu. Se se der em pagamento coisa fungível, não se poderá mais reclamar do credor que, de boa-fé, a recebeu e consumiu, ainda que o solvente não tivesse o direito de aliená-la.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quando pagar significa transferir a propriedade de uma coisa, o pagamento só vale se feito por quem pode aliená-la. O parágrafo único protege o credor de boa-fé que recebeu coisa fungível e a consumiu: ninguém mais pode reclamá-la dele, mesmo que quem pagou não tivesse o direito de aliená-la."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno paga sua dívida com 100 sacas de café que eram de Carla. Ana, de boa-fé, recebe e consome o café. Carla não pode reclamar o café de Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o dono da coisa fungível pode reclamá-la do credor de boa-fé que já a consumiu."
+    }
+   ],
    "juris": [],
    "revisao": "68a9f4618309",
    "rubrica": "",
@@ -10955,15 +11331,29 @@
    "questoes_ids": [
     "q-ls-25005",
     "q-ls-25006"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-308",
    "slug": "art-308-comentado",
    "rotulo": "Art. 308",
-   "tema": "Daqueles a Quem se Deve Pagar",
-   "resumo": "",
-   "blocos": [],
+   "tema": "A quem se deve pagar",
+   "resumo": "O pagamento deve ser feito ao credor ou a quem de direito o represente, sob pena de só valer depois de por ele ratificado, ou tanto quanto reverter em seu proveito.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O pagamento deve ser feito ao credor ou a seu representante. Se feito a outra pessoa, não vale, salvo em duas hipóteses: se o credor o ratificar, ou na medida em que o pagamento reverter em proveito do credor. O art. 309 traz outra exceção: o credor putativo."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno paga a dívida ao irmão de Ana, que não tinha poderes para receber. O pagamento só vale se Ana ratificar, ou na medida em que o irmão tiver repassado o dinheiro a ela."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o pagamento feito a quem não representa o credor é sempre nulo, mesmo que o credor o ratifique."
+    }
+   ],
    "juris": [],
    "revisao": "7091ca883270",
    "rubrica": "Daqueles a Quem se Deve Pagar",
@@ -10972,15 +11362,29 @@
    "questoes_ids": [
     "q-ls-25007",
     "q-ls-25008"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-309",
    "slug": "art-309-comentado",
    "rotulo": "Art. 309",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Credor putativo",
+   "resumo": "O pagamento feito de boa-fé ao credor putativo é válido, ainda provado depois que não era credor.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Credor putativo é quem aparenta ser credor aos olhos de todos, sem sê-lo. O pagamento feito a ele de boa-fé é válido, mesmo que depois se prove que não era o credor. O devedor fica liberado."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno paga o aluguel ao filho do locador falecido, que se apresentava como único herdeiro. Depois aparece um testamento em favor de outra pessoa. O pagamento feito de boa-fé vale."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o pagamento ao credor putativo só vale se o devedor provar que o dinheiro reverteu ao verdadeiro credor."
+    }
+   ],
    "juris": [],
    "revisao": "78cb4d79e9dc",
    "rubrica": "",
@@ -10988,15 +11392,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-12066"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-310",
    "slug": "art-310-comentado",
    "rotulo": "Art. 310",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento ao credor incapaz",
+   "resumo": "Não vale o pagamento cientemente feito ao credor incapaz de quitar, se o devedor não provar que em benefício dele efetivamente reverteu.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se o devedor paga ao credor incapaz de dar quitação, sabendo da incapacidade, o pagamento não vale. A exceção é o devedor provar que o pagamento reverteu efetivamente em benefício do incapaz. O ônus da prova é do devedor."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno, sabendo que Ana tem 15 anos, entrega a ela o dinheiro de uma dívida, em vez de pagar aos pais. Se Ana gastar o dinheiro em festas, Bruno terá de pagar de novo; se provar que foi usado na matrícula escolar dela, o pagamento vale."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o pagamento ao credor incapaz é sempre válido, ou que cabe ao representante do incapaz provar que o dinheiro não reverteu em seu proveito."
+    }
+   ],
    "juris": [],
    "revisao": "556c196cda6d",
    "rubrica": "",
@@ -11005,15 +11423,29 @@
    "questoes_ids": [
     "q-ls-25009",
     "q-ls-25010"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-311",
    "slug": "art-311-comentado",
    "rotulo": "Art. 311",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Portador da quitação",
+   "resumo": "Considera-se autorizado a receber o pagamento o portador da quitação, salvo se as circunstâncias contrariarem a presunção daí resultante.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quem apresenta o recibo de quitação ao devedor presume-se autorizado a receber. A presunção é relativa: cai se as circunstâncias indicarem o contrário, como um recibo visivelmente adulterado ou entregue por pessoa estranha em situação suspeita."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O cobrador da loja chega à casa de Bruno com o recibo assinado pelo dono. Bruno pode pagar a ele, porque o portador da quitação se presume autorizado."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a presunção de autorização do portador da quitação é absoluta."
+    }
+   ],
    "juris": [],
    "revisao": "ff6a52e8194d",
    "rubrica": "",
@@ -11022,15 +11454,29 @@
    "questoes_ids": [
     "q-ls-25011",
     "q-ls-25012"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-312",
    "slug": "art-312-comentado",
    "rotulo": "Art. 312",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento após penhora ou impugnação",
+   "resumo": "Se o devedor pagar ao credor, apesar de intimado da penhora feita sobre o crédito, ou da impugnação a ele oposta por terceiros, o pagamento não vale contra estes, que podem constranger o devedor a pagar de novo, ficando-lhe ressalvado o regresso contra o credor.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Intimado da penhora do crédito ou da impugnação de terceiros, o devedor não pode pagar ao credor como se nada houvesse. Se pagar, o pagamento não vale contra esses terceiros, que podem obrigá-lo a pagar de novo. O devedor, então, tem regresso contra o credor que recebeu. É a contrapartida do art. 298, que protege o devedor não notificado."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno é intimado da penhora do crédito de Ana. Mesmo assim, paga a Ana. Diana, a exequente, pode exigir que Bruno pague de novo; Bruno cobrará de Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o devedor intimado da penhora que paga ao credor fica liberado perante o exequente."
+    }
+   ],
    "juris": [],
    "revisao": "c7c3284c76e0",
    "rubrica": "",
@@ -11039,15 +11485,29 @@
    "questoes_ids": [
     "q-ls-25013",
     "q-ls-25014"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-313",
    "slug": "art-313-comentado",
    "rotulo": "Art. 313",
-   "tema": "Do Objeto do Pagamento e Sua Prova",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Identidade da prestação",
+   "resumo": "O credor não é obrigado a receber prestação diversa da que lhe é devida, ainda que mais valiosa.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O devedor deve entregar exatamente o que prometeu. O credor pode recusar qualquer outra prestação, mesmo que valha mais. Se o credor concordar em receber coisa diversa, há dação em pagamento (art. 356), que depende do seu consentimento."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve entregar a Ana um carro popular e oferece um carro de luxo no lugar. Ana pode recusar, porque não é obrigada a receber prestação diversa, ainda que mais valiosa."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o credor é obrigado a aceitar prestação diversa se ela for mais valiosa que a devida."
+    }
+   ],
    "juris": [],
    "revisao": "1c65a569e67e",
    "rubrica": "Do Objeto do Pagamento e Sua Prova",
@@ -11056,15 +11516,29 @@
    "questoes_ids": [
     "q-ls-25015",
     "q-ls-25016"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-314",
    "slug": "art-314-comentado",
    "rotulo": "Art. 314",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento por partes",
+   "resumo": "Ainda que a obrigação tenha por objeto prestação divisível, não pode o credor ser obrigado a receber, nem o devedor a pagar, por partes, se assim não se ajustou.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A divisibilidade da prestação não autoriza o pagamento fracionado. Sem acordo, o devedor não pode impor pagamento em partes, e o credor também não pode exigi-lo. A regra vale nos dois sentidos."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve R$ 10 mil a Ana, vencíveis de uma só vez. Ele não pode obrigar Ana a receber em cinco parcelas, e Ana não pode exigir uma parte antes e o resto depois."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, sendo divisível a prestação, o devedor pode pagar por partes independentemente de ajuste."
+    }
+   ],
    "juris": [],
    "revisao": "285115116625",
    "rubrica": "",
@@ -11073,15 +11547,29 @@
    "questoes_ids": [
     "q-ls-25017",
     "q-ls-25018"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-315",
    "slug": "art-315-comentado",
    "rotulo": "Art. 315",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Princípio do nominalismo",
+   "resumo": "As dívidas em dinheiro deverão ser pagas no vencimento, em moeda corrente e pelo valor nominal, salvo o disposto nos artigos subsequentes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo adota o nominalismo: a dívida em dinheiro se paga pelo valor nominal, em moeda corrente e no vencimento. As exceções estão nos artigos seguintes: a correção por desproporção imprevisível (art. 317) e o aumento progressivo convencionado (art. 316). O art. 318 reforça a exigência de moeda corrente, ao declarar nulas as convenções de pagamento em ouro ou moeda estrangeira, salvo lei especial."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve R$ 1.000 a Ana, vencíveis em dezembro. Em dezembro, paga R$ 1.000 em reais, salvo se houver cláusula de correção ou aplicação de uma das exceções legais."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que as dívidas em dinheiro devem ser pagas sempre pelo valor atualizado, independentemente de previsão."
+    }
+   ],
    "juris": [],
    "revisao": "35f12140a159",
    "rubrica": "",
@@ -11090,15 +11578,29 @@
    "questoes_ids": [
     "q-ls-25019",
     "q-ls-25020"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-316",
    "slug": "art-316-comentado",
    "rotulo": "Art. 316",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Aumento progressivo das prestações",
+   "resumo": "É lícito convencionar o aumento progressivo de prestações sucessivas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo autoriza as partes a combinar que as prestações sucessivas aumentem ao longo do tempo. É uma exceção convencional ao nominalismo do art. 315, que tem fundamento na vontade das partes."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um contrato de financiamento prevê parcelas que aumentam 1% a cada ano. A cláusula é lícita."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que é nula a cláusula que prevê o aumento progressivo de prestações sucessivas."
+    }
+   ],
    "juris": [],
    "revisao": "17d818548e91",
    "rubrica": "",
@@ -11107,15 +11609,29 @@
    "questoes_ids": [
     "q-ls-25021",
     "q-ls-25022"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-317",
    "slug": "art-317-comentado",
    "rotulo": "Art. 317",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Correção judicial da prestação",
+   "resumo": "Quando, por motivos imprevisíveis, sobrevier desproporção manifesta entre o valor da prestação devida e o do momento de sua execução, o juiz pode corrigi-lo, a pedido da parte, de modo que assegure, quanto possível, o valor real da prestação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo permite ao juiz corrigir o valor da prestação quando houver três elementos: motivo imprevisível, desproporção manifesta entre o valor ajustado e o do momento do pagamento, e pedido da parte. O juiz não age de ofício. O objetivo declarado na lei é assegurar, quanto possível, o valor real da prestação. A regra dialoga com a resolução por onerosidade excessiva (art. 478)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um contrato de longa duração fixou um valor em reais e, por um evento imprevisível, a prestação passa a valer muito menos do que no momento da contratação. A parte prejudicada pode pedir ao juiz a correção."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o juiz pode corrigir a prestação de ofício, ou que basta qualquer desproporção, mesmo previsível."
+    }
+   ],
    "juris": [],
    "revisao": "20b6c6c9c8ec",
    "rubrica": "",
@@ -11123,15 +11639,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-17901"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-318",
    "slug": "art-318-comentado",
    "rotulo": "Art. 318",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento em ouro ou moeda estrangeira",
+   "resumo": "São nulas as convenções de pagamento em ouro ou em moeda estrangeira, bem como para compensar a diferença entre o valor desta e o da moeda nacional, excetuados os casos previstos na legislação especial.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo declara nulas duas espécies de cláusula: a de pagamento em ouro ou moeda estrangeira e a que compensa a diferença entre a moeda estrangeira e a nacional (indexação ao câmbio). A nulidade não se aplica aos casos previstos na legislação especial."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Num contrato de aluguel residencial entre brasileiros, as partes fixam o valor em dólares. A cláusula é nula, salvo se houver lei especial que a autorize."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a cláusula de pagamento em moeda estrangeira é apenas anulável, ou que é sempre nula, sem exceção."
+    }
+   ],
    "juris": [],
    "revisao": "2367e9be7e03",
    "rubrica": "",
@@ -11140,15 +11670,29 @@
    "questoes_ids": [
     "q-ls-25023",
     "q-ls-25024"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-319",
    "slug": "art-319-comentado",
    "rotulo": "Art. 319",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Direito à quitação",
+   "resumo": "O devedor que paga tem direito a quitação regular, e pode reter o pagamento enquanto não lhe seja dada.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A quitação é a prova do pagamento, e o devedor tem direito a ela. Se o credor se recusar a dar quitação regular, o devedor pode reter o pagamento até recebê-la."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno vai pagar a dívida, e Ana se recusa a assinar o recibo. Bruno pode reter o pagamento até que Ana lhe dê a quitação."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o devedor deve pagar primeiro e só depois exigir a quitação."
+    }
+   ],
    "juris": [],
    "revisao": "da2c16acdf08",
    "rubrica": "",
@@ -11157,15 +11701,29 @@
    "questoes_ids": [
     "q-ls-25025",
     "q-ls-25026"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-320",
    "slug": "art-320-comentado",
    "rotulo": "Art. 320",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Requisitos da quitação",
+   "resumo": "A quitação, que sempre pode ser dada por instrumento particular, designará o valor e a espécie da dívida quitada, o nome do devedor ou de quem por este pagou, o tempo e o lugar do pagamento, com a assinatura do credor ou do seu representante. Ainda sem esses requisitos, vale a quitação se de seus termos ou das circunstâncias resultar haver sido paga a dívida.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A quitação pode ser dada sempre por instrumento particular, mesmo que a dívida conste de escritura pública. O caput lista os requisitos: valor e espécie da dívida, nome do devedor ou de quem pagou por ele, tempo e lugar do pagamento e assinatura do credor ou do representante. O parágrafo único é flexível: mesmo sem esses requisitos, a quitação vale se os seus termos ou as circunstâncias mostrarem que a dívida foi paga."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Uma dívida foi constituída por escritura pública. Paga, o credor dá quitação num recibo simples, particular. A quitação é válida."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a quitação de dívida constituída por escritura pública exige a mesma forma, ou que a falta de um dos requisitos sempre invalida a quitação."
+    }
+   ],
    "juris": [],
    "revisao": "14b7f049e8cd",
    "rubrica": "",
@@ -11176,15 +11734,29 @@
     "q-ls-25028",
     "q-ls-25029",
     "q-ls-25030"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-321",
    "slug": "art-321-comentado",
    "rotulo": "Art. 321",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Quitação por devolução do título perdido",
+   "resumo": "Nos débitos cuja quitação consista na devolução do título, perdido este, pode o devedor exigir, retendo o pagamento, declaração do credor que inutilize o título desaparecido.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Em algumas dívidas, como as representadas por título de crédito, a quitação se dá pela devolução do título ao devedor. Se o título se perdeu, o devedor pode exigir do credor uma declaração que o inutilize, e reter o pagamento até recebê-la."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana perdeu a nota promissória assinada por Bruno. Na hora de pagar, Bruno exige de Ana uma declaração que inutilize o título e pode reter o pagamento até recebê-la."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, perdido o título, o devedor deve pagar mesmo sem receber declaração que o inutilize."
+    }
+   ],
    "juris": [],
    "revisao": "a9abedac5ee5",
    "rubrica": "",
@@ -11192,15 +11764,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-ls-25031"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-322",
    "slug": "art-322-comentado",
    "rotulo": "Art. 322",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Quitação da última quota periódica",
+   "resumo": "Quando o pagamento for em quotas periódicas, a quitação da última estabelece, até prova em contrário, a presunção de estarem solvidas as anteriores.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Nas dívidas pagas em parcelas periódicas, a quitação da última parcela faz presumir que as anteriores foram pagas. A presunção é relativa: o credor pode provar que alguma parcela anterior ficou em aberto."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno tem o recibo do aluguel de dezembro. Presume-se que pagou os meses anteriores; o locador pode provar o contrário."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a quitação da última parcela gera presunção absoluta de pagamento das anteriores."
+    }
+   ],
    "juris": [],
    "revisao": "45be7af15f6a",
    "rubrica": "",
@@ -11209,15 +11795,29 @@
    "questoes_ids": [
     "q-ls-25032",
     "q-ls-25033"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-323",
    "slug": "art-323-comentado",
    "rotulo": "Art. 323",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Quitação do capital e juros",
+   "resumo": "Sendo a quitação do capital sem reserva dos juros, estes presumem-se pagos.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se o credor dá quitação do capital sem ressalvar os juros, a lei presume que os juros também foram pagos. Para manter o direito aos juros, o credor deve fazer a reserva na quitação."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana dá a Bruno recibo de quitação do valor emprestado, sem mencionar os juros. Presume-se que os juros também foram pagos."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a quitação do capital sem reserva não alcança os juros, que continuam exigíveis."
+    }
+   ],
    "juris": [],
    "revisao": "fce916c6ebb3",
    "rubrica": "",
@@ -11226,15 +11826,29 @@
    "questoes_ids": [
     "q-ls-25034",
     "q-ls-25035"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-324",
    "slug": "art-324-comentado",
    "rotulo": "Art. 324",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Entrega do título ao devedor",
+   "resumo": "A entrega do título ao devedor firma a presunção do pagamento. Fica sem efeito a quitação assim operada se o credor provar, em 60 dias, a falta do pagamento.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se o título da dívida está com o devedor, presume-se que ele pagou. A presunção é relativa, mas o credor tem prazo para derrubá-la: 60 dias para provar que não houve pagamento. Passado o prazo sem essa prova, a quitação se consolida."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana entrega a Bruno a nota promissória, achando que ele faria uma transferência que não ocorreu. Ana tem 60 dias para provar a falta do pagamento."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o prazo do credor para provar a falta do pagamento é de 30 dias, ou que a presunção gerada pela entrega do título é absoluta desde logo."
+    }
+   ],
    "juris": [],
    "revisao": "7cd7fc57f942",
    "rubrica": "",
@@ -11242,15 +11856,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-12067"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-325",
    "slug": "art-325-comentado",
    "rotulo": "Art. 325",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Despesas com o pagamento e a quitação",
+   "resumo": "Presumem-se a cargo do devedor as despesas com o pagamento e a quitação; se ocorrer aumento por fato do credor, suportará este a despesa acrescida.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Em regra, quem paga as despesas do pagamento e da quitação é o devedor. Se o credor causar aumento dessas despesas, como ao mudar de domicílio, ele arca com o acréscimo."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve pagar na cidade onde Ana morava, mas Ana se mudou para outro estado, onde passou a exigir o pagamento. O custo extra do envio fica a cargo de Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que as despesas com o pagamento ficam a cargo do credor, como regra."
+    }
+   ],
    "juris": [],
    "revisao": "25ae0717dae2",
    "rubrica": "",
@@ -11259,15 +11887,29 @@
    "questoes_ids": [
     "q-ls-25036",
     "q-ls-25037"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-326",
    "slug": "art-326-comentado",
    "rotulo": "Art. 326",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Medida e peso do lugar da execução",
+   "resumo": "Se o pagamento se houver de fazer por medida ou peso, entende-se, no silêncio das partes, que aceitaram os do lugar da execução.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quando a prestação é medida ou pesada e as partes nada dizem sobre o padrão, valem a medida e o peso do lugar onde a obrigação será cumprida."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um contrato prevê a venda de \"10 alqueires\" de terra, sem dizer qual alqueire. Aplica-se a medida usada no lugar da execução."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, no silêncio das partes, prevalecem a medida e o peso do lugar da celebração do contrato."
+    }
+   ],
    "juris": [],
    "revisao": "677d13800dab",
    "rubrica": "",
@@ -11276,15 +11918,29 @@
    "questoes_ids": [
     "q-ls-25038",
     "q-ls-25039"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-327",
    "slug": "art-327-comentado",
    "rotulo": "Art. 327",
-   "tema": "Do Lugar do Pagamento",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Lugar do pagamento",
+   "resumo": "Efetua-se o pagamento no domicílio do devedor, salvo se as partes convencionarem diversamente, ou se o contrário resultar da lei, da natureza da obrigação ou das circunstâncias. Designados dois ou mais lugares, cabe ao credor escolher entre eles.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A regra é o pagamento no domicílio do devedor. As exceções são a convenção das partes, a lei, a natureza da obrigação e as circunstâncias. Quando o contrato designa dois ou mais lugares, a escolha é do credor."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O contrato de empréstimo entre Ana e Bruno nada diz sobre o lugar do pagamento. Bruno paga no seu próprio domicílio. Se o contrato indicasse São Paulo ou Recife, a escolha seria de Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, no silêncio, o pagamento se faz no domicílio do credor, ou que, designados dois lugares, a escolha é do devedor."
+    }
+   ],
    "juris": [],
    "revisao": "6b1ad5c0bc44",
    "rubrica": "Do Lugar do Pagamento",
@@ -11295,15 +11951,29 @@
     "q-ls-25041",
     "q-ls-25042",
     "q-ls-25043"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-328",
    "slug": "art-328-comentado",
    "rotulo": "Art. 328",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento relativo a imóvel",
+   "resumo": "Se o pagamento consistir na tradição de um imóvel, ou em prestações relativas a imóvel, far-se-á no lugar onde situado o bem.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo afasta a regra do domicílio do devedor (art. 327) quando a prestação é a entrega de um imóvel ou se refere a um imóvel. Nesses casos, o pagamento ocorre no lugar onde o bem está situado."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno mora em Recife e vendeu a Ana um apartamento em Salvador. A entrega do imóvel se faz em Salvador."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a tradição de imóvel se faz no domicílio do devedor."
+    }
+   ],
    "juris": [],
    "revisao": "345e07b8e9f5",
    "rubrica": "",
@@ -11312,15 +11982,29 @@
    "questoes_ids": [
     "q-ls-25044",
     "q-ls-25045"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-329",
    "slug": "art-329-comentado",
    "rotulo": "Art. 329",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Mudança do lugar por motivo grave",
+   "resumo": "Ocorrendo motivo grave para que não se efetue o pagamento no lugar determinado, o devedor pode fazê-lo em outro, sem prejuízo para o credor.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se um motivo grave impede o pagamento no lugar combinado, o devedor pode pagar em outro lugar. A condição é que isso não cause prejuízo ao credor."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O pagamento deveria ser feito no escritório de Ana, que foi interditado por risco de desabamento. Bruno pode pagar em outro local, desde que não prejudique Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o devedor pode mudar o lugar do pagamento livremente, ainda que cause prejuízo ao credor."
+    }
+   ],
    "juris": [],
    "revisao": "999f9ade5bed",
    "rubrica": "",
@@ -11329,15 +12013,29 @@
    "questoes_ids": [
     "q-ls-25046",
     "q-ls-25047"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-330",
    "slug": "art-330-comentado",
    "rotulo": "Art. 330",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento reiterado em outro local",
+   "resumo": "O pagamento reiteradamente feito em outro local faz presumir renúncia do credor relativamente ao previsto no contrato.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se o credor aceita, repetidamente, receber em local diferente do contratado, presume-se que renunciou ao lugar previsto no contrato. A presunção é de renúncia ao lugar previsto no contrato."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O contrato previa pagamento do aluguel no escritório do locador, mas há dois anos ele vai buscar o dinheiro na casa do inquilino. Presume-se que renunciou ao local previsto no contrato."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o lugar do pagamento previsto no contrato só pode ser alterado por aditivo escrito."
+    }
+   ],
    "juris": [],
    "revisao": "a7640a4c50b1",
    "rubrica": "",
@@ -11346,15 +12044,29 @@
    "questoes_ids": [
     "q-ls-25048",
     "q-ls-25049"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-331",
    "slug": "art-331-comentado",
    "rotulo": "Art. 331",
-   "tema": "Do Tempo do Pagamento",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Obrigação sem prazo",
+   "resumo": "Salvo disposição legal em contrário, não tendo sido ajustada época para o pagamento, pode o credor exigi-lo imediatamente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se as partes não fixaram data para o pagamento, a obrigação é exigível desde logo, salvo se a lei dispuser de outro modo. O credor pode cobrar imediatamente."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana empresta R$ 500 a Bruno, sem combinar prazo de devolução. Salvo regra legal específica, Ana pode exigir o pagamento imediatamente."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, sem prazo ajustado, o credor deve esperar 30 dias para exigir o pagamento."
+    }
+   ],
    "juris": [],
    "revisao": "1e301650a480",
    "rubrica": "Do Tempo do Pagamento",
@@ -11363,15 +12075,29 @@
    "questoes_ids": [
     "q-ls-25050",
     "q-ls-25051"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-332",
    "slug": "art-332-comentado",
    "rotulo": "Art. 332",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Obrigações condicionais",
+   "resumo": "As obrigações condicionais cumprem-se na data do implemento da condição, cabendo ao credor a prova de que deste teve ciência o devedor.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na obrigação sujeita a condição suspensiva, o cumprimento é devido na data em que a condição se realiza. Para exigir, o credor precisa provar que o devedor soube do implemento da condição. O ônus dessa prova é do credor."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno se obrigou a pagar um prêmio a Ana se ela fosse aprovada num concurso. Ana é aprovada e precisa provar que Bruno teve ciência da aprovação."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que cabe ao devedor provar que não teve ciência do implemento da condição."
+    }
+   ],
    "juris": [],
    "revisao": "ea74f441f89a",
    "rubrica": "",
@@ -11380,15 +12106,46 @@
    "questoes_ids": [
     "q-ls-25052",
     "q-ls-25053"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-333",
    "slug": "art-333-comentado",
    "rotulo": "Art. 333",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Vencimento antecipado da dívida",
+   "resumo": "O credor pode cobrar a dívida antes do vencimento: na falência do devedor ou concurso de credores; se os bens hipotecados ou empenhados forem penhorados por outro credor; e se cessarem ou se tornarem insuficientes as garantias e o devedor, intimado, se negar a reforçá-las. Havendo solidariedade passiva, a dívida não se reputa vencida quanto aos outros devedores solventes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo lista três hipóteses de vencimento antecipado, em que a garantia do credor fica ameaçada. Inciso I: falência do devedor ou concurso de credores. Inciso II: penhora, por outro credor, dos bens dados em hipoteca ou penhor. Inciso III: cessação ou insuficiência das garantias, fidejussórias ou reais, desde que o devedor, intimado, se negue a reforçá-las. O parágrafo único limita o efeito na solidariedade passiva: o vencimento antecipado não atinge os codevedores solventes."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Inciso",
+      "Causa do vencimento antecipado"
+     ],
+     "linhas": [
+      [
+       "I",
+       "Falência ou concurso de credores"
+      ],
+      [
+       "II",
+       "Penhora dos bens hipotecados ou empenhados por outro credor"
+      ],
+      [
+       "III",
+       "Garantias cessadas ou insuficientes, sem reforço após intimação"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a insuficiência da garantia vence antecipadamente a dívida mesmo sem intimação do devedor para reforçá-la, ou que o vencimento antecipado atinge todos os devedores solidários."
+    }
+   ],
    "juris": [],
    "revisao": "2d8155d2cc06",
    "rubrica": "",
@@ -11401,7 +12158,8 @@
     "q-ls-25057",
     "q-ls-25058",
     "q-ls-25059"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-334",
