@@ -12165,9 +12165,22 @@
    "unit": "n10406-2002-art-334",
    "slug": "art-334-comentado",
    "rotulo": "Art. 334",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento em consignação",
+   "resumo": "Considera-se pagamento, e extingue a obrigação, o depósito judicial ou em estabelecimento bancário da coisa devida, nos casos e forma legais.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A consignação é o meio de o devedor se liberar quando não consegue pagar diretamente ao credor. O depósito da coisa devida, feito em juízo ou em estabelecimento bancário, vale como pagamento e extingue a obrigação. Para isso, precisa ocorrer nos casos previstos em lei (art. 335) e na forma legal."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana se recusa sem motivo a receber o aluguel de Bruno. Bruno deposita o valor em juízo ou em banco, na forma da lei, e a obrigação se extingue como se ele tivesse pago."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a consignação só pode ser feita em juízo, ou que o depósito não extingue a obrigação."
+    }
+   ],
    "juris": [],
    "revisao": "a2f48f160f40",
    "rubrica": "",
@@ -12176,15 +12189,50 @@
    "questoes_ids": [
     "q-ls-25060",
     "q-ls-25061"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-335",
    "slug": "art-335-comentado",
    "rotulo": "Art. 335",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Hipóteses de consignação",
+   "resumo": "A consignação tem lugar se o credor não puder ou, sem justa causa, recusar receber ou dar quitação; se não for nem mandar receber no lugar, tempo e condição devidos; se for incapaz de receber, desconhecido, ausente ou residir em lugar incerto ou de acesso perigoso ou difícil; se houver dúvida sobre quem deva receber; e se pender litígio sobre o objeto do pagamento.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo lista os casos que autorizam a consignação. Inciso I: o credor não pode receber ou recusa, sem justa causa, receber ou dar quitação. Inciso II: o credor não vai nem manda receber no lugar, no tempo e na condição devidos, típico das dívidas a serem buscadas no domicílio do devedor. Inciso III: o credor é incapaz de receber, desconhecido, declarado ausente, ou reside em lugar incerto ou de acesso perigoso ou difícil. Inciso IV: há dúvida sobre quem deve receber. Inciso V: há litígio sobre o objeto do pagamento."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Inciso",
+      "Hipótese"
+     ],
+     "linhas": [
+      [
+       "I",
+       "Credor não pode, ou recusa sem justa causa, receber ou dar quitação"
+      ],
+      [
+       "II",
+       "Credor não vai nem manda receber"
+      ],
+      [
+       "III",
+       "Credor incapaz, desconhecido, ausente, em lugar incerto ou de acesso perigoso ou difícil"
+      ],
+      [
+       "IV e V",
+       "Dúvida sobre quem recebe; litígio sobre o objeto"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a recusa do credor com justa causa autoriza a consignação, ou que a dúvida sobre quem deve receber não autoriza o depósito."
+    }
+   ],
    "juris": [],
    "revisao": "bdd1f01e632d",
    "rubrica": "",
@@ -12197,15 +12245,29 @@
     "q-ls-25065",
     "q-ls-25066",
     "q-ls-25067"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-336",
    "slug": "art-336-comentado",
    "rotulo": "Art. 336",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Requisitos da consignação",
+   "resumo": "Para que a consignação tenha força de pagamento, é preciso que concorram, em relação às pessoas, ao objeto, ao modo e ao tempo, todos os requisitos sem os quais não é válido o pagamento.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A consignação substitui o pagamento, por isso precisa cumprir os mesmos requisitos dele. Deve ser feita pelas pessoas certas, ter por objeto exatamente a prestação devida (art. 313), observar o modo (sem fracionamento não ajustado, art. 314) e o tempo. Um depósito parcial ou fora do prazo não libera o devedor."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve R$ 10 mil a Ana e deposita só R$ 7 mil em consignação. O depósito não tem força de pagamento integral, porque falta um requisito quanto ao objeto."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o depósito em consignação libera o devedor ainda que não corresponda integralmente à prestação devida."
+    }
+   ],
    "juris": [],
    "revisao": "93c34efd3e17",
    "rubrica": "",
@@ -12214,15 +12276,29 @@
    "questoes_ids": [
     "q-ls-25068",
     "q-ls-25069"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-337",
    "slug": "art-337-comentado",
    "rotulo": "Art. 337",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Lugar e efeitos do depósito",
+   "resumo": "O depósito se requer no lugar do pagamento, cessando, tanto que se efetue, para o depositante, os juros da dívida e os riscos, salvo se for julgado improcedente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O depósito deve ser requerido no lugar do pagamento. Efetuado o depósito, cessam para o devedor os juros da dívida e os riscos sobre a coisa. Se o depósito for julgado improcedente, esses efeitos não se produzem, e o devedor responde pelos juros e riscos como se não tivesse depositado."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deposita em juízo o valor devido a Ana, que recusava receber. A partir do depósito, deixam de correr os juros contra Bruno, salvo se o pedido for julgado improcedente."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que os juros e os riscos só cessam para o devedor com a sentença que julga procedente o depósito."
+    }
+   ],
    "juris": [],
    "revisao": "c6a875199426",
    "rubrica": "",
@@ -12231,15 +12307,29 @@
    "questoes_ids": [
     "q-ls-25070",
     "q-ls-25071"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-338",
    "slug": "art-338-comentado",
    "rotulo": "Art. 338",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Levantamento antes da aceitação",
+   "resumo": "Enquanto o credor não declarar que aceita o depósito, ou não o impugnar, o devedor pode requerer o levantamento, pagando as despesas, e subsistindo a obrigação para todas as consequências de direito.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Antes de o credor aceitar ou impugnar o depósito, o devedor pode desistir e levantá-lo. Nesse caso, paga as despesas do depósito, e a obrigação continua existindo, com todas as consequências, como se não tivesse havido depósito."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deposita o valor em consignação e, antes de Ana se manifestar, desiste e levanta o dinheiro. Ele paga as despesas, e a dívida continua, inclusive com eventual mora."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o devedor pode levantar o depósito a qualquer tempo, mesmo depois de aceito pelo credor, sem consequências."
+    }
+   ],
    "juris": [],
    "revisao": "4d84483cd717",
    "rubrica": "",
@@ -12248,15 +12338,29 @@
    "questoes_ids": [
     "q-ls-25072",
     "q-ls-25073"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-339",
    "slug": "art-339-comentado",
    "rotulo": "Art. 339",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Levantamento após a procedência",
+   "resumo": "Julgado procedente o depósito, o devedor já não pode levantá-lo, embora o credor consinta, senão de acordo com os outros devedores e fiadores.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Com a procedência do depósito, a obrigação está extinta, e isso beneficia também os codevedores e fiadores. Por isso, o devedor não pode mais levantar o depósito só com o consentimento do credor: precisa também da concordância dos outros devedores e dos fiadores."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Julgado procedente o depósito de Bruno, ele e Ana combinam o levantamento. Não basta: o fiador da dívida também precisa concordar."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, julgado procedente o depósito, basta o consentimento do credor para o devedor levantá-lo."
+    }
+   ],
    "juris": [],
    "revisao": "9b0f68833a28",
    "rubrica": "",
@@ -12265,15 +12369,29 @@
    "questoes_ids": [
     "q-ls-25074",
     "q-ls-25075"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-340",
    "slug": "art-340-comentado",
    "rotulo": "Art. 340",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Credor que consente no levantamento",
+   "resumo": "O credor que, depois de contestar a lide ou aceitar o depósito, aquiescer no levantamento, perde a preferência e a garantia que lhe competiam com respeito à coisa consignada, ficando desde logo desobrigados os codevedores e fiadores que não tenham anuído.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se o credor, depois de contestar a ação ou aceitar o depósito, concordar com o levantamento, sofre duas consequências: perde a preferência e a garantia que tinha sobre a coisa consignada, e os codevedores e fiadores que não concordaram ficam desde logo desobrigados."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana aceitou o depósito de Bruno, mas depois concordou que ele levantasse o valor. O fiador, que não anuiu, fica desobrigado."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que os fiadores que não anuíram continuam obrigados depois que o credor concorda com o levantamento do depósito aceito."
+    }
+   ],
    "juris": [],
    "revisao": "6a28572d9986",
    "rubrica": "",
@@ -12282,15 +12400,29 @@
    "questoes_ids": [
     "q-ls-25076",
     "q-ls-25077"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-341",
    "slug": "art-341-comentado",
    "rotulo": "Art. 341",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Consignação de imóvel ou corpo certo",
+   "resumo": "Se a coisa devida for imóvel ou corpo certo que deva ser entregue no mesmo lugar onde está, o devedor pode citar o credor para vir ou mandar recebê-la, sob pena de ser depositada.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quando a coisa é um imóvel ou um corpo certo que deve ser entregue onde está, não há como levá-la a juízo. O devedor, então, cita o credor para vir ou mandar recebê-la, sob pena de a coisa ser depositada."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno vendeu a Ana uma fazenda, e Ana não aparece para receber as chaves. Bruno pode citá-la para receber o imóvel, sob pena de depósito."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o imóvel devido deve ser levado ao lugar do domicílio do credor para ser consignado."
+    }
+   ],
    "juris": [],
    "revisao": "b5da526ffd03",
    "rubrica": "",
@@ -12298,15 +12430,29 @@
    "questoes": 1,
    "questoes_ids": [
     "q-ls-25078"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-342",
    "slug": "art-342-comentado",
    "rotulo": "Art. 342",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Consignação de coisa indeterminada",
+   "resumo": "Se a escolha da coisa indeterminada competir ao credor, ele será citado para esse fim, sob cominação de perder o direito e de ser depositada a coisa que o devedor escolher; feita a escolha pelo devedor, procede-se como no artigo anterior.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na obrigação de coisa incerta em que a escolha cabe ao credor (art. 244), o devedor não pode consignar sem que a coisa esteja definida. Por isso cita o credor para escolher. Se o credor não escolher, perde o direito, e o devedor escolhe e deposita a coisa; a partir daí, segue-se o art. 341."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve entregar a Ana 10 bois, à escolha dela. Ana não escolhe. Citada, se continuar inerte, perde o direito, e Bruno escolhe os bois e os deposita."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, se o credor citado não escolher, a obrigação se extingue."
+    }
+   ],
    "juris": [],
    "revisao": "2db6b974b424",
    "rubrica": "",
@@ -12315,15 +12461,29 @@
    "questoes_ids": [
     "q-ls-25079",
     "q-ls-25080"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-343",
    "slug": "art-343-comentado",
    "rotulo": "Art. 343",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Despesas do depósito",
+   "resumo": "As despesas com o depósito, quando julgado procedente, correm à conta do credor, e, no caso contrário, à conta do devedor.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo distribui as despesas do depósito pelo resultado. Se o depósito é julgado procedente, as despesas correm à conta do credor. Se não, à conta do devedor."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O depósito de Bruno é julgado procedente porque Ana recusou sem justa causa o pagamento. As despesas do depósito ficam por conta de Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que as despesas do depósito sempre correm por conta do devedor, que é quem o requer."
+    }
+   ],
    "juris": [],
    "revisao": "c5c4d1f347a0",
    "rubrica": "",
@@ -12332,15 +12492,29 @@
    "questoes_ids": [
     "q-ls-25081",
     "q-ls-25082"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-344",
    "slug": "art-344-comentado",
    "rotulo": "Art. 344",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Obrigação litigiosa",
+   "resumo": "O devedor de obrigação litigiosa exonera-se mediante consignação, mas, se pagar a qualquer dos pretendidos credores, tendo conhecimento do litígio, assume o risco do pagamento.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se há disputa sobre quem é o credor, o caminho seguro para o devedor é a consignação. Se, sabendo do litígio, ele paga a um dos pretendidos credores, assume o risco: se aquele não for reconhecido como credor, o devedor pode ter de pagar de novo."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Dois irmãos disputam em juízo quem herdou o crédito contra Bruno. Bruno sabe da disputa e paga a um deles. Se o outro vencer, Bruno pode ter de pagar outra vez."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o devedor que, ciente do litígio, paga a qualquer dos pretendidos credores fica liberado em qualquer caso."
+    }
+   ],
    "juris": [],
    "revisao": "9c266d85c46b",
    "rubrica": "",
@@ -12349,15 +12523,29 @@
    "questoes_ids": [
     "q-ls-25083",
     "q-ls-25084"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-345",
    "slug": "art-345-comentado",
    "rotulo": "Art. 345",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Consignação requerida pelo credor",
+   "resumo": "Se a dívida se vencer, pendendo litígio entre credores que se pretendem mutuamente excluir, qualquer deles pode requerer a consignação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Em regra, quem consigna é o devedor. O artigo traz uma exceção: vencida a dívida enquanto há litígio entre credores que se excluem mutuamente, qualquer desses credores pode requerer a consignação. Assim, o valor fica depositado até que se decida quem tem direito a ele."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana e Carla disputam a titularidade de um crédito contra Bruno, que já venceu. Carla pode requerer que Bruno deposite o valor em juízo."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que só o devedor pode requerer a consignação, mesmo havendo litígio entre credores."
+    }
+   ],
    "juris": [],
    "revisao": "2e6ea2d0a941",
    "rubrica": "",
@@ -12366,15 +12554,33 @@
    "questoes_ids": [
     "q-ls-25085",
     "q-ls-25086"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-346",
    "slug": "art-346-comentado",
    "rotulo": "Art. 346",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sub-rogação legal",
+   "resumo": "A sub-rogação opera-se de pleno direito em favor do credor que paga a dívida do devedor comum; do adquirente do imóvel hipotecado que paga ao credor hipotecário, e do terceiro que paga para não ser privado de direito sobre imóvel; e do terceiro interessado que paga a dívida pela qual era ou podia ser obrigado, no todo ou em parte.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na sub-rogação, quem paga a dívida de outro assume a posição do credor, com seus direitos e garantias (art. 349). A sub-rogação legal ocorre de pleno direito, sem necessidade de acordo, em três casos. Inciso I: um credor paga a dívida do devedor comum a outro credor. Inciso II: o adquirente de imóvel hipotecado paga ao credor hipotecário, ou um terceiro paga para não perder direito sobre imóvel. Inciso III: o terceiro interessado, como o fiador, paga a dívida pela qual era ou podia ser obrigado."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Diana é fiadora da dívida de Bruno com o banco e a paga. Ela se sub-roga, de pleno direito, nos direitos do banco contra Bruno."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Terceiro interessado que paga (art. 346, III): sub-roga-se de pleno direito. Terceiro não interessado que paga em nome próprio (art. 305): tem direito a reembolso, mas não se sub-roga."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o terceiro não interessado que paga em nome próprio se sub-roga de pleno direito, ou que a sub-rogação legal depende de acordo com o credor."
+    }
+   ],
    "juris": [],
    "revisao": "fc5f265dee63",
    "rubrica": "",
@@ -12384,15 +12590,29 @@
     "q-ls-25087",
     "q-ls-25088",
     "q-ls-25089"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-347",
    "slug": "art-347-comentado",
    "rotulo": "Art. 347",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sub-rogação convencional",
+   "resumo": "A sub-rogação é convencional quando o credor recebe o pagamento de terceiro e expressamente lhe transfere todos os seus direitos, ou quando terceira pessoa empresta ao devedor a quantia precisa para solver a dívida, sob a condição expressa de ficar o mutuante sub-rogado nos direitos do credor satisfeito.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Fora dos casos legais, a sub-rogação pode resultar de acordo. Há duas formas. No inciso I, o credor recebe de um terceiro e lhe transfere expressamente todos os seus direitos. No inciso II, um terceiro empresta ao devedor o dinheiro para pagar, com a condição expressa de ficar sub-rogado nos direitos do credor que for pago. Nas duas, a transferência precisa ser expressa."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Carla empresta a Bruno R$ 50 mil para quitar a dívida hipotecária com o banco, com cláusula expressa de sub-rogação. Paga a dívida, Carla assume os direitos do banco, inclusive a hipoteca."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a sub-rogação convencional pode ser tácita."
+    }
+   ],
    "juris": [],
    "revisao": "9344d88f2086",
    "rubrica": "",
@@ -12401,15 +12621,29 @@
    "questoes_ids": [
     "q-ls-25090",
     "q-ls-25091"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-348",
    "slug": "art-348-comentado",
    "rotulo": "Art. 348",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Sub-rogação convencional e cessão",
+   "resumo": "Na hipótese do inciso I do art. 347, vigora o disposto quanto à cessão do crédito.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quando o credor recebe de terceiro e lhe transfere seus direitos (art. 347, I), a situação se parece com a cessão de crédito. Por isso, o artigo manda aplicar as regras da cessão (arts. 286 a 298), como a necessidade de notificar o devedor (art. 290). A remissão não alcança o inciso II do art. 347."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Carla paga a Ana a dívida de Bruno, e Ana lhe transfere expressamente os seus direitos. Para que isso tenha eficácia contra Bruno, aplica-se a regra da cessão: Bruno deve ser notificado."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que as regras da cessão de crédito se aplicam a todas as hipóteses de sub-rogação, legal ou convencional."
+    }
+   ],
    "juris": [],
    "revisao": "220fbcc50b6b",
    "rubrica": "",
@@ -12418,16 +12652,42 @@
    "questoes_ids": [
     "q-ls-25092",
     "q-ls-25093"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-349",
    "slug": "art-349-comentado",
    "rotulo": "Art. 349",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Efeitos da sub-rogação",
+   "resumo": "A sub-rogação transfere ao novo credor todos os direitos, ações, privilégios e garantias do primitivo, em relação à dívida, contra o devedor principal e os fiadores.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O sub-rogado assume a posição do credor original: recebe todos os direitos, ações, privilégios e garantias relativos à dívida, contra o devedor principal e os fiadores. Para o STJ, configurada a sub-rogação legal, ocorre a sucessão processual, e o cumprimento de sentença prossegue no estado em que está, sem nova intimação do executado para pagar."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A seguradora paga a indenização ao segurado e se sub-roga no crédito dele contra o causador do dano, que já estava em cumprimento de sentença. A seguradora prossegue na execução, sem nova intimação do executado."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Na jurisprudência do STJ",
+     "texto": "Configurada a sub-rogação legal em favor do terceiro, opera-se a sucessão processual, autorizando o prosseguimento do cumprimento de sentença no estado em que se encontra, sendo desnecessária nova intimação da executada para pagamento (STJ, Informativo 887)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a sub-rogação transfere ao novo credor apenas o crédito, sem as garantias e os privilégios do credor primitivo."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stj-inf-0887-022301",
+     "quem": "STJ, Informativo 887",
+     "texto": "Configurada a sub-rogação legal em favor do terceiro, opera-se a sucessão processual, autorizando o prosseguimento do cumprimento de sentença no estado em que se encontra, sendo desnecessária nova intimação da executada para pagamento.",
+     "url": "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=022301"
+    }
+   ],
    "revisao": "586fa76611bb",
    "rubrica": "",
    "texto": "Art. 349. A sub-rogação transfere ao novo credor todos os direitos, ações, privilégios e garantias do primitivo, em relação à dívida, contra o devedor principal e os fiadores.",
@@ -12435,15 +12695,29 @@
    "questoes_ids": [
     "q-ls-25094",
     "q-ls-25095"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-350",
    "slug": "art-350-comentado",
    "rotulo": "Art. 350",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Limite da sub-rogação legal",
+   "resumo": "Na sub-rogação legal, o sub-rogado não pode exercer os direitos e as ações do credor senão até a soma que tiver desembolsado para desobrigar o devedor.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na sub-rogação legal, o sub-rogado não pode lucrar: só exerce os direitos do credor até o valor que efetivamente pagou. Se quitou a dívida com desconto, só pode cobrar do devedor o que desembolsou. O limite está previsto para a sub-rogação legal."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O fiador de uma dívida de R$ 100 mil negocia com o credor e a quita por R$ 80 mil. Sub-rogado, só pode cobrar do devedor R$ 80 mil."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, na sub-rogação legal, o sub-rogado pode cobrar o valor integral da dívida, ainda que tenha pago menos."
+    }
+   ],
    "juris": [],
    "revisao": "05a71f40020f",
    "rubrica": "",
@@ -12452,15 +12726,29 @@
    "questoes_ids": [
     "q-ls-25096",
     "q-ls-25097"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-351",
    "slug": "art-351-comentado",
    "rotulo": "Art. 351",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Preferência do credor parcialmente reembolsado",
+   "resumo": "O credor originário, só em parte reembolsado, terá preferência ao sub-rogado na cobrança da dívida restante, se os bens do devedor não chegarem para saldar inteiramente o que a um e outro dever.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se o terceiro pagou só parte da dívida, credor original e sub-rogado passam a ter créditos contra o mesmo devedor. Se os bens do devedor não bastam para pagar os dois, o credor original tem preferência na cobrança do restante."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "O banco tinha R$ 100 mil a receber, e o fiador pagou R$ 60 mil, sub-rogando-se nesse valor. O devedor só tem R$ 50 mil em bens. O banco recebe primeiro os R$ 40 mil restantes; o fiador fica com os R$ 10 mil que sobram."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o sub-rogado parcial concorre em igualdade com o credor originário, ou tem preferência sobre ele."
+    }
+   ],
    "juris": [],
    "revisao": "27e3a7b790d4",
    "rubrica": "",
@@ -12469,15 +12757,29 @@
    "questoes_ids": [
     "q-ls-25098",
     "q-ls-25099"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-352",
    "slug": "art-352-comentado",
    "rotulo": "Art. 352",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Imputação do pagamento pelo devedor",
+   "resumo": "A pessoa obrigada por dois ou mais débitos da mesma natureza, a um só credor, tem o direito de indicar a qual deles oferece pagamento, se todos forem líquidos e vencidos.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Imputação do pagamento é a indicação de qual dívida está sendo paga. Os requisitos são: mesmo devedor e mesmo credor, dois ou mais débitos da mesma natureza, e débitos líquidos e vencidos. Presentes esses requisitos, a escolha é do devedor. Se ele não indicar, aplicam-se os arts. 353 a 355."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve a Ana duas parcelas vencidas de empréstimos diferentes e paga uma quantia que cobre só uma delas. Bruno pode indicar qual das duas está pagando."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a escolha da dívida a ser paga cabe sempre ao credor, ou que o devedor pode imputar o pagamento em dívida ainda não vencida sem concordância do credor."
+    }
+   ],
    "juris": [],
    "revisao": "58192725741e",
    "rubrica": "",
@@ -12486,15 +12788,29 @@
    "questoes_ids": [
     "q-ls-25100",
     "q-ls-25101"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-353",
    "slug": "art-353-comentado",
    "rotulo": "Art. 353",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Imputação pelo credor",
+   "resumo": "Não tendo o devedor declarado em qual das dívidas líquidas e vencidas quer imputar o pagamento, se aceitar a quitação de uma delas, não terá direito a reclamar contra a imputação feita pelo credor, salvo provando haver ele cometido violência ou dolo.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se o devedor não indica qual dívida paga, o credor pode fazer a imputação ao dar a quitação. Aceita essa quitação, o devedor não pode mais reclamar, salvo se provar que o credor agiu com violência ou dolo."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno paga sem dizer qual parcela quita, e Ana lhe dá recibo da parcela de março. Bruno aceita o recibo e não pode depois pretender que o pagamento fosse da parcela de abril, salvo se provar dolo ou violência."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o devedor pode sempre reclamar da imputação feita pelo credor, mesmo tendo aceitado a quitação sem ressalva."
+    }
+   ],
    "juris": [],
    "revisao": "3751dee78b45",
    "rubrica": "",
@@ -12503,31 +12819,94 @@
    "questoes_ids": [
     "q-ls-25102",
     "q-ls-25103"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-354",
    "slug": "art-354-comentado",
    "rotulo": "Art. 354",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Imputação em juros e capital",
+   "resumo": "Havendo capital e juros, o pagamento imputa-se primeiro nos juros vencidos e depois no capital, salvo estipulação em contrário, ou se o credor passar a quitação por conta do capital.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quando há capital e juros, o pagamento parcial abate primeiro os juros vencidos e só depois o capital. A regra cede diante de estipulação em contrário ou se o credor der quitação por conta do capital. O STJ aplica a regra aos contratos do Sistema Financeiro da Habitação, salvo cláusula diversa, mas a afasta na compensação tributária."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve R$ 10 mil de capital e R$ 1 mil de juros vencidos, e paga R$ 3 mil. Sem cláusula em contrário, R$ 1 mil abate os juros e R$ 2 mil abatem o capital."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Na jurisprudência do STJ",
+     "texto": "Salvo disposição contratual em sentido diferente, aplica-se aos contratos celebrados no âmbito do Sistema Financeiro da Habitação a regra de imputação prevista no art. 354 do Código Civil (STJ, Tema 426 dos repetitivos). A regra de imputação de pagamentos do art. 354 do Código Civil não se aplica às hipóteses de compensação tributária (Súmula 464 do STJ)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o pagamento parcial se imputa primeiro no capital, ou que a regra do art. 354 se aplica à compensação tributária."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stj-rep-426",
+     "quem": "STJ, Tema repetitivo 426",
+     "texto": "Salvo disposição contratual em sentido diferente, aplica-se aos contratos celebrados no âmbito do Sistema Financeiro da Habitação a regra de imputação prevista no art. 354 do Código Civil de 2002, que reproduz o art. 993 do Código Civil de 1916 e foi adotada pela RD BNH 81/1969.",
+     "url": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=426&cod_tema_final=426"
+    },
+    {
+     "k": "stj-sum-464",
+     "quem": "Súmula 464 do STJ",
+     "texto": "A regra de imputação de pagamentos estabelecida no art. 354 do Código Civil não se aplica às hipóteses de compensação tributária.",
+     "url": "https://scon.stj.jus.br/SCON/sumstj/toc.jsp?livre=@NUM='464'&b=SUMU&thesaurus=JURIDICO&p=true"
+    }
+   ],
    "revisao": "ce5e4ca82d61",
    "rubrica": "",
    "texto": "Art. 354. Havendo capital e juros, o pagamento imputar-se-á primeiro nos juros vencidos, e depois no capital, salvo estipulação em contrário, ou se o credor passar a quitação por conta do capital.",
    "questoes": 1,
    "questoes_ids": [
     "q-prof-12068"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-355",
    "slug": "art-355-comentado",
    "rotulo": "Art. 355",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Imputação legal",
+   "resumo": "Se o devedor não fizer a indicação do art. 352, e a quitação for omissa quanto à imputação, esta se fará nas dívidas líquidas e vencidas em primeiro lugar. Se as dívidas forem todas líquidas e vencidas ao mesmo tempo, a imputação far-se-á na mais onerosa.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se nem o devedor indicou nem a quitação definiu a dívida paga, a lei faz a imputação. Primeiro, nas dívidas líquidas e vencidas em primeiro lugar, ou seja, a mais antiga. Se todas venceram ao mesmo tempo, na mais onerosa."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Quem imputa",
+      "Regra"
+     ],
+     "linhas": [
+      [
+       "Devedor",
+       "Indica qual dívida paga (art. 352)"
+      ],
+      [
+       "Credor",
+       "Pela quitação aceita (art. 353)"
+      ],
+      [
+       "Lei",
+       "A vencida primeiro; se ao mesmo tempo, a mais onerosa (art. 355)"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, no silêncio, a imputação se faz na dívida menos onerosa, ou na de vencimento mais recente."
+    }
+   ],
    "juris": [],
    "revisao": "035f2d47b508",
    "rubrica": "",
@@ -12536,16 +12915,42 @@
    "questoes_ids": [
     "q-ls-25104",
     "q-ls-25105"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-356",
    "slug": "art-356-comentado",
    "rotulo": "Art. 356",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Dação em pagamento",
+   "resumo": "O credor pode consentir em receber prestação diversa da que lhe é devida.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Dação em pagamento é o acordo pelo qual o credor aceita receber coisa diferente da devida, extinguindo a obrigação. Como o credor não é obrigado a receber prestação diversa (art. 313), a dação depende do seu consentimento. O STJ entendeu que a transferência de bens pelo genitor ao descendente em pagamento de obrigação alimentar é dação em pagamento, e não adiantamento de herança, de modo que os bens não são colacionados no inventário."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve R$ 50 mil a Ana e, sem dinheiro, oferece seu carro. Ana aceita. A dívida se extingue pela dação em pagamento."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Na jurisprudência do STJ",
+     "texto": "Quando o genitor transfere bens a descendente em pagamento de obrigação alimentar, não se caracteriza adiantamento de herança, mas sim mera dação em pagamento, o que afasta o dever de colacionar os bens recebidos no processo de inventário (STJ, Informativo 900)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a dação em pagamento pode ser imposta ao credor quando a coisa oferecida for de valor igual ou superior ao da dívida."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stj-inf-0900-022603",
+     "quem": "STJ, Informativo 900",
+     "texto": "Quando o genitor transfere bens a descendente em pagamento de obrigação alimentar, não se caracteriza adiantamento de herança, mas sim mera dação em pagamento, o que afasta o dever de colacionar os bens recebidos no processo de inventário.",
+     "url": "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=022603"
+    }
+   ],
    "revisao": "95b702c2a1ff",
    "rubrica": "",
    "texto": "Art. 356. O credor pode consentir em receber prestação diversa da que lhe é devida.",
@@ -12554,15 +12959,29 @@
     "q-inf-0098",
     "q-ls-25106",
     "q-ls-25107"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-357",
    "slug": "art-357-comentado",
    "rotulo": "Art. 357",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Dação com preço determinado",
+   "resumo": "Determinado o preço da coisa dada em pagamento, as relações entre as partes regular-se-ão pelas normas do contrato de compra e venda.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se as partes fixam o preço da coisa entregue em dação, a relação entre elas passa a seguir as regras da compra e venda. Isso atrai, por exemplo, as regras sobre vícios da coisa e sobre evicção. O art. 359 trata especificamente da evicção da coisa dada em pagamento."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno entrega a Ana um terreno avaliado em R$ 80 mil para quitar uma dívida desse valor. Fixado o preço, as relações entre eles se regem pelas normas da compra e venda."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, mesmo com preço determinado, a dação em pagamento se rege pelas normas da doação."
+    }
+   ],
    "juris": [],
    "revisao": "73051b6416a8",
    "rubrica": "",
@@ -12571,15 +12990,29 @@
    "questoes_ids": [
     "q-ls-25108",
     "q-ls-25109"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-358",
    "slug": "art-358-comentado",
    "rotulo": "Art. 358",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Dação de título de crédito",
+   "resumo": "Se for título de crédito a coisa dada em pagamento, a transferência importará em cessão.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se o devedor entrega ao credor um título de crédito como pagamento, a transferência é tratada como cessão de crédito. Aplicam-se, então, as regras da cessão (arts. 286 a 298), como a responsabilidade do cedente pela existência do crédito (art. 295)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno paga sua dívida com Ana entregando-lhe uma nota promissória emitida por Carla em favor dele. A transferência equivale a uma cessão do crédito contra Carla."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a dação de título de crédito equivale a uma novação, e não a uma cessão."
+    }
+   ],
    "juris": [],
    "revisao": "4c7ccaa0fb72",
    "rubrica": "",
@@ -12588,15 +13021,29 @@
    "questoes_ids": [
     "q-ls-25110",
     "q-ls-25111"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-359",
    "slug": "art-359-comentado",
    "rotulo": "Art. 359",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Evicção da coisa dada em pagamento",
+   "resumo": "Se o credor for evicto da coisa recebida em pagamento, restabelece-se a obrigação primitiva, ficando sem efeito a quitação dada, ressalvados os direitos de terceiros.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Evicção é a perda da coisa por decisão que a atribui a outra pessoa, com direito anterior. Se o credor perde a coisa que recebeu em dação, a obrigação original renasce, e a quitação fica sem efeito. Os direitos de terceiros ficam ressalvados, como os de um fiador que tenha sido liberado pela quitação."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana recebeu de Bruno um carro em pagamento, mas o carro é apreendido e entregue a Carla, que provou ser a verdadeira dona. A dívida de Bruno com Ana se restabelece."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, perdida a coisa por evicção, o credor só tem direito a perdas e danos, sem restabelecer a obrigação original."
+    }
+   ],
    "juris": [],
    "revisao": "aaa0fb90fb74",
    "rubrica": "",
@@ -12605,16 +13052,63 @@
    "questoes_ids": [
     "q-ls-25112",
     "q-ls-25113"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-360",
    "slug": "art-360-comentado",
    "rotulo": "Art. 360",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Novação",
+   "resumo": "Dá-se a novação quando o devedor contrai com o credor nova dívida para extinguir e substituir a anterior; quando novo devedor sucede ao antigo, ficando este quite com o credor; e quando, em virtude de obrigação nova, outro credor é substituído ao antigo, ficando o devedor quite com este.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Novação é a criação de uma obrigação nova para extinguir a anterior. O artigo traz três espécies. Inciso I, novação objetiva: devedor e credor são os mesmos, e a dívida muda. Inciso II, novação subjetiva passiva: um novo devedor substitui o antigo, que fica quite. Inciso III, novação subjetiva ativa: um novo credor substitui o antigo. O ânimo de novar é essencial (art. 361). O STJ trata a homologação do plano de recuperação judicial como novação sui generis, porque sujeita a condição resolutiva."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Inciso",
+      "Espécie",
+      "O que muda"
+     ],
+     "linhas": [
+      [
+       "I",
+       "Objetiva",
+       "A dívida"
+      ],
+      [
+       "II",
+       "Subjetiva passiva",
+       "O devedor"
+      ],
+      [
+       "III",
+       "Subjetiva ativa",
+       "O credor"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Na jurisprudência do STJ",
+     "texto": "A homologação do plano de recuperação judicial opera novação sui generis dos créditos por ele abrangidos, visto que se submete à condição resolutiva (STJ, Jurisprudência em Teses 37.11)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a novação mantém viva a obrigação anterior ao lado da nova, ou que só existe novação quando muda o objeto da dívida."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stj-jt-037-11",
+     "quem": "STJ, Jurisprudência em Teses 37.11",
+     "texto": "A homologação do plano de recuperação judicial opera novação sui generis dos créditos por ele abrangidos, visto que se submete à condição resolutiva.",
+     "url": "https://scon.stj.jus.br/SCON/jt/doc.jsp?livre=%2737%27+INPATH%28TIT%29"
+    }
+   ],
    "revisao": "ba7bbdf77a0a",
    "rubrica": "",
    "texto": "Art. 360. Dá-se a novação:\n\nI - quando o devedor contrai com o credor nova dívida para extinguir e substituir a anterior;\n\nII - quando novo devedor sucede ao antigo, ficando este quite com o credor;\n\nIII - quando, em virtude de obrigação nova, outro credor é substituído ao antigo, ficando o devedor quite com este.",
@@ -12623,15 +13117,29 @@
     "q-ls-25114",
     "q-ls-25115",
     "q-ls-25116"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-361",
    "slug": "art-361-comentado",
    "rotulo": "Art. 361",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Ânimo de novar",
+   "resumo": "Sem ânimo de novar, expresso ou tácito mas inequívoco, a segunda obrigação apenas confirma a primeira.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Novação é a criação de uma obrigação nova para extinguir a anterior. O elemento que a distingue de uma simples alteração é o ânimo de novar, isto é, a intenção de substituir a dívida antiga. Esse ânimo pode ser expresso ou tácito, mas, se tácito, precisa ser inequívoco. Se faltar, a segunda obrigação não extingue a primeira: só a confirma, e as duas convivem."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve R$ 10 mil a Ana e assina uma confissão da mesma dívida, com novo vencimento, sem nada que indique a intenção de substituí-la. Não há novação: a confissão apenas confirma a dívida original."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o ânimo de novar precisa ser sempre expresso. A lei aceita o tácito, desde que inequívoco."
+    }
+   ],
    "juris": [],
    "revisao": "34f667041d83",
    "rubrica": "",
@@ -12640,15 +13148,29 @@
    "questoes_ids": [
     "q-ls-25117",
     "q-ls-25118"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-362",
    "slug": "art-362-comentado",
    "rotulo": "Art. 362",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Novação subjetiva passiva sem consentimento do devedor",
+   "resumo": "A novação por substituição do devedor pode ser feita independentemente do consentimento dele.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na novação por substituição do devedor, um novo devedor assume a obrigação e o antigo sai. O artigo dispensa o consentimento do devedor substituído: basta o acordo entre o credor e o novo devedor."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Carlos deve R$ 5 mil a Ana. Diego, amigo de Carlos, combina com Ana assumir uma nova dívida em lugar da de Carlos, e Ana aceita. A novação vale mesmo que Carlos não tenha participado do acordo."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Exigir a anuência do devedor originário para a novação por substituição do devedor."
+    }
+   ],
    "juris": [],
    "revisao": "77399d80ed24",
    "rubrica": "",
@@ -12657,15 +13179,29 @@
    "questoes_ids": [
     "q-ls-25119",
     "q-ls-25120"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-363",
    "slug": "art-363-comentado",
    "rotulo": "Art. 363",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Insolvência do novo devedor",
+   "resumo": "Se o novo devedor for insolvente, o credor que o aceitou não tem ação regressiva contra o primeiro, salvo se este obteve a substituição por má-fé.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Ao aceitar o novo devedor, o credor assume o risco da insolvência dele. Por isso, a regra é que não pode voltar-se contra o devedor antigo. A exceção é a má-fé: se o primeiro devedor obteve a substituição de má-fé, o credor tem ação regressiva contra ele."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Diego substitui Carlos como devedor de Ana e depois se mostra insolvente. Ana não pode cobrar de Carlos. Se, porém, Carlos conseguiu a troca ocultando de má-fé que Diego já estava insolvente, Ana tem ação regressiva contra Carlos."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o credor sempre pode cobrar do devedor antigo se o novo for insolvente."
+    }
+   ],
    "juris": [],
    "revisao": "31c9a7a0dcef",
    "rubrica": "",
@@ -12674,15 +13210,33 @@
    "questoes_ids": [
     "q-ls-25121",
     "q-ls-25122"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-364",
    "slug": "art-364-comentado",
    "rotulo": "Art. 364",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Acessórios e garantias na novação",
+   "resumo": "A novação extingue os acessórios e garantias da dívida, salvo estipulação em contrário. A ressalva não alcança penhor, hipoteca ou anticrese sobre bens de terceiro que não foi parte na novação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Como a obrigação antiga se extingue, seus acessórios e garantias também se extinguem, salvo estipulação em contrário. As partes podem ressalvar as garantias. Mas essa ressalva não tem efeito sobre penhor, hipoteca ou anticrese que recaiam sobre bens de um terceiro que não participou da novação."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A dívida de Bruno com Ana era garantida por hipoteca sobre o imóvel de Eva. Ana e Bruno fazem novação e ressalvam a hipoteca. Como Eva não foi parte na novação, a ressalva não aproveita a Ana, e a hipoteca se extingue."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Garantia dada pelo próprio devedor pode ser mantida por estipulação. Garantia real dada por terceiro só se mantém se ele participar da novação."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a ressalva feita por credor e devedor mantém a hipoteca sobre bem de terceiro que não foi parte na novação."
+    }
+   ],
    "juris": [],
    "revisao": "06d444b4facf",
    "rubrica": "",
@@ -12691,15 +13245,29 @@
    "questoes_ids": [
     "q-ls-25123",
     "q-ls-25124"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-365",
    "slug": "art-365-comentado",
    "rotulo": "Art. 365",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Novação com um dos devedores solidários",
+   "resumo": "Feita a novação entre o credor e um dos devedores solidários, as preferências e garantias do crédito novado subsistem só sobre os bens de quem contraiu a nova obrigação, e os demais devedores solidários ficam exonerados.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se o credor faz novação com apenas um dos devedores solidários, a dívida antiga se extingue para todos. Os demais devedores solidários ficam exonerados. As preferências e garantias do crédito novado só subsistem sobre os bens do devedor que contraiu a nova obrigação."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno e Carlos devem solidariamente R$ 20 mil a Ana. Ana faz novação só com Bruno. Carlos fica exonerado, e Ana só pode exigir a nova dívida de Bruno."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que os outros devedores solidários continuam obrigados pela dívida antiga depois da novação feita com um deles."
+    }
+   ],
    "juris": [],
    "revisao": "27886f8bcb63",
    "rubrica": "",
@@ -12708,15 +13276,29 @@
    "questoes_ids": [
     "q-ls-25125",
     "q-ls-25126"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-366",
    "slug": "art-366-comentado",
    "rotulo": "Art. 366",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Exoneração do fiador",
+   "resumo": "A novação feita sem consenso do fiador com o devedor principal importa exoneração do fiador.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O fiador garantiu a obrigação antiga. Se credor e devedor principal fazem novação sem o consenso do fiador, ele fica exonerado. Para continuar garantindo, precisa consentir com a novação."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Eva é fiadora de Bruno numa dívida com Ana. Ana e Bruno substituem a dívida por outra, sem ouvir Eva. Eva deixa de ser fiadora."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a fiança passa automaticamente para a nova obrigação."
+    }
+   ],
    "juris": [],
    "revisao": "a7de54741d8f",
    "rubrica": "",
@@ -12725,15 +13307,50 @@
    "questoes_ids": [
     "q-ls-25127",
     "q-ls-25128"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-367",
    "slug": "art-367-comentado",
    "rotulo": "Art. 367",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Obrigações que não podem ser novadas",
+   "resumo": "Salvo as obrigações simplesmente anuláveis, não podem ser objeto de novação obrigações nulas ou extintas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A novação pressupõe uma obrigação anterior que possa ser substituída. Obrigações nulas ou já extintas não podem ser novadas. As simplesmente anuláveis podem ser objeto de novação, conforme a ressalva do início do artigo."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno assinou, sob coação, um contrato de dívida com Ana, que é anulável. Ana e Bruno podem novar essa dívida. Já uma dívida que Bruno pagou integralmente, extinta, não pode ser novada."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Obrigação anterior",
+      "Pode ser novada?"
+     ],
+     "linhas": [
+      [
+       "Nula",
+       "Não"
+      ],
+      [
+       "Extinta",
+       "Não"
+      ],
+      [
+       "Anulável",
+       "Sim"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Trocar as categorias: dizer que a obrigação anulável não pode ser novada, ou que a nula pode."
+    }
+   ],
    "juris": [],
    "revisao": "ca11ed46ca7b",
    "rubrica": "",
@@ -12742,15 +13359,29 @@
    "questoes_ids": [
     "q-ls-25129",
     "q-ls-25130"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-368",
    "slug": "art-368-comentado",
    "rotulo": "Art. 368",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Compensação",
+   "resumo": "Se duas pessoas forem ao mesmo tempo credor e devedor uma da outra, as duas obrigações se extinguem até onde se compensarem.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A compensação extingue duas obrigações recíprocas entre as mesmas pessoas. A extinção vai até onde as dívidas se compensarem: se uma é maior, sobra o saldo."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana deve R$ 3 mil a Bruno, e Bruno deve R$ 5 mil a Ana. As dívidas se compensam até R$ 3 mil, e Bruno continua devendo R$ 2 mil a Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a compensação só ocorre se as dívidas tiverem o mesmo valor."
+    }
+   ],
    "juris": [],
    "revisao": "cf428472619b",
    "rubrica": "",
@@ -12759,15 +13390,46 @@
    "questoes_ids": [
     "q-ls-25131",
     "q-ls-25132"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-369",
    "slug": "art-369-comentado",
    "rotulo": "Art. 369",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Requisitos da compensação",
+   "resumo": "A compensação se efetua entre dívidas líquidas, vencidas e de coisas fungíveis.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo fixa três requisitos para a compensação: as dívidas devem ser líquidas, vencidas e de coisas fungíveis. Falta qualquer um deles e não há compensação nos termos do artigo."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Requisito",
+      "Exemplo de falta"
+     ],
+     "linhas": [
+      [
+       "Líquida",
+       "Valor ainda a apurar em perícia"
+      ],
+      [
+       "Vencida",
+       "Dívida com prazo ainda em curso"
+      ],
+      [
+       "Coisa fungível",
+       "Entrega de um quadro determinado"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Incluir requisito que a lei não pede, como dívidas da mesma causa (o art. 373 diz que a diferença de causa não impede, salvo exceções)."
+    }
+   ],
    "juris": [],
    "revisao": "e5e1a78bc536",
    "rubrica": "",
@@ -12776,15 +13438,29 @@
    "questoes_ids": [
     "q-ls-25133",
     "q-ls-25134"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-370",
    "slug": "art-370-comentado",
    "rotulo": "Art. 370",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Qualidade especificada no contrato",
+   "resumo": "Ainda que do mesmo gênero as coisas fungíveis das duas prestações, não se compensam se diferirem na qualidade, quando especificada no contrato.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Ser do mesmo gênero não basta quando o contrato especifica a qualidade. Se as coisas diferem na qualidade especificada, não há compensação."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana deve a Bruno 100 sacas de café tipo 2, e Bruno deve a Ana 100 sacas de café tipo 6, com o tipo especificado nos contratos. As dívidas não se compensam."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que coisas do mesmo gênero sempre se compensam."
+    }
+   ],
    "juris": [],
    "revisao": "ab3d6c8a43b3",
    "rubrica": "",
@@ -12793,15 +13469,29 @@
    "questoes_ids": [
     "q-ls-25135",
     "q-ls-25136"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-371",
    "slug": "art-371-comentado",
    "rotulo": "Art. 371",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Reciprocidade e compensação pelo fiador",
+   "resumo": "O devedor só pode compensar com o credor o que este lhe dever; mas o fiador pode compensar sua dívida com a de seu credor ao afiançado.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A regra é a reciprocidade: o devedor só compensa com o que o próprio credor lhe deve. O fiador é exceção: pode compensar sua dívida com o que o credor deve ao afiançado."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Eva é fiadora de Bruno numa dívida de R$ 4 mil com Ana. Ana, por sua vez, deve R$ 4 mil a Bruno. Cobrada, Eva pode opor a compensação com o crédito de Bruno contra Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o fiador só pode compensar com o que o credor deve a ele próprio."
+    }
+   ],
    "juris": [],
    "revisao": "b0fabac45b21",
    "rubrica": "",
@@ -12810,15 +13500,29 @@
    "questoes_ids": [
     "q-ls-25137",
     "q-ls-25138"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-372",
    "slug": "art-372-comentado",
    "rotulo": "Art. 372",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Prazos de favor",
+   "resumo": "Os prazos de favor, embora consagrados pelo uso geral, não obstam a compensação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Prazo de favor é a tolerância que o credor concede ao devedor além do vencimento. Mesmo quando consagrado pelo uso geral, ele não impede a compensação."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "A dívida de Bruno com Ana venceu, mas Ana costuma tolerar alguns dias de atraso. Essa tolerância não impede a compensação com o que Ana deve a Bruno."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o prazo de favor impede a compensação por manter a dívida como não vencida."
+    }
+   ],
    "juris": [],
    "revisao": "1ecbd0199cd3",
    "rubrica": "",
@@ -12827,15 +13531,50 @@
    "questoes_ids": [
     "q-ls-25139",
     "q-ls-25140"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-373",
    "slug": "art-373-comentado",
    "rotulo": "Art. 373",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Diferença de causa e exceções",
+   "resumo": "A diferença de causa nas dívidas não impede a compensação, exceto se uma provier de esbulho, furto ou roubo; se uma se originar de comodato, depósito ou alimentos; ou se uma for de coisa não suscetível de penhora.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A regra é que dívidas de causas diferentes podem ser compensadas. O artigo lista três exceções, em que a compensação não ocorre mesmo presentes os demais requisitos."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Carlos deve R$ 3 mil a Ana por empréstimo, e Ana lhe deve pensão alimentícia. Carlos não pode compensar, pois uma das dívidas se origina de alimentos."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Inciso",
+      "Não se compensa se uma das dívidas"
+     ],
+     "linhas": [
+      [
+       "I",
+       "Provier de esbulho, furto ou roubo"
+      ],
+      [
+       "II",
+       "Se originar de comodato, depósito ou alimentos"
+      ],
+      [
+       "III",
+       "For de coisa não suscetível de penhora"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Incluir o mútuo entre as exceções do inciso II, que fala em comodato, depósito ou alimentos."
+    }
+   ],
    "juris": [],
    "revisao": "a1755e886aa8",
    "rubrica": "",
@@ -12845,15 +13584,29 @@
     "q-ls-24979",
     "q-ls-24980",
     "q-prof-12069"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-375",
    "slug": "art-375-comentado",
    "rotulo": "Art. 375",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Exclusão e renúncia",
+   "resumo": "Não haverá compensação quando as partes, por mútuo acordo, a excluírem, ou no caso de renúncia prévia de uma delas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A compensação pode ser afastada pela vontade. Há duas formas: o acordo das partes que a exclui e a renúncia prévia de uma delas."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "No contrato, Ana e Bruno combinam que eventuais créditos recíprocos não serão compensados. Mesmo que surjam dívidas líquidas, vencidas e fungíveis entre eles, não há compensação."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a compensação é imposição legal que as partes não podem afastar."
+    }
+   ],
    "juris": [],
    "revisao": "75fba83c4f86",
    "rubrica": "",
@@ -12862,15 +13615,29 @@
    "questoes_ids": [
     "q-ls-25141",
     "q-ls-25142"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-376",
    "slug": "art-376-comentado",
    "rotulo": "Art. 376",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Obrigação assumida por terceiro",
+   "resumo": "Quem se obriga por terceiro não pode compensar essa dívida com a que o credor dele lhe dever.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo trata de quem se obriga por terceiro. Essa pessoa não pode compensar a dívida assumida por terceiro com o que o credor lhe deve. O texto, assim, exige reciprocidade pessoal entre as dívidas."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno se obriga perante Ana por uma prestação em favor de Carlos. Ana deve a Bruno R$ 2 mil por outro negócio. Bruno não pode compensar essa dívida, assumida em favor de Carlos, com o crédito que tem contra Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que quem se obriga por terceiro pode compensar a dívida com o que o credor lhe deve."
+    }
+   ],
    "juris": [],
    "revisao": "17d7f2b93f2c",
    "rubrica": "",
@@ -12878,15 +13645,42 @@
    "questoes": 1,
    "questoes_ids": [
     "q-ls-25143"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-377",
    "slug": "art-377-comentado",
    "rotulo": "Art. 377",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Compensação e cessão de crédito",
+   "resumo": "O devedor notificado que nada opõe à cessão não pode opor ao cessionário a compensação que teria contra o cedente. Se a cessão não lhe foi notificada, pode opor ao cessionário a compensação do crédito que antes tinha contra o cedente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O artigo liga a compensação à notificação da cessão de crédito. Se o devedor foi notificado e nada opôs, perde a compensação que teria contra o cedente. Se não foi notificado, pode opor ao cessionário a compensação do crédito que antes tinha contra o cedente."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Situação do devedor",
+      "Pode opor compensação ao cessionário?"
+     ],
+     "linhas": [
+      [
+       "Notificado e nada opôs",
+       "Não"
+      ],
+      [
+       "Não notificado",
+       "Sim, do crédito que antes tinha contra o cedente"
+      ]
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Inverter: dizer que o devedor notificado e silente mantém a compensação contra o cessionário."
+    }
+   ],
    "juris": [],
    "revisao": "05fbf1c82096",
    "rubrica": "",
@@ -12895,15 +13689,29 @@
    "questoes_ids": [
     "q-ls-25144",
     "q-ls-25145"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-378",
    "slug": "art-378-comentado",
    "rotulo": "Art. 378",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Dívidas pagáveis em lugares diferentes",
+   "resumo": "Quando as duas dívidas não são pagáveis no mesmo lugar, não se compensam sem dedução das despesas necessárias à operação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Lugares de pagamento diferentes não impedem a compensação. A lei exige apenas que se deduzam, no cálculo, as despesas necessárias à operação de compensação."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana deve pagar a Bruno em Recife, e Bruno deve pagar a Ana em Manaus. As dívidas podem ser compensadas, com dedução das despesas necessárias à operação."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a diferença de lugar de pagamento impede a compensação."
+    }
+   ],
    "juris": [],
    "revisao": "4b338ac6feb6",
    "rubrica": "",
@@ -12912,15 +13720,29 @@
    "questoes_ids": [
     "q-ls-25146",
     "q-ls-25147"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-379",
    "slug": "art-379-comentado",
    "rotulo": "Art. 379",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Várias dívidas compensáveis",
+   "resumo": "Se a mesma pessoa tiver várias dívidas compensáveis, observam-se, ao compensá-las, as regras da imputação do pagamento.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quando alguém tem várias dívidas compensáveis com a mesma pessoa, é preciso saber quais se compensam primeiro. A lei manda aplicar as regras da imputação do pagamento (arts. 352 a 355)."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve a Ana duas dívidas vencidas, de R$ 2 mil e de R$ 5 mil, e tem contra ela um crédito de R$ 2 mil. Para saber qual dívida se compensa, aplicam-se as regras da imputação: primeiro a escolha do devedor (art. 352)."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, nesse caso, o credor escolhe livremente a dívida compensada."
+    }
+   ],
    "juris": [],
    "revisao": "2fe24dcfdfcc",
    "rubrica": "",
@@ -12929,15 +13751,29 @@
    "questoes_ids": [
     "q-ls-25148",
     "q-ls-25149"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-380",
    "slug": "art-380-comentado",
    "rotulo": "Art. 380",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Compensação e direito de terceiro",
+   "resumo": "Não se admite compensação em prejuízo de direito de terceiro. O devedor que se torne credor do seu credor depois de penhorado o crédito deste não pode opor ao exequente a compensação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A compensação não pode prejudicar direito de terceiro. O artigo dá o exemplo da penhora: se o crédito do credor já foi penhorado e só depois o devedor se tornou credor dele, o devedor não pode opor a compensação ao exequente."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Um credor de Ana penhora o crédito que ela tem contra Bruno. Depois disso, Bruno passa a ser credor de Ana. Bruno não pode opor ao exequente a compensação que teria contra Ana."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a compensação vale contra o exequente mesmo se o crédito recíproco surgiu depois da penhora."
+    }
+   ],
    "juris": [],
    "revisao": "939402ba4e46",
    "rubrica": "",
@@ -12946,15 +13782,33 @@
    "questoes_ids": [
     "q-ls-25150",
     "q-ls-25151"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-381",
    "slug": "art-381-comentado",
    "rotulo": "Art. 381",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Confusão",
+   "resumo": "Extingue-se a obrigação quando se confundem na mesma pessoa as qualidades de credor e devedor.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Na confusão, a mesma pessoa passa a ser credora e devedora da mesma obrigação, e a obrigação se extingue."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve R$ 10 mil ao pai. O pai morre e Bruno é seu único herdeiro, recebendo o crédito. Credor e devedor se confundem em Bruno, e a obrigação se extingue."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Compensação envolve duas obrigações recíprocas entre pessoas diferentes. Confusão envolve uma só obrigação, cujas posições de credor e devedor se reúnem na mesma pessoa."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Chamar de compensação a hipótese em que o devedor herda o próprio crédito contra si."
+    }
+   ],
    "juris": [],
    "revisao": "0ade6ed52a63",
    "rubrica": "",
@@ -12963,15 +13817,29 @@
    "questoes_ids": [
     "q-ls-25152",
     "q-ls-25153"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-382",
    "slug": "art-382-comentado",
    "rotulo": "Art. 382",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Confusão total ou parcial",
+   "resumo": "A confusão pode verificar-se a respeito de toda a dívida, ou só de parte dela.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "A confusão não precisa abranger a dívida inteira. Pode ser parcial, extinguindo a obrigação só na parte em que as qualidades de credor e devedor se reúnem."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deve R$ 10 mil ao pai, que morre deixando Bruno e a irmã como herdeiros em partes iguais. A confusão atinge só a parte do crédito que cabe a Bruno."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a confusão só ocorre se abranger a dívida toda."
+    }
+   ],
    "juris": [],
    "revisao": "8ce9577af8c0",
    "rubrica": "",
@@ -12980,15 +13848,29 @@
    "questoes_ids": [
     "q-ls-25154",
     "q-ls-25155"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-383",
    "slug": "art-383-comentado",
    "rotulo": "Art. 383",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Confusão na solidariedade",
+   "resumo": "A confusão na pessoa do credor ou devedor solidário só extingue a obrigação até a concorrência da respectiva parte no crédito ou na dívida, subsistindo quanto ao mais a solidariedade.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se a confusão atinge um credor ou um devedor solidário, a obrigação se extingue só na parte dele. Quanto ao restante, a solidariedade continua."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno e Carlos devem solidariamente R$ 20 mil a Ana, com partes iguais. Bruno herda o crédito de Ana. A obrigação se extingue até R$ 10 mil, a parte de Bruno, e subsiste quanto ao mais."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a confusão na pessoa de um devedor solidário extingue a dívida inteira para todos."
+    }
+   ],
    "juris": [],
    "revisao": "5c38f2ff48a9",
    "rubrica": "",
@@ -12997,15 +13879,29 @@
    "questoes_ids": [
     "q-ls-25156",
     "q-ls-25157"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-384",
    "slug": "art-384-comentado",
    "rotulo": "Art. 384",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Cessação da confusão",
+   "resumo": "Cessando a confusão, restabelece-se logo, com todos os seus acessórios, a obrigação anterior.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se a causa da confusão desaparece, a obrigação anterior volta imediatamente, com todos os seus acessórios."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno herda o crédito que o pai tinha contra ele, mas o testamento que o fez herdeiro é anulado. Cessa a confusão, e a dívida de Bruno volta a existir, com seus acessórios."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que, cessada a confusão, a obrigação volta sem os acessórios."
+    }
+   ],
    "juris": [],
    "revisao": "aff7b72cd873",
    "rubrica": "",
@@ -13014,15 +13910,29 @@
    "questoes_ids": [
     "q-ls-25158",
     "q-ls-25159"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-385",
    "slug": "art-385-comentado",
    "rotulo": "Art. 385",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Remissão da dívida",
+   "resumo": "A remissão da dívida, aceita pelo devedor, extingue a obrigação, mas sem prejuízo de terceiro.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Remissão é o perdão da dívida pelo credor. Para extinguir a obrigação, a lei exige que o devedor a aceite. E o perdão não pode prejudicar terceiro."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana perdoa a dívida de Bruno, e Bruno aceita. A obrigação se extingue. Se, porém, o crédito de Ana estava penhorado por um credor dela, o perdão não pode prejudicar esse credor."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a remissão é ato unilateral que dispensa a aceitação do devedor."
+    }
+   ],
    "juris": [],
    "revisao": "28c4c983fa72",
    "rubrica": "",
@@ -13031,15 +13941,29 @@
    "questoes_ids": [
     "q-ls-25160",
     "q-ls-25161"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-386",
    "slug": "art-386-comentado",
    "rotulo": "Art. 386",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Devolução do título",
+   "resumo": "A devolução voluntária do título da obrigação, quando por escrito particular, prova a desoneração do devedor e seus coobrigados, se o credor for capaz de alienar e o devedor capaz de adquirir.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Se o credor devolve voluntariamente ao devedor o título da obrigação feito por escrito particular, isso prova a desoneração do devedor e de seus coobrigados. A lei exige que o credor seja capaz de alienar e o devedor capaz de adquirir."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Ana devolve a Bruno, por vontade própria, a nota promissória que ele lhe emitiu. Sendo ambos capazes, a devolução prova que Bruno e os coobrigados foram desonerados."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a regra vale para título por escritura pública ou que a devolução não aproveita aos coobrigados."
+    }
+   ],
    "juris": [],
    "revisao": "0f12ca750112",
    "rubrica": "",
@@ -13048,15 +13972,29 @@
    "questoes_ids": [
     "q-ls-25162",
     "q-ls-25163"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-387",
    "slug": "art-387-comentado",
    "rotulo": "Art. 387",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Restituição do objeto empenhado",
+   "resumo": "A restituição voluntária do objeto empenhado prova a renúncia do credor à garantia real, não a extinção da dívida.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quando o credor devolve voluntariamente o bem dado em penhor, a lei presume que renunciou à garantia. A dívida, porém, continua: só a garantia real se vai."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno deu um relógio em penhor a Ana. Ana devolve o relógio por vontade própria. Ana perde a garantia, mas Bruno continua devendo."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que a devolução do objeto empenhado prova a extinção da dívida."
+    }
+   ],
    "juris": [],
    "revisao": "2e8568b9bfb2",
    "rubrica": "",
@@ -13065,15 +14003,29 @@
    "questoes_ids": [
     "q-ls-25164",
     "q-ls-25165"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-388",
    "slug": "art-388-comentado",
    "rotulo": "Art. 388",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Remissão a um dos codevedores",
+   "resumo": "A remissão concedida a um dos codevedores extingue a dívida na parte a ele correspondente; ainda que o credor reserve a solidariedade contra os outros, não pode cobrar deles sem deduzir a parte remitida.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O perdão dado a um dos codevedores extingue a dívida só na parte dele. O credor pode manter a solidariedade contra os demais, mas, ao cobrá-los, tem de deduzir a parte perdoada."
+    },
+    {
+     "tipo": "exemplo",
+     "texto": "Bruno, Carlos e Diego devem solidariamente R$ 30 mil a Ana, em partes iguais. Ana perdoa Bruno. Ela pode cobrar de Carlos ou de Diego, mas só R$ 20 mil."
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Dizer que o credor que reservou a solidariedade pode cobrar o total dos demais codevedores."
+    }
+   ],
    "juris": [],
    "revisao": "37808701fda0",
    "rubrica": "",
@@ -13082,7 +14034,8 @@
    "questoes_ids": [
     "q-ls-25166",
     "q-ls-25167"
-   ]
+   ],
+   "revisado_em": "2026-12-07"
   },
   {
    "unit": "n10406-2002-art-389",
