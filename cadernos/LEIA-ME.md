@@ -153,6 +153,9 @@ as questões cobravam e o caderno não trazia entraram no aprofundamento, em "Ma
 ## Artigos comentados no tema (0.43.0)
 O card do tema mostra "Artigos comentados:" com link para cada artigo de `dispositivos` que já tem página na lei seca comentada (`tpl_por_unit()` em `includes/lei-seca.php`). No sentido inverso, o artigo comentado mostra "Teoria no caderno:" com até 3 temas escritos que o citam em `dispositivos` (`tpc_temas_por_unit()`). Nada a preencher à mão: basta o campo `dispositivos` estar certo.
 
+## Links automáticos no texto (0.51.0, pedido do Jonatan em 07/12/2026)
+Menção a artigo que tem página comentada publicada vira link para ela na hora de montar a página (`includes/links-artigos.php`); nada se escreve à mão nem nos JSON. Regras: só a 1ª menção de cada artigo por tema, no máximo 10 links por tema; o texto do link é a própria menção; menção sem a lei ("art. 121") só vira link se o tema tem esse artigo em `dispositivos` e nenhuma outra lei aparece logo depois; fora de títulos, links, citação literal, Certo/Errado, pegadinhas e rodapés de fonte. "Leia na íntegra" do card da lei aponta para o artigo comentado (um artigo só) ou para a âncora do artigo na página da lei. Os informativos usam o mesmo código (sem a regra do `dispositivos`). Como o link só existe para página publicada, artigo que sai do ar (`revisao_pendente`) leva o link junto: não há link quebrado a conferir. Teste: `php ferramentas/links/testa-links.php`. Escreva a lei junto do número ("art. 5º, X, da CF") quando o tema citar artigo de outra lei.
+
 ## Peso do HTML (0.44.0)
 O Google lê só os 2 MB iniciais do HTML (blog do Google, mar/2026). O Processual Civil chegou a 2,09 MB. A caixa "Marcar como lido" sai vazia do PHP (`data-tpi-montar`) e o `tpi.js` (`montaLido`) monta o botão: −270 KB nesse caderno. Caderno novo passando de 1,8 MB: avisar antes de crescer mais (próximo passo é dividir ou dar página própria a temas, decisão pendente com dados do Search Console).
 

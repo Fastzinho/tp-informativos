@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.50.0
+ * Version:           0.51.0
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.50.0' );
+define( 'TPI_VERSION', '0.51.0' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -23,6 +23,7 @@ require_once __DIR__ . '/includes/medicao.php';
 require_once __DIR__ . '/includes/ramos.php';
 require_once __DIR__ . '/includes/cadernos.php';
 require_once __DIR__ . '/includes/lei-seca.php';
+require_once __DIR__ . '/includes/links-artigos.php';
 require_once __DIR__ . '/includes/concursos.php';
 require_once __DIR__ . '/includes/como-estudar.php';
 require_once __DIR__ . '/includes/vitrine.php';
@@ -590,6 +591,15 @@ function tpi_wrap_content( $content ) {
 	$tipo = tpi_meta( $id, 'tp_tipo' );
 	$pre  = '';
 	$pos  = '';
+
+	// 0.51.0: "art. 121 do CP" no texto do julgado vira link para o artigo comentado (includes/links-artigos.php).
+	if ( in_array( $tipo, array( 'periodico', 'julgado', 'teses' ), true ) && function_exists( 'tpla_linkar' ) ) {
+		$ctx     = tpla_ctx();
+		$content = tpla_linkar( $content, $ctx );
+		if ( $ctx['n'] ) {
+			wp_enqueue_style( 'tp-cadernos', TPI_URL . 'assets/tpc.css', array(), TPI_VERSION ); // gaveta do comentário
+		}
+	}
 
 	if ( 'periodico' === $tipo && 'previsto' === tpi_meta( $id, 'tp_status' ) ) {
 		$pre .= sprintf(

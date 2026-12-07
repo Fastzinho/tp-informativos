@@ -452,7 +452,7 @@ function tpc_lei_regras( $l ) {
 		$h .= '</p>';
 	}
 	$h .= tpc_literalidades( $l['literalidades'] ?? null );
-	$h .= '<p class="tpc-fonte">Leia na íntegra: ' . esc_html( $l['ref'] ?? '' );
+	$h .= '<p class="tpc-fonte">Leia na íntegra: ' . ( function_exists( 'tpla_leia' ) ? tpla_leia( $l ) : esc_html( $l['ref'] ?? '' ) ); // 0.51.0
 	if ( ! empty( $l['url'] ) ) {
 		$h .= ' · <a href="' . esc_url( $l['url'] ) . '" rel="noopener" target="_blank">texto oficial</a>';
 	}
@@ -833,6 +833,10 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
 			$h .= ' <a href="' . esc_url( tpc_link_tema( $r ) ) . '">' . esc_html( $r->post_title ) . '</a>';
 		}
 		$h .= '</p>';
+	}
+	if ( function_exists( 'tpla_linkar' ) ) { // 0.51.0: menções a artigos viram link para o artigo comentado
+		$ctx = tpla_ctx( $t['dispositivos'] ?? array() );
+		$h   = tpla_linkar( $h, $ctx );
 	}
 	return $h . '</article>';
 }
