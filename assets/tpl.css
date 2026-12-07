@@ -242,3 +242,60 @@ mark.tpl-mk.u { background: none; border-radius: 0; text-decoration-style: solid
 .tpl-lei--card .tpl-jj p { font-family: inherit; font-size: .9rem; line-height: 1.5; margin: 0; }
 .tpl-lei--card .tpl-jj .tpl-jj__aviso, .tpl-lei--card .tpl-jj .tpl-jj__estado { font-size: .82rem; }
 .tpl-chips .tpl-chip-jj span, .tpl-chips .tpl-chip-com span { padding: 0; background: none; border-radius: 0; color: inherit; font-size: inherit; }
+
+/* 0.53.0: selos da lei seca (hediondo, ação penal, prazo, benefícios em tese, alterado). Sempre texto + ícone; sem
+   verde e sem vermelho (no app são Certo/Errado); contraste AA. A barrinha no parágrafo aparece com o selo aberto. */
+.tpl-selos { display: flex; flex-wrap: wrap; gap: .35rem; flex-basis: 100%; order: 9; margin: .1rem 0 0; padding: 0; list-style: none; }
+.tpl-selos li { margin: 0; padding: 0; }
+.tpl-selo { display: inline-flex; align-items: center; gap: .35rem; min-height: 30px; padding: .2rem .6rem; border: 1px solid transparent; border-radius: 6px; font: 700 .76rem/1.25 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: left; cursor: pointer; background: none; color: inherit; }
+button.tpl-selo:focus-visible { outline: 3px solid var(--tpi-areia); outline-offset: 2px; }
+.tpl-selo svg { width: 14px; height: 14px; flex: none; }
+.tpl-selo small { font-weight: 600; font-size: .72rem; opacity: .92; }
+.tpl-selo--hed { background: #3f2456; border-color: #3f2456; color: #fff; }
+.tpl-selo--aca { background: #eaf1f9; border-color: #9db8d8; color: #17406b; }
+.tpl-selo--pri { background: #f7ecd6; border-color: #d8bf8a; color: #5e4413; }
+.tpl-selo--pra { background: #eef0f3; border-color: #b9c1cc; color: #2f3a48; }
+.tpl-selo--ben { background: #fff; border-color: #b9c1cc; color: #2f3a48; }
+.tpl-selo--alt { background: #fff; border: 1px dashed var(--tpi-areia); color: #6b4c12; font-weight: 600; }
+button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px currentColor; }
+.tpl-selo--hed[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #3f2456; }
+.tpl-selo-pop { margin: .2rem 0 .7rem; padding: .7rem .85rem; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio-p); background: var(--tpi-nevoa); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.tpl-lei .tpl-selo-pop p, .tpl-selo-pop p { font-family: inherit; font-size: .9rem; line-height: 1.5; margin: 0 0 .35rem; }
+.tpl-selo-pop ul { margin: .2rem 0 .4rem; padding-left: 1.1rem; font-size: .88rem; }
+.tpl-lei .tpl-selo-pop p.tpl-selo-fonte, .tpl-selo-fonte { font-size: .8rem; color: var(--tpi-suave); margin: .35rem 0 0; }
+.tpl-tab .tpl-selo-tab { width: 100%; min-width: 0; border-collapse: collapse; font-size: .82rem; background: #fff; }
+.tpl-tab .tpl-selo-tab th, .tpl-tab .tpl-selo-tab td { padding: .35rem .45rem; line-height: 1.35; border-bottom: 1px solid var(--tpi-linha); text-align: left; vertical-align: top; }
+.tpl-selo-tab tbody th { white-space: nowrap; }
+.tpl-tab .tpl-selo-tab thead th { font-size: .72rem; text-transform: none; letter-spacing: 0; }
+.tpl-selo-tab .tpl-b-s { font-weight: 700; color: #17406b; }
+.tpl-selo-tab .tpl-b-n { color: var(--tpi-suave); }
+.tpl-selo-tab .tpl-b-v, .tpl-selo-tab .tpl-b-q { color: #6b4c12; }
+.tpl-lei p[data-tpl-selos] { position: relative; }
+.tpl-art[data-tpl-ver] p[data-tpl-selos]::before { content: ""; position: absolute; left: -.75rem; top: .25rem; bottom: .25rem; width: 3px; border-radius: 2px; background: transparent; }
+.tpl-art[data-tpl-ver="hed"] p[data-tpl-selos~="hed"]::before { background: #3f2456; }
+.tpl-art[data-tpl-ver="aca"] p[data-tpl-selos~="aca"]::before { background: #17406b; }
+.tpl-art[data-tpl-ver="pra"] p[data-tpl-selos~="pra"]::before { background: #2f3a48; }
+.tpl-art[data-tpl-ver="hed"] p[data-tpl-selos~="hed"], .tpl-art[data-tpl-ver="aca"] p[data-tpl-selos~="aca"], .tpl-art[data-tpl-ver="pra"] p[data-tpl-selos~="pra"] { background: #fbf6ea; border-radius: 4px; box-shadow: 0 0 0 3px #fbf6ea; }
+.tpl-selos-box { margin: 1rem 0; }
+/* Caixa "Selos nos artigos" (escolha do aluno). */
+.tpl-selos-cfg { margin: 0 0 1rem; padding: .55rem .85rem; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio-p); background: #fff; font-size: .9rem; }
+.tpl-selos-cfg summary { cursor: pointer; font-weight: 700; color: var(--tpi-verde); min-height: 32px; display: flex; align-items: center; }
+.tpl-selos-cfg__n { font-weight: 400; color: var(--tpi-suave); }
+.tpl-selos-cfg p { margin: .35rem 0 .5rem; color: var(--tpi-suave); }
+.tpl-selos-cfg fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
+.tpl-selos-cfg legend { font-weight: 700; font-size: .82rem; padding: 0; margin-bottom: .35rem; }
+.tpl-selos-op { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; cursor: pointer; }
+.tpl-selos-op input { width: 18px; height: 18px; accent-color: var(--tpi-verde-escuro); }
+.tpl-selos-op .tpl-selo { cursor: pointer; }
+.tpl-sem-hed .tpl-selo-li--hed, .tpl-sem-hed .tpl-selo-pop--hed,
+.tpl-sem-aca .tpl-selo-li--aca, .tpl-sem-aca .tpl-selo-pop--aca,
+.tpl-sem-ben .tpl-selo-li--ben, .tpl-sem-ben .tpl-selo-pop--ben,
+.tpl-sem-pra .tpl-selo-li--pra, .tpl-sem-pra .tpl-selo-pop--pra,
+.tpl-sem-alt .tpl-selo-li--alt, .tpl-sem-alt .tpl-selo-pop--alt { display: none !important; }
+@media (max-width: 600px) {
+	.tpl-selo { font-size: .74rem; padding: .2rem .5rem; }
+	.tpl-art[data-tpl-ver] p[data-tpl-selos]::before { left: -.6rem; }
+	.tpl-selo-pop { padding: .55rem .55rem; }
+	.tpl-tab .tpl-selo-tab { font-size: .74rem; }
+	.tpl-tab .tpl-selo-tab th, .tpl-tab .tpl-selo-tab td { padding: .3rem .28rem; }
+}

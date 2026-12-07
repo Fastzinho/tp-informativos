@@ -1,10 +1,13 @@
-# Conferência da Lei seca comentada, só nos PRs que mexem em lei-seca/*.json, sem instalar nada (~10 s).
+# Conferência da Lei seca comentada e dos selos, só nos PRs que mexem na lei seca, sem instalar nada (~10 s).
 name: Lei seca
 
 on:
   pull_request:
     paths:
       - 'lei-seca/*.json'
+      - 'lei-seca/selos/*.json'
+      - 'lei-seca/texto/*.json'
+      - 'ferramentas/lei-seca/selos.py'
       - 'ferramentas/lei-seca/confere.py'
       - 'ferramentas/lei-seca/testa-grifos.js'
       - 'assets/tplg.js'
@@ -17,3 +20,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 ferramentas/lei-seca/confere.py
       - run: node ferramentas/lei-seca/testa-grifos.js
+      - run: python3 ferramentas/lei-seca/selos.py

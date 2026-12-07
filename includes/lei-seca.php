@@ -461,11 +461,39 @@ function tpl_linhas_dados( $texto ) {
 function tpl_len_js( $s ) {
 	return (int) ( strlen( (string) mb_convert_encoding( (string) $s, 'UTF-16LE', 'UTF-8' ) ) / 2 );
 }
-function tpl_linhas_lei( $texto ) {
+/* 0.53.0: caminho do dispositivo para os selos ('caput', '§ 2º-A', 'Parágrafo único', '§ 1º, IV'), igual ao selos.py. */
+function tpl_rot_norm( $r ) {
+	$r = trim( preg_replace( '/[\s\x{00A0}]+/u', ' ', (string) $r ) );
+	$r = trim( preg_replace( '/[.\-–—\s]+$/u', '', $r ) );
+	$r = preg_replace( '/^§\s*/u', '§ ', $r );
+	$r = preg_replace( '/(\d)[°o]/u', '$1º', $r );
+	$r = preg_replace( '/\s*[-–]\s*/u', '-', $r );
+	return preg_match( '/^par[áa]grafo/iu', $r ) ? 'Parágrafo único' : $r;
+}
+function tpl_linhas_lei( $texto, $marcas = array() ) {
 	$classe = array( 'inc' => 'tpl-d tpl-inc', 'ali' => 'tpl-d tpl-ali', 'sub' => 'tpl-rub' );
 	$h      = '';
+	$par    = 'caput';
+	$inc    = '';
 	foreach ( tpl_linhas_dados( $texto ) as $x ) {
-		$h .= '<p class="' . ( $classe[ $x['kind'] ] ?? 'tpl-d' ) . '">' . ( '' !== $x['rot'] ? '<strong>' . esc_html( $x['rot'] ) . '</strong> ' : '' );
+		$sel = '';
+		if ( $marcas ) {
+			if ( 'caput' === $x['kind'] ) {
+				$par = 'caput';
+				$inc = '';
+			} elseif ( 'par' === $x['kind'] ) {
+				$par = tpl_rot_norm( $x['rot'] );
+				$inc = '';
+			} elseif ( 'inc' === $x['kind'] ) {
+				$inc = tpl_rot_norm( $x['rot'] );
+			}
+			$t = (array) ( $marcas[ $par ] ?? array() );
+			if ( '' !== $inc && in_array( $x['kind'], array( 'inc', 'ali', 'item' ), true ) ) {
+				$t = array_merge( $t, (array) ( $marcas[ $par . ', ' . $inc ] ?? array() ) );
+			}
+			$sel = $t ? ' data-tpl-selos="' . esc_attr( implode( ' ', array_unique( $t ) ) ) . '"' : '';
+		}
+		$h .= '<p class="' . ( $classe[ $x['kind'] ] ?? 'tpl-d' ) . '"' . $sel . '>' . ( '' !== $x['rot'] ? '<strong>' . esc_html( $x['rot'] ) . '</strong> ' : '' );
 		foreach ( $x['parts'] as $pt ) {
 			$h .= preg_match( '/^\((?=[^)]*(reda[çc][ãa]o|inclu[íi]d|acrescid|acrescentad|transformad|revogad|vide|vig[êe]ncia|nome jur[íi]dico|regulamento|vetad|renumerad|promulga|execu[çc][ãa]o suspensa|declara|convers[ãa]o|alterad|cancelad|suprimid|publicad|em vigor))/iu', $pt ) ? '<small class="tpl-nota">' . esc_html( $pt ) . '</small>' : esc_html( $pt );
 		}
@@ -575,11 +603,18 @@ function tpl_pagina_artigo( $id ) {
 	$p   = get_post( $id );
 	$d   = tpl_dados( $id );
 	$lei = tpl_dados( $p->post_parent );
+	// 0.53.0: os selos do artigo também na página do comentado (e no painel do app, que abre esta página).
+	$selos = function_exists( 'tpls_do_artigo' ) ? tpls_do_artigo( $lei['slug'] ?? '', $d['unit'] ?? '', $d['revisao'] ?? '' ) : array();
+	$sbox  = '';
+	if ( $selos ) {
+		list( $sul, $spop ) = tpls_html( $selos, 'c', $d['rotulo'] ?? '' );
+		$sbox = tpls_sprite() . '<div class="tpl-selos-box">' . $sul . $spop . '</div>' . tpls_script();
+	}
 	if ( tpl_eh_embed() ) {
 		// 0.39.0 (Jonatan, 01/12/2026): tela única. Saíram as abas Resumo | Comentado, o "Ler o comentário completo"
 		// e o "Em resumo", que repetiam a lei e o próprio comentário. O texto da lei fica recolhido no topo.
 		return '<div class="tpl tpl-embed-wrap"><p class="tpl-kicker">Artigo comentado</p><h1 class="tpl-h1">' . esc_html( $d['rotulo'] . ' ' . tpl_prep( $lei ) . $lei['sigla'] ) . ( ! empty( $d['tema'] ) ? ' · ' . esc_html( $d['tema'] ) : '' ) . '</h1>'
-			. '<details class="tpl-lei tpl-lei--dobra"><summary>Texto da lei' . ( ! empty( $d['rubrica'] ) ? ' · ' . esc_html( $d['rubrica'] ) : '' ) . '</summary>' . tpl_lei_html( $d['texto'] ?? '' ) . '</details>'
+			. $sbox . '<details class="tpl-lei tpl-lei--dobra"><summary>Texto da lei' . ( ! empty( $d['rubrica'] ) ? ' · ' . esc_html( $d['rubrica'] ) : '' ) . '</summary>' . tpl_lei_html( $d['texto'] ?? '' ) . '</details>'
 			. '<div class="tpl-com">' . tpl_comentado( $d ) . '</div></div>';
 	}
 	$irmaos = tpl_artigos( $p->post_parent );
@@ -599,7 +634,7 @@ function tpl_pagina_artigo( $id ) {
 		. ( $parte ? ' › <a href="' . esc_url( get_permalink( $p->post_parent ) . '#' . tpl_ancora( $d['rotulo'] ?? '' ) ) . '">Ver no texto da lei</a>' : '' ) . '</p>';
 	$h .= tpi_byline( array( array( 'atualizado em', get_the_modified_date( 'Y-m-d', $id ) ), array( 'conferido com o texto em vigor em', (string) ( $d['revisado_em'] ?? '' ) ) ) );
 	$h .= '<section class="tpl-lei" aria-label="Texto da lei"><p class="tpl-rot">Texto da lei' . ( ! empty( $d['rubrica'] ) ? ' · ' . esc_html( $d['rubrica'] ) : '' ) . '</p>' . tpl_lei_html( $d['texto'] ?? '' )
-		. tpl_fonte( $lei ) . '</section>';
+		. tpl_fonte( $lei ) . '</section>' . $sbox;
 	$h .= '<div class="tpl-com"><h2 class="tpl-h2">Comentário</h2>' . tpl_comentado( $d ) . '</div>';
 	// 0.43.0: o tema do caderno que trata deste artigo (campo "dispositivos"), no lugar de só /cadernos/.
 	$temas = function_exists( 'tpc_temas_por_unit' ) ? tpc_temas_por_unit( $d['unit'] ?? '' ) : array();
@@ -728,9 +763,12 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
 	// (o texto da lei já começa com ele). O h4 continua no HTML para leitor de tela e sumário: o rótulo fica oculto
 	// e só a rubrica aparece (pedido do Jonatan em 01/12/2026).
 	$titulo = '<span class="tpi-sr">' . esc_html( $a['rotulo'] . ( $a['rubrica'] ? ' · ' : '' ) ) . '</span>' . esc_html( $a['rubrica'] );
+	// 0.53.0: selos (hediondo, ação penal, prazo, benefícios em tese, alterado) numa linha própria do cabeçalho.
+	$selos = function_exists( 'tpls_do_artigo' ) ? tpls_do_artigo( $lei['slug'] ?? '', $a['unit'], $a['revisao'] ?? '' ) : array();
+	list( $selos_ul, $selos_pop ) = $selos ? tpls_html( $selos, $anc, $a['rotulo'] ) : array( '', '' );
 	return '<article class="tpl-art" id="' . esc_attr( $anc ) . '" data-tpl-unit="' . esc_attr( $a['unit'] ) . '" data-tpl-rev="' . esc_attr( $a['revisao'] ?? '' ) . '">'
-		. '<div class="tpl-lei tpl-lei--card"><header><h4' . ( $a['rubrica'] ? '' : ' class="tpl-h-sr"' ) . '>' . $titulo . '</h4>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . $praticar . '</header>'
-		. '<div class="tpl-linhas">' . tpl_linhas_lei( $a['texto'] ) . '</div>'
+		. '<div class="tpl-lei tpl-lei--card"><header><h4' . ( $a['rubrica'] ? '' : ' class="tpl-h-sr"' ) . '>' . $titulo . '</h4>' . ( $chips ? '<p class="tpl-chips">' . $chips . '</p>' : '' ) . $praticar . $selos_ul . '</header>' . $selos_pop
+		. '<div class="tpl-linhas">' . tpl_linhas_lei( $a['texto'], $selos ? tpls_marcas( $selos ) : array() ) . '</div>'
 		. tpl_julgados_card( $jj, $anc, $lei['slug'] ?? '' ) . '</div></article>';
 }
 
@@ -758,6 +796,7 @@ function tpl_pagina_lei( $id ) {
 		$h .= '</div>';
 	}
 	$h .= tpl_mais_cobrados( $tx, $id );
+	$h .= function_exists( 'tpls_caixa' ) ? tpls_caixa( $d['slug'] ?? get_post_field( 'post_name', $id ) ) : ''; // 0.53.0: selos
 	if ( ! $pts ) {
 		return $h . '</div>';
 	}
@@ -799,6 +838,7 @@ function tpl_pagina_lei( $id ) {
 	}
 	$h .= '</div></div>';
 	$h .= tpv_cta_lei();
+	$h .= function_exists( 'tpls_script' ) ? tpls_script() : '';
 	return $h . '<footer class="tpc-rodape">' . tpl_fonte( $d ) . '<p><strong>A lei muda.</strong> O texto é conferido toda semana com a fonte oficial, e a data de atualização aparece no topo.</p><p>Achou algo errado ou desatualizado? Avise em contato@tchaupobreza.com.br.</p></footer>'
 		. '<script>(function(){var b=document.querySelector("[data-tpl-busca]");if(!b)return;b.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var m=b.value.trim().toLowerCase().replace(/^art(igo)?\.?\s*/,"").match(/^(\d[\d.]*)(?:º|o)?(?:\s*-?\s*([a-z]))?$/);if(!m)return;e.preventDefault();var n=parseInt(m[1].replace(/\./g,""),10);var id="art-"+(n>=1000?Math.floor(n/1000)+"-"+String(n%1000).padStart(3,"0"):n)+(m[2]?"-"+m[2]:"");var el=document.getElementById(id);if(el){location.hash=id;}else{var v=document.querySelector(".tpc-sumario__vazio");if(v){v.hidden=false;}}});})();</script>'
 		. '</div>';
