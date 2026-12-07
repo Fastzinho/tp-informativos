@@ -88,8 +88,15 @@ NOTA = re.compile(r"\(([^()]*(?:\([^()]*\)[^()]*)*)\)")
 MUDA = re.compile(r"reda[çc][ãa]o|acrescid|inclu[íi]d|revogad|transformad|renumerad|mantido pelo Congresso|nome jur[íi]dico", re.I)
 NORMA = re.compile(r"(Lei Complementar|Lei|Emenda Constitucional|Medida Provis[óo]ria|Decreto-Lei)\s+n[º°o]\.?\s*([\d.]+),?\s+de\s+(\d{1,2})/(\d{1,2})/(\d{4})")
 DATA = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{4})")
-# A CF do app traz só o ano ("Emenda Constitucional nº 141, de 2026"): a data fica 31/12 daquele ano.
+# A CF do app traz só o ano ("Emenda Constitucional nº 141, de 2026"): a data vem de DATA_EC; na falta, 31/12 daquele ano.
 NORMA_ANO = re.compile(r"(Lei Complementar|Lei|Emenda Constitucional|Medida Provis[óo]ria|Decreto-Lei)\s+n[º°o]\.?\s*([\d.]+),?\s+de\s+(\d{4})\b")
+# Data real das emendas recentes (quadro de emendas do Planalto, conferido em 07/12/2026). Sem isso o selo
+# mostrava 31/12 do ano, data futura (EC 142, de 3/12/2026, aparecia como "alterado em 31/12/2026").
+# Emenda nova: somar aqui no mesmo PR que atualiza a CF (roteiro VIGIA.md do app).
+DATA_EC = {"128": date(2022, 12, 22), "129": date(2023, 7, 5), "130": date(2023, 10, 3), "131": date(2023, 10, 3),
+           "132": date(2023, 12, 20), "133": date(2024, 8, 22), "134": date(2024, 9, 24), "135": date(2024, 12, 20),
+           "136": date(2025, 9, 9), "137": date(2025, 12, 9), "138": date(2025, 12, 19), "139": date(2026, 5, 5),
+           "140": date(2026, 10, 16), "141": date(2026, 10, 16), "142": date(2026, 12, 3)}
 JANELA = 3  # anos guardados no "auto" (o site mostra só os últimos 12 meses)
 
 
@@ -105,7 +112,9 @@ def alteracoes(texto):
             normas = NORMA.findall(n)
             if not normas and NORMA_ANO.search(n):
                 normas = NORMA_ANO.findall(n)
-                datas = [date(int(normas[-1][2]), 12, 31)]
+                tp_, num_, ano_ = normas[-1]
+                d_ec = DATA_EC.get(num_.replace(".", "")) if tp_ == "Emenda Constitucional" else None
+                datas = [d_ec if d_ec and d_ec.year == int(ano_) else date(int(ano_), 12, 31)]
             if not datas or not normas:
                 continue
             d = max(datas)
