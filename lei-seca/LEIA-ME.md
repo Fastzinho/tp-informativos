@@ -84,3 +84,5 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 
 ## Ponte com os cadernos (0.43.0, SEO, 04/12/2026)
 A página do artigo comentado ganha "Teoria no caderno:" com os temas escritos que citam a unidade em `dispositivos`, e o tema do caderno ganha "Artigos comentados:". Vem do campo `dispositivos` dos cadernos; não há campo novo aqui.
+
+Desde a 0.51.0, a menção "art. X da LEI" no texto dos cadernos e dos informativos também vira link para o artigo comentado publicado (regras no `cadernos/LEIA-ME.md`, seção "Links automáticos no texto"). Artigo novo ganha os links no deploy seguinte.
