@@ -86,3 +86,17 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 A página do artigo comentado ganha "Teoria no caderno:" com os temas escritos que citam a unidade em `dispositivos`, e o tema do caderno ganha "Artigos comentados:". Vem do campo `dispositivos` dos cadernos; não há campo novo aqui.
 
 Desde a 0.51.0, a menção "art. X da LEI" no texto dos cadernos e dos informativos também vira link para o artigo comentado publicado (regras no `cadernos/LEIA-ME.md`, seção "Links automáticos no texto"). Artigo novo ganha os links no deploy seguinte.
+
+## 9. Selos nos artigos (0.53.0, pedido do Jonatan em 06-07/12/2026)
+Marcas curtas no card do artigo (página da lei) e na página do artigo comentado (também no painel do app). Tocar no selo abre a explicação, a fonte e, no texto da lei, uma barrinha nos parágrafos a que ele se refere. O aluno esconde os selos que quiser na caixa "Selos nos artigos" do topo da página (escolha guardada no aparelho).
+
+**Um arquivo por lei:** `lei-seca/selos/<lei>.json`, separado do comentário (não cruza com as threads de comentário).
+- `selos` (à mão): `hediondo` (rol da Lei 8.072, art. 1º), `acao` (só onde foge da regra; sem selo = pública incondicionada, art. 100 do CP, dito no topo da página) e `prazo` (prescrição ou decadência no CC e no CDC; critério do CC/2002: prescrição só nos arts. 205 e 206, os demais prazos extintivos são de decadência). Campos: `unit`, `tipo`, `subtipo` (ação: representacao, queixa, varia), `texto` e `alcance` (até 34 caracteres cada; o alcance diz o parágrafo), `linhas` (caminhos marcados: "caput", "§ 2º", "§ 1º, IV", "Parágrafo único"), `explica` (até 60 palavras), `fonte` (rótulo + `unit` + `trecho` literal do texto em vigor; súmula e enunciado só pelo nome), `rev` (revisão do artigo na conferência) e `conferido_em`.
+- `ignorar` (à mão): artigo que o script aponta e que não leva selo, com o motivo.
+- `auto` (gerado, nunca editar): "Alterado em AAAA" (redação mudada nos últimos 12 meses, pelas notas oficiais do texto) e "Benefícios em tese" (CP, crimes do ECA e do CDC): transação (pena máxima até 2 anos), sursis processual (mínima até 1 ano) e ANPP (mínima inferior a 4 anos; "caso" quando o tipo tem violência, ameaça ou resultado lesão/morte, ou é de ação privada), pela pena de cada figura, sem causas de aumento ou diminuição. Sursis da pena (art. 77) não entra: depende da pena aplicada.
+
+**Trava:** selo com `rev` diferente da revisão em vigor do artigo não aparece (o mesmo vale para o `auto`). Ao rever, conferir com o texto novo e atualizar `rev` e `conferido_em`.
+
+**Fluxo:** depois do `atualiza.py`, rodar `python3 ferramentas/lei-seca/selos.py --gera --app <clone do app>/codigo-fonte`. Zero erros antes do PR. O script confere: artigo, linhas e trecho da fonte no texto em vigor; rol de hediondos ida e volta com a Lei 8.072 (só com `--app`); toda frase de ação penal do CP com selo ou dispensa; todo prazo de prescrição/decadência do CC e do CDC com selo ou dispensa. Sem `--app` (no workflow) as fontes de outras leis não são conferidas. Selo novo à mão passa pela revisão independente (etapa 3a) antes do PR; a primeira leva (07/12/2026) passou e teve 15 correções.
+
+**Fora, por decisão:** ANPP como certeza (depende do caso), prescrição penal calculada (depende da pena aplicada e da idade), "pública incondicionada" em todo crime (ruído). Próximos candidatos: inconstitucional pelo STF, competência do Júri, equiparados a hediondo quando as leis entrarem no site.
