@@ -50,6 +50,12 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 |---|---|---|
 | `aplicacao-da-pena` | 1 | STJ 909: Atenuante da confissão espontânea |
 
+## Direito Penal: Parte Especial (`direito-penal-parte-especial`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `assedio-sexual` | 1 | STJ 893: Superior hierárquico e ascendência |
+
 ## Direito Previdenciário (`direito-previdenciario`)
 
 | Tema (slug) | Conceitos que pedem | Onde |
