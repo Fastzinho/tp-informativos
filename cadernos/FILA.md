@@ -77,3 +77,4 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 | Tema (slug) | Conceitos que pedem | Onde |
 |---|---|---|
 | `imposto-de-renda` | 2 | STJ 902: Lucro presumido; STJ 902: IR retido na fonte em remessa ao exterior |
+| `reforma-tributaria` | 1 | STF 1224: IBS e CBS |
