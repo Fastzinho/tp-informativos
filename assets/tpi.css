@@ -693,3 +693,47 @@ h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800;
  .tpr-alterna button{font-size:.9rem;padding:.3rem .6rem;white-space:nowrap}
  .tpr-rot-longo{display:none}.tpr-rot-curto{display:inline}
 }
+
+/* 0.55.0 Coluna lateral (julgado e edição): sumário que acompanha a leitura + newsletter + app.
+   Só a partir de 1280px, flutuando na margem direita ao lado do texto, fixa (sticky) do topo ao fim.
+   Abaixo disso some: o sumário do texto fica no fluxo e a newsletter aparece no meio do julgado. */
+.tpi-lateral { display: none; }
+@media (min-width: 1280px) {
+  .tpi-pagina .entry-content:has(> .tpi-lateral) { position: relative; }
+  .tpi-pagina .entry-content > .tpi-lateral {
+    --tpi-lat-w: min(270px, calc((100% - var(--wp--style--global--content-size, 645px)) / 2 - 4.5rem));
+    display: block; position: absolute; top: 0; bottom: 0; box-sizing: border-box;
+    right: max(1.5rem, calc((100% - var(--wp--style--global--content-size, 645px)) / 2 - var(--tpi-lat-w) - 3rem));
+    width: var(--tpi-lat-w); max-width: none !important; margin: 0 !important;
+    font-size: .9rem; line-height: 1.45; color: var(--tpi-suave);
+  }
+  .tpi-lateral__fixo { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; overscroll-behavior: contain; padding: 0 .25rem .5rem 0; scrollbar-width: thin; }
+  .tpi-pagina .entry-content:has(> .tpi-lateral) .tpi-sumario,
+  .tpi-pagina .entry-content:has(> .tpi-lateral) .tpi-newsletter--meio { display: none; }
+}
+.tpi-lateral__titulo { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--tpi-suave); }
+.tpi-pagina .entry-content .tpi-lateral ol { list-style: none; margin: 0 0 1.5rem; padding: 0; border-left: 2px solid var(--tpi-linha); }
+.tpi-pagina .entry-content .tpi-lateral li { margin: 0; padding: 0; line-height: 1.4; font-size: .875rem; }
+.tpi-pagina .entry-content .tpi-lateral__sumario a { display: block; margin-left: -2px; padding: .3rem 0 .3rem .8rem; border-left: 2px solid transparent; color: var(--tpi-suave); text-decoration: none; }
+.tpi-pagina .entry-content .tpi-lateral__sumario a:hover { color: var(--tpi-verde-escuro); text-decoration: underline; }
+.tpi-pagina .entry-content .tpi-lateral__sumario a[aria-current="true"] { border-left-color: var(--tpi-verde); color: var(--tpi-verde-escuro); font-weight: 700; }
+.tpi-lateral__nl { padding: 1rem 1rem 1.1rem; border: 1px solid #e7dfcb; border-radius: var(--tpi-raio); background: #faf6ec; }
+.tpi-pagina .entry-content .tpi-lateral__nl p { margin: 0 0 .6rem; line-height: 1.45; }
+.tpi-pagina .entry-content .tpi-lateral__nl .tpi-lateral__nl-titulo { margin: 0 0 .25rem; font-size: 1rem; font-weight: 700; color: var(--tpi-tinta); }
+.tpi-pagina .entry-content .tpi-lateral__nl .tpi-lateral__nl-desc { font-size: .85rem; color: var(--tpi-suave); }
+.tpi-lateral .tpi-nl-rotulo { color: var(--tpi-tinta); font-size: .8rem; margin-bottom: .25rem; }
+.tpi-lateral .tpi-nl-campos { display: block; }
+.tpi-lateral .tpi-nl-campos input[type="email"] { width: 100%; min-height: 44px; margin: 0 0 .5rem; padding: .55rem .75rem; border: 1px solid #c9d3cd; border-radius: var(--tpi-raio-p); font: inherit; font-size: .9rem; color: var(--tpi-tinta); background: #fff; box-sizing: border-box; }
+.tpi-lateral .tpi-nl-campos input[type="email"]:focus-visible { outline: 3px solid var(--tpi-areia); outline-offset: 1px; }
+.tpi-pagina .entry-content .tpi-lateral .tpi-btn { display: flex; width: 100%; min-height: 44px; justify-content: center; box-sizing: border-box; background: var(--tpi-verde); border-color: var(--tpi-verde); color: #fff; cursor: pointer; }
+.tpi-pagina .entry-content .tpi-lateral .tpi-btn:hover { background: var(--tpi-verde-escuro); border-color: var(--tpi-verde-escuro); }
+.tpi-pagina .entry-content .tpi-lateral p.tpi-nl-aviso { margin: .55rem 0 0; font-size: .75rem; line-height: 1.4; color: var(--tpi-suave); }
+.tpi-pagina .entry-content .tpi-lateral .tpi-nl-aviso a { color: var(--tpi-suave); }
+.tpi-pagina .entry-content .tpi-lateral p.tpi-nl-status { margin: .5rem 0 0; font-size: .85rem; color: var(--tpi-tinta); }
+.tpi-pagina .entry-content .tpi-lateral p.tpi-lateral__app { margin: 1rem 0 0; font-size: .85rem; }
+.tpi-pagina .entry-content .tpi-lateral__app a { color: var(--tpi-verde); }
+[data-tpi-conta="conta"] .tpi-lateral__app { display: none; }
+.tpi-newsletter--meio { margin: 2.5rem 0; }
+@media (prefers-reduced-motion: no-preference) { html:has(.tpi-lateral) { scroll-behavior: smooth; } }
+.tpi-pagina .entry-content .tpi-lateral ol.tpi-lateral__lista { counter-reset: tpilat; }
+.tpi-pagina .entry-content .tpi-lateral ol.tpi-lateral__lista a::before { counter-increment: tpilat; content: counter(tpilat) ". "; color: var(--tpi-areia); font-weight: 700; }

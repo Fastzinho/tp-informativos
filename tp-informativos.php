@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.54.1
+ * Version:           0.55.0
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.54.1' );
+define( 'TPI_VERSION', '0.55.0' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -676,10 +676,92 @@ function tpi_wrap_content( $content ) {
 	}
 
 	if ( 'julgado' === $tipo ) {
+		if ( ! $abas ) {
+			$content = tpi_newsletter_meio( $content );
+		}
 		$corpo = $pre . $content . $pos;
-		return $topo . ( $abas ? tpi_julgado_em_abas( $id, $corpo ) : $corpo );
+		$html  = $topo . ( $abas ? tpi_julgado_em_abas( $id, $corpo ) : $corpo );
+		return ( $abas || tpi_embed_app() ? '' : tpi_lateral( $id, $tipo, $html ) ) . $html;
 	}
-	return $pre . $content . $pos;
+	$html = $pre . $content . $pos;
+	if ( 'periodico' === $tipo && 'previsto' !== tpi_meta( $id, 'tp_status' ) && ! tpi_embed_app() ) {
+		return tpi_lateral( $id, $tipo, $html ) . $html;
+	}
+	return $html;
+}
+
+/**
+ * 0.55.0 (08/12/2026, pedido do Jonatan: "a lateral está subutilizada"): coluna lateral do julgado e da edição.
+ * - Só no desktop (>= 1280px, CSS): coluna absoluta (não empurra nada do texto; float empurrava a ficha) com sumário que acompanha a leitura + inscrição na newsletter + link discreto ao app.
+ *   Abaixo disso a coluna some; o sumário do texto continua no fluxo e a newsletter entra no meio do julgado.
+ * - Tudo vem pronto do servidor (sem layout pulando, sem script de terceiro); tpi.js só marca a seção atual.
+ * - Consentimento: só a newsletter, com dupla confirmação; nada de ofertas nem WhatsApp (LGPD, art. 8º, § 4º).
+ * - O link do app some para quem já tem conta (data-tpi-conta="conta", pintado por tpi.js).
+ */
+function tpi_lateral( $id, $tipo, $html ) {
+	$fora  = array( 'tpi-nl-titulo', 'tpi-nl-meio-titulo', 'tpi-citar-titulo', 'tpi-fonte-titulo', 'tpi-rod-t1', 'tpi-rod-t2', 'tpi-rod-t3' );
+	$itens = '';
+	$vistos = array();
+	if ( preg_match_all( '#<h2\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</h2>#si', $html, $m, PREG_SET_ORDER ) ) {
+		foreach ( $m as $h ) {
+			$alvo = $h[1];
+			$txt  = trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $h[2] ), ENT_QUOTES, 'UTF-8' ) ) );
+			if ( in_array( $alvo, $fora, true ) || '' === $txt || isset( $vistos[ $alvo ] ) ) {
+				continue;
+			}
+			$vistos[ $alvo ] = 1;
+			$itens .= '<li><a href="#' . esc_attr( $alvo ) . '">' . esc_html( $txt ) . '</a></li>';
+		}
+	}
+	if ( 'periodico' === $tipo ) {
+		// Na edição, o sumário de âncoras repetia o que está no topo; a lateral lista os julgados (link direto, rótulo curto).
+		$filhos = get_posts( array( 'post_type' => 'informativo', 'post_parent' => $id, 'numberposts' => 100, 'orderby' => 'menu_order date', 'order' => 'ASC' ) );
+		if ( $filhos ) {
+			$itens  = '';
+			$vistos = array();
+			foreach ( $filhos as $f ) {
+				$r        = tpi_resumo_de( $f->ID );
+				$vistos[] = $f->ID;
+				$itens   .= '<li><a href="' . esc_url( get_permalink( $f ) ) . '">' . esc_html( ! empty( $r['rotulo'] ) ? $r['rotulo'] : get_the_title( $f ) ) . '</a></li>';
+			}
+		}
+	}
+	$rotulo  = 'periodico' === $tipo ? 'Julgados desta edição' : 'Neste julgado';
+	$sumario = $itens && count( $vistos ) >= 2 ? '<nav class="tpi-lateral__sumario" aria-label="' . esc_attr( $rotulo ) . '"><p class="tpi-lateral__titulo" aria-hidden="true">' . esc_html( $rotulo ) . '</p><ol' . ( 'periodico' === $tipo ? ' class="tpi-lateral__lista"' : '' ) . '>' . $itens . '</ol></nav>' : '';
+
+	$form = tpi_kit_form_html( 'lateral' );
+	if ( '' === $form ) {
+		$pag  = get_page_by_path( 'newsletter' );
+		$form = $pag && 'publish' === $pag->post_status ? '<p><a class="tpi-btn" href="' . esc_url( get_permalink( $pag ) ) . '">Quero receber</a></p>' : '';
+	}
+	$nl = $form ? '<section class="tpi-lateral__nl" aria-labelledby="tpi-lat-nl-titulo"><p class="tpi-lateral__nl-titulo" id="tpi-lat-nl-titulo">Receba o próximo informativo</p>'
+		. '<p class="tpi-lateral__nl-desc">Um e-mail por semana, às quartas, com o STJ e o STF comentados.</p>' . $form . '</section>' : '';
+
+	$app_url = tpi_supabase()['appUrl'];
+	$app_url = function_exists( 'tpi_app_questoes_ligado' ) && 'julgado' === $tipo && tpi_app_questoes_ligado()
+		? tpi_app_questoes_url( $id )
+		: add_query_arg( 'visitante', 1, $app_url );
+	$app = '<p class="tpi-lateral__app">Prefere treinar? <a href="' . esc_url( $app_url ) . '" rel="nofollow" data-tpi-lateral-app="' . (int) $id . '">Estude no app, grátis: questões e flashcards com revisão automática</a></p>';
+
+	if ( '' === $sumario && '' === $nl ) {
+		return '';
+	}
+	return '<aside class="tpi-lateral" aria-label="Atalhos e inscrição"><div class="tpi-lateral__fixo">' . $sumario . $nl . $app . '</div></aside>';
+}
+
+/* 0.55.0: no celular não há coluna lateral; a inscrição entra no meio do julgado, antes de "Como o tema pode cair
+   em prova?" (fim da explicação, antes das questões). Sem esse título, não entra. No desktop com a lateral, some (CSS). */
+function tpi_newsletter_meio( $content ) {
+	if ( ! preg_match( '/<h2[^>]*\bid="como-o-tema-pode-cair-em-prova"/', $content, $m, PREG_OFFSET_CAPTURE ) ) {
+		return $content;
+	}
+	$form = tpi_kit_form_html( 'meio' );
+	if ( '' === $form ) {
+		return $content;
+	}
+	$bloco = '<section class="tpi-newsletter tpi-newsletter--meio" aria-labelledby="tpi-nl-meio-titulo"><h2 id="tpi-nl-meio-titulo">Quer o próximo informativo comentado no seu e-mail?</h2>'
+		. '<p>Um e-mail por semana, às quartas, com o STJ e o STF comentados como este.</p>' . $form . '</section>';
+	return substr( $content, 0, $m[0][1] ) . $bloco . substr( $content, $m[0][1] );
 }
 
 /**
