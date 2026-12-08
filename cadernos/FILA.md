@@ -71,3 +71,9 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 | `precedentes` | 2 | STF 1235: Ratio decidendi e obiter dictum; STJ 909: Superação prospectiva (prospective overruling) |
 | `producao-antecipada-de-provas` | 1 | STJ 907: Produção antecipada de provas |
 | `tutela-coletiva` | 1 | STJ 909: Difusos, coletivos e individuais homogêneos |
+
+## Direito Tributário (`direito-tributario`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `imposto-de-renda` | 2 | STJ 902: Lucro presumido; STJ 902: IR retido na fonte em remessa ao exterior |
