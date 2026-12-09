@@ -173,7 +173,15 @@ add_action( 'init', function () {
 /* 0.25.0: o título começa pelo que se busca ("edital verticalizado pmpe" = 1.000/mês no Ubersuggest, 24/11/2026;
  * "guia de estudos pm pe" = 0). "Guia de estudos" fica no fim do title e no sobretítulo. */
 function tpcon_titulo( $c ) {
-	return 'Edital verticalizado ' . $c['sigla'] . ( ! empty( $c['ano'] ) ? ' ' . $c['ano'] : '' ) . ': ' . $c['cargo'];
+	$extra = ! empty( $c['ano'] ) ? ' ' . $c['ano'] : ( tpcon_referencia( $c ) ? ' (pré-edital)' : '' );
+	return 'Edital verticalizado ' . $c['sigla'] . $extra . ': ' . $c['cargo'];
+}
+
+/* 0.57.0: cargo sem edital próprio nem anterior (ex.: PC-TO Oficial Investigador, cargo criado em 2025).
+ * "referencia" diz em qual edital de outro órgão a página se apoia ("edital da PC-PE 2026 (Cebraspe)");
+ * troca os textos de "último edital" e marca o título como pré-edital. Sai do JSON no dia do edital. */
+function tpcon_referencia( $c ) {
+	return ( empty( $c['ano'] ) && ! empty( $c['referencia'] ) ) ? (string) $c['referencia'] : '';
 }
 
 /* 0.50.0: title do Rank Math. Era "· guia de estudos" (sem busca); a busca "edital verticalizado <sigla>" quer o arquivo. */
@@ -441,6 +449,8 @@ function tpcon_guia( $c, $plano, $total ) {
 		$est   = max( $sem - 4, 1 );
 		$tempo = 'Faltam <b>' . $sem . ' semanas</b> até a prova (' . esc_html( tpi_data_br( $c['prova_data'] ) ) . '). Para ver os ' . $total . ' tópicos uma vez e guardar as 4 últimas semanas só para revisão, a conta dá <b>' . (int) ceil( $total / $est ) . ' tópicos por semana</b>.'
 			. ( shortcode_exists( 'tp_cronograma' ) && ! empty( $c['slug'] ) ? ' <a href="' . esc_url( home_url( '/como-estudar/cronograma-de-estudos-para-concurso/?edital=' . rawurlencode( $c['slug'] ) . '#gerador' ) ) . '">Gerar o cronograma de estudos deste edital, semana a semana</a>.' : '' );
+	} elseif ( tpcon_referencia( $c ) ) {
+		$tempo = 'Ainda não há edital nem data de prova. Estudar pela base provável (' . esc_html( tpcon_referencia( $c ) ) . ') adianta o trabalho: quando o edital sair, você compara com esta lista e ajusta só o que mudou.';
 	} elseif ( ! empty( $c['edital_anterior'] ) ) {
 		$tempo = 'Ainda não há data de prova. Estudar pelo edital de ' . esc_html( $c['edital_anterior'] ) . ' adianta o trabalho: quando o novo sair, você compara com esta lista e ajusta só o que mudou.';
 	} else {
@@ -599,7 +609,9 @@ function tpcon_pagina( $id ) {
 	$h .= $prox . '</div>';
 	// Ficha
 	$h .= '<aside class="tpcon-ficha" aria-label="Dados do edital"><header><h2>Ficha do edital</h2><span>conferida em ' . esc_html( tpi_data_br( $conf ) ) . '</span></header>';
-	if ( ! empty( $c['edital_anterior'] ) ) {
+	if ( tpcon_referencia( $c ) ) {
+		$h .= '<p class="tpcon-anterior">Ainda não há edital da ' . esc_html( $c['sigla'] ) . '. Esta página usa como base provável o ' . esc_html( tpcon_referencia( $c ) ) . '. Quando o edital sair, esta mesma página passa a seguir o oficial.</p>';
+	} elseif ( ! empty( $c['edital_anterior'] ) ) {
 		$h .= '<p class="tpcon-anterior">Ainda não há edital novo. Esta página segue o último edital (' . esc_html( $c['edital_anterior'] ) . '), que costuma servir de base para o próximo.</p>';
 	}
 	$h .= '<dl>';
@@ -612,7 +624,7 @@ function tpcon_pagina( $id ) {
 	}
 	$h .= '<div><dt>Prova</dt><dd>' . ( ! empty( $c['prova_data'] ) ? '<span data-tpcon-prova="' . esc_attr( $c['prova_data'] ) . '">' . esc_html( tpi_data_br( $c['prova_data'] ) ) . '</span>' : '<span class="tpcon-fraco">Sem data</span>' ) . '<span class="tpcon-sub2">' . esc_html( $c['prova'] ?? '' ) . '</span></dd></div>';
 	$h .= '<div><dt>Edital</dt><dd>' . esc_html( $c['edital'] ) . ( ! empty( $c['retificacao'] ) ? '<span class="tpcon-sub2">' . esc_html( $c['retificacao'] ) . '</span>' : '' ) . '</dd></div>';
-	$h .= '</dl><footer>Dados copiados do edital oficial. Retificações posteriores podem mudar datas. Confira sempre na <a href="' . esc_url( $c['url_banca'] ) . '" rel="nofollow noopener" target="_blank">página da banca</a>.</footer></aside></section>';
+	$h .= '</dl><footer>' . ( tpcon_referencia( $c ) ? 'Sem edital: vagas e banca vêm de notícias, com a data ao lado. Confira sempre' : 'Dados copiados do edital oficial. Retificações posteriores podem mudar datas. Confira sempre' ) . ' na <a href="' . esc_url( $c['url_banca'] ) . '" rel="nofollow noopener" target="_blank">página da banca</a>.</footer></aside></section>';
 
 	// Resumo: progresso + peso
 	$soma = tpcon_soma_pesos( $discs );
@@ -694,10 +706,10 @@ function tpcon_pagina( $id ) {
 	// Chamada final + fontes
 	$h .= '<section class="tpcon-final"><div><h2>Estude por este edital no app</h2><p>O plano de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ' é gratuito: já monta o cronograma pelo peso de cada disciplina, traz a lei seca de cada tópico e marca as revisões do dia.</p></div><a class="tpcon-btn" data-tpcon-cta="final" href="' . esc_url( tpcon_link_app( $c, 'final' ) ) . '">Começar o plano</a></section>';
 	$gerado = ! empty( $plano['gerado'] ) ? tpi_data_br( substr( $plano['gerado'], 0, 10 ) ) : '';
-	$h .= '<footer class="tpcon-fontes"><p><b>Fonte:</b> ' . esc_html( $c['edital'] ) . ( ! empty( $c['retificacao'] ) ? '. ' . esc_html( $c['retificacao'] ) : '' ) . ' Conteúdo programático transcrito do edital oficial; a divisão em tópicos é do Tchau Pobreza.</p>'
+	$h .= '<footer class="tpcon-fontes"><p><b>Fonte:</b> ' . esc_html( $c['edital'] ) . ( ! empty( $c['retificacao'] ) ? '. ' . esc_html( $c['retificacao'] ) : '' ) . ( tpcon_referencia( $c ) ? ' Conteúdo programático montado a partir do ' . esc_html( tpcon_referencia( $c ) ) . ' e das leis do estado; a divisão em tópicos é do Tchau Pobreza.</p>' : ' Conteúdo programático transcrito do edital oficial; a divisão em tópicos é do Tchau Pobreza.</p>' )
 		. ( $gerado ? '<p>Questões e pesos contados pelo app em ' . esc_html( $gerado ) . '. Esta página não é afiliada à banca nem ao órgão.</p>' : '' ) . '</footer>';
 	// Chamada fixa no celular
-	$h .= '<div class="tpcon-fixo"><p><b>' . esc_html( $c['sigla'] . ' · ' . $c['cargo'] ) . '</b>' . ( ! empty( $c['prova_data'] ) ? '<span data-tpcon-prova-curta="' . esc_attr( $c['prova_data'] ) . '">Prova em ' . esc_html( tpi_data_br( $c['prova_data'] ) ) . '</span>' : 'Plano pelo último edital' ) . '</p><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="fixo" href="' . esc_url( tpcon_link_app( $c, 'fixo' ) ) . '">Estudar no app</a></div>';
+	$h .= '<div class="tpcon-fixo"><p><b>' . esc_html( $c['sigla'] . ' · ' . $c['cargo'] ) . '</b>' . ( ! empty( $c['prova_data'] ) ? '<span data-tpcon-prova-curta="' . esc_attr( $c['prova_data'] ) . '">Prova em ' . esc_html( tpi_data_br( $c['prova_data'] ) ) . '</span>' : ( tpcon_referencia( $c ) ? 'Plano pela base provável' : 'Plano pelo último edital' ) ) . '</p><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="fixo" href="' . esc_url( tpcon_link_app( $c, 'fixo' ) ) . '">Estudar no app</a></div>';
 	return $h . '</div>';
 }
 
@@ -721,7 +733,7 @@ function tpcon_cartao( $p ) {
 	$pct   = $total ? (int) round( 100 * $com / $total ) : 0;
 	$prova = ! empty( $c['prova_data'] ) ? tpcon_dias_ate( $c['prova_data'] ) : null;
 	$prazo = ( null !== $prova && $prova >= 0 ) ? ( 0 === $prova ? 'prova hoje' : ( 1 === $prova ? 'falta 1 dia' : 'faltam ' . $prova . ' dias' ) ) : '';
-	$data  = ! empty( $c['prova_data'] ) ? 'Prova em ' . tpi_data_br( $c['prova_data'] ) : 'Pelo último edital (' . ( $c['edital_anterior'] ?? '' ) . ')';
+	$data  = ! empty( $c['prova_data'] ) ? 'Prova em ' . tpi_data_br( $c['prova_data'] ) : ( tpcon_referencia( $c ) ? 'Pré-edital, base: ' . tpcon_referencia( $c ) : 'Pelo último edital (' . ( $c['edital_anterior'] ?? '' ) . ')' );
 	return '<li class="tpcon-cartao"><a href="' . esc_url( get_permalink( $p ) ) . '">'
 		. '<span class="tpcon-cartao__topo"><span class="tpcon-cartao__banca">' . esc_html( $c['banca'] ?? '' ) . '</span>'
 		. ( $prazo ? '<span class="tpcon-cartao__prazo">' . esc_html( $prazo ) . '</span>' : '' ) . '</span>'
