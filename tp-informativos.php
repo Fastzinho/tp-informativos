@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.57.0
+ * Version:           0.57.1
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.57.0' );
+define( 'TPI_VERSION', '0.57.1' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -672,10 +672,11 @@ function tpi_wrap_content( $content ) {
 
 	if ( 'tribunal' === $tipo && false === strpos( $content, 'tpi-edicoes__lista' ) ) {
 		$indice = tpi_hub_tribunal_indice( $id );
-		// Logo depois dos cards das últimas edições; sem eles, no fim.
-		$fim = strpos( $content, '<ol class="tpi-cards">' );
-		$fim = false === $fim ? false : strpos( $content, '</ol>', $fim );
-		$content = false === $fim ? $content . $indice : substr( $content, 0, $fim + 5 ) . $indice . substr( $content, $fim + 5 );
+		// 0.57.1 (Jonatan, 09/12: "precisa rolar demais pra chegar nos quadrados"): o índice vem PRIMEIRO, antes dos
+		// cards das últimas edições, que ganham um h2 próprio. Sem cards, entra no topo do conteúdo.
+		$ini = strpos( $content, '<ol class="tpi-cards">' );
+		$cab = '<h2 id="tpi-ultimas-edicoes" class="tpi-ultimas__titulo">Últimas edições comentadas</h2>';
+		$content = false === $ini ? $indice . $content : substr( $content, 0, $ini ) . $indice . $cab . substr( $content, $ini );
 	}
 
 	if ( in_array( $tipo, array( 'periodico', 'julgado', 'teses', 'teses_hub' ), true ) ) {
