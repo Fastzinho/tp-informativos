@@ -223,3 +223,81 @@ function tpls_caixa( $slug ) {
 function tpls_script() {
 	return '<script>(function(){if(window.tplSelos)return;window.tplSelos=1;document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.tpl-selo[aria-controls]");if(!b)return;var p=document.getElementById(b.getAttribute("aria-controls"));if(!p)return;var ab=b.getAttribute("aria-expanded")!=="true";var card=b.closest(".tpl-art,.tpl-selos-box");if(card){card.querySelectorAll("button.tpl-selo[aria-expanded=true]").forEach(function(x){if(x!==b){x.setAttribute("aria-expanded","false");var q=document.getElementById(x.getAttribute("aria-controls"));if(q)q.hidden=true;}});card.setAttribute("data-tpl-ver",ab?b.getAttribute("data-tpl-selo"):"");}b.setAttribute("aria-expanded",String(ab));p.hidden=!ab;});})();</script>';
 }
+
+/*
+ * 0.56.0 (08/12/2026, pedido do Jonatan: o art. 151 do CP aparecia sem selo de ação penal no leitor do app).
+ * GET tp/v1/lei-seca-selos?lei=<id da lei no app, ex.: n2848-1940>: os selos de cada artigo da lei, já montados como
+ * no site, para o app mostrar no card do artigo. Cada selo leva a revisão em que foi conferido; o app só o mostra se
+ * ela for a do texto que ele tem (mesma trava do site). Lei sem arquivo de selos: lista vazia.
+ */
+function tpls_slug_da_lei( $lei ) {
+	if ( ! preg_match( '/^n[A-Za-z0-9]+-\d{4}$/', (string) $lei ) ) {
+		return '';
+	}
+	$pre = $lei . '-art-';
+	foreach ( (array) glob( TPL_DIR . '/selos/*.json' ) as $f ) {
+		$slug = basename( $f, '.json' );
+		$d    = tpls_dados( $slug );
+		foreach ( (array) ( $d['selos'] ?? array() ) as $s ) {
+			if ( 0 === strpos( (string) ( $s['unit'] ?? '' ), $pre ) ) {
+				return $slug;
+			}
+		}
+		foreach ( array_keys( (array) ( $d['auto'] ?? array() ) ) as $u ) {
+			if ( 0 === strpos( (string) $u, $pre ) ) {
+				return $slug;
+			}
+		}
+	}
+	return '';
+}
+function tpls_da_lei( $lei ) {
+	$slug = tpls_slug_da_lei( $lei );
+	if ( '' === $slug ) {
+		return array();
+	}
+	$d    = tpls_dados( $slug );
+	$revs = array(); // unidade => revisões em que há selo
+	foreach ( (array) ( $d['selos'] ?? array() ) as $s ) {
+		if ( ! empty( $s['unit'] ) && ! empty( $s['rev'] ) ) {
+			$revs[ $s['unit'] ][ $s['rev'] ] = 1;
+		}
+	}
+	foreach ( (array) ( $d['auto'] ?? array() ) as $u => $a ) {
+		if ( ! empty( $a['rev'] ) ) {
+			$revs[ $u ][ $a['rev'] ] = 1;
+		}
+	}
+	$out   = array();
+	$notas = array();
+	foreach ( $revs as $u => $rr ) {
+		foreach ( array_keys( $rr ) as $r ) {
+			foreach ( tpls_do_artigo( $slug, $u, $r ) as $s ) {
+				$it = array( 'k' => $s[0], 'c' => $s[1], 'x' => $s[2], 'a' => $s[3], 'p' => $s[4], 'l' => array_values( $s[5] ), 'r' => $r );
+				// A nota longa dos benefícios é igual em quase todo artigo: vai uma vez só, em "notas", e o item aponta para ela.
+				$i = strpos( $s[4], '<p class="tpl-selo-fonte">' );
+				if ( 'ben' === $s[0] && false !== $i ) {
+					$n               = substr( md5( substr( $s[4], $i ) ), 0, 8 );
+					$notas[ $n ]     = substr( $s[4], $i );
+					$it['p']         = substr( $s[4], 0, $i );
+					$it['n']         = $n;
+				}
+				$out[ $u ][] = $it;
+			}
+		}
+	}
+	return array( 'slug' => $slug, 'items' => $out, 'notas' => $notas );
+}
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'tp/v1', '/lei-seca-selos', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true', // mesmos selos da página pública da lei
+		'args'                => array( 'lei' => array( 'type' => 'string', 'required' => true ) ),
+		'callback'            => function ( $req ) {
+			$res = rest_ensure_response( array( 'v' => 1 ) + ( tpls_da_lei( (string) $req['lei'] ) ?: array( 'items' => new stdClass() ) ) );
+			$res->header( 'Cache-Control', 'public, max-age=3600' );
+			$res->header( 'X-LiteSpeed-Cache-Control', 'no-cache' );
+			return $res;
+		},
+	) );
+} );

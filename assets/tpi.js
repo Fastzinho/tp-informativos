@@ -1629,3 +1629,38 @@
     if (typeof window.gtag === 'function' && d.open) window.gtag('event', 'lei_julgados_abrir', { origem: location.pathname });
   });
 })();
+
+/* 0.55.0: coluna lateral. Marca no sumário a seção que está na tela (aria-current) e mede os cliques. */
+(function () {
+  var nav = document.querySelector('.tpi-lateral__sumario');
+  var gt = function (nome, p) { if (typeof window.gtag === 'function') window.gtag('event', nome, p); };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-tpi-lateral-app]');
+    if (a) gt('lateral_app_clique', { post_id: a.getAttribute('data-tpi-lateral-app') });
+  });
+  document.addEventListener('tpi:newsletter-inscrito', function (e) {
+    gt('generate_lead', { origem: (e.detail && e.detail.origem) || '' });
+  });
+  if (!nav || !('IntersectionObserver' in window)) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var alvos = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  var atual = -1;
+  function marca(i) {
+    if (i === atual) return;
+    atual = i;
+    links.forEach(function (a, j) { if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    var a = links[i], box = nav.closest(".tpi-lateral__fixo");
+    if (a && box && box.scrollHeight > box.clientHeight) {
+      var r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
+      if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - 40;
+    }
+  }
+  function calcula() {
+    var i = -1;
+    alvos.forEach(function (el, j) { if (el && el.getBoundingClientRect().top < window.innerHeight * 0.3) i = j; });
+    marca(i);
+  }
+  var io = new IntersectionObserver(calcula, { rootMargin: '0px 0px -70% 0px' });
+  alvos.forEach(function (el) { if (el) io.observe(el); });
+  calcula();
+})();
