@@ -755,7 +755,20 @@ h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800;
 .tpi-edicoes__anterior > summary .tpi-edicoes__ano { margin: .7rem 0; }
 .tpi-edicoes__qtd { font-size: .8rem; color: var(--tpi-suave); }
 .tpi-edicoes__anterior > summary:focus-visible { outline: 2px solid var(--tpi-verde); outline-offset: 2px; }
-.tpi-edicoes__indice { margin: 2rem 0; }
+.tpi-edicoes__indice { margin: 0 0 2rem; }
+.tpi-ultimas__titulo { margin: 2rem 0 1rem; font-size: 1.25rem; }
 .tpi-edicoes__indice h2.tpi-edicoes__trib { margin: 0 0 .5rem; font-size: 1.15rem; }
 .tpi-edicoes__indice h3.tpi-edicoes__ano, .tpi-edicoes__anterior h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800; letter-spacing: .06em; color: var(--tpi-suave); }
-.tpi-edicoes__indice .tpi-edicoes__lista--grade { grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); }
+@media (min-width: 760px) { .tpi-edicoes__indice .tpi-edicoes__lista--grade { grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); } }
+@media (max-width: 480px) { .tpi-edicoes__indice { padding: .9rem .8rem 1rem; } }
+/* 0.57.1: no computador a grade ficou miúda (Jonatan, 09/12). Números e datas maiores a partir de 760px. */
+@media (min-width: 760px) {
+  .tpi-edicoes__lista--grade { gap: .45rem; }
+  .tpi-edicoes__lista--grade .tpi-edicao a { min-height: 60px; padding: .5rem .55rem .5rem .65rem; gap: .2rem .3rem; }
+  .tpi-edicoes__lista--grade .tpi-edicao__num { font-size: 1.3rem; }
+  .tpi-edicoes__lista--grade .tpi-edicao__info { font-size: .85rem; }
+  .tpi-edicoes__lista--grade .tpi-edicao__lidos { font-size: .78rem; }
+  .tpi-edicoes__lista--grade .tpi-edicao__lidos svg { width: 15px; height: 15px; }
+  .tpi-edicoes__indice .tpi-edicoes__lista--grade { grid-template-columns: repeat(auto-fill, minmax(7.6rem, 1fr)); }
+  .tpi-edicoes__indice h2.tpi-edicoes__trib { font-size: 1.35rem; }
+}
