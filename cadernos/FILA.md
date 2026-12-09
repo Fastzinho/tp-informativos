@@ -76,6 +76,7 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 | `nulidades` | 1 | STJ 908: Pas de nullité sans grief |
 | `precedentes` | 2 | STF 1235: Ratio decidendi e obiter dictum; STJ 909: Superação prospectiva (prospective overruling) |
 | `producao-antecipada-de-provas` | 1 | STJ 907: Produção antecipada de provas |
+| `processo-estrutural` | 1 | STJ 894: Processo estrutural (plano dialógico para o protocolo da PM em manifestações) |
 | `tutela-coletiva` | 1 | STJ 909: Difusos, coletivos e individuais homogêneos |
 
 ## Direito Tributário (`direito-tributario`)
