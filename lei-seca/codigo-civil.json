@@ -21060,7 +21060,7 @@
     },
     {
      "tipo": "exemplo",
-     "texto": "Um produtor vende a safra de café do ano seguinte, ainda não plantada. Se a safra não vingar, a venda fica sem efeito. Se as partes tiverem ajustado que o comprador corre o risco da safra, o contrato é aleatório e se mantém."
+     "texto": "Um produtor vende a safra de café do ano seguinte, ainda não plantada. Se a safra não vingar, a venda fica sem efeito. Se as partes tiverem ajustado que o comprador assume o risco de a safra não vir a existir, o contrato é aleatório e se mantém (art. 458)."
     },
     {
      "tipo": "pegadinha",
@@ -21076,26 +21076,35 @@
     "q-ls-17480",
     "q-ls-17481"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-484",
    "slug": "art-484-comentado",
    "rotulo": "Art. 484",
    "tema": "Venda à vista de amostras, protótipos ou modelos",
-   "resumo": "Na venda à vista de amostras, protótipos ou modelos, o vendedor assegura que a coisa tem as qualidades correspondentes; havendo contradição com a descrição do contrato, prevalece a amostra, o protótipo ou o modelo.",
+   "resumo": "Na venda à vista de amostras, protótipos ou modelos, entende-se que o vendedor assegura ter a coisa as qualidades que a elas correspondem. Se houver contradição ou diferença com a maneira pela qual se descreveu a coisa no contrato, prevalece a amostra, o protótipo ou o modelo.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quando o comprador decide à vista de uma amostra, de um protótipo ou de um modelo, a lei presume que o vendedor garante que a coisa entregue terá as mesmas qualidades. Essa garantia decorre da lei e não depende de cláusula expressa. O parágrafo único resolve o conflito entre o que foi mostrado e o que foi escrito: prevalece o que foi mostrado, porque foi o que formou a convicção do comprador."
+     "texto": "Quem compra à vista de uma amostra, de um protótipo ou de um modelo decide pelo que viu. Por isso a lei presume que o vendedor garante que a coisa entregue terá as qualidades do que foi mostrado. O caput tem um único requisito: (1) a venda se realizou à vista de amostra, protótipo ou modelo. Presente esse requisito, a garantia vem da lei e não depende de cláusula expressa. O parágrafo único resolve o conflito entre o que foi mostrado e o que foi escrito: se a descrição do contrato contradiz ou difere da amostra, do protótipo ou do modelo, prevalece o que foi mostrado."
     },
     {
      "tipo": "exemplo",
-     "texto": "O contrato descreve o tecido como azul-claro, mas a amostra exibida era azul-marinho. O comprador pode exigir o tecido azul-marinho, porque prevalece a amostra."
+     "texto": "Caput: Ana compra numa loja um sofá à vista do modelo exposto, de couro com costura dupla. O contrato nada diz sobre as qualidades. O sofá entregue tem costura simples. A loja responde, porque garantiu as qualidades do modelo, mesmo sem cláusula. Parágrafo único: Bruno encomenda cortinas; o contrato descreve o tecido como azul-claro, mas a amostra que ele viu era azul-marinho. Bruno pode exigir o tecido azul-marinho, porque prevalece a amostra."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Leitura com os vícios redibitórios (arts. 441 a 446)",
+     "texto": "O art. 484 diz que qualidade o vendedor garante: a da amostra, do protótipo ou do modelo. Se a coisa entregue tiver vício ou defeito oculto que a torne imprópria ao uso a que se destina ou lhe diminua o valor, o comprador conta também com as regras dos vícios redibitórios: pode enjeitar a coisa (art. 441) ou, em vez disso, pedir abatimento no preço (art. 442), nos prazos do art. 445."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Venda à vista de amostras (art. 484): o contrato já está formado, e a lei presume que o vendedor garante as qualidades da amostra; havendo diferença com a descrição do contrato, prevalece a amostra. Venda sujeita a prova (art. 510): a lei presume que a venda foi feita sob condição suspensiva de que a coisa tenha as qualidades asseguradas pelo vendedor e seja idônea para o fim a que se destina."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que, havendo contradição entre a amostra e a descrição do contrato, prevalece a descrição; ou que a garantia das qualidades da amostra depende de cláusula expressa."
+     "texto": "Dizer que, havendo contradição entre a amostra e a descrição do contrato, prevalece a descrição; ou que, na venda à vista de amostras, o vendedor só garante as qualidades correspondentes se houver cláusula expressa."
     }
    ],
    "juris": [],
@@ -21109,7 +21118,7 @@
     "q-ls-17484",
     "q-ls-17830"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-485",
@@ -21214,19 +21223,58 @@
    "slug": "art-488-comentado",
    "rotulo": "Art. 488",
    "tema": "Venda sem preço fixado",
-   "resumo": "Convencionada a venda sem fixação de preço ou de critérios, e não havendo tabelamento oficial, as partes se sujeitam ao preço corrente nas vendas habituais do vendedor; havendo diversidade de preço e falta de acordo, prevalece o termo médio.",
+   "resumo": "Convencionada a venda sem fixação de preço ou de critérios para a sua determinação, se não houver tabelamento oficial, entende-se que as partes se sujeitaram ao preço corrente nas vendas habituais do vendedor. Na falta de acordo, por ter havido diversidade de preço, prevalece o termo médio.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo supre o silêncio das partes. Se elas fecharam a venda sem preço e sem critério, o contrato não cai. A lei aplica, nesta ordem: primeiro, o tabelamento oficial, se houver; não havendo, o preço corrente nas vendas habituais do vendedor. Se o vendedor pratica preços diferentes e as partes não se acertam, vale o termo médio, isto é, a média dos preços praticados."
+     "texto": "O artigo salva o contrato em que as partes se esqueceram do preço. Em vez de deixar a venda cair, a lei supre o silêncio. O caput exige: (1) venda convencionada sem fixação de preço; (2) sem critérios para determiná-lo; (3) ausência de tabelamento oficial. Presentes os três, as partes se sujeitam ao preço corrente nas vendas habituais do vendedor. Se houver tabelamento oficial, o caput não manda aplicar o preço corrente do vendedor. Se as partes fixaram critério (terceiro, bolsa, índice), vale o critério, nos termos dos arts. 485 a 487. O parágrafo único resolve o caso em que o vendedor pratica preços diferentes: (1) houve diversidade de preço; (2) as partes não chegaram a acordo. Então prevalece o termo médio."
     },
     {
      "tipo": "exemplo",
-     "texto": "Uma padaria compra farinha do fornecedor de sempre sem combinar preço, e não há tabelamento oficial. Vale o preço corrente nas vendas habituais do fornecedor. Se ele vende a preços variados e não há acordo, vale o termo médio."
+     "texto": "Caput: uma padaria compra farinha do fornecedor de sempre sem combinar preço, e não há tabelamento oficial. Vale o preço corrente nas vendas habituais do fornecedor. Parágrafo único: o fornecedor vende a mesma farinha por preços diferentes a clientes diferentes, e a padaria e ele não chegam a acordo. Prevalece o termo médio, e não o menor nem o maior preço praticado."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Artigo",
+      "Como se chega ao preço",
+      "Consequência"
+     ],
+     "linhas": [
+      [
+       "485",
+       "Arbítrio de terceiro designado ou a designar",
+       "Lícito; se o terceiro não aceita, o contrato fica sem efeito, salvo nova designação acordada"
+      ],
+      [
+       "486",
+       "Taxa de mercado ou de bolsa",
+       "Lícito, se em certo e determinado dia e lugar"
+      ],
+      [
+       "487",
+       "Índices ou parâmetros",
+       "Lícito, se suscetíveis de objetiva determinação"
+      ],
+      [
+       "488",
+       "Nenhum preço nem critério",
+       "Vale; sem tabelamento oficial, preço corrente do vendedor; diversidade sem acordo, termo médio"
+      ],
+      [
+       "489",
+       "Arbítrio exclusivo de uma das partes",
+       "Contrato nulo"
+      ]
+     ]
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Venda sem preço nem critério (art. 488): o contrato vale, e a lei supre o preço. Venda com preço deixado ao arbítrio exclusivo de uma das partes (art. 489): o contrato é nulo. O silêncio é suprido; o arbítrio de um só contratante anula a venda."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que vale o preço corrente do vendedor mesmo havendo tabelamento oficial, ou que, na falta de acordo, prevalece o menor preço praticado."
+     "texto": "Dizer que vale o preço corrente nas vendas habituais do vendedor mesmo havendo tabelamento oficial; que, na falta de acordo e havendo diversidade de preço, prevalece o menor preço praticado; ou que a venda sem preço fixado é nula."
     }
    ],
    "juris": [],
@@ -21240,7 +21288,7 @@
     "q-ls-17494",
     "q-ls-17495"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-489",
@@ -21282,11 +21330,11 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "É regra supletiva: vale se o contrato nada disser. A lógica é a do interesse de cada um. Escritura e registro interessam ao comprador, que com o registro se torna dono do imóvel. A tradição é a entrega da coisa, obrigação do vendedor. Na troca a regra é outra: salvo disposição em contrário, cada contratante paga metade das despesas com o instrumento (art. 533, I)."
+     "texto": "É regra supletiva: vale se o contrato nada disser. A lógica é a do interesse de cada um. Escritura e registro interessam ao comprador, que com o registro se torna dono do imóvel (art. 1.245). A tradição é a entrega da coisa, obrigação do vendedor. Na troca a regra é outra: salvo disposição em contrário, cada contratante paga metade das despesas com o instrumento (art. 533, I)."
     },
     {
      "tipo": "exemplo",
-     "texto": "Na venda de um apartamento, sem cláusula sobre despesas, o comprador paga a escritura e o registro. O frete para entregar os móveis vendidos com o apartamento fica com o vendedor."
+     "texto": "Na venda de um apartamento, sem cláusula sobre despesas, o comprador paga a escritura e o registro. Na venda de móveis, as despesas para entregá-los ao comprador no lugar onde estavam ao tempo da venda (art. 493), como desmontá-los e embalá-los, ficam com o vendedor."
     },
     {
      "tipo": "pegadinha",
@@ -21302,7 +21350,7 @@
     "q-ls-17498",
     "q-ls-17499"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-491",
@@ -21339,45 +21387,57 @@
    "slug": "art-492-comentado",
    "rotulo": "Art. 492",
    "tema": "Riscos da coisa e do preço",
-   "resumo": "Até a tradição, os riscos da coisa correm por conta do vendedor e os do preço por conta do comprador; correm por conta do comprador o fortuito ocorrido ao contar, marcar ou assinalar coisas já postas à sua disposição e os riscos das coisas postas à disposição se ele estiver em mora de recebê-las.",
+   "resumo": "Até a tradição, os riscos da coisa correm por conta do vendedor, e os do preço por conta do comprador. Correm por conta do comprador os fortuitos no ato de contar, marcar ou assinalar coisas que comumente assim se recebem e já postas à sua disposição, e os riscos dessas coisas se ele estiver em mora de recebê-las, quando postas à disposição no tempo, lugar e modo ajustados.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A regra geral é que a coisa perece para o dono, e até a tradição o dono é o vendedor. Por isso, se a coisa se perde antes da entrega, o prejuízo é dele. O risco do preço, por sua vez, é do comprador: se o dinheiro se perde antes de chegar ao vendedor, quem perde é quem pagaria. Os parágrafos trazem duas exceções. A primeira trata das coisas que se recebem contando, pesando, medindo ou assinalando: se já foram postas à disposição do comprador, o fortuito ocorrido no ato de contá-las ou marcá-las corre por conta dele. A segunda trata da mora: se o comprador não vai receber a coisa posta à sua disposição no tempo, lugar e modo ajustados, os riscos passam a ele."
+     "texto": "A regra geral é que a coisa perece para o dono; o art. 492 fixa o marco na tradição: até a entrega, o risco da coisa é do vendedor. Se ela se perde antes, o prejuízo é dele. O risco do preço é do comprador: se o dinheiro se perde antes de chegar ao vendedor, quem perde é quem pagaria. O § 1º passa o fortuito ao comprador e exige três requisitos ao mesmo tempo: (1) coisas que comumente se recebem contando, pesando, medindo ou assinalando; (2) coisas que já tiverem sido postas à disposição do comprador; (3) caso fortuito ocorrido no ato de contar, marcar ou assinalar. Se as coisas ainda não foram postas à disposição do comprador, o § 1º não se aplica e o risco continua do vendedor (caput). O § 2º passa ao comprador os riscos das referidas coisas quando: (1) foram postas à sua disposição no tempo, lugar e pelo modo ajustados; (2) ele está em mora de recebê-las. A mora que importa é a do comprador em receber, e não a do vendedor em entregar."
     },
     {
      "tipo": "exemplo",
-     "texto": "O carro vendido é destruído por enchente antes da entrega: o prejuízo é do vendedor. Já no caso de sacas de arroz postas à disposição do comprador, se ele não foi buscá-las no dia e local combinados e a enchente veio depois, o prejuízo é dele, que estava em mora de receber."
+     "texto": "Caput: o carro que Ana vendeu a Bruno é destruído por enchente antes da entrega. O prejuízo é de Ana. § 1º: Carlos vende 500 sacas de arroz a Davi e as põe à disposição dele no armazém. Enquanto Davi conta as sacas, um raio atinge o armazém. O fortuito corre por conta de Davi. Se as sacas ainda não estivessem à disposição de Davi, o prejuízo seria de Carlos. § 2º: Carlos põe as sacas à disposição de Davi no dia, local e modo combinados, e Davi não vai buscá-las. Depois, uma enchente destrói o arroz. O risco é de Davi, que estava em mora de receber."
     },
     {
      "tipo": "tabela",
-     "titulo": "Quem suporta o risco",
      "colunas": [
       "Situação",
-      "Risco"
+      "Quem suporta o risco"
      ],
      "linhas": [
       [
-       "Coisa antes da tradição",
+       "Coisa antes da tradição (caput)",
        "Vendedor"
       ],
       [
-       "Preço antes do pagamento",
+       "Preço antes do pagamento (caput)",
        "Comprador"
       ],
       [
-       "Fortuito ao contar ou marcar coisa já posta à disposição",
+       "Fortuito ao contar, marcar ou assinalar coisa já posta à disposição (§ 1º)",
        "Comprador"
       ],
       [
-       "Comprador em mora de receber",
+       "Comprador em mora de receber coisa posta à disposição no tempo, lugar e modo ajustados (§ 2º)",
        "Comprador"
+      ],
+      [
+       "Coisa expedida para lugar diverso por ordem do comprador, entregue ao transportador (art. 494)",
+       "Comprador, salvo se o vendedor se afastar das instruções dele"
       ]
      ]
     },
     {
+     "tipo": "texto",
+     "titulo": "Leitura com os arts. 493 e 494",
+     "texto": "Sem estipulação expressa, a tradição se dá no lugar onde a coisa se encontrava ao tempo da venda (art. 493). Se a coisa for expedida para lugar diverso, por ordem do comprador, os riscos correm por conta dele desde que ela é entregue a quem haja de transportá-la, salvo se o vendedor se afastar das instruções do comprador (art. 494)."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Compra e venda comum (art. 492): até a tradição, o risco da coisa é do vendedor. Venda com reserva de domínio (art. 524): a propriedade só passa ao comprador quando o preço estiver integralmente pago, mas o comprador responde pelos riscos da coisa a partir de quando ela lhe foi entregue, embora ainda não seja dono."
+    },
+    {
      "tipo": "pegadinha",
-     "texto": "Dizer que os riscos passam ao comprador desde a celebração do contrato, ou que passam a ele quando o vendedor está em mora de entregar."
+     "texto": "Dizer que os riscos da coisa correm por conta do comprador desde a celebração do contrato; que os fortuitos ocorridos ao contar coisas ainda não postas à disposição do comprador correm por conta deste; ou que os riscos passam ao comprador quando o vendedor está em mora de entregar."
     }
    ],
    "juris": [],
@@ -21393,7 +21453,7 @@
     "q-ls-17504",
     "q-ls-17505"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-493",
@@ -21493,15 +21553,15 @@
    "slug": "art-496-comentado",
    "rotulo": "Art. 496",
    "tema": "Venda de ascendente a descendente",
-   "resumo": "É anulável a venda de ascendente a descendente, salvo se os outros descendentes e o cônjuge do alienante tiverem consentido expressamente; o consentimento do cônjuge é dispensado se o regime for o da separação obrigatória.",
+   "resumo": "É anulável a venda de ascendente a descendente, salvo se os outros descendentes e o cônjuge do alienante expressamente houverem consentido. Dispensa-se o consentimento do cônjuge se o regime de bens for o da separação obrigatória.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A regra protege a igualdade das legítimas. Sem ela, um pai poderia, sob a aparência de venda, transferir bens a um filho em prejuízo dos demais. Por isso a venda exige o consentimento expresso dos outros descendentes e do cônjuge do vendedor. Sem esse consentimento, a venda é anulável, e não nula. O parágrafo único dispensa o consentimento do cônjuge quando o regime de bens for o da separação obrigatória. Não havendo prazo próprio no artigo, a anulação segue o prazo decadencial de dois anos do art. 179."
+     "texto": "A regra impede que, sob a aparência de venda, um ascendente transfira bens a um descendente em prejuízo dos demais. A venda é anulável quando reúne: (1) venda; (2) de ascendente a descendente; (3) sem o consentimento expresso dos outros descendentes e do cônjuge do alienante. Se todos consentiram expressamente, a venda vale. O vício é a anulabilidade, e não a nulidade. O parágrafo único dispensa só o consentimento do cônjuge, e só quando o regime de bens for o da separação obrigatória; o dos outros descendentes continua exigido. O artigo não traz prazo próprio para a anulação, e por isso se aplica o art. 179: dois anos, a contar da data da conclusão do ato."
     },
     {
      "tipo": "exemplo",
-     "texto": "Um pai vende um imóvel a um amigo, que logo o revende ao filho do vendedor, sem o consentimento dos outros filhos. O negócio, feito por interposta pessoa, é anulável no prazo de dois anos."
+     "texto": "Caput: Antônio vende um imóvel ao filho Paulo sem o consentimento expresso dos outros filhos, Lia e Davi. A venda é anulável, e o prazo de dois anos para pedir a anulação conta da conclusão do ato (art. 179). Interposta pessoa: Antônio vende o imóvel a um amigo, que logo o revende a Paulo, sem consentimento dos outros filhos. O negócio também é anulável no prazo de dois anos. Parágrafo único: Antônio, casado com Rosa no regime da separação obrigatória, vende o imóvel a Paulo com o consentimento expresso de Lia e Davi. Não é preciso o consentimento de Rosa. Se o regime fosse o da comunhão parcial, o consentimento de Rosa seria exigido."
     },
     {
      "tipo": "texto",
@@ -21510,11 +21570,11 @@
     },
     {
      "tipo": "nao_confunda",
-     "texto": "Venda de ascendente a descendente sem consentimento: anulável (art. 496). Troca de valores desiguais entre ascendente e descendente sem consentimento: também anulável (art. 533, II). Doação de ascendente a descendente: importa adiantamento do que lhe cabe por herança (art. 544)."
+     "texto": "Venda de ascendente a descendente sem consentimento: anulável (art. 496). Troca de valores desiguais entre ascendentes e descendentes sem consentimento dos outros descendentes e do cônjuge do alienante: também anulável (art. 533, II). Doação de ascendente a descendente: importa adiantamento do que lhe cabe por herança (art. 544). Compra pelas pessoas do art. 497: nula, e não anulável."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que a venda é nula, ou que o consentimento do cônjuge é dispensado no regime da comunhão parcial."
+     "texto": "Dizer que a venda de ascendente a descendente sem consentimento é nula; que o consentimento do cônjuge é dispensado no regime da comunhão parcial; ou contar o prazo de anulação de modo diverso dos dois anos da conclusão do ato (art. 179)."
     }
    ],
    "juris": [
@@ -21536,26 +21596,25 @@
     "q-ls-17515",
     "q-lsc-0058"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-497",
    "slug": "art-497-comentado",
    "rotulo": "Art. 497",
    "tema": "Pessoas proibidas de comprar",
-   "resumo": "Sob pena de nulidade, não podem comprar, ainda que em hasta pública, tutores, curadores, testamenteiros e administradores, os bens confiados à sua guarda; servidores públicos, os bens da pessoa jurídica a que servem; juízes e auxiliares da justiça, os bens litigiosos no lugar onde servem; e leiloeiros e prepostos, os bens de cuja venda estejam encarregados; as proibições se estendem à cessão de crédito.",
+   "resumo": "Sob pena de nulidade, não podem comprar, ainda que em hasta pública: tutores, curadores, testamenteiros e administradores, os bens confiados à sua guarda ou administração; servidores públicos, os bens ou direitos da pessoa jurídica a que servem ou sob sua administração; juízes e auxiliares da justiça, os bens litigiosos no lugar onde servem; leiloeiros e prepostos, os bens de cuja venda estejam encarregados. As proibições estendem-se à cessão de crédito.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo impede que quem tem o dever de cuidar de bens alheios, ou a autoridade sobre eles, os compre para si. O conflito de interesses é evidente: quem administra o bem poderia vendê-lo barato a si mesmo. A sanção é a nulidade, e a proibição vale ainda que a compra ocorra em hasta pública. Cada inciso tem um alcance próprio, e as provas costumam alterar esse alcance. O parágrafo único estende as proibições à cessão de crédito, para que a regra não seja contornada por outro negócio de efeito econômico semelhante."
+     "texto": "O artigo impede que quem tem o dever de cuidar de bens alheios, ou autoridade sobre eles, os compre para si. Quem administra o bem poderia vendê-lo barato a si mesmo. Dois traços valem para todos os incisos: a sanção é a nulidade, e a proibição vale ainda que a compra ocorra em hasta pública. A lei não exige prova de prejuízo: basta a pessoa estar no rol e o bem estar no alcance do inciso. Cada inciso tem alcance próprio. O inciso III, por exemplo, limita a proibição ao lugar onde a pessoa serve ou a que se estende sua autoridade. O parágrafo único estende as proibições à cessão de crédito, para que a vedação não seja contornada por outro negócio com o mesmo efeito econômico."
     },
     {
      "tipo": "exemplo",
-     "texto": "O perito judicial que atua numa ação sobre um imóvel, na comarca onde serve, não pode arrematá-lo no leilão. Se arrematar, a compra é nula."
+     "texto": "Inciso I: Lúcia, tutora de Pedro, não pode comprar o carro de Pedro confiado à sua administração, nem em leilão. Inciso II: Rafael, servidor do Município, não pode comprar bem do Município a que serve, ou que esteja sob sua administração direta ou indireta, ainda que o preço seja justo e não haja prejuízo ao erário. Inciso III: o perito que atua numa ação sobre um imóvel, na comarca onde serve, não pode arrematá-lo no leilão. Inciso IV: o leiloeiro encarregado do leilão de um carro registra o lance vencedor em nome da esposa, como interposta pessoa; a compra é nula, e o preposto do leiloeiro também estaria proibido. Parágrafo único: Lúcia, a tutora, também não pode se tornar cessionária de um crédito de Pedro confiado à sua administração."
     },
     {
      "tipo": "tabela",
-     "titulo": "Quem não pode comprar o quê",
      "colunas": [
       "Inciso",
       "Quem",
@@ -21574,19 +21633,33 @@
       ],
       [
        "III",
-       "Juízes, secretários de tribunais, arbitradores, peritos e auxiliares da justiça",
+       "Juízes, secretários de tribunais, arbitradores, peritos e outros serventuários ou auxiliares da justiça",
        "Bens ou direitos litigiosos no lugar onde servem ou a que se estende sua autoridade"
       ],
       [
        "IV",
        "Leiloeiros e seus prepostos",
        "Bens de cuja venda estejam encarregados"
+      ],
+      [
+       "Parágrafo único",
+       "Todas as pessoas acima",
+       "As mesmas proibições, na cessão de crédito"
       ]
      ]
     },
     {
+     "tipo": "texto",
+     "titulo": "Leitura com o art. 498",
+     "texto": "O art. 498 traz exceções que valem só para o inciso III: a proibição não compreende a compra e venda ou cessão entre coerdeiros, em pagamento de dívida, ou para garantia de bens já pertencentes às pessoas do inciso III. Os incisos I, II e IV não têm essas exceções."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Compra pelas pessoas do art. 497: nula. O negócio nulo não é suscetível de confirmação nem convalesce pelo decurso do tempo (art. 169). Venda de ascendente a descendente sem o consentimento expresso dos outros descendentes e do cônjuge (art. 496): anulável, no prazo de dois anos do art. 179."
+    },
+    {
      "tipo": "pegadinha",
-     "texto": "Dizer que a proibição admite exceção em hasta pública; que o juiz não pode comprar bens litigiosos em qualquer comarca do país; que os prepostos do leiloeiro estão fora da proibição; ou que a sanção é a anulabilidade."
+     "texto": "Dizer que a proibição admite exceção em hasta pública; que o servidor só fica impedido se houver prejuízo ao erário; que o juiz não pode comprar bens litigiosos em qualquer comarca do país; que os prepostos do leiloeiro estão fora da proibição; que as proibições se estendem, por expressa previsão legal, à locação dos mesmos bens; ou que a sanção é a anulabilidade."
     }
    ],
    "juris": [],
@@ -21608,7 +21681,7 @@
     "q-ls-17867",
     "q-ls-17868"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-498",
@@ -21677,32 +21750,54 @@
    "slug": "art-500-comentado",
    "rotulo": "Art. 500",
    "tema": "Venda ad mensuram e ad corpus",
-   "resumo": "Na venda de imóvel com preço por medida de extensão ou com área determinada, se a área não corresponder, o comprador pode exigir o complemento e, não sendo possível, a resolução ou o abatimento proporcional; diferença até um vigésimo presume a referência enunciativa, ressalvado ao comprador provar que não teria feito o negócio; no excesso, o comprador escolhe completar o preço ou devolver o excesso; não há complemento nem devolução na venda de coisa certa e discriminada.",
+   "resumo": "Na venda de imóvel com preço por medida de extensão ou área determinada, se a área não corresponder, o comprador pode exigir o complemento e, não sendo possível, a resolução ou o abatimento proporcional. Diferença até um vigésimo presume referência enunciativa, ressalvada a prova do comprador. No excesso, se o vendedor provar motivo para ignorar a medida, o comprador escolhe completar o preço ou devolver o excesso. Na venda de coisa certa e discriminada, não há complemento nem devolução.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo separa dois tipos de venda de imóvel. Na venda ad mensuram, o preço é fixado por medida ou a área é determinada, e a área importa. Se faltar área, o comprador tem, primeiro, o direito ao complemento; só se o complemento não for possível pode escolher entre resolver o contrato ou abater o preço. Na venda ad corpus, o imóvel é vendido como coisa certa e discriminada, e a menção às medidas é só enunciativa: não há complemento nem devolução, ainda que o contrato não diga expressamente que a venda foi ad corpus."
+     "texto": "O artigo protege quem compra imóvel pela medida. Na venda ad mensuram, o preço é estipulado por medida de extensão ou a área é determinada. Se a área não corresponder às dimensões dadas, o comprador tem, primeiro, o direito de exigir o complemento da área; só se o complemento não for possível pode reclamar a resolução do contrato ou o abatimento proporcional do preço. O § 1º presume que a referência às dimensões foi simplesmente enunciativa quando a diferença não excede um vigésimo da área total enunciada. A presunção admite prova contrária: o comprador pode provar que, nessas circunstâncias, não teria feito o negócio. O § 2º trata do excesso e exige dois requisitos: (1) a área é maior que a vendida; (2) o vendedor prova que tinha motivos para ignorar a medida exata. Presentes os dois, a escolha é do comprador: completar o valor correspondente ao preço ou devolver o excesso. O texto do § 2º só abre essa escolha quando o vendedor faz a prova. O § 3º trata da venda de coisa certa e discriminada, com referência só enunciativa às dimensões (ad corpus): não há complemento de área nem devolução de excesso, ainda que o contrato não diga expressamente que a venda foi ad corpus."
     },
     {
      "tipo": "exemplo",
-     "texto": "Rita compra, ao preço por metro, um terreno anunciado com 1.000 m², mas ele tem 900 m². Ela pode exigir os 100 m² que faltam e, se o vendedor não tiver como entregá-los, pedir a resolução ou o abatimento proporcional do preço."
+     "texto": "Caput: Rita compra de Jorge, ao preço por metro, um terreno anunciado com 1.000 m², mas ele tem 900 m². Ela pode exigir os 100 m² que faltam e, se Jorge não tiver como entregá-los, pedir a resolução ou o abatimento proporcional do preço. § 1º: o terreno tem 960 m². A falta de 40 m² não excede um vigésimo de 1.000 m² (50 m²), e presume-se que a referência à área foi enunciativa. Rita ainda pode provar que, nessas circunstâncias, não teria comprado. § 2º: o terreno tem 1.100 m², e Jorge prova que tinha motivos para ignorar a medida exata. Rita escolhe entre pagar o valor correspondente aos 100 m² a mais ou devolver o excesso. § 3º: Rita compra a Fazenda Boa Vista como coisa certa e discriminada, e o contrato menciona, só de forma enunciativa, cerca de 50 hectares. Não há complemento nem devolução, mesmo sem a palavra ad corpus no contrato."
     },
     {
-     "tipo": "texto",
-     "titulo": "Diferenças pequenas e excesso",
-     "texto": "Se a diferença não passa de um vigésimo da área total enunciada, presume-se que a referência às dimensões foi só enunciativa. A presunção é relativa: o comprador pode provar que, nessas circunstâncias, não teria feito o negócio. Se em vez de falta houver excesso e o vendedor provar que tinha motivos para ignorar a medida exata, a escolha é do comprador: completar o valor correspondente ou devolver o excesso."
-    },
-    {
-     "tipo": "memorizar",
-     "itens": [
-      {
-       "texto": "Ad mensuram: primeiro complemento; depois resolução ou abatimento. Até 1/20: presunção de referência enunciativa. Excesso: a escolha é do comprador. Ad corpus: nada se complementa nem se devolve."
-      }
+     "tipo": "tabela",
+     "colunas": [
+      "Dispositivo",
+      "Situação",
+      "Consequência"
+     ],
+     "linhas": [
+      [
+       "Caput",
+       "Área menor na venda ad mensuram",
+       "Complemento; se impossível, resolução ou abatimento proporcional"
+      ],
+      [
+       "§ 1º",
+       "Diferença até um vigésimo da área total enunciada",
+       "Presume-se referência enunciativa, salvo prova do comprador de que não teria feito o negócio"
+      ],
+      [
+       "§ 2º",
+       "Excesso, com prova do vendedor de motivo para ignorar a medida",
+       "Comprador escolhe completar o preço ou devolver o excesso"
+      ],
+      [
+       "§ 3º",
+       "Coisa certa e discriminada, referência enunciativa",
+       "Nem complemento nem devolução, ainda que sem cláusula ad corpus expressa"
+      ]
      ]
     },
     {
+     "tipo": "texto",
+     "titulo": "Leitura com o art. 501",
+     "texto": "As ações do art. 500 têm prazo de decadência de um ano, a contar do registro do título, e o prazo vale para o vendedor e para o comprador. Se houver atraso na imissão de posse atribuível ao alienante, o prazo flui a partir da imissão (art. 501, parágrafo único)."
+    },
+    {
      "tipo": "pegadinha",
-     "texto": "Dizer que o comprador escolhe livremente, desde logo, entre complemento, resolução e abatimento; que no excesso a escolha é do vendedor; ou que a venda ad corpus exige cláusula expressa."
+     "texto": "Dizer que o comprador escolhe livremente, desde logo, entre complemento, resolução e abatimento; que, no excesso, a escolha é do vendedor; que a venda de coisa certa e discriminada só afasta o complemento se constar expressamente que foi ad corpus; ou que a presunção do § 1º não admite prova em contrário do comprador."
     }
    ],
    "juris": [],
@@ -21719,26 +21814,30 @@
     "q-ls-17534",
     "q-ls-2123"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-501",
    "slug": "art-501-comentado",
    "rotulo": "Art. 501",
    "tema": "Prazo das ações do art. 500",
-   "resumo": "Decai do direito de propor as ações do art. 500 o vendedor ou o comprador que não o fizer em um ano, contado do registro do título; se houver atraso na imissão de posse atribuível ao alienante, o prazo flui a partir dela.",
+   "resumo": "Decai do direito de propor as ações do art. 500 o vendedor ou o comprador que não o fizer em um ano, a contar do registro do título. Se houver atraso na imissão de posse no imóvel atribuível ao alienante, o prazo de decadência flui a partir dela.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O prazo é decadencial e vale para as duas partes: o comprador, que reclama falta de área, e o vendedor, que reclama o excesso. O termo inicial é o registro do título, e não a assinatura da escritura. O parágrafo único corrige uma injustiça: se o vendedor atrasa a entrega da posse, o comprador não tem como medir o imóvel, e por isso o prazo só começa com a imissão na posse. O deslocamento só vale se o atraso for atribuível ao alienante."
+     "texto": "O artigo dá segurança à venda de imóvel por medida: as discussões sobre falta ou excesso de área não podem ficar abertas para sempre. O prazo é decadencial, de um ano, e vale para as duas partes: o comprador, que reclama falta de área, e o vendedor, que reclama o excesso. O termo inicial é o registro do título, e não a assinatura da escritura. O parágrafo único desloca o início do prazo e exige dois requisitos: (1) houve atraso na imissão de posse no imóvel; (2) o atraso é atribuível ao alienante. Presentes os dois, o prazo flui a partir da imissão na posse. Se o atraso foi causado pelo próprio comprador, o prazo continua a contar do registro."
     },
     {
      "tipo": "exemplo",
-     "texto": "O comprador registra o título em março de 2026, mas o vendedor só lhe entrega a posse em agosto. O prazo de um ano para reclamar a falta de área corre a partir de agosto."
+     "texto": "Caput: Rita registra em março de 2026 o título de compra de um terreno vendido por metro e descobre que falta área. Ela tem um ano, contado desse registro, para propor a ação. Parágrafo único: se Jorge, o vendedor, só entrega a posse a Rita em agosto de 2026 por atraso dele, o prazo de um ano corre a partir de agosto."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Diferença de área na venda ad mensuram (art. 501): um ano, contado do registro do título; se o alienante atrasar a imissão na posse, contado dela. Vício redibitório em imóvel (art. 445): um ano, contado da entrega efetiva; se o adquirente já estava na posse, o prazo conta da alienação, reduzido à metade; se o vício só puder ser conhecido mais tarde, o prazo conta da ciência, até o máximo de um ano para imóveis (art. 445, § 1º). Os dois prazos são de um ano para imóvel, mas o termo inicial muda."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que o prazo é de dois anos, ou que corre da assinatura da escritura; ou que o atraso na imissão causado pelo próprio comprador também desloca o prazo."
+     "texto": "Dizer que o prazo é de dois anos, ou que corre da assinatura da escritura; que o atraso na imissão causado pelo próprio comprador também desloca o prazo; ou trocar o termo inicial pelo da entrega efetiva, que é o dos vícios redibitórios (art. 445)."
     }
    ],
    "juris": [],
@@ -21752,7 +21851,7 @@
     "q-ls-17537",
     "q-ls-17538"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-502",
@@ -21763,7 +21862,7 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A regra acompanha a do risco (art. 492): até a tradição, a coisa é do vendedor, e os débitos que a gravam são dele. O marco é a tradição, e não a assinatura do contrato. Débitos posteriores à tradição ficam com o comprador. As partes podem dispor de outro modo."
+     "texto": "Como no risco (art. 492), o marco é a tradição: até a entrega, os débitos que gravam a coisa são do vendedor. O marco é a tradição, e não a assinatura do contrato. Débitos posteriores à tradição ficam com o comprador. As partes podem dispor de outro modo."
     },
     {
      "tipo": "exemplo",
@@ -21783,7 +21882,7 @@
     "q-ls-17539",
     "q-ls-17540"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-503",
@@ -21821,24 +21920,23 @@
    "slug": "art-504-comentado",
    "rotulo": "Art. 504",
    "tema": "Preferência do condômino em coisa indivisível",
-   "resumo": "O condômino em coisa indivisível não pode vender sua parte a estranhos se outro consorte a quiser tanto por tanto; o condômino não avisado pode haver a parte para si, depositando o preço, em cento e oitenta dias, sob pena de decadência; havendo vários, prefere o de benfeitorias de maior valor e, na falta, o de quinhão maior.",
+   "resumo": "O condômino em coisa indivisível não pode vender sua parte a estranhos se outro consorte a quiser, tanto por tanto. O condômino a quem não se der conhecimento da venda pode, depositando o preço, haver para si a parte vendida, se o requerer em cento e oitenta dias, sob pena de decadência. Entre vários, prefere o de benfeitorias de maior valor; na falta, o de quinhão maior; se iguais, os que depositarem previamente o preço.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O direito de preferência do condômino evita a entrada de um estranho num condomínio de coisa indivisível. Antes de vender a sua parte a terceiro, o condômino deve oferecê-la aos demais, pelo mesmo preço e nas mesmas condições (tanto por tanto). Se vender sem dar conhecimento ao consorte, este pode haver a parte para si, depositando o preço, em cento e oitenta dias. O prazo é de decadência."
+     "texto": "O direito de preferência do condômino evita a entrada de um estranho num condomínio de coisa indivisível. Antes de vender a sua parte a estranho, o condômino deve dar aos consortes a chance de comprá-la pelo mesmo preço e nas mesmas condições (tanto por tanto). O direito de haver a parte vendida exige: (1) coisa indivisível em condomínio; (2) venda da parte de um condômino a estranho; (3) o condômino não recebeu conhecimento da venda; (4) depósito do preço; (5) requerimento em cento e oitenta dias. O prazo é de decadência. Se a coisa for divisível, o art. 504 não se aplica. O parágrafo único fixa a ordem quando são muitos os condôminos interessados: primeiro, o que tiver benfeitorias de maior valor; na falta de benfeitorias, o de quinhão maior; se as partes forem iguais, todos os comproprietários que quiserem a parte vendida, depositando previamente o preço."
     },
     {
      "tipo": "exemplo",
-     "texto": "Carlos e Davi são donos, em partes iguais, de um apartamento. Carlos vende sua metade a um estranho sem avisar Davi. Davi pode, em cento e oitenta dias, depositar o preço e ficar com a metade vendida."
+     "texto": "Caput: Carlos e Davi são donos, em partes iguais, de um apartamento. Carlos vende sua metade a Marcos, um estranho, sem avisar Davi. Davi pode, em cento e oitenta dias, depositar o preço e ficar com a metade vendida. Parágrafo único: Ana, Bruno e Célia são condôminos de uma casa com Carlos, que vende sua parte a um estranho sem avisar ninguém, e os três a querem. Se Bruno fez benfeitorias de maior valor, prefere Bruno. Se ninguém fez benfeitorias, prefere quem tiver o quinhão maior, por exemplo Célia. Se ninguém tiver benfeitorias e as partes de Ana, Bruno e Célia forem iguais, haverão a parte vendida os que a quiserem, depositando previamente o preço."
     },
     {
-     "tipo": "texto",
-     "titulo": "Vários condôminos interessados",
-     "texto": "O parágrafo único fixa uma ordem. Prefere o condômino que tiver benfeitorias de maior valor; na falta de benfeitorias, o de quinhão maior. Se as partes forem iguais, a parte vendida fica com os comproprietários que a quiserem, depositando previamente o preço."
+     "tipo": "nao_confunda",
+     "texto": "Preferência do condômino (art. 504): decorre da lei; o condômino a quem não se deu conhecimento da venda pode, depositando o preço, haver para si a parte vendida a estranho, em cento e oitenta dias. Preempção ajustada no contrato de compra e venda (arts. 513 a 520): o comprador deve oferecer a coisa ao vendedor antes de vendê-la (art. 513); se alienar sem dar ao vendedor ciência do preço e das vantagens oferecidas, responde por perdas e danos, e o adquirente responde solidariamente se tiver procedido de má-fé (art. 518)."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que o prazo é de um ano; que a regra trata de coisa divisível; ou que, entre vários condôminos, prefere primeiro o de quinhão maior."
+     "texto": "Dizer que o prazo para haver a parte vendida é de um ano; que a regra trata de coisa divisível; ou que, entre vários condôminos, prefere primeiro o de quinhão maior e, só se os quinhões forem iguais, o de benfeitorias de maior valor."
     }
    ],
    "juris": [],
@@ -21853,7 +21951,7 @@
     "q-ls-17545",
     "q-ls-17546"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-505",
@@ -22658,19 +22756,48 @@
    "slug": "art-529-comentado",
    "rotulo": "Art. 529",
    "tema": "Venda sobre documentos",
-   "resumo": "Na venda sobre documentos, a tradição é substituída pela entrega do título representativo e dos demais documentos exigidos pelo contrato ou, no silêncio dele, pelos usos; com a documentação em ordem, o comprador não pode recusar o pagamento a pretexto de defeito de qualidade ou do estado da coisa, salvo se o defeito já houver sido comprovado.",
+   "resumo": "Na venda sobre documentos, a tradição é substituída pela entrega do título representativo e dos demais documentos exigidos pelo contrato ou, no silêncio dele, pelos usos. Com a documentação em ordem, o comprador não pode recusar o pagamento a pretexto de defeito de qualidade ou do estado da coisa, salvo se o defeito já houver sido comprovado.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na venda sobre documentos, a entrega dos documentos substitui a tradição da coisa. Quais documentos? Os exigidos pelo contrato e, no silêncio dele, pelos usos. O parágrafo único dá segurança ao vendedor: com os documentos em ordem, o comprador paga, e não pode adiar o pagamento para vistoriar a mercadoria. A exceção é o defeito já comprovado."
+     "texto": "A venda sobre documentos serve para negócios em que a mercadoria está longe, em trânsito ou num armazém. Em vez de entregar a coisa, o vendedor entrega os papéis que a representam, e essa entrega faz as vezes da tradição. Quais papéis? O título representativo e os outros documentos exigidos pelo contrato; se o contrato nada diz, os exigidos pelos usos. O parágrafo único dá segurança ao vendedor. O comprador não pode recusar o pagamento quando há, ao mesmo tempo: (1) documentação em ordem; (2) recusa baseada em defeito de qualidade ou no estado da coisa; (3) defeito ainda não comprovado. Se o defeito já houver sido comprovado, a recusa é permitida. Se a documentação não está em ordem, o vendedor não fez a entrega que substitui a tradição, e o parágrafo único não o protege."
     },
     {
      "tipo": "exemplo",
-     "texto": "Uma importadora compra café, e o vendedor lhe entrega o conhecimento de transporte e os demais documentos exigidos. Com os papéis em ordem, a importadora paga, sem poder exigir antes a vistoria da carga."
+     "texto": "Caput: a importadora de Ana compra café de Bruno. O café está num navio. Bruno entrega a Ana o conhecimento de transporte e os demais documentos que o contrato exige; com isso, a entrega está feita. Se o contrato não listasse os documentos, valeriam os exigidos pelos usos. Parágrafo único: com os papéis em ordem, Ana diz que só paga depois de vistoriar a carga. Não pode; ela deve pagar. Defeito já comprovado: antes do pagamento, um laudo de vistoria já atesta que o café está mofado. Aí Ana pode recusar o pagamento, porque o defeito já foi comprovado."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Artigo",
+      "Regra da venda sobre documentos"
+     ],
+     "linhas": [
+      [
+       "529, caput",
+       "Entrega do título e dos documentos (do contrato ou, no silêncio, dos usos) substitui a tradição"
+      ],
+      [
+       "529, p. único",
+       "Documentação em ordem: comprador não recusa o pagamento por defeito, salvo defeito já comprovado"
+      ],
+      [
+       "530",
+       "Paga-se na data e no lugar da entrega dos documentos, salvo estipulação em contrário"
+      ],
+      [
+       "531",
+       "Apólice de seguro do transporte entre os documentos: riscos do transporte por conta do comprador, salvo se, ao ser concluído o contrato, o vendedor já tinha ciência da perda ou avaria da coisa"
+      ],
+      [
+       "532",
+       "Pagamento por banco: paga contra documentos, sem verificar a coisa; vendedor cobra do comprador só após a recusa do banco"
+      ]
+     ]
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que, no silêncio do contrato, os documentos são os exigidos pela lei processual; ou que o comprador pode recusar o pagamento até vistoriar a mercadoria."
+     "texto": "Dizer que, no silêncio do contrato, os documentos são os exigidos pela lei processual (são os exigidos pelos usos); ou que, com a documentação em ordem, o comprador pode recusar o pagamento até vistoriar a mercadoria."
     }
    ],
    "juris": [],
@@ -22684,7 +22811,7 @@
     "q-ls-17913",
     "q-ls-17914"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-530",
@@ -22790,19 +22917,39 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na troca, cada parte entrega uma coisa e recebe outra, sem preço em dinheiro. As regras da compra e venda se aplicam, com duas mudanças. A primeira é sobre despesas: em vez de ficarem com o comprador (art. 490), as despesas do instrumento são divididas ao meio. A segunda é sobre a troca entre ascendentes e descendentes: só a troca de valores desiguais exige o consentimento dos outros descendentes e do cônjuge, porque só ela pode prejudicar os demais herdeiros. Sem o consentimento, a troca é anulável."
+     "texto": "Na troca, cada parte entrega uma coisa e recebe outra, sem preço em dinheiro. Como é parecida com a compra e venda, valem as regras dela, com duas mudanças. Inciso I: na compra e venda, as despesas de escritura e registro ficam com o comprador, salvo cláusula em contrário (art. 490). Na troca não há comprador, e por isso a lei divide as despesas do instrumento ao meio, salvo disposição em contrário. Inciso II: a troca é anulável quando reúne três requisitos: (1) é feita entre ascendente e descendente; (2) os valores trocados são desiguais; (3) falta o consentimento dos outros descendentes e do cônjuge do alienante. A finalidade é proteger os demais herdeiros, que podem ser prejudicados quando um descendente recebe mais do que entrega. Se falta um requisito, a troca é válida: troca de valores iguais entre pai e filho, ou troca desigual com o consentimento exigido."
     },
     {
      "tipo": "exemplo",
-     "texto": "O pai troca com um dos filhos um apartamento por um carro bem mais barato, sem o consentimento dos outros filhos e da esposa. A troca é anulável. Se os bens tivessem valores iguais, o consentimento não seria exigido."
+     "texto": "Inciso I: João troca seu cavalo pelo trator de Pedro e nada ajustam sobre as despesas do instrumento. Cada um paga metade. Se tivessem combinado que Pedro pagaria tudo, valeria o combinado. Inciso II: Carlos troca com o filho Lucas um apartamento por um carro bem mais barato, sem o consentimento dos outros filhos e da esposa. A troca é anulável. Se o carro valesse o mesmo que o apartamento, ou se os outros filhos e a esposa de Carlos consentissem, a troca seria válida."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Ponto",
+      "Compra e venda",
+      "Troca (art. 533)"
+     ],
+     "linhas": [
+      [
+       "Despesas",
+       "Escritura e registro com o comprador, salvo cláusula em contrário (art. 490)",
+       "Metade para cada um, salvo disposição em contrário (I)"
+      ],
+      [
+       "Entre ascendente e descendente",
+       "Anulável sem consentimento dos outros descendentes e do cônjuge (art. 496)",
+       "Anulável só se os valores forem desiguais e faltar o consentimento (II)"
+      ]
+     ]
     },
     {
      "tipo": "nao_confunda",
-     "texto": "Venda de ascendente a descendente: exige o consentimento dos outros descendentes e do cônjuge, qualquer que seja o valor, dispensado o do cônjuge na separação obrigatória (art. 496). Troca entre ascendente e descendente: só a de valores desiguais exige consentimento (art. 533, II)."
+     "texto": "Venda de ascendente a descendente: o art. 496 exige o consentimento dos outros descendentes e do cônjuge do alienante e não distingue valor; o consentimento do cônjuge é dispensado se o regime for o da separação obrigatória (art. 496, parágrafo único). Troca entre ascendente e descendente: só a de valores desiguais exige o consentimento (art. 533, II). Nos dois casos, a falta de consentimento gera anulabilidade, e não nulidade."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que as despesas da troca ficam com quem recebe o bem de maior valor; ou que é nula a troca de valores iguais ou desiguais sem consentimento."
+     "texto": "Dizer que as despesas da troca ficam com quem recebe o bem de maior valor; ou que é nula a troca de valores iguais ou desiguais entre ascendente e descendente sem consentimento. A invalidade é anulabilidade e só alcança a troca de valores desiguais."
     }
    ],
    "juris": [],
@@ -22816,7 +22963,7 @@
     "q-ls-17925",
     "q-ls-17926"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-534",
@@ -22858,7 +23005,7 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O consignatário assume o risco da coisa. Se ela se perde, mesmo sem culpa dele, como num furto ou num incêndio acidental, ele continua obrigado a pagar o preço. É mais uma exceção à regra de que a coisa perece para o dono, já que o consignante continua proprietário até a venda."
+     "texto": "O consignatário assume o risco da coisa. Se ela se perde, mesmo sem culpa dele, como num furto ou num incêndio acidental, ele continua obrigado a pagar o preço. O risco fica com o consignatário."
     },
     {
      "tipo": "exemplo",
@@ -22878,7 +23025,7 @@
     "q-ls-17929",
     "q-ls-17930"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-536",
@@ -23026,15 +23173,44 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo trata de três figuras. A doação meritória é feita por causa do mérito do donatário, e o mérito é só o motivo: a doação continua sendo liberalidade. A doação remuneratória retribui serviços prestados, e a gravada impõe um encargo. Nessas duas, só é liberalidade a parte que excede o valor dos serviços ou do encargo."
+     "texto": "Doação é ato de liberalidade (art. 538). O artigo responde a uma dúvida: a doação deixa de ser liberalidade quando tem um motivo ou uma contrapartida? Ele trata de três figuras. (1) Meritória: feita por causa do mérito do donatário. O mérito é apenas o motivo; a doação continua sendo liberalidade por inteiro. (2) Remuneratória: retribui serviços prestados. É liberalidade no que excede o valor dos serviços. (3) Gravada com encargo: impõe ao donatário uma obrigação. É liberalidade no que excede o valor do encargo. Nas duas últimas, a parte que corresponde aos serviços ou ao encargo funciona como contrapartida; o excedente é liberalidade."
     },
     {
      "tipo": "exemplo",
-     "texto": "Um paciente doa a seu médico um imóvel de R$ 500 mil para agradecer tratamento cujo valor seria de R$ 50 mil. A doação é liberalidade nos R$ 450 mil que excedem o valor dos serviços."
+     "texto": "Meritória: Ana doa R$ 20 mil à sobrinha Júlia por ela ter passado em primeiro lugar no vestibular. A doação é liberalidade nos R$ 20 mil. Remuneratória: Paulo doa ao médico Marcos um imóvel de R$ 500 mil para agradecer tratamento cujo valor seria de R$ 50 mil. A doação é liberalidade nos R$ 450 mil que excedem o valor dos serviços. Com encargo: Carla doa ao município um terreno de R$ 300 mil com o encargo de construir ali uma praça que custará R$ 100 mil. A liberalidade está nos R$ 200 mil que excedem o encargo."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Artigo",
+      "Ligação com o art. 540"
+     ],
+     "linhas": [
+      [
+       "553",
+       "O donatário é obrigado a cumprir o encargo, a benefício do doador, de terceiro ou do interesse geral"
+      ],
+      [
+       "555 e 562",
+       "A doação pode ser revogada por inexecução do encargo, se o donatário incorrer em mora"
+      ],
+      [
+       "564, I",
+       "Não se revogam por ingratidão as doações puramente remuneratórias"
+      ],
+      [
+       "564, II",
+       "Não se revogam por ingratidão as oneradas com encargo já cumprido"
+      ]
+     ]
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Remuneratória no art. 540: é liberalidade no que excede o valor dos serviços. Puramente remuneratória no art. 564, I: é a que se exclui da revogação por ingratidão; o texto usa a palavra \"puramente\". Doação meritória: não é remuneratória; o mérito é só o motivo, e ela é liberalidade por inteiro."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que a doação feita em contemplação do merecimento do donatário perde o caráter de liberalidade e vira contrato oneroso."
+     "texto": "Dizer que a doação feita em contemplação do merecimento do donatário perde o caráter de liberalidade e vira contrato oneroso; ou que a doação remuneratória deixa de ser liberalidade por inteiro, mesmo no que excede o valor dos serviços."
     }
    ],
    "juris": [],
@@ -23046,7 +23222,7 @@
     "q-ls-17939",
     "q-ls-17940"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-541",
@@ -23152,11 +23328,36 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo protege a igualdade entre os herdeiros. O que o ascendente doa a um descendente, ou o que um cônjuge doa ao outro, é tratado como adiantamento da herança. Na abertura da sucessão, o descendente traz o valor ao inventário pela colação (art. 2.002), para igualar as legítimas. O rol do artigo é ascendente a descendente e cônjuge a cônjuge; doação entre irmãos, por exemplo, não está nele."
+     "texto": "O artigo protege a igualdade entre os herdeiros. O que o ascendente doa a um descendente, ou o que um cônjuge doa ao outro, é tratado como adiantamento do que cabe ao donatário por herança. Dois requisitos: (1) uma doação, isto é, um ato de liberalidade; (2) feita de ascendente a descendente ou de um cônjuge a outro. Doação entre irmãos, por exemplo, não está no artigo. Na sucessão do ascendente comum, os descendentes conferem o valor das doações recebidas em vida, para igualar as legítimas (colação, art. 2.002). A conferência não é sempre obrigatória: são dispensadas da colação as doações que o doador determinar que saiam da parte disponível, desde que não a excedam, computado o seu valor ao tempo da doação (art. 2.005). Essa dispensa pode ser dada em testamento ou no próprio título da doação (art. 2.006)."
     },
     {
      "tipo": "exemplo",
-     "texto": "O pai doa um apartamento a uma das filhas. Morto o pai, ela deve trazer o valor do apartamento à colação, como adiantamento do que lhe cabe."
+     "texto": "Roberto doa um apartamento à filha Ana. Morto Roberto, Ana deve trazer o valor do apartamento à colação, como adiantamento do que lhe cabe. Dispensa: se, na escritura da doação ou em testamento, Roberto determinou que o apartamento saísse da sua parte disponível, e o valor não excede essa parte, Ana fica dispensada da colação. Cônjuge: se Roberto doa um carro à esposa, Marta, a doação também importa adiantamento do que cabe a ela por herança."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Artigo",
+      "Regra"
+     ],
+     "linhas": [
+      [
+       "544",
+       "Doação de ascendente a descendente ou de cônjuge a cônjuge adianta a herança"
+      ],
+      [
+       "2.002",
+       "Descendentes conferem o valor das doações recebidas do ascendente comum, para igualar as legítimas"
+      ],
+      [
+       "2.005",
+       "Dispensa da colação: doação que o doador manda sair da parte disponível, sem excedê-la"
+      ],
+      [
+       "2.006",
+       "A dispensa pode ser dada em testamento ou no próprio título da liberalidade"
+      ]
+     ]
     },
     {
      "tipo": "texto",
@@ -23164,8 +23365,12 @@
      "texto": "Quando o genitor transfere bens a descendente em pagamento de obrigação alimentar, não há adiantamento de herança, mas dação em pagamento, o que afasta o dever de colacionar esses bens no inventário (STJ, Informativo 900)."
     },
     {
+     "tipo": "nao_confunda",
+     "texto": "Doação do pai ao filho: liberalidade que adianta a herança e, em regra, vai à colação (arts. 544 e 2.002), salvo dispensa (art. 2.005). Bens que o pai transfere ao filho para pagar alimentos: dação em pagamento, sem dever de colação (STJ, Informativo 900)."
+    },
+    {
      "tipo": "pegadinha",
-     "texto": "Incluir no artigo a doação entre irmãos, ou dizer que os bens dados ao filho em pagamento de alimentos devem ser colacionados."
+     "texto": "Incluir no artigo a doação entre irmãos; dizer que os bens dados ao filho em pagamento de alimentos devem ser colacionados; ou dizer que a doação a descendente vai sempre à colação, sem a dispensa do art. 2.005."
     }
    ],
    "juris": [
@@ -23185,7 +23390,7 @@
     "q-ls-17949",
     "q-ls-17950"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-545",
@@ -23254,19 +23459,23 @@
    "slug": "art-547-comentado",
    "rotulo": "Art. 547",
    "tema": "Cláusula de reversão",
-   "resumo": "O doador pode estipular que os bens doados voltem ao seu patrimônio se sobreviver ao donatário; não prevalece cláusula de reversão em favor de terceiro.",
+   "resumo": "O doador pode estipular que os bens doados voltem ao seu patrimônio, se sobreviver ao donatário. Não prevalece cláusula de reversão em favor de terceiro.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A cláusula de reversão permite que o bem volte ao doador se o donatário morrer antes dele. O parágrafo único limita a cláusula ao próprio doador: não prevalece a reversão em favor de terceiro."
+     "texto": "A cláusula de reversão permite ao doador limitar a doação à vida do donatário: se o donatário morrer primeiro, o bem volta para o doador, em vez de seguir com o patrimônio do donatário. A cláusula depende de: (1) estipulação do doador; (2) que o doador sobreviva ao donatário. Se o doador morre antes, a condição não se verifica: a cláusula não opera, e o bem continua no patrimônio do donatário, sem nada a reverter ao doador. O parágrafo único limita o beneficiário: a reversão só pode ser em favor do próprio doador. Cláusula que manda o bem a um terceiro, morto o donatário, não prevalece."
     },
     {
      "tipo": "exemplo",
-     "texto": "O doador insere cláusula pela qual a fazenda doada volta ao seu patrimônio se ele sobreviver ao donatário. A cláusula vale. Se estipulasse que, morto o donatário, a fazenda iria para o afilhado do doador, essa parte não prevaleceria."
+     "texto": "Caput: Antônio doa uma fazenda ao sobrinho Pedro, com cláusula de reversão. Pedro morre antes de Antônio: a fazenda volta ao patrimônio de Antônio. Se Antônio morre antes de Pedro, a cláusula não opera, e a fazenda continua sendo de Pedro. Parágrafo único: se a cláusula dissesse que, morto Pedro, a fazenda passaria ao afilhado de Antônio, essa cláusula não prevaleceria."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Reversão (art. 547): a morte do donatário antes do doador faz o bem voltar ao doador, se houver a cláusula. Subvenção periódica (art. 545): a morte do doador extingue a doação, salvo se ele dispuser outra coisa, e ela não pode ultrapassar a vida do donatário."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que a reversão pode ser estipulada em favor de terceiro, ou que ela ocorre se o donatário sobreviver ao doador."
+     "texto": "Dizer que a reversão pode ser estipulada em favor de terceiro indicado pelo doador, ou que ela ocorre se o donatário sobreviver ao doador. A condição é o doador sobreviver ao donatário."
     }
    ],
    "juris": [],
@@ -23280,7 +23489,7 @@
     "q-ls-17957",
     "q-ls-19118"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-548",
@@ -23440,19 +23649,19 @@
    "slug": "art-551-comentado",
    "rotulo": "Art. 551",
    "tema": "Doação conjuntiva",
-   "resumo": "Salvo declaração em contrário, a doação em comum a mais de uma pessoa entende-se distribuída entre elas por igual; se os donatários forem marido e mulher, a doação subsiste na totalidade para o cônjuge sobrevivo.",
+   "resumo": "Salvo declaração em contrário, a doação em comum a mais de uma pessoa entende-se distribuída entre elas por igual. Se os donatários forem marido e mulher, a doação subsiste na totalidade para o cônjuge sobrevivo.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na doação a várias pessoas sem indicação das partes, a divisão é por igual. O parágrafo único traz uma regra especial para o casal: se os donatários forem marido e mulher, morto um deles, a doação subsiste inteira para o sobrevivente. A parte do falecido não vai aos herdeiros dele, mas acresce à do cônjuge sobrevivo."
+     "texto": "O caput resolve o silêncio do doador. Quando a doação é feita em comum a várias pessoas e o doador não diz a parte de cada uma, a divisão é por igual. A ressalva \"salvo declaração em contrário\" deixa o doador livre para fixar partes diferentes; se ele fixa, vale o fixado. O parágrafo único traz regra especial com dois requisitos: (1) doação em comum, isto é, feita aos donatários na mesma doação, como diz o \"em tal caso\"; (2) donatários que sejam marido e mulher. Presentes os dois, morto um dos cônjuges, a doação subsiste inteira para o sobrevivente: a parte do falecido não vai aos herdeiros dele, mas acresce à do cônjuge sobrevivo. Fora desses requisitos, vale só a divisão do caput."
     },
     {
      "tipo": "exemplo",
-     "texto": "Um casal recebe em doação conjunta um apartamento. Morto o marido, a viúva fica com o apartamento inteiro; os filhos do marido não herdam a metade dele nesse bem."
+     "texto": "Caput: o tio Jorge doa um terreno às três sobrinhas, Ana, Bia e Carla, sem dizer a parte de cada uma. Cada uma recebe um terço. Se Jorge declarasse que Ana fica com metade e as outras com um quarto cada, valeria essa divisão. Parágrafo único: Jorge doa, numa só doação, um apartamento ao casal Paulo e Marta. Morto Paulo, Marta fica com o apartamento inteiro; os filhos de Paulo não herdam a metade dele nesse bem."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que a divisão é proporcional à necessidade de cada donatário, ou que, na doação ao casal, a metade do cônjuge falecido passa aos herdeiros dele."
+     "texto": "Dizer que, sem declaração do doador, a divisão é proporcional à necessidade de cada donatário; ou que, na doação em comum a marido e mulher, a metade do cônjuge falecido passa aos herdeiros dele."
     }
    ],
    "juris": [],
@@ -23466,7 +23675,7 @@
     "q-ls-17968",
     "q-ls-17969"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-552",
@@ -23630,19 +23839,18 @@
    "slug": "art-557-comentado",
    "rotulo": "Art. 557",
    "tema": "Hipóteses de ingratidão",
-   "resumo": "Podem ser revogadas por ingratidão as doações se o donatário atentou contra a vida do doador ou cometeu homicídio doloso contra ele; cometeu contra ele ofensa física; o injuriou gravemente ou o caluniou; ou, podendo ministrá-los, recusou-lhe os alimentos de que necessitava.",
+   "resumo": "Podem ser revogadas por ingratidão as doações se o donatário atentou contra a vida do doador ou cometeu homicídio doloso contra ele; cometeu contra ele ofensa física; o injuriou gravemente ou o caluniou; ou, podendo ministrá-los, recusou ao doador os alimentos de que este necessitava.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo lista as condutas que configuram ingratidão. Cada inciso tem um detalhe que as provas exploram. No inciso I, só o atentado contra a vida e o homicídio doloso; o homicídio culposo fica de fora. No inciso II, basta a ofensa física, sem exigência de condenação criminal. No inciso III, a injúria tem de ser grave, e a calúnia também está no rol. No inciso IV, a recusa de alimentos só é ingratidão se o donatário podia prestá-los."
+     "texto": "A doação é liberalidade, e a lei permite desfazê-la quando o donatário retribui o benefício com conduta grave contra o doador (art. 555). O artigo lista essas condutas, e cada inciso tem um detalhe que as provas exploram. Inciso I: atentado contra a vida ou homicídio doloso; o homicídio culposo fica de fora. Inciso II: basta a ofensa física; a lei civil não exige condenação criminal. Inciso III: a injúria tem de ser grave; a calúnia também está no rol. Inciso IV: três requisitos juntos: (1) o doador necessitava de alimentos; (2) o donatário podia prestá-los; (3) o donatário recusou. Se o donatário não tinha condições, não há ingratidão."
     },
     {
      "tipo": "exemplo",
-     "texto": "O doador empobrece e pede alimentos ao donatário, que tem meios de prestá-los e recusa. A doação pode ser revogada por ingratidão."
+     "texto": "Rita doou uma casa ao sobrinho Fábio. Inciso I: Fábio tenta matar Rita para herdar outros bens. A doação pode ser revogada. Se Fábio, dirigindo, matasse Rita num acidente, sem querer, o homicídio seria culposo, e o inciso I não se aplicaria. Inciso II: numa discussão, Fábio agride Rita. Pode revogar, mesmo sem condenação criminal. Inciso III: Fábio acusa Rita, falsamente, de ter cometido um crime (calúnia). Pode revogar; uma injúria leve não bastaria. Inciso IV: Rita empobrece e pede alimentos a Fábio, que tem meios e recusa. Pode revogar."
     },
     {
      "tipo": "tabela",
-     "titulo": "Ingratidão: o detalhe de cada inciso",
      "colunas": [
       "Inciso",
       "Conduta",
@@ -23672,6 +23880,39 @@
      ]
     },
     {
+     "tipo": "tabela",
+     "colunas": [
+      "Artigo",
+      "Regra da revogação por ingratidão"
+     ],
+     "linhas": [
+      [
+       "556",
+       "O direito de revogar por ingratidão não se renuncia antecipadamente"
+      ],
+      [
+       "558",
+       "Também revoga a ofensa ao cônjuge, ascendente, descendente (ainda que adotivo) ou irmão do doador"
+      ],
+      [
+       "559",
+       "Pedir em um ano, contado de quando o doador soube do fato e de que o donatário foi o autor"
+      ],
+      [
+       "561",
+       "Homicídio doloso do doador: a ação cabe aos herdeiros dele, exceto se o doador perdoou"
+      ],
+      [
+       "564",
+       "Não se revogam: puramente remuneratórias, encargo já cumprido, obrigação natural, para determinado casamento"
+      ]
+     ]
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Quem pede a revogação: em regra, o doador, e o direito não se transmite aos herdeiros dele, que só podem prosseguir na ação já iniciada (art. 560). No homicídio doloso do doador, a ação cabe aos herdeiros, exceto se o doador houver perdoado (art. 561)."
+    },
+    {
      "tipo": "pegadinha",
      "texto": "Incluir o homicídio culposo, a injúria leve ou a recusa de alimentos por quem não tinha condições de prestá-los; ou exigir condenação criminal para a ofensa física."
     }
@@ -23691,7 +23932,7 @@
     "q-ls-17987",
     "q-ls-19120"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-558",
@@ -23889,15 +24130,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O rol tem quatro casos. A doação puramente remuneratória paga um serviço e não é pura liberalidade. A feita em cumprimento de obrigação natural paga uma dívida que não era exigível, como a de jogo. As outras duas são a onerada com encargo já cumprido e a feita para determinado casamento. Atenção ao inciso II: a exclusão vale para o encargo já cumprido, e não para o encargo pendente."
+     "texto": "A revogação por ingratidão (arts. 555 e 557) pune quem recebeu uma liberalidade e foi ingrato. O artigo afasta essa revogação em quatro casos. Inciso I: a doação puramente remuneratória paga um serviço; não é pura liberalidade. Inciso II: na doação com encargo já cumprido, o donatário já entregou a contrapartida que lhe foi imposta. A exclusão vale só para o encargo já cumprido; com o encargo pendente, a doação pode ser revogada por ingratidão e também por inexecução do encargo, se o donatário incorrer em mora (arts. 555 e 562). Inciso III: a doação em cumprimento de obrigação natural paga uma dívida que não era exigível, como a de jogo (art. 814). Inciso IV: a doação para determinado casamento está ligada a esse casamento e pode ser feita pelos nubentes entre si ou por terceiro a um deles, a ambos ou aos filhos que de futuro houverem um do outro (art. 546)."
     },
     {
      "tipo": "exemplo",
-     "texto": "Um paciente faz ao médico doação puramente remuneratória pelos serviços prestados. Se o médico depois o ofender, essa doação não se revoga por ingratidão."
+     "texto": "Inciso I: Paulo faz ao médico Marcos doação puramente remuneratória pelo tratamento. Se Marcos depois ofender Paulo, a doação não se revoga por ingratidão. Inciso II: Carla doa a Bruno um terreno com o encargo de construir uma creche. Bruno constrói e depois agride Carla: não se revoga por ingratidão. Se a creche ainda não estivesse pronta, a exclusão não valeria. Inciso III: Jorge perde uma aposta para Luís e, embora a dívida de jogo não o obrigue, entrega o valor a Luís. Essa doação não se revoga por ingratidão. Inciso IV: o padrinho doa uma casa aos noivos Ana e Pedro, em vista do casamento deles. Ela não se revoga por ingratidão."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Inciso",
+      "Não se revoga",
+      "Atenção"
+     ],
+     "linhas": [
+      [
+       "I",
+       "Puramente remuneratória",
+       "Na remuneratória com excedente, o excedente é liberalidade (art. 540)"
+      ],
+      [
+       "II",
+       "Encargo já cumprido",
+       "Encargo pendente não está na exclusão"
+      ],
+      [
+       "III",
+       "Cumprimento de obrigação natural",
+       "Ex.: dívida de jogo (art. 814)"
+      ],
+      [
+       "IV",
+       "Para determinado casamento",
+       "Doação do art. 546"
+      ]
+     ]
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Art. 540: a doação remuneratória não perde o caráter de liberalidade no excedente ao valor dos serviços. Art. 564, I: a exclusão da revogação por ingratidão fala em doação \"puramente\" remuneratória. Não troque um termo pelo outro."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que não se revogam por ingratidão as doações com encargo ainda pendente, ou que as doações para casamento podem ser revogadas por ingratidão."
+     "texto": "Dizer que não se revogam por ingratidão as doações com encargo ainda pendente; ou que as doações puramente remuneratórias, as feitas em cumprimento de obrigação natural ou as feitas para determinado casamento podem ser revogadas por ingratidão."
     }
    ],
    "juris": [],
@@ -23914,7 +24189,7 @@
     "q-ls-19121",
     "q-ls-19122"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-565",
@@ -23925,7 +24200,7 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Os elementos da locação são a cessão do uso e gozo, a coisa não fungível e a retribuição, o aluguel. O prazo pode ser determinado ou não. A coisa é não fungível porque o locatário devolve a mesma coisa que recebeu; o empréstimo de coisa fungível para consumo é mútuo (art. 586). Sem retribuição, o empréstimo de coisa não fungível é comodato (art. 579). As regras do Código Civil valem para a locação de coisas em geral; a locação de imóvel urbano tem lei especial, a Lei 8.245/1991, como prevê o art. 2.036."
+     "texto": "Os elementos da locação são a cessão do uso e gozo, a coisa não fungível e a retribuição, o aluguel. O prazo pode ser determinado ou não. A coisa é não fungível porque o locatário devolve a mesma coisa que recebeu; o empréstimo de coisa fungível para consumo é mútuo (art. 586). Sem retribuição, o empréstimo de coisa não fungível é comodato (art. 579). As regras do Código Civil valem para a locação de coisas em geral; a locação de prédio urbano sujeita a lei especial continua regida por ela (art. 2.036)."
     },
     {
      "tipo": "exemplo",
@@ -23956,7 +24231,7 @@
       [
        "Mútuo (art. 586)",
        "Fungível",
-       "Pode ter juros",
+       "Pode ter juros; presumem-se devidos se o mútuo for para fins econômicos (art. 591)",
        "Passa ao mutuário (art. 587)"
       ]
      ]
@@ -23975,7 +24250,7 @@
     "q-ls-18006",
     "q-ls-18007"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-566",
@@ -23986,11 +24261,40 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "São duas obrigações. A primeira tem três partes: entregar a coisa com as pertenças, entregá-la em estado de servir e mantê-la nesse estado durante o contrato. A manutenção pode ser afastada por cláusula expressa em contrário. A segunda é garantir o uso pacífico durante todo o contrato, e não só no momento da entrega; o art. 568 detalha essa garantia quanto a terceiros."
+     "texto": "O locatário paga para usar e gozar da coisa (art. 565). Por isso o locador deve pôr e manter a coisa em condições de uso e deixar que o locatário a use em paz. Inciso I, três deveres: (1) entregar a coisa com as pertenças; (2) entregá-la em estado de servir ao uso a que se destina; (3) mantê-la nesse estado pelo tempo do contrato. A ressalva \"salvo cláusula expressa em contrário\" permite às partes afastar essa obrigação; a cláusula tem de ser expressa. Inciso II: garantir o uso pacífico durante todo o contrato, e não só no momento da entrega. O art. 568 detalha essa garantia quanto a terceiros, e o art. 569, III, obriga o locatário a avisar o locador das turbações."
     },
     {
      "tipo": "exemplo",
-     "texto": "O locador de um trator deve entregá-lo com as pertenças, em condições de uso, e mantê-lo assim durante o contrato. As partes podem ajustar, por cláusula expressa, que a manutenção ficará a cargo do locatário."
+     "texto": "Inciso I: Sérgio aluga a Paulo um trator por um ano. Deve entregá-lo com as pertenças, em condições de uso, e mantê-lo assim durante o contrato. Se uma cláusula expressa puser a manutenção a cargo de Paulo, vale a cláusula. Inciso II: no sexto mês, Carlos aparece dizendo ser o verdadeiro dono do trator e tenta retirá-lo. Paulo avisa Sérgio (art. 569, III), e Sérgio deve resguardar Paulo dessa turbação (art. 568)."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Artigo",
+      "Regra"
+     ],
+     "linhas": [
+      [
+       "566, I",
+       "Locador entrega com pertenças, em estado de servir, e mantém assim, salvo cláusula expressa"
+      ],
+      [
+       "566, II",
+       "Locador garante o uso pacífico durante o contrato"
+      ],
+      [
+       "567",
+       "Deterioração sem culpa do locatário: redução proporcional do aluguel ou resolução, se a coisa já não serve"
+      ],
+      [
+       "568",
+       "Locador resguarda contra turbações de terceiros com pretensão de direito e responde por vícios anteriores"
+      ],
+      [
+       "569, III",
+       "Locatário leva ao locador as turbações de terceiros que se pretendam fundadas em direito"
+      ]
+     ]
     },
     {
      "tipo": "pegadinha",
@@ -24008,7 +24312,7 @@
     "q-ls-18010",
     "q-ls-19123"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-567",
@@ -24077,19 +24381,40 @@
    "slug": "art-569-comentado",
    "rotulo": "Art. 569",
    "tema": "Obrigações do locatário",
-   "resumo": "O locatário é obrigado a usar a coisa para os usos convencionados ou presumidos e tratá-la como se sua fosse; pagar pontualmente o aluguel nos prazos ajustados ou, em falta de ajuste, segundo o costume do lugar; levar ao conhecimento do locador as turbações de terceiros que se pretendam fundadas em direito; e restituir a coisa, finda a locação, no estado em que a recebeu, salvas as deteriorações naturais ao uso regular.",
+   "resumo": "O locatário é obrigado a usar a coisa nos usos convencionados ou presumidos e tratá-la como se sua fosse; pagar pontualmente o aluguel nos prazos ajustados ou, sem ajuste, segundo o costume do lugar; levar ao locador as turbações de terceiros que se pretendam fundadas em direito; e restituir a coisa, finda a locação, no estado em que a recebeu, salvas as deteriorações naturais ao uso regular.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo lista quatro obrigações, e cada inciso tem um detalhe cobrado. O uso deve seguir o convencionado ou o presumido pela natureza da coisa e pelas circunstâncias, com o cuidado de quem cuida do que é seu. O aluguel se paga nos prazos ajustados e, sem ajuste, segundo o costume do lugar; o Código não fixa uma data supletiva. As turbações de terceiros fundadas em direito devem ser comunicadas ao locador. E a restituição se faz no estado em que a coisa foi recebida, mas o desgaste natural do uso regular não é dano indenizável."
+     "texto": "O art. 566 lista os deveres do locador; este artigo lista os do locatário, que recebe uma coisa alheia para usar e deve devolvê-la. Inciso I, dois deveres: usar a coisa nos usos convencionados ou presumidos, conforme a natureza dela e as circunstâncias; e tratá-la com o mesmo cuidado como se fosse sua. Se descumprir, com uso diverso ou dano por abuso, o locador pode rescindir o contrato e ainda exigir perdas e danos (art. 570). Inciso II: pagar pontualmente nos prazos ajustados; sem ajuste, segundo o costume do lugar. O Código não fixa data supletiva. Inciso III: avisar o locador das turbações de terceiros que se pretendam fundadas em direito. O aviso permite que o locador resguarde o locatário (art. 568). Inciso IV: restituir no estado em que recebeu; o desgaste natural do uso regular fica ressalvado."
     },
     {
      "tipo": "exemplo",
-     "texto": "Ao fim da locação de um apartamento mobiliado, o sofá está gasto pelo uso normal. O locatário não responde por esse desgaste."
+     "texto": "Marta aluga de Renato uma caminhonete para passeio. Inciso I: ela deve usá-la para passeio, que foi o uso combinado, e cuidar dela como se fosse sua. Se a usasse no transporte de carga, Renato poderia rescindir e cobrar perdas e danos (art. 570). Inciso II: o contrato não fixou data de pagamento; vale o costume do lugar. Inciso III: Carlos aparece dizendo ser o dono da caminhonete e tenta retirá-la. Marta deve avisar Renato. Inciso IV: no fim do contrato, os pneus estão gastos pelo uso normal. Marta não responde por esse desgaste."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Inciso",
+      "Leia junto"
+     ],
+     "linhas": [
+      [
+       "I",
+       "Art. 570: uso diverso ou dano por abuso permite rescindir e exigir perdas e danos"
+      ],
+      [
+       "III",
+       "Art. 568: o locador resguarda o locatário das turbações de terceiros"
+      ],
+      [
+       "IV",
+       "Art. 567: deterioração sem culpa do locatário permite redução proporcional do aluguel ou resolução, se a coisa já não serve ao fim a que se destinava"
+      ]
+     ]
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que, sem ajuste, o aluguel vence no último dia útil do mês; que o locatário responde pelas deteriorações naturais ao uso regular; ou que ele não precisa comunicar as turbações de terceiros."
+     "texto": "Dizer que, sem ajuste, o aluguel vence no último dia útil do mês; que o locatário responde pelas deteriorações naturais ao uso regular; ou que ele não precisa comunicar ao locador as turbações de terceiros que se pretendam fundadas em direito."
     }
    ],
    "juris": [],
@@ -24105,7 +24430,7 @@
     "q-ls-18019",
     "q-ls-19124"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-570",
@@ -24143,19 +24468,23 @@
    "slug": "art-571-comentado",
    "rotulo": "Art. 571",
    "tema": "Retomada e devolução antes do prazo",
-   "resumo": "Havendo prazo estipulado, antes do vencimento o locador só pode reaver a coisa ressarcindo ao locatário as perdas e danos, e o locatário só pode devolvê-la pagando, proporcionalmente, a multa prevista no contrato; o locatário tem direito de retenção enquanto não for ressarcido.",
+   "resumo": "Havendo prazo estipulado, antes do vencimento o locador não pode reaver a coisa senão ressarcindo ao locatário as perdas e danos, nem o locatário devolvê-la senão pagando, proporcionalmente, a multa prevista no contrato. O locatário tem direito de retenção enquanto não for ressarcido.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O prazo da locação obriga as duas partes. Se o locador quiser retomar a coisa antes do vencimento, indeniza o locatário pelas perdas e danos. Se o locatário quiser devolver antes, paga a multa contratual de modo proporcional ao tempo que falta. Enquanto o locador não pagar as perdas e danos, o locatário pode reter a coisa. Se a obrigação de pagar o aluguel pelo tempo que faltar constituir indenização excessiva, o art. 572 permite ao juiz fixá-la em bases razoáveis."
+     "texto": "O prazo da locação vincula as duas partes, e o artigo diz o preço de sair antes dele. (1) O locador que quer reaver a coisa antes do vencimento tem de ressarcir ao locatário as perdas e danos resultantes. (2) O locatário que quer devolver antes paga a multa prevista no contrato, de forma proporcional ao tempo que falta. O parágrafo único dá ao locatário um meio de garantir o ressarcimento da hipótese (1): o direito de retenção. Enquanto não for ressarcido, ele pode ficar com a coisa. A regra só se aplica quando há prazo estipulado; sem prazo, o art. 571 não incide. Se pagar o aluguel pelo tempo que faltar constituir indenização excessiva, o art. 572 permite ao juiz fixá-la em bases razoáveis."
     },
     {
      "tipo": "exemplo",
-     "texto": "O locatário de uma máquina por doze meses, com multa de três aluguéis, quer devolvê-la no sexto mês. Ele paga a multa proporcional ao tempo que falta: metade, um aluguel e meio."
+     "texto": "Caput, 2ª parte: Lucas aluga de Marta uma máquina por doze meses, com multa de três aluguéis. No sexto mês quer devolvê-la. Paga a multa proporcional ao tempo que falta, metade: um aluguel e meio. Caput, 1ª parte: no mesmo contrato, é Marta quem quer a máquina de volta no sexto mês. Ela só pode retomá-la ressarcindo a Lucas as perdas e danos que a retomada lhe causar. Parágrafo único: Marta exige a máquina sem pagar as perdas e danos. Lucas pode retê-la até ser ressarcido."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Retenção do art. 571, parágrafo único: o locador retomou a coisa antes do prazo e não pagou as perdas e danos; o locatário retém até ser ressarcido. Retenção do art. 578: o locatário fez benfeitorias; retém pelas necessárias e, pelas úteis, só se feitas com expresso consentimento do locador, salvo disposição em contrário. A primeira garante a indenização pela retomada antecipada; a segunda, a indenização pelas benfeitorias."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que o locador pode reaver a coisa antes do prazo sem indenizar, ou que o locatário não tem direito de retenção."
+     "texto": "Dizer que, havendo prazo, o locador pode reaver a coisa antes do vencimento livremente, sem indenizar o locatário. Ou dizer que, retomada a coisa antes do prazo, o locatário não tem direito de retenção e só pode cobrar perdas e danos."
     }
    ],
    "juris": [],
@@ -24169,7 +24498,7 @@
     "q-ls-18024",
     "q-ls-19125"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-572",
@@ -24269,19 +24598,48 @@
    "slug": "art-575-comentado",
    "rotulo": "Art. 575",
    "tema": "Aluguel-pena do locatário notificado",
-   "resumo": "Se, notificado, o locatário não restituir a coisa, pagará, enquanto a tiver em seu poder, o aluguel que o locador arbitrar e responderá pelo dano que ela sofrer, ainda que por caso fortuito; se o aluguel arbitrado for manifestamente excessivo, o juiz pode reduzi-lo, tendo em conta o seu caráter de penalidade.",
+   "resumo": "Se, notificado, o locatário não restituir a coisa, pagará, enquanto a tiver em seu poder, o aluguel que o locador arbitrar, e responderá pelo dano que ela sofrer, embora proveniente de caso fortuito. Se o aluguel arbitrado for manifestamente excessivo, o juiz pode reduzi-lo, mas tendo sempre em conta o seu caráter de penalidade.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Notificado para devolver, o locatário que fica com a coisa sofre duas consequências. Paga o aluguel arbitrado pelo locador, e não pelo juiz, e responde pelos danos à coisa, inclusive os causados por caso fortuito. O parágrafo único permite ao juiz reduzir o aluguel arbitrado se for manifestamente excessivo, mas sem esquecer que ele é uma pena. Por isso não há limite no valor do aluguel original."
+     "texto": "O artigo pressiona o locatário a devolver a coisa. Os requisitos são dois, ao mesmo tempo: (1) o locatário foi notificado; (2) não restituiu a coisa. Presentes os dois, surgem duas consequências: ele paga, enquanto tiver a coisa em seu poder, o aluguel que o locador arbitrar, e responde pelo dano que a coisa sofrer, ainda que por caso fortuito. Quem arbitra o aluguel é o locador, e não o juiz. O parágrafo único limita o abuso: se o aluguel arbitrado for manifestamente excessivo, o juiz pode reduzi-lo. Mas a redução leva em conta que esse aluguel é uma pena. Por isso não há limite no valor do aluguel contratado: o juiz pode manter um valor acima dele."
     },
     {
      "tipo": "exemplo",
-     "texto": "Notificado para devolver um barco alugado, o locatário não o faz, e o barco afunda num temporal. Ele responde pelo dano, embora causado por caso fortuito, e paga o aluguel arbitrado pelo locador até então."
+     "texto": "Caput: Rafael aluga de Sônia um barco por R$ 1.000 mensais. Notificado para devolvê-lo, não o faz, e o barco afunda num temporal. Rafael responde pelo dano, embora causado por caso fortuito, e paga, enquanto ficou com o barco, o aluguel que Sônia arbitrou. Parágrafo único: Sônia arbitrou R$ 10.000 mensais. Se o juiz achar o valor manifestamente excessivo, pode reduzi-lo, por exemplo, a R$ 2.000; como o aluguel é pena, não precisa baixá-lo até os R$ 1.000 do contrato."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Artigo",
+      "Situação",
+      "Efeito"
+     ],
+     "linhas": [
+      [
+       "574",
+       "Findo o prazo, locatário fica com a coisa sem oposição do locador",
+       "Locação prorrogada pelo mesmo aluguel, sem prazo determinado"
+      ],
+      [
+       "575",
+       "Locatário notificado não restitui",
+       "Aluguel arbitrado pelo locador e dano mesmo por caso fortuito"
+      ],
+      [
+       "575, p. único",
+       "Aluguel arbitrado manifestamente excessivo",
+       "Juiz pode reduzir, tendo em conta o caráter de pena"
+      ]
+     ]
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Aluguel-pena da locação (art. 575): o locador arbitra, e o parágrafo único permite ao juiz reduzir o valor manifestamente excessivo. Aluguel do comodatário em mora (art. 582): quem arbitra é o comodante; o texto do art. 582 não repete a regra de redução pelo juiz. Também não confunda com o art. 574: lá não houve oposição do locador, e a locação se prorroga pelo mesmo aluguel; aqui houve notificação, e o aluguel passa a ser o arbitrado."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que o aluguel-pena é fixado pelo juiz, ou que o juiz, ao reduzi-lo, deve limitá-lo ao valor do aluguel contratado."
+     "texto": "Dizer que o locatário notificado que não restitui paga o aluguel fixado pelo juiz. Ou dizer que, sendo o aluguel arbitrado manifestamente excessivo, o juiz deve limitá-lo ao valor do aluguel contratado."
     }
    ],
    "juris": [],
@@ -24295,52 +24653,56 @@
     "q-ls-18033",
     "q-ls-18034"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-576",
    "slug": "art-576-comentado",
    "rotulo": "Art. 576",
    "tema": "Alienação da coisa locada",
-   "resumo": "Alienada a coisa durante a locação, o adquirente não fica obrigado a respeitar o contrato se nele não houver cláusula de vigência em caso de alienação e se o contrato não constar de registro; o registro é o de Títulos e Documentos do domicílio do locador, para móvel, e o Registro de Imóveis da circunscrição, para imóvel; tratando-se de imóvel, mesmo sem obrigação de respeitar o contrato, o adquirente só despede o locatário noventa dias após a notificação.",
+   "resumo": "Alienada a coisa durante a locação, o adquirente não fica obrigado a respeitar o contrato se nele não houver cláusula de vigência em caso de alienação e se ele não constar de registro. O registro é o de Títulos e Documentos do domicílio do locador, para móvel, e o Registro de Imóveis da circunscrição, para imóvel. Tratando-se de imóvel, mesmo sem essa obrigação, a despedida do locatário exige noventa dias após a notificação.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Para que o comprador da coisa alugada fique obrigado a respeitar a locação, são necessários dois requisitos cumulativos: cláusula de vigência em caso de alienação e registro do contrato. Faltando qualquer um, o adquirente não precisa respeitar a locação. O § 1º indica o registro: Títulos e Documentos do domicílio do locador, se a coisa for móvel; Registro de Imóveis da circunscrição, se for imóvel. O § 2º protege o locatário de imóvel: mesmo quando o adquirente não está obrigado a respeitar o contrato, ele só pode despedi-lo depois de noventa dias da notificação."
+     "texto": "Quem compra a coisa alugada não foi parte da locação. O registro serve para dar a esse adquirente conhecimento do contrato, e a cláusula de vigência mostra que as partes quiseram que a locação sobrevivesse à venda. Para o adquirente ficar obrigado a respeitar a locação, os requisitos são cumulativos: (1) cláusula de vigência no caso de alienação; (2) registro do contrato. Faltando qualquer um, o adquirente fica livre: tanto quando há cláusula sem registro quanto quando há registro sem cláusula. O § 1º indica o registro pela natureza da coisa: móvel, Títulos e Documentos do domicílio do locador; imóvel, Registro de Imóveis da circunscrição. O § 2º protege o locatário de imóvel: mesmo quando não há obrigação de respeitar o contrato, a despedida só ocorre observado o prazo de noventa dias após a notificação."
     },
     {
      "tipo": "exemplo",
-     "texto": "O locador vende o imóvel alugado. O contrato tinha cláusula de vigência, mas não estava registrado. O comprador não precisa respeitar a locação, mas deve notificar o locatário e esperar noventa dias para retomá-lo."
+     "texto": "Caput e § 2º: Paulo aluga a Renata uma casa. O contrato tem cláusula de vigência, mas não foi registrado. Paulo vende a casa a Júlio. Júlio não precisa respeitar a locação, mas, por ser imóvel, só pode despedir Renata depois de noventa dias da notificação. Se o contrato estivesse registrado no Registro de Imóveis da circunscrição e tivesse a cláusula, Júlio teria de respeitá-lo. § 1º: Paulo, que mora em Campinas, aluga a Renata, que mora em Santos, uma máquina industrial. Para obrigar quem comprar a máquina, o contrato, com a cláusula de vigência, deve ser registrado no Registro de Títulos e Documentos de Campinas, domicílio do locador. Coisa móvel não tem o prazo de noventa dias do § 2º."
     },
     {
      "tipo": "tabela",
-     "titulo": "Os números do art. 576",
      "colunas": [
-      "Ponto",
-      "Regra"
+      "Cláusula de vigência",
+      "Registro",
+      "Adquirente"
      ],
      "linhas": [
       [
-       "Requisitos para obrigar o adquirente",
-       "Cláusula de vigência e registro"
+       "Sim",
+       "Sim",
+       "Obrigado a respeitar a locação"
       ],
       [
-       "Registro de coisa móvel",
-       "Títulos e Documentos do domicílio do locador"
+       "Sim",
+       "Não",
+       "Livre; se imóvel, noventa dias após a notificação"
       ],
       [
-       "Registro de imóvel",
-       "Registro de Imóveis da circunscrição"
+       "Não",
+       "Sim",
+       "Livre; se imóvel, noventa dias após a notificação"
       ],
       [
-       "Despedida do locatário de imóvel",
-       "Noventa dias após a notificação"
+       "Não",
+       "Não",
+       "Livre; se imóvel, noventa dias após a notificação"
       ]
      ]
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que basta a cláusula de vigência ou o registro; que o registro de coisa móvel é feito no domicílio do locatário; ou que o prazo para despedir o locatário de imóvel é de trinta dias."
+     "texto": "Dizer que basta a cláusula de vigência ou o registro (trocar o \"e\" por \"ou\"); que o registro de coisa móvel é feito no domicílio do locatário; ou que o prazo para despedir o locatário de imóvel é de trinta dias após a notificação."
     }
    ],
    "juris": [],
@@ -24356,7 +24718,7 @@
     "q-ls-18039",
     "q-ls-18040"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-577",
@@ -24394,19 +24756,27 @@
    "slug": "art-578-comentado",
    "rotulo": "Art. 578",
    "tema": "Retenção por benfeitorias na locação",
-   "resumo": "Salvo disposição em contrário, o locatário tem direito de retenção pelas benfeitorias necessárias e pelas úteis, se estas tiverem sido feitas com expresso consentimento do locador.",
+   "resumo": "Salvo disposição em contrário, o locatário goza do direito de retenção no caso de benfeitorias necessárias, ou no de benfeitorias úteis, se estas houverem sido feitas com expresso consentimento do locador.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O direito de retenção permite ao locatário ficar com a coisa até ser indenizado pelas benfeitorias. Pelas necessárias, a retenção vale sempre, salvo disposição em contrário. Pelas úteis, só se o locador consentiu expressamente com elas. As voluptuárias não estão no artigo. A regra é supletiva: o contrato pode dispor de outro modo."
+     "texto": "O direito de retenção permite ao locatário ficar com a coisa até ser indenizado pelas benfeitorias. A finalidade é garantir esse pagamento. O artigo separa as benfeitorias: (1) necessárias: dão retenção sem outro requisito; (2) úteis: só dão retenção se feitas com expresso consentimento do locador. Faltando o consentimento expresso, a benfeitoria útil não dá retenção. As voluptuárias não estão no artigo. A regra é supletiva: vale \"salvo disposição em contrário\", e o contrato pode dispor de outro modo."
     },
     {
      "tipo": "exemplo",
-     "texto": "O locatário de um sítio instala, com autorização expressa do locador, um sistema de irrigação útil. Salvo disposição em contrário, pode reter o sítio até ser indenizado."
+     "texto": "Márcio aluga um sítio de Helena. Conserta o telhado que ameaçava cair, benfeitoria necessária: pode reter o sítio até ser indenizado. Instala, com autorização expressa de Helena, um sistema de irrigação útil: também pode reter. Se tivesse instalado a irrigação sem esse consentimento, não teria retenção por ela. E, se o contrato dissesse que não há retenção, valeria o contrato."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Retenção do art. 571, parágrafo único: o locador retomou a coisa antes do prazo e não pagou as perdas e danos; o locatário retém até ser ressarcido. Retenção do art. 578: o locatário fez benfeitorias; retém pelas necessárias e, pelas úteis, só se feitas com expresso consentimento do locador, salvo disposição em contrário. A primeira garante a indenização pela retomada antecipada; a segunda, a indenização pelas benfeitorias."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Locatário (art. 578): retém pelas necessárias e, pelas úteis, só com expresso consentimento do locador; a regra cede à disposição em contrário. Possuidor de boa-fé (art. 1.219): tem direito à indenização das necessárias e úteis e pode exercer a retenção pelo valor delas; o texto do art. 1.219 não exige consentimento do proprietário para as úteis. Quanto às voluptuárias, o possuidor de boa-fé pode levantá-las, se não lhe forem pagas, quando o puder sem detrimento da coisa."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que há retenção pelas benfeitorias úteis ainda que feitas sem o consentimento do locador."
+     "texto": "Dizer que, na locação de coisas, o locatário tem direito de retenção pelas benfeitorias úteis, ainda que feitas sem consentimento do locador. É a regra do possuidor de boa-fé (art. 1.219) aplicada no lugar errado."
     }
    ],
    "juris": [],
@@ -24418,7 +24788,7 @@
     "q-ls-18043",
     "q-ls-18044"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-579",
@@ -24519,19 +24889,44 @@
    "slug": "art-582-comentado",
    "rotulo": "Art. 582",
    "tema": "Obrigações do comodatário e mora",
-   "resumo": "O comodatário deve conservar a coisa como se fosse sua e usá-la só de acordo com o contrato ou a natureza dela, sob pena de perdas e danos; constituído em mora, além de responder por ela, paga, até restituir a coisa, o aluguel arbitrado pelo comodante.",
+   "resumo": "O comodatário é obrigado a conservar a coisa emprestada como se sua fosse, não podendo usá-la senão de acordo com o contrato ou a natureza dela, sob pena de perdas e danos. Constituído em mora, além de responder por ela, pagará, até restituí-la, o aluguel da coisa arbitrado pelo comodante.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O comodatário recebe a coisa de graça e, em troca, tem o dever de cuidar dela como se fosse sua e de usá-la só conforme o contrato ou a natureza da coisa. Se descumprir, responde por perdas e danos. A segunda parte trata da mora na restituição: o comodatário em mora responde pela mora e ainda paga aluguel até devolver a coisa. Quem arbitra o aluguel é o comodante, e não o juiz."
+     "texto": "O comodatário recebe a coisa emprestada sem pagar por ela. Em troca, a 1ª parte do artigo lhe impõe dois deveres: (1) conservar a coisa como se fosse sua; (2) usá-la apenas de acordo com o contrato ou com a natureza dela. Descumprido qualquer dos dois, responde por perdas e danos. A 2ª parte trata da mora na restituição. O comodatário em mora sofre duas consequências: responde pela mora e paga, até restituir a coisa, o aluguel arbitrado pelo comodante. Quem arbitra é o comodante, e não o juiz. O aluguel pressiona a devolução: quanto mais demora, mais paga."
     },
     {
      "tipo": "exemplo",
-     "texto": "Notificado, o comodatário não devolve o apartamento emprestado. Até restituí-lo, paga o aluguel que o comodante arbitrar."
+     "texto": "1ª parte: Vítor empresta a Bruna seu carro para um passeio no fim de semana. Bruna usa o carro para fazer fretes, uso fora do contrato, e o motor se desgasta. Ela responde por perdas e danos. Também responderia se deixasse o carro sem os cuidados que teria com um carro próprio. 2ª parte: Vítor empresta a Bruna um apartamento. Notificada para devolvê-lo, ela fica nele. Responde pela mora e, até restituí-lo, paga o aluguel que Vítor arbitrar."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Ponto",
+      "Comodato (582)",
+      "Locação (575)"
+     ],
+     "linhas": [
+      [
+       "Quando surge o aluguel",
+       "Comodatário constituído em mora",
+       "Locatário notificado que não restitui"
+      ],
+      [
+       "Quem arbitra",
+       "O comodante",
+       "O locador"
+      ],
+      [
+       "Redução pelo juiz",
+       "O texto não prevê",
+       "Se manifestamente excessivo, tendo em conta o caráter de pena"
+      ]
+     ]
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que o aluguel devido pelo comodatário em mora é fixado pelo juiz com base no valor de mercado."
+     "texto": "Dizer que o comodatário constituído em mora paga, até restituir a coisa, aluguel fixado pelo juiz com base no valor de mercado. Quem arbitra é o comodante."
     }
    ],
    "juris": [],
@@ -24543,7 +24938,7 @@
     "q-ls-18049",
     "q-ls-18050"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-583",
@@ -24709,15 +25104,20 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A lei protege o menor que toma dinheiro emprestado sem autorização do responsável. O mutuante não pode cobrar o valor do menor e também não pode cobrá-lo dos fiadores. A proteção alcança os fiadores para que a regra não seja contornada pela fiança. As exceções estão no art. 589."
+     "texto": "A lei protege o menor que toma dinheiro emprestado sem o controle de quem o tem sob guarda. Os requisitos são cumulativos: (1) o mutuário é menor; (2) não houve prévia autorização daquele sob cuja guarda ele estiver. Presentes os dois, o mutuante não pode reaver o valor nem do menor nem dos fiadores. A menção aos fiadores impede que a proteção seja contornada pela fiança. Faltando um requisito, por exemplo, se houve autorização prévia, a regra não se aplica. As exceções estão no art. 589."
     },
     {
      "tipo": "exemplo",
-     "texto": "Um rapaz de dezesseis anos toma dinheiro emprestado sem autorização dos pais, com fiador. Em regra, o mutuante não pode cobrar o valor nem do rapaz nem do fiador."
+     "texto": "Diego, de dezesseis anos, toma R$ 3.000 emprestados de Fábio, sem autorização dos pais, e o tio Sérgio assina como fiador. Em regra, Fábio não pode cobrar o valor nem de Diego nem de Sérgio. Se os pais de Diego tivessem autorizado antes o empréstimo, Fábio poderia cobrar."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Leitura com o art. 824",
+     "texto": "O art. 824 diz que as obrigações nulas não admitem fiança, exceto se a nulidade resultar apenas de incapacidade pessoal do devedor. Por essa exceção, a fiança poderia valer mesmo sendo o devedor incapaz. Mas o parágrafo único do art. 824 diz que a exceção não abrange o mútuo feito a menor. Os dois artigos se completam: no mútuo feito a menor sem autorização prévia, o fiador também não paga."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que o mútuo feito a menor sem autorização não pode ser cobrado dele, mas pode ser cobrado dos fiadores."
+     "texto": "Dizer que o mútuo feito a menor sem prévia autorização do responsável não pode ser reavido do mutuário, mas pode ser cobrado dos fiadores."
     }
    ],
    "juris": [],
@@ -24729,26 +25129,25 @@
     "q-ls-18059",
     "q-ls-18060"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-589",
    "slug": "art-589-comentado",
    "rotulo": "Art. 589",
    "tema": "Exceções à proteção do menor no mútuo",
-   "resumo": "Cessa a regra do art. 588 se o responsável ratificar depois o empréstimo; se o menor, ausente o responsável, contraiu o empréstimo para seus alimentos habituais; se o menor tiver bens ganhos com seu trabalho, limitada a execução às forças desses bens; se o empréstimo reverteu em benefício do menor; ou se ele o obteve maliciosamente.",
+   "resumo": "Cessa a regra do art. 588: se o responsável ratificar depois o empréstimo; se o menor, ausente essa pessoa, se viu obrigado a contraí-lo para seus alimentos habituais; se tiver bens ganhos com seu trabalho, sem que a execução lhes ultrapasse as forças; se o empréstimo reverteu em seu benefício; ou se o menor o obteve maliciosamente.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "São cinco exceções, e o detalhe de cada uma é o que se cobra. A ratificação posterior supre a falta de autorização prévia. O empréstimo para alimentos habituais vale só quando o responsável está ausente, e não serve para quaisquer despesas pessoais. Os bens ganhos com o trabalho respondem, mas a execução não ultrapassa as forças desses bens e não alcança o restante do patrimônio do menor. O empréstimo que reverteu em proveito do menor pode ser cobrado. E o menor que age com malícia não é protegido."
+     "texto": "O art. 588 protege o menor; o art. 589 diz quando a proteção não se justifica, e o mútuo pode ser cobrado. Inciso I: a ratificação posterior do responsável supre a falta de autorização prévia. Inciso II exige três requisitos ao mesmo tempo: (1) a pessoa de cuja autorização o menor precisava estava ausente; (2) o menor se viu obrigado a contrair o empréstimo; (3) o empréstimo foi para os seus alimentos habituais. Faltando um, volta a regra do art. 588; por isso o empréstimo para quaisquer despesas pessoais não entra. Inciso III: se o menor tem bens ganhos com seu trabalho, responde, mas a execução não pode ultrapassar as forças desses bens. Inciso IV: o empréstimo reverteu em benefício do menor. Inciso V: o menor obteve o empréstimo maliciosamente; a lei não protege quem age de má-fé."
     },
     {
      "tipo": "exemplo",
-     "texto": "Um adolescente mente a idade, com documento falso, para obter um empréstimo. O mutuante pode reaver o valor."
+     "texto": "Em todos os casos, Diego, de dezesseis anos, toma dinheiro emprestado de Fábio sem autorização prévia dos pais. Inciso I: o pai de Diego, depois, ratifica o empréstimo; Fábio pode cobrar. Inciso II: com os pais viajando, Diego se vê obrigado a pedir dinheiro para comprar comida; o empréstimo pode ser cobrado. Se o dinheiro fosse para um videogame, não. Inciso III: Diego, menor aprendiz, juntou R$ 2.000 do salário; Fábio cobra, mas a execução fica limitada a esses R$ 2.000, sem alcançar o resto do patrimônio de Diego. Inciso IV: Diego usa o dinheiro para pagar a matrícula escolar; revertido em seu benefício, pode ser cobrado. Inciso V: Diego mente a idade, com documento falso, para obter o empréstimo; Fábio pode reaver o valor."
     },
     {
      "tipo": "tabela",
-     "titulo": "Quando o mútuo ao menor pode ser cobrado",
      "colunas": [
       "Inciso",
       "Hipótese",
@@ -24758,22 +25157,22 @@
       [
        "I",
        "Ratificação posterior do responsável",
-       "A falta de autorização prévia é suprida"
+       "Supre a falta de autorização prévia"
       ],
       [
        "II",
        "Alimentos habituais",
-       "Só com o responsável ausente"
+       "Responsável ausente e menor obrigado a contrair; não vale para quaisquer despesas"
       ],
       [
        "III",
        "Bens ganhos com o trabalho",
-       "A execução fica limitada a esses bens"
+       "A execução não ultrapassa as forças desses bens"
       ],
       [
        "IV",
-       "Proveito do menor",
-       "O empréstimo reverteu em seu benefício"
+       "Benefício do menor",
+       "O empréstimo reverteu em seu proveito"
       ],
       [
        "V",
@@ -24783,8 +25182,13 @@
      ]
     },
     {
+     "tipo": "texto",
+     "titulo": "Leitura com o art. 180",
+     "texto": "O inciso V conversa com o art. 180: o menor entre dezesseis e dezoito anos não pode, para eximir-se de uma obrigação, invocar a sua idade se dolosamente a ocultou quando inquirido pela outra parte, ou se, no ato de obrigar-se, declarou-se maior. Nos dois artigos, quem engana a outra parte sobre a idade perde a proteção."
+    },
+    {
      "tipo": "pegadinha",
-     "texto": "Dizer que a ratificação posterior não produz efeito; que o empréstimo para quaisquer despesas pessoais pode ser cobrado; ou que, com bens ganhos pelo trabalho, a execução alcança todo o patrimônio do menor."
+     "texto": "Dizer que a ratificação posterior não produz efeito, pois a autorização tinha de ser prévia; que, ausente o responsável, o mútuo contraído para quaisquer despesas pessoais pode ser cobrado; que, com bens ganhos pelo trabalho, a execução alcança todo o patrimônio do menor; ou que o mútuo não pode ser reavido ainda que o menor tenha agido maliciosamente."
     }
    ],
    "juris": [],
@@ -24803,26 +25207,30 @@
     "q-ls-19126",
     "q-ls-19127"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-590",
    "slug": "art-590-comentado",
    "rotulo": "Art. 590",
    "tema": "Garantia por mudança econômica do mutuário",
-   "resumo": "O mutuante pode exigir garantia da restituição se, antes do vencimento, o mutuário sofrer notória mudança em sua situação econômica.",
+   "resumo": "O mutuante pode exigir garantia da restituição, se antes do vencimento o mutuário sofrer notória mudança em sua situação econômica.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Se, antes do vencimento, a situação econômica do mutuário muda de forma notória, o mutuante corre o risco de não receber. A lei lhe permite exigir garantia da restituição. O artigo não autoriza cobrar a dívida antes do vencimento; o remédio é a garantia."
+     "texto": "No mútuo, o mutuante entrega a coisa e espera o vencimento para recebê-la de volta. Se nesse intervalo o mutuário piora de situação, o risco de não receber cresce. O artigo dá ao mutuante um remédio: exigir garantia da restituição. Os requisitos são cumulativos: (1) a mudança ocorre antes do vencimento; (2) é uma mudança na situação econômica do mutuário; (3) a mudança é notória. Faltando um, por exemplo, uma dificuldade que não é notória, o artigo não se aplica. O artigo não autoriza cobrar a dívida antes do vencimento: o remédio é a garantia."
     },
     {
      "tipo": "exemplo",
-     "texto": "Antes do vencimento, a empresa do mutuário quebra e ele cai em notória ruína. O mutuante pode exigir uma garantia, como um fiador, mas não pode exigir a devolução antecipada com base neste artigo."
+     "texto": "Gustavo empresta R$ 50.000 a Tiago, para devolução em um ano. No sexto mês, a empresa de Tiago tem a falência decretada, e ele cai em notória ruína. Gustavo pode exigir de Tiago uma garantia da restituição, mas não pode, com base neste artigo, exigir a devolução imediata dos R$ 50.000."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Art. 590 (mútuo): diante da notória mudança econômica do mutuário antes do vencimento, o mutuante pode exigir garantia da restituição. Art. 477 (contratos em geral): se, depois de concluído o contrato, sobrevier a uma parte diminuição patrimonial capaz de comprometer ou tornar duvidosa sua prestação, a outra pode recusar-se à prestação que lhe incumbe, até que aquela cumpra ou dê garantia bastante. No art. 590, o mutuante já entregou a coisa e pede garantia; no art. 477, a parte ainda tem a própria prestação a cumprir e pode segurá-la."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que a mudança na situação econômica autoriza o mutuante a exigir desde logo a restituição integral."
+     "texto": "Dizer que a notória mudança na situação econômica do mutuário antes do vencimento autoriza o mutuante a exigir desde logo a restituição integral do valor."
     }
    ],
    "juris": [],
@@ -24834,26 +25242,26 @@
     "q-ls-18068",
     "q-ls-18069"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-591",
    "slug": "art-591-comentado",
    "rotulo": "Art. 591",
    "tema": "Juros no mútuo para fins econômicos",
-   "resumo": "Destinando-se o mútuo a fins econômicos, presumem-se devidos juros; se a taxa não for pactuada, aplica-se a taxa legal do art. 406.",
+   "resumo": "Destinando-se o mútuo a fins econômicos, presumem-se devidos juros. Se a taxa de juros não for pactuada, aplica-se a taxa legal prevista no art. 406.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo tem redação dada pela Lei 14.905/2024. O mútuo para fins econômicos, como o empréstimo para capital de giro de uma empresa, presume-se oneroso: os juros são devidos mesmo sem cláusula expressa. Se as partes não pactuaram a taxa, aplica-se a taxa legal do art. 406."
+     "texto": "O caput liga a presunção de juros à finalidade do empréstimo. Quando o mútuo se destina a fins econômicos, como o capital de giro de uma empresa, os juros são devidos mesmo que o contrato nada diga sobre eles. A presunção só existe nesse caso: se o mútuo não se destina a fins econômicos, o artigo não presume juros, e eles dependem do que as partes combinarem. O parágrafo único resolve a falta de taxa: se as partes não pactuaram a taxa, aplica-se a taxa legal do art. 406. Pelo art. 406, § 1º, a taxa legal é a Selic, deduzido o índice de atualização monetária do art. 389, parágrafo único (o IPCA, se outro índice não foi convencionado nem está previsto em lei específica). Por isso não é um percentual fixo como \"1% ao mês\"."
     },
     {
      "tipo": "exemplo",
-     "texto": "Uma empresa toma dinheiro emprestado para capital de giro e nada se diz sobre juros. Eles são devidos, pela taxa legal do art. 406."
+     "texto": "Caput: a empresa de Larissa toma R$ 100.000 emprestados de Eduardo para capital de giro, e o contrato nada diz sobre juros. Eles são devidos, porque o mútuo tem fins econômicos. Parágrafo único: como não se pactuou a taxa, aplica-se a taxa legal do art. 406. Contraste: Larissa empresta R$ 500 ao amigo Pedro para ele pagar uma conta de casa, sem nada combinar sobre juros. O mútuo não tem fins econômicos, e o art. 591 não presume juros."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que, no mútuo para fins econômicos, os juros só são devidos se pactuados expressamente, ou que, sem taxa pactuada, aplicam-se juros fixos de um por cento ao mês."
+     "texto": "Dizer que, no mútuo destinado a fins econômicos, os juros só são devidos se expressamente pactuados. Ou dizer que, se a taxa de juros não for pactuada, aplicam-se juros de um por cento ao mês."
     }
    ],
    "juris": [],
@@ -24867,29 +25275,28 @@
     "q-ls-18072",
     "q-ls-18073"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-592",
    "slug": "art-592-comentado",
    "rotulo": "Art. 592",
    "tema": "Prazo do mútuo sem convenção",
-   "resumo": "Sem prazo convencionado expressamente, o mútuo dura até a próxima colheita, se for de produtos agrícolas, para consumo ou semeadura; trinta dias, pelo menos, se for de dinheiro; e o espaço de tempo que o mutuante declarar, se for de qualquer outra coisa fungível.",
+   "resumo": "Não se tendo convencionado expressamente, o prazo do mútuo será: até a próxima colheita, se for de produtos agrícolas, para consumo ou semeadura; de trinta dias, pelo menos, se for de dinheiro; e o espaço de tempo que declarar o mutuante, se for de qualquer outra coisa fungível.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo supre a falta de prazo de acordo com o objeto emprestado. Para produtos agrícolas, o prazo vai até a próxima colheita, seja o empréstimo para consumo, seja para semeadura. Para dinheiro, são trinta dias, no mínimo. Para outras coisas fungíveis, vale o prazo que o mutuante declarar; não é o juiz quem fixa."
+     "texto": "O artigo é supletivo: só se aplica se as partes não convencionaram expressamente o prazo. Havendo prazo expresso, vale o contrato. Na falta dele, o prazo depende do objeto emprestado. Inciso I: produtos agrícolas, para consumo ou para semeadura, até a próxima colheita; é quando o mutuário terá como devolver. Inciso II: dinheiro, trinta dias, pelo menos. O \"pelo menos\" quer dizer que o mutuante não pode exigir a devolução antes de trinta dias. Inciso III: qualquer outra coisa fungível, o espaço de tempo que o mutuante declarar; não é o juiz quem fixa."
     },
     {
      "tipo": "exemplo",
-     "texto": "Um produtor toma emprestadas sementes de milho para plantio, sem prazo convencionado. Deve devolvê-las até a próxima colheita."
+     "texto": "Inciso I: Antônio empresta a Joana sacas de sementes de milho para plantio, sem prazo. Ela devolve até a próxima colheita. Inciso II: Antônio empresta R$ 5.000 a Joana, sem prazo. No décimo dia, ele não pode exigir a devolução; o prazo é de trinta dias, pelo menos. Inciso III: Antônio empresta a Joana mil tijolos, sem prazo. Vale o prazo que Antônio declarar. Em todos os casos, se o contrato tivesse prazo expresso, valeria esse prazo."
     },
     {
      "tipo": "tabela",
-     "titulo": "Prazo supletivo do mútuo",
      "colunas": [
       "Objeto",
-      "Prazo"
+      "Prazo sem convenção expressa"
      ],
      "linhas": [
       [
@@ -24908,7 +25315,7 @@
     },
     {
      "tipo": "pegadinha",
-     "texto": "Trocar os prazos: dizer que o mútuo de dinheiro tem sessenta dias, que o de produtos agrícolas tem trinta, ou que o prazo das demais coisas fungíveis é fixado pelo juiz."
+     "texto": "Trocar os prazos: dizer que o mútuo de dinheiro sem prazo tem sessenta dias, pelo menos; que o de produtos agrícolas tem trinta dias; ou que o prazo das demais coisas fungíveis é fixado pelo juiz."
     }
    ],
    "juris": [],
@@ -24923,7 +25330,7 @@
     "q-ls-18077",
     "q-ls-19128"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-593",
@@ -25130,41 +25537,44 @@
    "slug": "art-599-comentado",
    "rotulo": "Art. 599",
    "tema": "Resolução com aviso prévio",
-   "resumo": "Sem prazo estipulado nem dedutível da natureza do contrato ou do costume do lugar, qualquer das partes pode resolver o contrato a seu arbítrio, mediante aviso prévio de oito dias, se o salário for mensal ou maior; de quatro dias, se semanal ou quinzenal; e de véspera, se o contrato for por menos de sete dias.",
+   "resumo": "Não havendo prazo estipulado, nem se podendo inferi-lo da natureza do contrato ou do costume do lugar, qualquer das partes, a seu arbítrio, mediante prévio aviso, pode resolver o contrato. O aviso é de oito dias, se o salário for fixado por mês ou mais; de quatro dias, se por semana ou quinzena; e de véspera, se contratado por menos de sete dias.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Sem prazo, nenhuma das partes fica presa indefinidamente. Qualquer delas, prestador ou tomador, pode resolver o contrato a seu arbítrio, desde que dê aviso prévio. A antecedência do aviso depende da periodicidade da retribuição."
+     "texto": "Sem prazo, ninguém fica preso indefinidamente ao contrato. O caput exige três condições ao mesmo tempo: (1) não há prazo estipulado; (2) o prazo não se pode inferir da natureza do contrato; (3) nem do costume do lugar. Presentes as três, qualquer das partes, prestador ou tomador, pode resolver o contrato a seu arbítrio, desde que dê aviso prévio. Se o prazo resulta do contrato, da natureza dele ou do costume, não se aplica o aviso do art. 599. O parágrafo único gradua a antecedência: oito dias, se o salário se fixou por um mês ou mais; quatro dias, se por semana ou quinzena (I e II, critério do salário); véspera, quando se tenha contratado por menos de sete dias (III, critério da duração)."
     },
     {
      "tipo": "exemplo",
-     "texto": "Um prestador com retribuição mensal e sem prazo de contrato quer sair. Ele avisa com oito dias de antecedência."
+     "texto": "Inciso I: Clara presta serviço de faxina a Rodrigo, sem prazo, com pagamento mensal. Quer parar: avisa com oito dias de antecedência. Rodrigo, se quiser encerrar, também avisa com oito dias. Inciso II: Clara recebe por quinzena; o aviso é de quatro dias. Inciso III: Rodrigo contrata Clara para ajudar numa mudança que levará cinco dias; o aviso é de véspera."
     },
     {
      "tipo": "tabela",
-     "titulo": "Antecedência do aviso",
      "colunas": [
-      "Retribuição",
-      "Aviso"
+      "Situação",
+      "Regra"
      ],
      "linhas": [
       [
-       "Mensal ou maior",
-       "Oito dias"
+       "Sem prazo (599)",
+       "Qualquer parte resolve, a seu arbítrio, com aviso prévio"
       ],
       [
-       "Semanal ou quinzenal",
-       "Quatro dias"
+       "Com prazo ou obra: prestador sai sem justa causa (602, p. único)",
+       "Recebe o vencido e responde por perdas e danos"
       ],
       [
-       "Contrato por menos de sete dias",
-       "De véspera"
+       "Com prazo ou obra: prestador despedido por justa causa (602, p. único)",
+       "Recebe o vencido e responde por perdas e danos"
+      ],
+      [
+       "Com prazo ou obra: prestador despedido sem justa causa (603)",
+       "Recebe o vencido por inteiro e metade do que tocaria até o termo"
       ]
      ]
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que só o tomador pode resolver o contrato; que o aviso, com salário mensal, é de trinta dias; ou trocar os prazos de oito e quatro dias."
+     "texto": "Dizer que apenas o tomador do serviço pode resolver o contrato sem prazo; que, com retribuição mensal, o aviso é de trinta dias; que, com retribuição semanal ou quinzenal, o aviso é de oito dias; ou que, contratado o serviço por menos de sete dias, o aviso é de dois dias de antecedência."
     }
    ],
    "juris": [],
@@ -25181,7 +25591,7 @@
     "q-ls-18096",
     "q-ls-19129"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-600",
@@ -25250,19 +25660,44 @@
    "slug": "art-602-comentado",
    "rotulo": "Art. 602",
    "tema": "Saída do prestador antes do termo",
-   "resumo": "O prestador contratado por tempo certo ou por obra determinada não pode ausentar-se ou despedir-se sem justa causa antes de preenchido o tempo ou concluída a obra; se o fizer, tem direito à retribuição vencida, mas responde por perdas e danos; o mesmo se dá se for despedido por justa causa.",
+   "resumo": "O prestador contratado por tempo certo ou por obra determinada não pode ausentar-se ou despedir-se, sem justa causa, antes de preenchido o tempo ou concluída a obra. Se se despedir sem justa causa, tem direito à retribuição vencida, mas responde por perdas e danos. O mesmo se dá se for despedido por justa causa.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quem se obriga por tempo certo ou por obra determinada deve cumprir até o fim. Se sair sem justa causa, não perde o que já ganhou: recebe a retribuição vencida. Mas responde por perdas e danos pelo prejuízo que causou. A mesma consequência vale para o prestador despedido por justa causa. O art. 603 trata do caso inverso, o do prestador despedido sem justa causa."
+     "texto": "Quem se obriga por tempo certo ou por obra determinada deve ir até o fim. O caput proíbe a saída antecipada sem justa causa. O parágrafo único diz o que acontece quando ela ocorre: o prestador não perde o que já ganhou, pois recebe a retribuição vencida, mas responde por perdas e danos pelo prejuízo que causou. A 2ª frase estende a mesma consequência ao prestador despedido por justa causa: também recebe o vencido e responde por perdas e danos. O art. 603 trata do caso inverso, o do prestador despedido sem justa causa."
     },
     {
      "tipo": "exemplo",
-     "texto": "Contratado por um ano, o prestador sai sem justa causa no oitavo mês. Recebe os oito meses, mas indeniza o tomador pelo prejuízo da saída antecipada."
+     "texto": "1ª frase: Henrique é contratado por Beatriz por um ano para cuidar da contabilidade da loja dela. No oitavo mês, sai sem justa causa. Recebe os oito meses vencidos, mas indeniza Beatriz pelo prejuízo da saída antecipada. 2ª frase: Henrique fica, mas passa a faltar sem motivo e Beatriz o despede por justa causa no oitavo mês. A consequência é a mesma: recebe o vencido e responde por perdas e danos. Contraste com o art. 599: se o contrato de Henrique não tivesse prazo, ele poderia sair a seu arbítrio, com aviso prévio."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Situação",
+      "Regra"
+     ],
+     "linhas": [
+      [
+       "Sem prazo (599)",
+       "Qualquer parte resolve, a seu arbítrio, com aviso prévio"
+      ],
+      [
+       "Com prazo ou obra: prestador sai sem justa causa (602, p. único)",
+       "Recebe o vencido e responde por perdas e danos"
+      ],
+      [
+       "Com prazo ou obra: prestador despedido por justa causa (602, p. único)",
+       "Recebe o vencido e responde por perdas e danos"
+      ],
+      [
+       "Com prazo ou obra: prestador despedido sem justa causa (603)",
+       "Recebe o vencido por inteiro e metade do que tocaria até o termo"
+      ]
+     ]
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que o prestador que se despede sem justa causa perde a retribuição vencida, ou que pode sair livremente, sem consequência."
+     "texto": "Dizer que o prestador contratado por tempo certo que se despede sem justa causa perde a retribuição vencida, ou que ele pode despedir-se livremente antes do fim do prazo, sem consequência."
     }
    ],
    "juris": [],
@@ -25276,7 +25711,7 @@
     "q-ls-18103",
     "q-ls-19130"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-603",
@@ -25380,19 +25815,44 @@
    "slug": "art-606-comentado",
    "rotulo": "Art. 606",
    "tema": "Serviço prestado sem habilitação legal",
-   "resumo": "Quem presta serviço sem título de habilitação ou sem outros requisitos legais não pode cobrar a retribuição normalmente correspondente; mas, se do serviço resultar benefício para a outra parte, o juiz lhe atribuirá compensação razoável, desde que tenha agido de boa-fé; a compensação não se aplica quando a proibição resultar de lei de ordem pública.",
+   "resumo": "Quem presta serviço sem título de habilitação ou sem outros requisitos legais não pode cobrar a retribuição normalmente correspondente. Mas, se do serviço resultar benefício para a outra parte, o juiz lhe atribuirá compensação razoável, desde que tenha agido com boa-fé. A compensação não se aplica quando a proibição da prestação resultar de lei de ordem pública.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo equilibra dois valores. De um lado, quem exerce atividade sem a habilitação exigida por lei não pode cobrar como se fosse habilitado. De outro, se o serviço trouxe benefício ao contratante, seria injusto que ele ficasse com o benefício sem pagar nada. Por isso o juiz fixa uma compensação razoável, desde que o prestador tenha agido de boa-fé. O parágrafo único afasta a compensação quando a proibição resultar de lei de ordem pública."
+     "texto": "O artigo equilibra dois valores. De um lado, quem não tem o título de habilitação ou outro requisito exigido em lei não pode cobrar como se fosse habilitado: perde a retribuição normal. De outro, seria injusto que o contratante ficasse com o benefício sem pagar nada. Por isso o juiz atribui uma compensação razoável, que não é a retribuição normal: é fixada pelo juiz. Os requisitos da compensação são cumulativos: (1) do serviço resultou benefício para a outra parte; (2) o prestador agiu com boa-fé. Sem benefício, ou sem boa-fé, ele nada recebe. O parágrafo único afasta a compensação quando a proibição da prestação resultar de lei de ordem pública."
     },
     {
      "tipo": "exemplo",
-     "texto": "Sem o diploma exigido em lei, alguém presta de boa-fé um serviço técnico que traz benefício ao contratante. Não cobra o preço normal, mas o juiz lhe atribui compensação razoável."
+     "texto": "Caput: Otávio, sem o título exigido em lei, faz de boa-fé um serviço técnico para Patrícia, que traz benefício a ela. Ele não cobra o preço normal, mas o juiz lhe atribui compensação razoável. Se o serviço nada tivesse rendido a Patrícia, ou se Otávio tivesse agido de má-fé, ele nada receberia. Parágrafo único: se a proibição da atividade sem o título resultar de lei de ordem pública, Otávio não recebe nem a compensação, ainda que de boa-fé e ainda que o serviço tenha beneficiado Patrícia."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Situação",
+      "O que o prestador recebe"
+     ],
+     "linhas": [
+      [
+       "Sem habilitação, em qualquer caso",
+       "Não cobra a retribuição normal"
+      ],
+      [
+       "Benefício para a outra parte e boa-fé",
+       "Compensação razoável fixada pelo juiz"
+      ],
+      [
+       "Sem benefício ou sem boa-fé",
+       "Nada"
+      ],
+      [
+       "Proibição resulta de lei de ordem pública",
+       "Nada, nem a compensação"
+      ]
+     ]
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que o prestador sem habilitação cobra normalmente a retribuição, ou que recebe a compensação mesmo quando a proibição resulta de lei de ordem pública."
+     "texto": "Dizer que quem presta serviço sem o título de habilitação exigido em lei pode cobrar normalmente a retribuição. Ou dizer que o prestador sem habilitação que agiu de boa-fé recebe compensação razoável, ainda que a proibição resulte de lei de ordem pública."
     }
    ],
    "juris": [],
@@ -25406,7 +25866,7 @@
     "q-ls-18112",
     "q-ls-19131"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-607",
@@ -25510,19 +25970,40 @@
    "slug": "art-610-comentado",
    "rotulo": "Art. 610",
    "tema": "Empreitada de lavor e mista; projeto",
-   "resumo": "O empreiteiro pode contribuir para a obra só com seu trabalho ou com trabalho e materiais; a obrigação de fornecer os materiais não se presume, resultando da lei ou da vontade das partes; o contrato para elaborar um projeto não implica a obrigação de executá-lo ou de fiscalizar a execução.",
+   "resumo": "O empreiteiro pode contribuir para a obra só com seu trabalho ou com ele e os materiais. A obrigação de fornecer os materiais não se presume; resulta da lei ou da vontade das partes. O contrato para elaborar um projeto não implica a obrigação de executá-lo, ou de fiscalizar-lhe a execução.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Há duas modalidades de empreitada. Na de lavor, o empreiteiro entra só com o trabalho. Na mista, entra com trabalho e materiais. A obrigação de fornecer materiais não se presume: resulta da lei ou da vontade das partes. A distinção importa, porque os riscos seguem regras diferentes em cada modalidade (arts. 611 a 613). O § 2º separa projeto e execução: quem é contratado só para projetar não fica obrigado a executar nem a fiscalizar."
+     "texto": "O caput admite duas modalidades: o empreiteiro entra só com o trabalho (empreitada de lavor) ou com trabalho e materiais (empreitada mista). A escolha não é neutra: os riscos da obra seguem regras diferentes em cada uma (arts. 611 a 613). Por isso o § 1º diz que a obrigação de fornecer materiais não se presume: resulta da lei ou da vontade das partes. No silêncio do contrato, e sem lei que a imponha, o dono não pode exigir que o empreiteiro forneça os materiais. O § 2º separa projeto e execução: quem é contratado para elaborar o projeto não fica obrigado a executá-lo nem a fiscalizar a execução."
     },
     {
      "tipo": "exemplo",
-     "texto": "Uma arquiteta é contratada só para elaborar o projeto de uma casa. Ela não fica obrigada a executar a obra nem a fiscalizá-la."
+     "texto": "Caput: Sérgio contrata o pedreiro Ivan para construir um muro. Se Sérgio compra os tijolos e Ivan entra só com o trabalho, a empreitada é de lavor; se Ivan fornece trabalho e tijolos, é mista. § 1º: o contrato nada diz sobre materiais, e nenhuma lei impõe esse fornecimento; Sérgio não pode exigir que Ivan compre os tijolos. § 2º: Sérgio contrata a arquiteta Laura só para elaborar o projeto de uma casa. Ela não fica obrigada a executar a obra nem a fiscalizá-la."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Modalidade",
+      "Riscos da obra"
+     ],
+     "linhas": [
+      [
+       "Empreiteiro fornece materiais (611)",
+       "Correm por conta dele até a entrega a contento; se o dono está em mora de receber, por conta do dono"
+      ],
+      [
+       "Empreiteiro só forneceu mão de obra (612)",
+       "Os riscos em que ele não tiver culpa correm por conta do dono"
+      ],
+      [
+       "Unicamente de lavor, coisa perece antes da entrega (613)",
+       "Sem mora do dono nem culpa do empreiteiro, este perde a retribuição, salvo se provar que a perda resultou de defeito dos materiais e que reclamou em tempo contra a quantidade ou qualidade deles"
+      ]
+     ]
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que o fornecimento de materiais se presume no silêncio do contrato, ou que o autor do projeto fica obrigado ao menos a fiscalizar a execução."
+     "texto": "Dizer que o empreiteiro deve sempre fornecer os materiais, além do trabalho; que a obrigação de fornecer materiais se presume no silêncio do contrato; ou que o contrato para elaborar um projeto não obriga a executá-lo, mas implica, ao menos, a obrigação de fiscalizar a execução."
     }
    ],
    "juris": [],
@@ -25538,7 +26019,7 @@
     "q-ls-18123",
     "q-ls-19132"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-611",
@@ -25638,19 +26119,24 @@
    "slug": "art-614-comentado",
    "rotulo": "Art. 614",
    "tema": "Verificação por partes ou por medida",
-   "resumo": "Se a obra constar de partes distintas ou for das que se determinam por medida, o empreiteiro pode exigir que se verifique por medida ou por partes e que se pague na proporção da obra executada; tudo o que se pagou presume-se verificado; o que se mediu presume-se verificado se, em trinta dias da medição, não forem denunciados vícios ou defeitos.",
+   "resumo": "Se a obra constar de partes distintas, ou for das que se determinam por medida, o empreiteiro tem direito a que se verifique por medida ou por partes, podendo exigir o pagamento na proporção da obra executada. Tudo o que se pagou presume-se verificado. O que se mediu presume-se verificado se, em trinta dias da medição, não forem denunciados vícios ou defeitos pelo dono da obra ou por quem a fiscaliza.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Obras com partes distintas ou medidas por extensão podem ser verificadas e pagas por etapas. O artigo cria duas presunções de verificação. A primeira: tudo o que se pagou presume-se verificado. A segunda: o que se mediu presume-se verificado se o dono da obra, ou quem a fiscaliza, não denunciar vícios ou defeitos em trinta dias da medição."
+     "texto": "O caput permite ao empreiteiro não esperar o fim da obra para receber. Basta uma das duas condições: (1) a obra consta de partes distintas; ou (2) é das que se determinam por medida. Nesses casos, ele pode exigir a verificação por partes ou por medida e o pagamento na proporção do que executou. Os parágrafos criam duas presunções de verificação. § 1º: tudo o que se pagou presume-se verificado. § 2º: o que se mediu presume-se verificado se, em trinta dias a contar da medição, o dono da obra ou quem a fiscaliza não denunciar vícios ou defeitos."
     },
     {
      "tipo": "exemplo",
-     "texto": "Contratada a construção de três galpões, o empreiteiro pede a verificação e o pagamento do primeiro, já concluído. Medido o galpão, o dono deixa passar trinta dias sem denunciar defeitos. Presume-se verificado."
+     "texto": "Caput: Carlos contrata a empreiteira de Nádia para construir três galpões distintos. Concluído o primeiro, Nádia pode exigir que ele seja verificado e pago. § 1º: Carlos paga o primeiro galpão; presume-se que o verificou. § 2º: o segundo galpão é medido, e nem Carlos nem o engenheiro que fiscaliza a obra denunciam vícios em trinta dias da medição; presume-se verificado."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Leitura com o art. 615",
+     "texto": "Os arts. 614 e 615 tratam de momentos diferentes. O art. 614 cuida da verificação e do pagamento por etapas. O art. 615 cuida do fim: concluída a obra de acordo com o ajuste ou o costume do lugar, o dono é obrigado a recebê-la; pode rejeitá-la se o empreiteiro se afastou das instruções recebidas e dos planos dados, ou das regras técnicas. Nesse caso, pelo art. 616, pode, em vez de enjeitá-la, recebê-la com abatimento no preço."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que o prazo para denunciar vícios do que se mediu é de noventa dias, ou que nada se presume verificado antes da entrega final, ainda que pago."
+     "texto": "Dizer que o que se mediu presume-se verificado se, em noventa dias a contar da medição, não forem denunciados vícios. Ou dizer que, na empreitada por medida, nada se presume verificado antes da entrega final da obra, ainda que pago."
     }
    ],
    "juris": [],
@@ -25665,7 +26151,7 @@
     "q-ls-18133",
     "q-ls-19133"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-615",
@@ -25765,19 +26251,18 @@
    "slug": "art-618-comentado",
    "rotulo": "Art. 618",
    "tema": "Garantia de solidez e segurança",
-   "resumo": "Nas empreitadas de edifícios ou outras construções consideráveis, o empreiteiro de materiais e execução responde, durante o prazo irredutível de cinco anos, pela solidez e segurança do trabalho, em razão dos materiais e do solo; decai do direito o dono que não propuser a ação nos cento e oitenta dias seguintes ao aparecimento do vício ou defeito.",
+   "resumo": "Nas empreitadas de edifícios ou outras construções consideráveis, o empreiteiro de materiais e execução responde, durante o prazo irredutível de cinco anos, pela solidez e segurança do trabalho, em razão dos materiais e do solo. Decai do direito o dono que não propuser a ação nos cento e oitenta dias seguintes ao aparecimento do vício ou defeito.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo traz uma garantia especial para construções de vulto. O empreiteiro que forneceu materiais e executou a obra responde, por cinco anos, pela solidez e segurança, tanto por problemas dos materiais quanto do solo. O prazo é irredutível: o contrato não pode encurtá-lo. Dentro desses cinco anos, aparecido o vício, o dono tem cento e oitenta dias para propor a ação, sob pena de decadência."
+     "texto": "O artigo dá ao dono de uma construção de vulto uma garantia especial: por cinco anos, o empreiteiro responde pela solidez e segurança do trabalho, seja o problema dos materiais, seja do solo. O prazo é irredutível, ou seja, o contrato não pode encurtá-lo. A garantia exige três requisitos ao mesmo tempo: (1) empreitada de edifício ou de outra construção considerável; (2) empreiteiro de materiais e execução, isto é, que forneceu os materiais e executou a obra (o art. 610 distingue esse empreiteiro do que contribui só com o trabalho); (3) defeito de solidez e segurança do trabalho. Faltando um deles, a garantia do art. 618 não se aplica. Assim, o empreiteiro que só entrou com a mão de obra fica fora dela, e um defeito de acabamento que não afeta a solidez nem a segurança também. O parágrafo único traz um segundo prazo, de decadência: aparecido o vício ou defeito, o dono tem cento e oitenta dias para propor a ação contra o empreiteiro, sob pena de perder o direito."
     },
     {
      "tipo": "exemplo",
-     "texto": "No terceiro ano após a obra, aparecem rachaduras estruturais no prédio por falha do solo. O dono tem cento e oitenta dias, contados do aparecimento das rachaduras, para propor a ação contra o empreiteiro."
+     "texto": "Caput: a construtora de Rodrigo forneceu os materiais e construiu o prédio de Helena. No quarto ano após a entrega, aparecem rachaduras estruturais por falha do solo. Rodrigo responde pela solidez e segurança, e uma cláusula que reduzisse a garantia para dois anos não valeria. Se Rodrigo tivesse entrado só com a mão de obra, com materiais comprados por Helena, a garantia do art. 618 não o alcançaria. Parágrafo único: as rachaduras aparecem em 10 de março. Helena tem cento e oitenta dias, contados desse aparecimento, para propor a ação; se deixar passar o prazo, decai do direito."
     },
     {
      "tipo": "tabela",
-     "titulo": "Os dois prazos do art. 618",
      "colunas": [
       "Prazo",
       "Duração",
@@ -25785,20 +26270,50 @@
      ],
      "linhas": [
       [
-       "Garantia de solidez e segurança",
+       "Garantia de solidez e segurança (caput)",
        "Cinco anos",
        "Irredutível pelo contrato"
       ],
       [
-       "Decadência da ação",
+       "Decadência da ação (parágrafo único)",
        "Cento e oitenta dias",
        "Conta do aparecimento do vício ou defeito"
       ]
      ]
     },
     {
+     "tipo": "tabela",
+     "colunas": [
+      "Artigo",
+      "Regra"
+     ],
+     "linhas": [
+      [
+       "618",
+       "Empreiteiro de materiais e execução: 5 anos irredutíveis de solidez e segurança; ação em 180 dias do aparecimento do vício"
+      ],
+      [
+       "619",
+       "Mudança no projeto só gera acréscimo com instrução escrita do dono, salvo o caso do parágrafo único"
+      ],
+      [
+       "621",
+       "Dono não modifica o projeto aprovado sem anuência do autor, salvo as exceções do caput e do parágrafo único"
+      ],
+      [
+       "622",
+       "Autor do projeto que não dirige nem fiscaliza: responde só pelos defeitos do art. 618"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Leitura com o art. 622",
+     "texto": "Quando a execução da obra é confiada a terceiros e o autor do projeto não assume a direção nem a fiscalização dela, a responsabilidade dele fica limitada aos danos resultantes dos defeitos previstos no art. 618 e no seu parágrafo único (art. 622). Ou seja, o art. 618 também serve de medida para a responsabilidade de quem só projetou."
+    },
+    {
      "tipo": "pegadinha",
-     "texto": "Dizer que o prazo de cinco anos pode ser reduzido por contrato, ou que a ação deve ser proposta em um ano contado da entrega da obra."
+     "texto": "Dizer que o prazo de cinco anos pode ser reduzido por contrato, ou que a ação deve ser proposta em um ano contado da entrega da obra. O prazo da ação é de cento e oitenta dias e conta do aparecimento do vício ou defeito."
     }
    ],
    "juris": [],
@@ -25812,26 +26327,55 @@
     "q-ls-18142",
     "q-ls-18143"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-619",
    "slug": "art-619-comentado",
    "rotulo": "Art. 619",
    "tema": "Modificações no projeto e acréscimo no preço",
-   "resumo": "Salvo estipulação em contrário, o empreiteiro que executa obra segundo plano aceito não pode exigir acréscimo no preço por modificações no projeto, a não ser que resultem de instruções escritas do dono; ainda sem autorização escrita, o dono paga os acréscimos arbitrados se, sempre presente à obra por continuadas visitas, não podia ignorar o que se passava e nunca protestou.",
+   "resumo": "Salvo estipulação em contrário, o empreiteiro que executa obra segundo plano aceito não pode exigir acréscimo no preço por modificações no projeto, a não ser que resultem de instruções escritas do dono. Ainda sem autorização escrita, o dono paga os acréscimos arbitrados se, sempre presente à obra por continuadas visitas, não podia ignorar o que se passava e nunca protestou.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quem se incumbe de executar a obra segundo plano aceito pelo dono não pode, salvo estipulação em contrário, cobrar a mais por mudanças no projeto. A exceção é a mudança pedida pelo dono por escrito. O parágrafo único traz uma segunda exceção, baseada no comportamento do dono: se ele acompanhava a obra de perto, por visitas continuadas, não podia ignorar as mudanças e nunca protestou, paga os acréscimos, segundo o que for arbitrado, mesmo sem autorização escrita."
+     "texto": "O artigo dá estabilidade ao preço do plano que o dono aceitou. Quem se incumbe de executar a obra segundo esse plano não pode, por regra, cobrar a mais por mudanças no projeto. Há uma ressalva inicial: \"salvo estipulação em contrário\", o contrato pode dispor de outro modo. A exceção do caput é a mudança que resulta de instruções escritas do dono; a instrução verbal não basta. O parágrafo único traz uma segunda exceção, baseada no comportamento do dono. Ela exige três requisitos ao mesmo tempo: (1) o dono estava sempre presente à obra, por continuadas visitas; (2) por isso, não podia ignorar o que se estava passando; (3) nunca protestou. Presentes os três, ele paga os aumentos e acréscimos, segundo o que for arbitrado, mesmo sem autorização escrita. Faltando um deles (o dono quase não ia à obra, ou protestou contra a mudança), volta a regra do caput: sem instrução escrita, não há acréscimo."
     },
     {
      "tipo": "exemplo",
-     "texto": "O dono visita a obra toda semana, vê a ampliação da varanda e nunca protesta. Mesmo sem autorização escrita, deve pagar o acréscimo arbitrado."
+     "texto": "Caput: Márcio contratou a empreiteira de Sandra para construir sua casa segundo um plano aceito, por preço fechado. Ele pede por escrito a troca do piso previsto por um mais caro; Sandra pode exigir o acréscimo. Se o pedido tivesse sido só verbal, ela não poderia exigi-lo com base no caput. Parágrafo único: Sandra amplia a varanda sem autorização escrita. Márcio visitava a obra toda semana, viu a ampliação e nunca protestou; deve pagar o acréscimo arbitrado. Se Márcio tivesse protestado ao ver a obra, não pagaria."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Artigo",
+      "Regra"
+     ],
+     "linhas": [
+      [
+       "618",
+       "Empreiteiro de materiais e execução: 5 anos irredutíveis de solidez e segurança; ação em 180 dias do aparecimento do vício"
+      ],
+      [
+       "619",
+       "Mudança no projeto só gera acréscimo com instrução escrita do dono, salvo o caso do parágrafo único"
+      ],
+      [
+       "621",
+       "Dono não modifica o projeto aprovado sem anuência do autor, salvo as exceções do caput e do parágrafo único"
+      ],
+      [
+       "622",
+       "Autor do projeto que não dirige nem fiscaliza: responde só pelos defeitos do art. 618"
+      ]
+     ]
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "O art. 619 trata do preço: quando a mudança no projeto dá ao empreiteiro direito a acréscimo. O art. 625, III, trata da suspensão: se as modificações exigidas pelo dono, por seu vulto e natureza, forem desproporcionais ao projeto aprovado, o empreiteiro pode suspender a obra, ainda que o dono se disponha a pagar o acréscimo. Pagar não obriga o empreiteiro a aceitar uma mudança desproporcional."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que bastam instruções verbais do dono para gerar o acréscimo, ou que, sem autorização escrita, o acréscimo nunca é devido."
+     "texto": "Dizer que bastam instruções verbais do dono para gerar o acréscimo, ou que, sem autorização escrita, o empreiteiro não tem direito ao acréscimo em nenhum caso, ainda que o dono acompanhasse a obra por visitas continuadas e nunca protestasse."
     }
    ],
    "juris": [],
@@ -25845,7 +26389,7 @@
     "q-ls-18146",
     "q-ls-19134"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-620",
@@ -25883,19 +26427,53 @@
    "slug": "art-621-comentado",
    "rotulo": "Art. 621",
    "tema": "Modificação do projeto sem anuência do autor",
-   "resumo": "Sem anuência do autor, o proprietário não pode modificar o projeto por ele aprovado, ainda que a execução seja confiada a terceiros, salvo se, por motivos supervenientes ou razões técnicas, ficar comprovada a inconveniência ou a excessiva onerosidade de executá-lo na forma original; a proibição não abrange alterações de pouca monta, ressalvada sempre a unidade estética da obra.",
+   "resumo": "Sem anuência do autor, o proprietário não pode modificar o projeto por ele aprovado, ainda que a execução seja confiada a terceiros, salvo se, por motivos supervenientes ou razões técnicas, ficar comprovada a inconveniência ou a excessiva onerosidade de executá-lo na forma original. A proibição não abrange alterações de pouca monta, ressalvada sempre a unidade estética da obra.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo protege o autor do projeto. Aprovado o projeto, o dono não pode alterá-lo sem a anuência do autor, mesmo que outra pessoa vá executá-lo. Há duas válvulas. A primeira é a inconveniência ou a excessiva onerosidade comprovada, por motivos supervenientes ou razões técnicas. A segunda são as alterações de pouca monta, que são livres, desde que preservem a unidade estética da obra."
+     "texto": "O artigo protege o autor do projeto. Aprovado o projeto, o dono não pode alterá-lo sem a anuência do autor, mesmo que outra pessoa vá executá-lo. Há duas válvulas. A primeira está no fim do caput: a modificação sem anuência é permitida se ficar comprovada a inconveniência ou a excessiva onerosidade de executar o projeto na forma original, por motivos supervenientes ou por razões de ordem técnica. A prova é exigida: não basta o dono alegar. A segunda está no parágrafo único: as alterações de pouca monta são livres, desde que preservem a unidade estética da obra."
     },
     {
      "tipo": "exemplo",
-     "texto": "O dono quer mudar a fachada projetada por um arquiteto, sem a anuência dele e sem razão técnica. Não pode. Já trocar a cor de uma porta interna, sem afetar a unidade estética, é permitido."
+     "texto": "Regra do caput: o arquiteto Fábio projetou a casa de Cláudia, que aprovou o projeto e contratou outra empresa para executá-lo. Cláudia quer mudar a fachada, sem a anuência de Fábio e sem razão técnica. Não pode, ainda que a execução seja de terceiros. Exceção do caput: depois da aprovação, uma sondagem mostra que o terreno não suporta a fundação prevista, e mantê-la tornaria a obra excessivamente onerosa. Comprovado isso, Cláudia pode modificar o projeto sem a anuência de Fábio. Parágrafo único: trocar a cor de uma porta interna, sem afetar a unidade estética, é permitido sem consultar Fábio."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Artigo",
+      "Regra"
+     ],
+     "linhas": [
+      [
+       "618",
+       "Empreiteiro de materiais e execução: 5 anos irredutíveis de solidez e segurança; ação em 180 dias do aparecimento do vício"
+      ],
+      [
+       "619",
+       "Mudança no projeto só gera acréscimo com instrução escrita do dono, salvo o caso do parágrafo único"
+      ],
+      [
+       "621",
+       "Dono não modifica o projeto aprovado sem anuência do autor, salvo as exceções do caput e do parágrafo único"
+      ],
+      [
+       "622",
+       "Autor do projeto que não dirige nem fiscaliza: responde só pelos defeitos do art. 618"
+      ]
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Leitura com os arts. 619 e 622",
+     "texto": "O art. 621 cuida da relação entre o dono e o autor do projeto: quem pode mudar o projeto. O art. 619 cuida da relação entre o dono e o empreiteiro: quando a mudança no projeto gera acréscimo no preço (só com instrução escrita do dono, salvo o caso do parágrafo único). O art. 622 trata da responsabilidade do autor do projeto quando a execução é confiada a terceiros: se ele não dirige nem fiscaliza a obra, responde só pelos defeitos do art. 618."
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Anuência do autor do projeto (art. 621) não é o mesmo que instrução escrita do dono (art. 619). A primeira autoriza mudar o projeto; a segunda dá ao empreiteiro direito a cobrar a mais pela mudança."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que a proibição não vale quando a execução é confiada a terceiros, ou que as alterações de pouca monta são livres mesmo que comprometam a unidade estética."
+     "texto": "Dizer que a proibição não vale quando a execução é confiada a terceiros, ou que as alterações de pouca monta são livres mesmo que comprometam a unidade estética da obra."
     }
    ],
    "juris": [],
@@ -25909,7 +26487,7 @@
     "q-ls-18151",
     "q-ls-19135"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-622",
@@ -25924,7 +26502,7 @@
     },
     {
      "tipo": "exemplo",
-     "texto": "O autor do projeto não dirigiu nem fiscalizou a obra, executada por uma construtora. Ele não responde por um acabamento mal feito, mas responde por defeito de solidez e segurança decorrente do projeto, nos termos do art. 618."
+     "texto": "O autor do projeto não dirigiu nem fiscalizou a obra, executada por uma construtora. Ele não responde por um acabamento mal feito, mas responde pelos danos resultantes de defeito de solidez e segurança previsto no art. 618, nos prazos daquele artigo."
     },
     {
      "tipo": "pegadinha",
@@ -25940,7 +26518,7 @@
     "q-ls-18152",
     "q-ls-18153"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-623",
@@ -26009,19 +26587,44 @@
    "slug": "art-625-comentado",
    "rotulo": "Art. 625",
    "tema": "Suspensão legítima da obra pelo empreiteiro",
-   "resumo": "O empreiteiro pode suspender a obra por culpa do dono ou por força maior; quando surgirem dificuldades imprevisíveis, de causas geológicas, hídricas ou semelhantes, que tornem a empreitada excessivamente onerosa e o dono se opuser ao reajuste do preço inerente ao projeto por ele elaborado; e se as modificações exigidas pelo dono forem desproporcionais ao projeto aprovado, ainda que ele se disponha a pagar o acréscimo.",
+   "resumo": "O empreiteiro pode suspender a obra: por culpa do dono ou por força maior; quando surgirem dificuldades imprevisíveis, de causas geológicas, hídricas ou semelhantes, que tornem a empreitada excessivamente onerosa, e o dono se opuser ao reajuste do preço inerente ao projeto por ele elaborado, observados os preços; e se as modificações exigidas pelo dono forem desproporcionais ao projeto aprovado, ainda que ele se disponha a pagar o acréscimo.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo lista hipóteses em que o empreiteiro pode suspender a obra. O inciso I trata da culpa do dono e da força maior. O inciso II exige vários elementos juntos: dificuldade imprevisível, de causa geológica, hídrica ou semelhante, onerosidade excessiva e recusa do dono ao reajuste do preço do projeto que ele elaborou. O inciso III permite a suspensão diante de modificações desproporcionais, mesmo que o dono queira pagar por elas."
+     "texto": "Pelo art. 624, o empreiteiro que suspende a execução sem justa causa responde por perdas e danos. O art. 625 diz em que casos ele pode suspender a obra; nesses casos, a suspensão tem justa causa e o art. 624 não se aplica. Inciso I: culpa do dono ou força maior; basta uma das duas. Inciso II: exige quatro requisitos ao mesmo tempo: (1) dificuldades imprevisíveis de execução, surgidas no decorrer dos serviços; (2) resultantes de causas geológicas, hídricas ou outras semelhantes; (3) que tornem a empreitada excessivamente onerosa; (4) oposição do dono ao reajuste do preço inerente ao projeto por ele elaborado, observados os preços. Faltando um deles (a dificuldade era previsível, a onerosidade não é excessiva ou o dono aceita o reajuste), a suspensão não se apoia no inciso II; sem outra justa causa, o empreiteiro que para a obra cai no art. 624 e responde por perdas e danos. Inciso III: modificações exigidas pelo dono que, por seu vulto e natureza, sejam desproporcionais ao projeto aprovado. Aqui, a oferta do dono de pagar o acréscimo não impede a suspensão."
     },
     {
      "tipo": "exemplo",
-     "texto": "Durante a obra, surge um lençol de água imprevisível que torna a empreitada excessivamente onerosa, e o dono, autor do projeto, recusa o reajuste. O empreiteiro pode suspender a obra."
+     "texto": "Inciso I: Gustavo contratou a empreiteira de Elaine e deixou de pagar as parcelas, além de impedir o acesso ao terreno. Elaine pode suspender a obra. Inciso II: durante a obra, surge um lençol de água imprevisível que torna a empreitada excessivamente onerosa, e Gustavo, autor do projeto, recusa o reajuste. Elaine pode suspender. Se o lençol de água fosse previsível, ou se Gustavo aceitasse o reajuste, ela não poderia parar com base no inciso II e, parando, responderia por perdas e danos (art. 624). Inciso III: Gustavo exige transformar a casa térrea do projeto aprovado num sobrado de três andares e se oferece a pagar a diferença. Mesmo assim, Elaine pode suspender a obra."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Situação",
+      "Consequência"
+     ],
+     "linhas": [
+      [
+       "Suspensão com uma das hipóteses do art. 625",
+       "Suspensão legítima"
+      ],
+      [
+       "Suspensão sem justa causa (art. 624)",
+       "Empreiteiro responde por perdas e danos"
+      ],
+      [
+       "Dono suspende a obra iniciada (art. 623)",
+       "Paga despesas e lucros dos serviços feitos, mais indenização razoável"
+      ]
+     ]
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Art. 625, III, e art. 619: o art. 619 trata de quando a mudança no projeto dá direito a acréscimo no preço; o art. 625, III, permite ao empreiteiro suspender a obra diante de modificações desproporcionais, mesmo que o dono pague o acréscimo."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que as dificuldades do inciso II podem ser previsíveis; que a força maior não autoriza a suspensão; ou que, no inciso III, a suspensão depende de o dono se recusar a pagar o acréscimo."
+     "texto": "Dizer que as dificuldades do inciso II podem ser previsíveis; que a força maior não autoriza a suspensão (\"por culpa do dono, salvo por força maior\"); ou que, no inciso III, a suspensão depende de o dono se recusar a pagar o acréscimo."
     }
    ],
    "juris": [],
@@ -26037,7 +26640,7 @@
     "q-ls-18162",
     "q-ls-19136"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-626",
@@ -26106,19 +26709,44 @@
    "slug": "art-628-comentado",
    "rotulo": "Art. 628",
    "tema": "Depósito com e sem retribuição",
-   "resumo": "O depósito não tem retribuição, salvo convenção em contrário, se resultar de atividade negocial ou se o depositário o praticar por profissão; sendo oneroso, e não constando a retribuição de lei nem de ajuste, ela é determinada pelos usos do lugar e, na falta deles, por arbitramento.",
+   "resumo": "O depósito não tem retribuição, exceto se houver convenção em contrário, se resultar de atividade negocial ou se o depositário o praticar por profissão. Sendo oneroso, e não constando a retribuição de lei nem resultando de ajuste, ela é determinada pelos usos do lugar e, na falta destes, por arbitramento.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O depósito voluntário, em regra, não é remunerado. Ele passa a ser oneroso em três casos: convenção das partes, atividade negocial ou depositário que guarda coisas por profissão. No depósito oneroso, a retribuição segue esta ordem: lei, ajuste, usos do lugar e, por último, arbitramento. O depósito necessário segue regra diferente: não se presume sem retribuição (art. 651)."
+     "texto": "O depósito voluntário, em regra, não é remunerado. Ele passa a ser oneroso em três casos, que são alternativos (basta um): (1) convenção das partes; (2) depósito resultante de atividade negocial; (3) depositário que pratica o depósito por profissão. O parágrafo único resolve o valor quando o depósito é oneroso e ninguém fixou a retribuição. A ordem é: lei, ajuste, usos do lugar e, por último, arbitramento. O arbitramento só entra na falta dos usos do lugar. O depósito necessário segue regra diferente: não se presume sem retribuição (art. 651)."
     },
     {
      "tipo": "exemplo",
-     "texto": "Um estacionamento comercial guarda veículos de clientes. O depósito é remunerado, porque o depositário exerce a guarda por profissão."
+     "texto": "Caput: o estacionamento de Wagner guarda os carros dos clientes. O depósito é remunerado, porque Wagner exerce a guarda por profissão; não precisa haver também convenção. Já Lúcia, que guarda por um mês a bicicleta do vizinho, sem nada combinar, faz depósito sem retribuição. Parágrafo único: Rafael deixa seus móveis no galpão de guarda de Wagner, que trabalha com isso, sem combinar o preço, e nenhuma lei o fixa. A retribuição será a que se pratica no lugar pela guarda de móveis. Se não houver uso do lugar para esse serviço, o valor será fixado por arbitramento."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Ordem",
+      "Fonte da retribuição"
+     ],
+     "linhas": [
+      [
+       "1º",
+       "Lei"
+      ],
+      [
+       "2º",
+       "Ajuste das partes"
+      ],
+      [
+       "3º",
+       "Usos do lugar"
+      ],
+      [
+       "4º",
+       "Arbitramento, na falta dos usos"
+      ]
+     ]
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que o depósito é sempre oneroso, ou inverter a ordem do parágrafo único, pondo o arbitramento antes dos usos do lugar."
+     "texto": "Dizer que o depósito é sempre oneroso, por envolver a obrigação de guarda, ou inverter a ordem do parágrafo único, pondo o arbitramento antes dos usos do lugar."
     }
    ],
    "juris": [],
@@ -26132,7 +26760,7 @@
     "q-ls-18169",
     "q-ls-18170"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-629",
@@ -26481,7 +27109,7 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Se a coisa depositada por várias pessoas pode ser dividida, cada uma recebe a sua parte. A ressalva é a solidariedade entre os depositantes: havendo, qualquer deles pode exigir o todo."
+     "texto": "Se a coisa depositada por várias pessoas pode ser dividida, cada uma recebe a sua parte. A ressalva é a solidariedade entre os depositantes: havendo, qualquer deles pode exigir o todo (art. 267)."
     },
     {
      "tipo": "exemplo",
@@ -26501,26 +27129,47 @@
     "q-ls-18193",
     "q-ls-18194"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-640",
    "slug": "art-640-comentado",
    "rotulo": "Art. 640",
    "tema": "Uso da coisa e subdepósito",
-   "resumo": "Sob pena de perdas e danos, o depositário não pode, sem licença expressa do depositante, servir-se da coisa depositada nem dá-la em depósito a outrem; se, autorizado, confiar a coisa a terceiro, responde se agiu com culpa na escolha dele.",
+   "resumo": "Sob pena de perdas e danos, o depositário não pode, sem licença expressa do depositante, servir-se da coisa depositada nem dá-la em depósito a outrem. Se, devidamente autorizado, confiar a coisa em depósito a terceiro, responde se agiu com culpa na escolha dele.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O depositário guarda; não usa. Para usar a coisa ou confiá-la a outra pessoa, precisa de licença expressa; a tácita não basta. Se, autorizado, entregar a coisa a terceiro, responde pelos danos causados por este apenas se agiu com culpa na escolha. Não há responsabilidade objetiva pelo terceiro."
+     "texto": "O depositário guarda; não usa. O caput proíbe duas condutas sem licença expressa do depositante: (1) servir-se da coisa; (2) dá-la em depósito a outra pessoa. A licença tem de ser expressa; a tácita não basta. Quem pratica qualquer delas sem licença responde por perdas e danos. O parágrafo único trata do subdepósito autorizado: se o depositário, devidamente autorizado, confia a coisa a terceiro, só responde se agiu com culpa na escolha dele. Não há responsabilidade objetiva pelo terceiro. O contraste é o centro do artigo: subdepósito sem licença expressa gera perdas e danos pelo caput; subdepósito autorizado só gera responsabilidade se houve culpa na escolha."
     },
     {
      "tipo": "exemplo",
-     "texto": "Autorizado a subdepositar, o depositário confia a coisa a uma pessoa conhecida por furtos, que a desvia. Responde pelo dano, por culpa na escolha."
+     "texto": "Caput: Paulo deixa o carro com Tiago, em depósito, durante uma viagem. Sem licença expressa, Tiago passa a usar o carro para trabalhar, ou o entrega para outra pessoa guardar. Nos dois casos, responde por perdas e danos. Parágrafo único: Paulo autoriza por escrito que Tiago confie o carro a um terceiro. Tiago escolhe uma pessoa conhecida por furtos, que desvia o carro; Tiago responde, por culpa na escolha. Se tivesse escolhido uma garagem idônea e, ainda assim, houvesse dano, ele não responderia com base no parágrafo único."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Situação",
+      "Responsabilidade do depositário"
+     ],
+     "linhas": [
+      [
+       "Usa a coisa sem licença expressa",
+       "Perdas e danos (caput)"
+      ],
+      [
+       "Subdeposita sem licença expressa",
+       "Perdas e danos (caput)"
+      ],
+      [
+       "Subdeposita com autorização",
+       "Só se agiu com culpa na escolha do terceiro (parágrafo único)"
+      ]
+     ]
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que basta licença tácita para o uso da coisa, ou que o depositário responde objetivamente por qualquer dano causado pelo terceiro escolhido com autorização."
+     "texto": "Dizer que basta licença tácita para o uso da coisa, ou que o depositário, devidamente autorizado a confiar a coisa a terceiro, responde objetivamente por qualquer dano causado por este."
     }
    ],
    "juris": [],
@@ -26534,7 +27183,7 @@
     "q-ls-18197",
     "q-ls-18198"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-641",
@@ -26634,19 +27283,24 @@
    "slug": "art-644-comentado",
    "rotulo": "Art. 644",
    "tema": "Direito de retenção do depositário",
-   "resumo": "O depositário pode reter o depósito até que se lhe pague a retribuição devida, o líquido valor das despesas ou dos prejuízos, provando-os imediatamente; se não forem provados suficientemente ou forem ilíquidos, pode exigir caução idônea do depositante ou, na falta dela, a remoção da coisa para o Depósito Público até que se liquidem.",
+   "resumo": "O depositário pode reter o depósito até que se lhe pague a retribuição devida, o líquido valor das despesas ou dos prejuízos do art. 643, provando-os imediatamente. Se não forem provados suficientemente ou forem ilíquidos, pode exigir caução idônea do depositante ou, na falta desta, a remoção da coisa para o Depósito Público, até que se liquidem.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A retenção é a garantia do depositário. Ela cobre a retribuição, as despesas e os prejuízos, desde que líquidos e provados de imediato. Se a prova for insuficiente ou o valor for ilíquido, a retenção simples não cabe: o depositário pode exigir caução idônea e, se ela não vier, pedir a remoção da coisa para o Depósito Público até a liquidação. Vender a coisa para se pagar não é uma opção prevista."
+     "texto": "A retenção é a garantia do depositário. O caput permite reter a coisa até receber a retribuição devida, o valor líquido das despesas ou dos prejuízos do art. 643, com um requisito: provar imediatamente essas despesas ou prejuízos. O parágrafo único trata do caso em que a prova é insuficiente ou o valor é ilíquido. Aí a retenção simples não cabe, e há uma sequência: (1) o depositário pode exigir caução idônea do depositante; (2) na falta dela, pode exigir a remoção da coisa para o Depósito Público; (3) a coisa fica lá até que as dívidas, despesas ou prejuízos se liquidem. Vender a coisa para se pagar não está entre as saídas."
     },
     {
      "tipo": "exemplo",
-     "texto": "O depositário profissional não recebe a retribuição combinada. Pode reter a coisa até ser pago."
+     "texto": "Caput: Sérgio guarda, por profissão, o cavalo de Renata. Renata não paga a retribuição combinada nem a ração, cujas notas Sérgio apresenta logo. Ele pode reter o cavalo até ser pago. Parágrafo único: o cavalo adoece e o tratamento ainda está em curso, de modo que o valor das despesas veterinárias não está fechado. A despesa é ilíquida. Sérgio pode exigir de Renata caução idônea; se ela não a prestar, pode exigir a remoção do cavalo para o Depósito Público, onde ficará até a liquidação das despesas."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Leitura com os arts. 633 e 643",
+     "texto": "O art. 643 diz de onde vêm os créditos: o depositante paga as despesas feitas com a coisa e os prejuízos que do depósito provierem. O art. 644 dá a garantia desses créditos e da retribuição. O art. 633 manda o depositário entregar a coisa logo que lhe for exigida, ainda que o contrato fixe prazo, e uma das exceções é justamente ter o direito de retenção do art. 644."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que a retenção dispensa prova das despesas, ou que, sem caução, o depositário pode vender a coisa para se pagar."
+     "texto": "Dizer que o depositário pode reter o depósito pelas despesas que alega, independentemente de prova, ou que, sendo as despesas ilíquidas e não prestada a caução, ele pode vender a coisa para se pagar."
     }
    ],
    "juris": [],
@@ -26660,7 +27314,7 @@
     "q-ls-18207",
     "q-ls-18208"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-645",
@@ -26729,19 +27383,48 @@
    "slug": "art-647-comentado",
    "rotulo": "Art. 647",
    "tema": "Depósito necessário",
-   "resumo": "É depósito necessário o que se faz em desempenho de obrigação legal e o que se efetua por ocasião de alguma calamidade, como incêndio, inundação, naufrágio ou saque.",
+   "resumo": "É depósito necessário o que se faz em desempenho de obrigação legal e o que se efetua por ocasião de alguma calamidade, como o incêndio, a inundação, o naufrágio ou o saque.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo traz duas espécies de depósito necessário: o depósito legal, feito para cumprir obrigação imposta pela lei, e o depósito miserável, feito às pressas numa calamidade. A lista de calamidades do inciso II é exemplificativa, como indica a palavra \"como\". A bagagem dos hóspedes é equiparada a esses depósitos (art. 649)."
+     "texto": "No depósito voluntário, o depositante escolhe a quem confiar a coisa. No depósito necessário, essa escolha não é livre: ou a lei impõe o depósito, ou a calamidade obriga a entregar a coisa a quem estiver à mão. O artigo traz duas espécies. Inciso I: o depósito legal, feito em desempenho de obrigação legal. Inciso II: o depósito feito por ocasião de alguma calamidade. A lista de calamidades do inciso II é exemplificativa, como indica a palavra \"como\"."
     },
     {
      "tipo": "exemplo",
-     "texto": "Durante uma enchente, um morador entrega seus documentos e joias a um vizinho cuja casa está a salvo. É depósito necessário."
+     "texto": "Inciso I: Ricardo acha na rua uma carteira com documentos e não consegue encontrar o dono. Pelo art. 1.233, parágrafo único, ele deve entregar a coisa achada à autoridade competente. A entrega é feita para cumprir obrigação imposta pela lei, e não por escolha livre de Ricardo. Inciso II: durante uma enchente, Débora entrega seus documentos e joias a um vizinho cuja casa está a salvo. É depósito necessário."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Artigo",
+      "Regra"
+     ],
+     "linhas": [
+      [
+       "647",
+       "Depósito necessário: o legal (I) e o feito por ocasião de calamidade (II)"
+      ],
+      [
+       "648",
+       "Lei própria primeiro; no silêncio ou deficiência dela, regras do depósito voluntário; o do inciso II se prova por qualquer meio"
+      ],
+      [
+       "649",
+       "Bagagem de viajantes ou hóspedes nas hospedarias é equiparada a esses depósitos"
+      ],
+      [
+       "651",
+       "O depósito necessário não se presume sem remuneração; no art. 649, ela está no preço da hospedagem"
+      ]
+     ]
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "Depósito voluntário e depósito necessário: o voluntário se prova por escrito (art. 646) e, em regra, não é remunerado (art. 628); o necessário não se presume sem remuneração (art. 651), e o feito por ocasião de calamidade pode ser provado por qualquer meio (art. 648, parágrafo único)."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que o depósito feito por ocasião de calamidade, ou em cumprimento de obrigação legal, é voluntário."
+     "texto": "Dizer que o depósito feito por ocasião de calamidade, como o naufrágio, é voluntário por depender da escolha do depositante, ou que o depósito feito em desempenho de obrigação legal é voluntário."
     }
    ],
    "juris": [],
@@ -26755,26 +27438,55 @@
     "q-ls-18215",
     "q-ls-19137"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-648",
    "slug": "art-648-comentado",
    "rotulo": "Art. 648",
    "tema": "Regime do depósito necessário",
-   "resumo": "O depósito legal rege-se pela respectiva lei e, no silêncio ou deficiência dela, pelas regras do depósito voluntário; o mesmo se aplica ao depósito por calamidade, que pode ser provado por qualquer meio.",
+   "resumo": "O depósito legal rege-se pela respectiva lei e, no silêncio ou deficiência dela, pelas regras do depósito voluntário. Essas disposições se aplicam ao depósito por calamidade, que pode ser certificado por qualquer meio de prova.",
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O depósito legal segue primeiro a lei que o criou; as regras do depósito voluntário só entram como complemento. O parágrafo único estende esse regime ao depósito por calamidade e acrescenta uma regra própria de prova: ele pode ser provado por qualquer meio, inclusive por testemunhas, ao contrário do voluntário, que exige escrito (art. 646)."
+     "texto": "O caput fixa uma ordem para o depósito legal (art. 647, I): (1) primeiro, a lei que impôs o depósito; (2) no silêncio ou na deficiência dela, as regras do depósito voluntário (arts. 627 a 646). Havendo regra na lei própria, ela prevalece; as regras do voluntário entram para completar, e não para substituí-la. O parágrafo único estende esse regime ao depósito por calamidade (art. 647, II) e acrescenta uma regra própria de prova: esse depósito pode ser certificado por qualquer meio, inclusive por testemunhas, ao contrário do voluntário, que se prova por escrito (art. 646)."
     },
     {
      "tipo": "exemplo",
-     "texto": "O depósito feito às pressas durante um incêndio pode ser provado por testemunhas que viram a entrega."
+     "texto": "Caput: uma lei obriga certa pessoa a depositar um bem e regula como e por quanto tempo ele deve ser guardado, mas nada diz sobre as despesas de conservação. Na parte regulada, vale a lei própria. Na parte em que ela é omissa, aplicam-se as regras do depósito voluntário, como a do art. 643, pela qual o depositante paga as despesas feitas com a coisa. Parágrafo único: durante um incêndio, Joana entrega às pressas suas joias a Marcelo, sem nenhum papel. Ela pode provar o depósito por testemunhas que viram a entrega."
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      "Artigo",
+      "Regra"
+     ],
+     "linhas": [
+      [
+       "647",
+       "Depósito necessário: o legal (I) e o feito por ocasião de calamidade (II)"
+      ],
+      [
+       "648",
+       "Lei própria primeiro; no silêncio ou deficiência dela, regras do depósito voluntário; o do inciso II se prova por qualquer meio"
+      ],
+      [
+       "649",
+       "Bagagem de viajantes ou hóspedes nas hospedarias é equiparada a esses depósitos"
+      ],
+      [
+       "651",
+       "O depósito necessário não se presume sem remuneração; no art. 649, ela está no preço da hospedagem"
+      ]
+     ]
+    },
+    {
+     "tipo": "nao_confunda",
+     "texto": "A liberdade de prova do parágrafo único é dada aos depósitos do inciso II do art. 647, os feitos por ocasião de calamidade. O texto do art. 648 não a estende ao depósito legal do inciso I. E as regras supletivas do depósito legal são as do depósito voluntário, e não as do mútuo (que regem o depósito de coisas fungíveis em que o depositário se obriga a restituir objetos do mesmo gênero, qualidade e quantidade, art. 645)."
     },
     {
      "tipo": "pegadinha",
-     "texto": "Dizer que, no silêncio da lei, o depósito legal segue as regras do mútuo, ou que o depósito por calamidade só se prova por escrito."
+     "texto": "Dizer que, no silêncio da lei, o depósito legal segue as regras do mútuo, ou que o depósito feito por ocasião de calamidade, como o incêndio, só se prova por escrito."
     }
    ],
    "juris": [],
@@ -26788,7 +27500,7 @@
     "q-ls-18218",
     "q-ls-19138"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-09"
   },
   {
    "unit": "n10406-2002-art-649",
