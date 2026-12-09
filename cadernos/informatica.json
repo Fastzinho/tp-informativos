@@ -4497,6 +4497,68 @@
     "mineracao-de-dados-bi-data-warehouse-e-etl",
     "api-rest"
    ]
+  },
+  {
+   "slug": "algoritmos-e-logica-de-programacao",
+   "titulo": "Algoritmos e lógica de programação: laços, busca, recursão e teste de mesa",
+   "grupo": "Dados e IA",
+   "base": "Lógica de programação",
+   "tax": [
+    "info.algoritmos"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "algoritmo",
+    "pseudocódigo",
+    "recursão",
+    "busca binária",
+    "teste de mesa"
+   ],
+   "palavras": [
+    "algoritmo",
+    "fluxograma",
+    "pseudocodigo",
+    "enquanto",
+    "repita ate",
+    "para",
+    "busca binaria",
+    "busca sequencial",
+    "lista ordenada",
+    "recursao",
+    "caso base",
+    "fatorial",
+    "mod",
+    "div",
+    "resto",
+    "quociente",
+    "teste de mesa"
+   ],
+   "resumo": "<strong>Algoritmo</strong> é uma <strong>sequência finita e ordenada de passos bem definidos</strong> que resolve um problema ou executa uma tarefa (uma receita é um algoritmo). Pode ser descrito em linguagem natural, fluxograma ou pseudocódigo, <strong>sem depender de uma linguagem de programação</strong>. No laço <strong>\"enquanto\"</strong>, a condição é testada <strong>antes</strong> de cada repetição: se for falsa desde o início, o bloco não roda nenhuma vez. No <strong>\"repita... até\"</strong>, o teste vem <strong>depois</strong>, e o bloco <strong>é executado pelo menos uma vez</strong>. A <strong>busca binária</strong> divide a lista ao meio a cada passo e <strong>exige lista ordenada</strong>; a sequencial funciona em qualquer lista. <strong>Recursão</strong> é a função que chama a si mesma e exige um <strong>caso base</strong> (fatorial de 0 é 1) para terminar. <strong>Teste de mesa</strong> é simular a execução à mão, anotando o valor das variáveis passo a passo.",
+   "esquema": {
+    "rotulo": "Operadores que caem",
+    "html": "<table><thead><tr><th>Operador</th><th>Devolve</th><th>Exemplo</th></tr></thead><tbody><tr><td>mod</td><td>Resto da divisão inteira</td><td>17 mod 5 = 2</td></tr><tr><td>div</td><td>Quociente inteiro</td><td>17 div 5 = 3</td></tr></tbody></table>"
+   },
+   "juris": [],
+   "pegadinha": {
+    "afirmacao": "Em pseudocódigo, 17 mod 5 resulta em 3, o quociente inteiro.",
+    "gabarito": "E",
+    "explicacao": "mod devolve o resto (2); o quociente inteiro (3) vem de div."
+   },
+   "pegadinhas": [
+    {
+     "errado": "No \"repita... até\", a condição é testada antes do bloco.",
+     "certo": "É testada depois; o bloco roda pelo menos uma vez.",
+     "fonte": "Questão do app"
+    },
+    {
+     "errado": "A busca binária funciona em qualquer lista.",
+     "certo": "Exige lista ordenada.",
+     "fonte": "Questão do app"
+    }
+   ],
+   "relacionados": [
+    "modelagem-de-dados-python-e-apis"
+   ]
   }
  ]
 }
