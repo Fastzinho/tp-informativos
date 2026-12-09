@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.53.0' );
+define( 'TPI_VERSION', '0.57.0' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -667,6 +667,14 @@ function tpi_wrap_content( $content ) {
 
 	if ( 'teses_hub' === $tipo ) {
 		$pos .= tpi_lista_teses( $id );
+	}
+
+	if ( 'tribunal' === $tipo && false === strpos( $content, 'tpi-edicoes__lista' ) ) {
+		$indice = tpi_hub_tribunal_indice( $id );
+		// Logo depois dos cards das últimas edições; sem eles, no fim.
+		$fim = strpos( $content, '<ol class="tpi-cards">' );
+		$fim = false === $fim ? false : strpos( $content, '</ol>', $fim );
+		$content = false === $fim ? $content . $indice : substr( $content, 0, $fim + 5 ) . $indice . substr( $content, $fim + 5 );
 	}
 
 	if ( in_array( $tipo, array( 'periodico', 'julgado', 'teses', 'teses_hub' ), true ) ) {
@@ -1443,40 +1451,67 @@ add_shortcode( 'tp_proximo', function ( $atts ) {
 } );
 
 /* Edições por tribunal e ano: [tp_edicoes anos="2"]
-   0.4: colunas STJ | STF, cada edição com data, nº de julgados e progresso de leitura (logado). */
+   0.4: colunas STJ | STF, cada edição com data, nº de julgados e progresso de leitura (logado).
+   0.57.0 (09/12/2026, pedido do Jonatan: "a pessoa tem que scrollar demais"): com a cobertura retroativa a lista
+   passou de 25 linhas por tribunal. Virou grade compacta (número, data e progresso; 3 por linha no celular), todos
+   os links continuam no HTML e visíveis. O ano mais recente fica aberto; anos anteriores em <details> (os links
+   seguem no HTML, rastreáveis). O li.tpi-edicao[data-tpi-ids] e o .tpi-edicao__lidos são os mesmos (tpi.js pinta). */
+function tpi_edicoes_publicadas( $trib ) {
+	$q = get_posts( array( 'post_type' => 'informativo', 'post_status' => 'publish', 'numberposts' => 300, 'meta_key' => 'tp_numero', 'orderby' => 'meta_value_num', 'order' => 'DESC', 'meta_query' => array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ), array( 'key' => 'tp_tribunal', 'value' => $trib ) ) ) );
+	return array_values( array_filter( $q, function ( $p ) { return tpi_linkavel( $p, 'edicoes' ); } ) );
+}
+
+function tpi_edicoes_grade( $trib, $q, $anos = 0, $nivel = 'h4' ) {
+	$por_ano = array();
+	foreach ( $q as $p ) {
+		$prev = 'previsto' === tpi_meta( $p->ID, 'tp_status' );
+		$data = $prev ? tpi_meta( $p->ID, 'tp_data_prevista' ) : tpi_meta( $p->ID, 'tp_data_publicacao' );
+		$por_ano[ $data ? substr( $data, 0, 4 ) : get_the_date( 'Y', $p ) ][] = array( $p, $prev, $data );
+	}
+	krsort( $por_ano );
+	if ( $anos > 0 ) {
+		$por_ano = array_slice( $por_ano, 0, $anos, true );
+	}
+	$html     = '';
+	$primeiro = true;
+	foreach ( $por_ano as $ano => $lista ) {
+		$ul = '<ul class="tpi-edicoes__lista tpi-edicoes__lista--grade">';
+		foreach ( $lista as list( $p, $prev, $data ) ) {
+			$num    = tpi_meta( $p->ID, 'tp_numero' );
+			$filhos = $prev ? array() : get_posts( array( 'post_type' => 'informativo', 'post_parent' => $p->ID, 'numberposts' => 100, 'fields' => 'ids' ) );
+			$n      = count( $filhos );
+			$quando = $data ? wp_date( 'd/m', strtotime( $data ) ) : '';
+			$ul    .= '<li class="tpi-edicao' . ( $prev ? ' is-previsto' : '' ) . '"' . ( $n ? ' data-tpi-ids="' . esc_attr( implode( ',', $filhos ) ) . '"' : '' ) . '><a href="' . esc_url( get_permalink( $p ) ) . '">'
+				. '<span class="tpi-edicao__num">' . esc_html( $num ) . '</span>'
+				. '<span class="tpi-edicao__info">' . ( $prev ? 'prevista ' : '' ) . ( $data ? '<time datetime="' . esc_attr( $data ) . '">' . esc_html( $quando ) . '</time>' : '' ) . '</span>'
+				. ( $n ? '<span class="tpi-edicao__lidos" hidden></span>' : '' )
+				. '<span class="tpi-sr"> (Informativo ' . esc_html( $num ) . ' do ' . esc_html( $trib ) . ( $n ? ', ' . sprintf( _n( '%d julgado', '%d julgados', $n ), $n ) : '' ) . ')</span></a></li>';
+		}
+		$ul  .= '</ul>';
+		$tit  = '<' . $nivel . ' class="tpi-edicoes__ano">' . esc_html( $ano ) . '</' . $nivel . '>';
+		if ( $primeiro ) {
+			$html .= $tit . $ul;
+		} else {
+			$html .= '<details class="tpi-edicoes__anterior"><summary>' . $tit . '<span class="tpi-edicoes__qtd">' . sprintf( _n( '%d edição', '%d edições', count( $lista ) ), count( $lista ) ) . '</span></summary>' . $ul . '</details>';
+		}
+		$primeiro = false;
+	}
+	return $html;
+}
+
 add_shortcode( 'tp_edicoes', function ( $atts ) {
 	$a     = shortcode_atts( array( 'anos' => 2, 'proximos' => '' ), $atts );
 	$prox  = ! empty( $a['proximos'] ) ? tpi_edicoes_coluna_proximos() : '';
 	$html  = '<p class="tpi-edicoes__dica">Cada edição tem duas leituras: <strong>Comentado</strong>, com o estudo completo de cada julgado, e <strong>Resumo</strong>, para revisar rápido ou imprimir.</p><div class="tpi-edicoes' . ( $prox ? ' tpi-edicoes--3' : '' ) . '">';
 	foreach ( array( 'STJ', 'STF' ) as $trib ) {
-		$q = get_posts( array( 'post_type' => 'informativo', 'post_status' => 'publish', 'numberposts' => 200, 'meta_key' => 'tp_numero', 'orderby' => 'meta_value_num', 'order' => 'DESC', 'meta_query' => array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ), array( 'key' => 'tp_tribunal', 'value' => $trib ) ) ) );
-		$q     = array_values( array_filter( $q, function ( $p ) { return tpi_linkavel( $p, 'edicoes' ); } ) );
+		$q     = tpi_edicoes_publicadas( $trib );
 		$hid   = 'tpi-ed-' . strtolower( $trib );
 		$html .= '<section class="tpi-edicoes__col" aria-labelledby="' . $hid . '"><h3 id="' . $hid . '" class="tpi-edicoes__trib"><span class="tpi-trib tpi-trib--' . strtolower( $trib ) . '">' . $trib . '</span> ' . ( 'STJ' === $trib ? 'Superior Tribunal de Justiça' : 'Supremo Tribunal Federal' ) . '</h3>';
 		if ( ! $q ) {
 			$html .= '<p class="tpi-vazio">As primeiras edições comentadas do ' . $trib . ' entram aqui. Veja as próximas datas no calendário.</p></section>';
 			continue;
 		}
-		$por_ano = array();
-		foreach ( $q as $p ) {
-			$prev = 'previsto' === tpi_meta( $p->ID, 'tp_status' );
-			$data = $prev ? tpi_meta( $p->ID, 'tp_data_prevista' ) : tpi_meta( $p->ID, 'tp_data_publicacao' );
-			$por_ano[ $data ? substr( $data, 0, 4 ) : get_the_date( 'Y', $p ) ][] = array( $p, $prev, $data );
-		}
-		foreach ( array_slice( $por_ano, 0, (int) $a['anos'], true ) as $ano => $lista ) {
-			$html .= '<h4 class="tpi-edicoes__ano">' . esc_html( $ano ) . '</h4><ul class="tpi-edicoes__lista">';
-			foreach ( $lista as list( $p, $prev, $data ) ) {
-				$filhos = get_posts( array( 'post_type' => 'informativo', 'post_parent' => $p->ID, 'numberposts' => 100, 'fields' => 'ids' ) );
-				$n      = count( $filhos );
-				$info   = $prev ? 'Previsto · ' . tpi_data_br( $data ) : tpi_data_br( $data ) . ' · ' . sprintf( _n( '%d julgado', '%d julgados', $n ), $n );
-				$html  .= '<li class="tpi-edicao' . ( $prev ? ' is-previsto' : '' ) . '"' . ( $n ? ' data-tpi-ids="' . esc_attr( implode( ',', $filhos ) ) . '"' : '' ) . '><a href="' . esc_url( get_permalink( $p ) ) . '"><span class="tpi-edicao__num">' . esc_html( tpi_meta( $p->ID, 'tp_numero' ) ) . '</span><span class="tpi-edicao__info">' . esc_html( $info ) . '</span>';
-				if ( $n ) {
-					$html .= '<span class="tpi-edicao__lidos" hidden></span>';
-				}
-				$html .= '<span class="tpi-sr"> (Informativo ' . esc_html( tpi_meta( $p->ID, 'tp_numero' ) ) . ' do ' . $trib . ')</span></a></li>';
-			}
-			$html .= '</ul>';
-		}
+		$html .= tpi_edicoes_grade( $trib, $q, (int) $a['anos'] );
 		// 0.39.1: o hub geral não linkava os hubs de tribunal, que são as páginas que miram "informativo stj/stf".
 		$hub = tpi_hub_tribunal( $trib );
 		if ( $hub && get_queried_object_id() !== $hub->ID ) {
@@ -1486,6 +1521,22 @@ add_shortcode( 'tp_edicoes', function ( $atts ) {
 	}
 	return $html . $prox . '</div>';
 } );
+
+/* 0.57.0: o hub do tribunal (/informativos/stj/) só mostrava as 6 últimas edições em cards, mas é o destino do link
+   "Todas as edições". Agora ganha o índice completo, em grade, logo depois dos cards (todos os anos; anteriores
+   recolhidos). Sem isso, as edições retroativas só eram linkadas pelo hub geral e pela navegação entre edições. */
+function tpi_hub_tribunal_indice( $id ) {
+	$trib = strtoupper( (string) tpi_meta( $id, 'tp_tribunal' ) );
+	if ( ! in_array( $trib, array( 'STJ', 'STF' ), true ) ) {
+		return '';
+	}
+	$q = tpi_edicoes_publicadas( $trib );
+	if ( count( $q ) < 2 ) {
+		return '';
+	}
+	return '<section class="tpi-edicoes__col tpi-edicoes__indice" aria-labelledby="tpi-todas-edicoes"><h2 id="tpi-todas-edicoes" class="tpi-edicoes__trib">Todas as edições do Informativo ' . $trib . ' comentado</h2>'
+		. tpi_edicoes_grade( $trib, $q, 0, 'h3' ) . '</section>';
+}
 
 /* 0.39.1: hub do tribunal (/informativos/stj/, tp_tipo = tribunal) e última edição já comentada. */
 function tpi_hub_tribunal( $trib ) {
