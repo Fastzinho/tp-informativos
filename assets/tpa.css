@@ -1,0 +1,36 @@
+/*
+ * 0.70.0 Cartão do app na coluna lateral (Lei Seca, Cadernos, Como Estudar). Mesmo visual do cartão dos informativos.
+ * Só a partir de 1280px, na margem direita do texto, fixo ao rolar. Abaixo disso some (no celular vale a chamada
+ * que a página já tem depois do conteúdo). --tpa-base = largura da coluna de texto da página.
+ */
+.tpa-lateral { display: none; }
+@media (min-width: 1280px) {
+  .entry-content:has(> .tpa-lateral) { position: relative; }
+  .entry-content > .tpa-lateral {
+    --tpa-base: var(--wp--style--global--content-size, 645px);
+    --tpa-w: min(270px, calc((100% - var(--tpa-base)) / 2 - 4.5rem));
+    display: block; position: absolute; top: 0; bottom: 0; box-sizing: border-box;
+    right: max(1.5rem, calc((100% - var(--tpa-base)) / 2 - var(--tpa-w) - 3rem));
+    width: var(--tpa-w); max-width: none !important; margin: 0 !important;
+    font-size: .9rem; line-height: 1.45;
+  }
+  .tpl-pagina .entry-content > .tpa-lateral { --tpa-base: 46rem; } /* artigo comentado: .tpl tem 46rem */
+  .tpa-lateral__fixo { position: sticky; top: 1.5rem; }
+  /* Guia: o "Continue lendo" (largo) fica no fim do mesmo .entry-content; o cartão passa por baixo dele em vez de cobri-lo. */
+  .tpv-guia .entry-content:has(> .tpa-lateral) > .tpv-relacionados { position: relative; z-index: 2; background: #fff; }
+}
+/* Artigo comentado: coluna de texto mais larga; abaixo de 1400px o cartão ficaria espremido (< 210px). */
+@media (max-width: 1399px) { .tpl-pagina .entry-content > .tpa-lateral { display: none; } }
+body.tp-embed .tpa-lateral { display: none !important; }
+
+.tpa-app { padding: .9rem 1rem 1rem; border-radius: 12px; background: var(--tpi-verde, #2c5748); color: #e4eee9; font-family: Manrope, system-ui, sans-serif; }
+.entry-content .tpa-app p { margin: 0 0 .45rem; line-height: 1.4; }
+.entry-content .tpa-app .tpa-app__selo { display: inline-flex; align-items: center; gap: .35rem; margin: 0 0 .5rem; padding: .1rem .55rem; border-radius: 99px; background: var(--tpi-marca, #f2e3bf); color: var(--tpi-verde-escuro, #1f4135); font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.tpa-app__selo svg { width: 13px; height: 13px; flex: none; }
+.entry-content .tpa-app .tpa-app__titulo { font-size: 1.05rem; font-weight: 800; line-height: 1.3; color: #fff; }
+.entry-content .tpa-app ul.tpa-app__lista { list-style: none; margin: .5rem 0 0; padding: 0; border: 0; }
+.entry-content .tpa-app ul.tpa-app__lista li { display: flex; gap: .45rem; align-items: flex-start; margin: 0 0 .35rem; padding: 0; font-size: .85rem; line-height: 1.4; color: #d7e4dd; }
+.tpa-app__lista svg { width: 14px; height: 14px; flex: none; margin-top: .2rem; color: var(--tpi-marca, #f2e3bf); }
+.entry-content .tpa-app a.tpa-app__btn { display: flex; justify-content: center; align-items: center; gap: .35rem; min-height: 44px; margin-top: .75rem; padding: .5rem .8rem; border-radius: 8px; background: var(--tpi-marca, #f2e3bf); color: var(--tpi-verde-escuro, #1f4135); font-weight: 800; font-size: .9rem; text-decoration: none; }
+.entry-content .tpa-app a.tpa-app__btn:hover { background: #fff; }
+.entry-content .tpa-app a.tpa-app__btn:focus-visible { outline: 3px solid var(--tpi-marca, #f2e3bf); outline-offset: 2px; }

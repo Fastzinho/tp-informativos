@@ -276,7 +276,7 @@ add_filter( 'the_content', function ( $html ) {
 	// Bloco final "Fazendo isso no Tchau Pobreza" + botão vira painel.
 	$html = preg_replace_callback( '#<h2 id="[^"]*">([^<]+)</h2>\s*<p>((?:(?!</p>).)*)</p>\s*<p><a class="tp-cta" href="([^"]+)">([^<]*)</a></p>#s', function ( $m ) {
 		return '<section class="tpv-cta tpv-cta--guia"><div><h2 class="tpv-cta__titulo">' . $m[1] . '</h2><p class="tpv-cta__texto">' . $m[2] . '</p></div>'
-			. '<a class="tpv-cta__botao" href="' . esc_url( $m[3] ) . '">' . $m[4] . ' <span aria-hidden="true">→</span></a></section>';
+			. '<a class="tpv-cta__botao" href="' . esc_url( $m[3] ) . '"' . ( false !== strpos( $m[3], '/estudar' ) ? tpa_attr( 'como_estudar', 'conteudo' ) : '' ) . '>' . $m[4] . ' <span aria-hidden="true">→</span></a></section>';
 	}, $html );
 
 	// Fontes discretas.
@@ -312,7 +312,15 @@ add_filter( 'the_content', function ( $html ) {
 	$fim = $autor . ( $cont ? '<section class="tpv-relacionados alignwide"><h2 class="tpv-secao">Continue lendo</h2><ul class="tpv-grade tpv-grade--3">' . $cont . '</ul>'
 		. '<p class="tpv-mais"><a href="' . esc_url( home_url( '/como-estudar/' ) ) . '">Ver todos os guias de como estudar <span aria-hidden="true">→</span></a></p></section>' : '' );
 
-	return '<!--tpv-guia-->' . $sum . $html . $fim;
+	// 0.70.0: cartão do app na lateral (desktop): quem lê um guia de método quer o plano pronto.
+	$lat = tpa_lateral( array(
+		'secao'  => 'como_estudar',
+		'titulo' => 'Monte seu plano no app',
+		'itens'  => array( 'Plano pelo edital do seu concurso', 'O Estudo inteligente marca as revisões', 'Sem cadastro para começar' ),
+		'url'    => add_query_arg( 'visitante', 1, tpv_app_url() ),
+		'botao'  => 'Montar meu plano',
+	) );
+	return '<!--tpv-guia-->' . $lat . $sum . $html . $fim;
 }, 30 );
 
 add_filter( 'pre_render_block', function ( $pre, $block ) {

@@ -731,12 +731,20 @@ function tpl_pagina_artigo( $id ) {
 	}
 	$h .= '<aside class="tpl-cta"><p class="tpl-cta__t">' . ( $nq ? esc_html( sprintf( _n( '%d questão no app sobre este artigo', '%d questões no app sobre este artigo', $nq ), $nq ) ) : 'Estude este artigo no app' ) . '</p>'
 		. '<p>No app do Tchau Pobreza você lê a lei seca com este comentário ao lado, responde às questões de cada artigo e revisa no momento certo.</p>'
-		. '<p><a class="tpi-btn" href="' . esc_url( tpl_link_app() ) . '" rel="nofollow" data-tpl-app="' . (int) $id . '">Estudar a lei seca no app</a></p></aside>';
+		. '<p><a class="tpi-btn" href="' . esc_url( tpl_link_app() ) . '" rel="nofollow" data-tpl-app="' . (int) $id . '"' . tpa_attr( 'lei_seca', 'conteudo' ) . '>Estudar a lei seca no app</a></p></aside>';
 	$h .= '<nav class="tpl-nav" aria-label="Artigos vizinhos">'
 		. ( $ant ? '<a rel="prev" href="' . esc_url( get_permalink( $ant ) ) . '"><small>Anterior</small>' . esc_html( tpl_dados( $ant->ID )['rotulo'] ?? '' ) . '</a>' : '<span></span>' )
 		. ( $prx ? '<a rel="next" href="' . esc_url( get_permalink( $prx ) ) . '"><small>Próximo</small>' . esc_html( tpl_dados( $prx->ID )['rotulo'] ?? '' ) . '</a>' : '<span></span>' )
 		. '</nav>';
-	return $h . '</div>';
+	// 0.70.0: cartão do app na lateral (desktop), com o convite a treinar ESTE artigo; abre o artigo no app quando a lei está nele.
+	$lat = tpa_lateral( array(
+		'secao'  => 'lei_seca',
+		'titulo' => $nq ? sprintf( _n( 'Treine a %d questão deste artigo', 'Treine as %d questões deste artigo', $nq ), $nq ) : 'Treine este artigo no app',
+		'itens'  => array( 'Este comentário ao lado da lei', 'Revisão no momento certo', 'Sem cadastro para começar' ),
+		'url'    => ! empty( $lei['id_app'] ) && ! empty( $d['unit'] ) ? tpl_link_pratica( $lei, $d['unit'] ) : tpl_link_app(),
+		'botao'  => $nq ? 'Responder no app' : 'Abrir no app',
+	) );
+	return $lat . $h . '</div>';
 }
 
 function tpl_link_pratica( $lei, $unit ) {
@@ -981,7 +989,7 @@ function tpl_mais_cobrados( $tx, $lei_id ) {
 }
 
 function tpv_cta_lei() {
-	return '<aside class="tpl-cta tpl-cta--lei"><p class="tpl-cta__t">Estude esta lei no app</p><p>Grife, anote, responda às questões de cada artigo e deixe o Estudo inteligente montar as revisões.</p><p><a class="tpi-btn" href="' . esc_url( tpl_link_app() ) . '" rel="nofollow">Abrir o app</a></p></aside>';
+	return '<aside class="tpl-cta tpl-cta--lei"><p class="tpl-cta__t">Estude esta lei no app</p><p>Grife, anote, responda às questões de cada artigo e deixe o Estudo inteligente montar as revisões.</p><p><a class="tpi-btn" href="' . esc_url( tpl_link_app() ) . '" rel="nofollow"' . tpa_attr( 'lei_seca', 'conteudo' ) . '>Abrir o app</a></p></aside>';
 }
 
 add_filter( 'the_content', function ( $content ) {
