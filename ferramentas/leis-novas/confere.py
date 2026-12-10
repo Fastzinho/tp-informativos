@@ -58,6 +58,9 @@ def confere(arq):
             erros.append(f"{c} fora do formato AAAA-MM-DD")
     if d.get("tipo") == "MPV" and "perde" not in (d.get("vigencia", "") + d.get("situacao", "")).lower() and "convert" not in d.get("situacao", "").lower():
         erros.append("medida provisória: a vigência ou a situação precisa dizer até quando vale (perde a eficácia se não convertida)")
+    texto = d.get("texto") or []
+    if len(texto) < 3:
+        erros.append("falta o texto integral (rode ferramentas/leis-novas/texto.py; decisão do Jonatan em 10/12/2026)")
     blocos = d.get("blocos") or []
     tipos = [b.get("tipo") for b in blocos]
     for t in tipos:
