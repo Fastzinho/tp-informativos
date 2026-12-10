@@ -177,7 +177,7 @@ function tpcon_titulo( $c ) {
 	return 'Edital verticalizado ' . $c['sigla'] . $extra . ': ' . $c['cargo'];
 }
 
-/* 0.61.0: cargo sem edital próprio nem anterior (ex.: PC-TO Oficial Investigador, cargo criado em 2025).
+/* Campo referencia (09/12/2026): cargo sem edital próprio nem anterior (ex.: PC-TO Oficial Investigador, cargo criado em 2025).
  * "referencia" diz em qual edital de outro órgão a página se apoia ("edital da PC-PE 2026 (Cebraspe)");
  * troca os textos de "último edital" e marca o título como pré-edital. Sai do JSON no dia do edital. */
 function tpcon_referencia( $c ) {

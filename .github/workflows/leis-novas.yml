@@ -1,0 +1,54 @@
+# Vigia de leis novas (sem IA). Todo dia lê a lista de normas federais do Senado, aplica o filtro de relevância e grava
+# as candidatas em estado.json no branch `vigia-leis-novas` (fora do main: não dispara deploy). Quem lê e escreve as
+# páginas: docs/rotinas/leis-novas.md. Repositório público: minutos do Actions sem custo.
+# No PR, a conferência das páginas e o teste do Senado rodam no check "conferir" (conferir.yml).
+name: Leis novas
+
+on:
+  schedule:
+    - cron: "17 10 * * *"   # 7h17 de Recife, todo dia (antes da rotina que escreve as páginas)
+    - cron: "17 21 * * *"   # 18h17 de Recife: pega o que o Senado catalogou durante o dia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leis-novas-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ferramentas/leis-novas
+            leis-novas
+          path: codigo
+      - name: Branch de estado
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/${GITHUB_REPOSITORY}.git" vigia-leis-novas >/dev/null; then
+            git clone --depth 1 --branch vigia-leis-novas "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" estado
+          else
+            mkdir estado && cd estado && git init -q -b vigia-leis-novas
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git"
+            printf '%s\n' "# Estado do vigia de leis novas" "" "Gravado pelo workflow leis-novas.yml. Não edite à mão; veja docs/rotinas/leis-novas.md no main." > README.md
+          fi
+      - name: Vigiar
+        run: python3 -I codigo/ferramentas/leis-novas/vigia.py --estado estado --main codigo
+      - name: Gravar estado
+        working-directory: estado
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Sem mudança no estado."; exit 0; fi
+          git config user.name "vigia-leis-novas[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Leis novas: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git push -q origin HEAD:vigia-leis-novas && exit 0
+            git pull -q --rebase origin vigia-leis-novas || true
+          done
+          exit 1

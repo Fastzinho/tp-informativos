@@ -8,9 +8,13 @@ Plugin WordPress do Tchau Pobreza: informativos do STJ e do STF comentados (trib
 
 **PRs (desde 01/12/2026):** auto-merge ligado. Quem abre o PR ativa o auto-merge (método merge) logo depois de abrir. O GitHub só aceita o auto-merge se o `main` tiver check obrigatório (o `conferir`, em Settings → Rules → Rulesets); sem isso, a ativação volta com "clean status" e o PR fica para merge manual.
 
+**Check `conferir` (desde 10/12/2026):** `.github/workflows/conferir.yml` roda em todo PR, sem filtro de paths (check obrigatório com filtro deixa o PR sem check e o auto-merge parado). Ele chama `ferramentas/conferir.sh`, que sempre faz `php -l` e valida JSON nos arquivos mudados e só roda as checagens de cadernos, lei seca e leis novas quando o PR mexe nessas áreas. Teste local: `git diff --name-only origin/main... | BASE=origin/main ferramentas/conferir.sh`.
+
+**Versão (desde 10/12/2026): não suba a versão no PR.** O `main` guarda `0.MINOR.0` e o deploy carimba `0.MINOR.<nº do deploy>` no cabeçalho e no `TPI_VERSION` antes de enviar. Assim os PRs não brigam pela mesma linha e o cache de CSS/JS se renova a cada deploy. Subir o MINOR no `main` só em mudança grande, e raramente.
+
 Antes da 0.7.21, o site se atualizava pelo próprio WordPress (`includes/atualizador.php`), lendo o `Version:` do branch `estavel`. Esse caminho continua no código como reserva.
 
-- `main` é o branch de trabalho; para publicar, aumente o `Version:` (cabeçalho e `TPI_VERSION`) e envie o `main` para o `estavel`.
+- `main` é o branch de trabalho. Reserva (atualizador antigo): para publicar por ele, aumente o `Version:` (cabeçalho e `TPI_VERSION`) e envie o `main` para o `estavel`.
 - O Git da Hostinger não é usado aqui: ele aceita um repositório por site, e essa vaga é do plugin do app (`Fastzinho/tchaupobreza`, branch `deploy`).
 - Nunca edite arquivos direto no servidor: a próxima atualização sobrescreve.
 
