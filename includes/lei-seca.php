@@ -118,11 +118,36 @@ add_action( 'init', function () {
 	if ( get_option( 'tpl_sync_assinatura' ) === $sig || get_transient( 'tpl_sync_trava' ) ) {
 		return;
 	}
-	set_transient( 'tpl_sync_trava', 1, 2 * MINUTE_IN_SECONDS );
-	$ok = true;
-	foreach ( tpl_arquivos() as $f ) {
-		$ok = tpl_sincroniza( $f ) && $ok;
+	// 0.65.1: com ~300 leis a sincronização passa de 2 min; trava atômica (add_option falha se já existe) e de 15 min,
+	// senão duas requisições sincronizam juntas e o WordPress cria cópias "-2".
+	$trava = get_option( 'tpl_sync_trava_ts' );
+	if ( $trava && time() - (int) $trava < 15 * MINUTE_IN_SECONDS ) {
+		return;
 	}
+	delete_option( 'tpl_sync_trava_ts' );
+	if ( ! add_option( 'tpl_sync_trava_ts', time(), '', false ) ) {
+		return;
+	}
+	set_transient( 'tpl_sync_trava', 1, 15 * MINUTE_IN_SECONDS );
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 600 ); // phpcs:ignore
+	}
+	$ok     = true;
+	$slugs  = array();
+	foreach ( tpl_arquivos() as $f ) {
+		$ok      = tpl_sincroniza( $f ) && $ok;
+		$c       = json_decode( (string) file_get_contents( $f ), true );
+		$slugs[] = sanitize_title( (string) ( $c['slug'] ?? '' ) );
+	}
+	// Lei que não tem arquivo (inclusive as cópias "-2" da corrida de 10/12/2026) sai do ar.
+	if ( $ok ) {
+		foreach ( get_posts( array( 'post_type' => 'lei_seca', 'post_parent' => 0, 'post_status' => 'publish', 'numberposts' => -1, 'meta_key' => 'tpl_tipo', 'meta_value' => 'lei' ) ) as $p ) {
+			if ( ! in_array( $p->post_name, $slugs, true ) ) {
+				wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'draft' ) );
+			}
+		}
+	}
+	delete_option( 'tpl_sync_trava_ts' );
 	if ( $ok ) {
 		update_option( 'tpl_sync_assinatura', $sig, true );
 	}
