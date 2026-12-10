@@ -30,40 +30,66 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O art. 1º trata da capacidade de direito (ou de gozo): a aptidão para ser titular de direitos e deveres, que toda pessoa tem. Outra coisa é a capacidade de fato, de exercer pessoalmente os atos da vida civil, que pode faltar. É dela que falam os arts. 3º e 4º, ao dizerem quem é incapaz \"de exercer pessoalmente os atos da vida civil\"."
+     "texto": "O art. 1º diz que toda pessoa é **capaz de direitos e deveres**. Ser capaz de direitos é poder ser dono de coisas, credor, devedor, herdeiro: é poder ter direitos e obrigações. A lei chama isso de **capacidade de direito** (ou de gozo), e ninguém fica sem ela.\n\nPara entender o artigo, precisamos separar duas ideias que parecem iguais, mas não são: ter um direito e exercer esse direito sozinho."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Lucas tem 10 anos e herda um apartamento do avô. Ele é dono do imóvel desde a abertura da sucessão, porque tem capacidade de direito. Para alugar o imóvel, porém, precisa ser representado pelos pais (art. 1.690), porque é absolutamente incapaz de exercer pessoalmente o ato (art. 3º)."
-    },
-    {
-     "tipo": "nao_confunda",
-     "colunas": [
-      "",
-      "Capacidade de direito (art. 1º)",
-      "Capacidade de fato (arts. 3º e 4º)"
-     ],
-     "linhas": [
-      [
-       "O que é",
-       "Ser titular de direitos e deveres",
-       "Exercer pessoalmente os atos da vida civil"
-      ],
-      [
-       "Quem tem",
-       "Toda pessoa",
-       "Quem não está nos arts. 3º e 4º"
-      ],
-      [
-       "Se falta",
-       "Não falta a nenhuma pessoa",
-       "Os pais representam o menor de 16 e assistem o de 16 a 18 (art. 1.690)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que é a capacidade de direito?",
+     "partes": [
+      "Imagine que Lucas, de 10 anos, herda um apartamento do avô. Lucas é o dono do apartamento: o direito é dele, mesmo sendo criança. Isso é a capacidade de direito do art. 1º. Ela vem junto com a pessoa, e o texto fala em \"toda pessoa\", sem exceção de idade ou de saúde.\n\nAgora imagine que Lucas quer alugar o apartamento. Aí entra outra pergunta: ele pode assinar o contrato sozinho? Não. Por ter menos de 16 anos, ele é **absolutamente incapaz** (art. 3º), e quem assina por ele são os pais, que o **representam**, isto é, praticam o ato no lugar dele (art. 1.690).\n\nEssa segunda aptidão, a de praticar os atos sozinho, é a **capacidade de fato** (ou de exercício). Ela pode faltar, e os arts. 3º e 4º dizem para quem falta.",
+      {
+       "colunas": [
+        "Pergunta",
+        "Capacidade de direito (art. 1º)",
+        "Capacidade de fato (arts. 3º e 4º)"
+       ],
+       "linhas": [
+        [
+         "O que é",
+         "Poder ter direitos e deveres",
+         "Poder exercê-los pessoalmente, sozinho"
+        ],
+        [
+         "Quem tem",
+         "Toda pessoa",
+         "Quem não está nos arts. 3º e 4º"
+        ],
+        [
+         "Exemplo com Lucas, 10 anos",
+         "É dono do apartamento",
+         "Não pode alugá-lo sozinho: os pais o representam"
+        ]
+       ]
+      }
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que só a pessoa maior e capaz é titular de direitos e deveres. O incapaz também é titular; o que lhe falta é o exercício pessoal."
+     "tipo": "secao",
+     "titulo": "2. Como os arts. 1º, 3º e 4º se encaixam",
+     "partes": [
+      "- **Art. 1º:** todos têm direitos e deveres.\n- **Art. 3º:** o menor de 16 anos não pode exercê-los pessoalmente; é representado.\n- **Art. 4º:** algumas pessoas (como quem tem entre 16 e 18 anos) podem exercê-los, mas com ajuda; são **assistidas**, isto é, praticam o ato junto com o pai, a mãe ou o curador.\n\nQuem tem as duas capacidades (de direito e de fato) tem **capacidade plena**: é o caso do adulto que não está nos arts. 3º e 4º."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Lucas, de 10 anos, herdou um imóvel. Sobre a situação dele, assinale a correta.",
+     "alternativas": [
+      "Lucas não pode ser dono do imóvel, porque é absolutamente incapaz.",
+      "Lucas é dono do imóvel, porque tem capacidade de direito, mas não pode alugá-lo sozinho.",
+      "Lucas pode alugar o imóvel sozinho, porque é o proprietário.",
+      "O imóvel fica com os pais até Lucas completar 18 anos.",
+      "Lucas só adquire capacidade de direito aos 16 anos."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "ter direitos todo mundo tem (capacidade de direito); exercê-los sozinho é outra coisa (capacidade de fato), que pode faltar."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -74,7 +100,7 @@
    "questoes_ids": [
     "q-prof-0260"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-2",
@@ -85,25 +111,67 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O texto fixa o início da personalidade no nascimento com vida e, ao mesmo tempo, põe a salvo os direitos do nascituro (o já concebido que ainda não nasceu). Questões exploram justamente essa tensão: a redação do art. 2º não foi alterada e não adota expressamente a teoria concepcionista, mas a jurisprudência dá ao nascituro proteção efetiva."
+     "texto": "O art. 2º responde a duas perguntas: quando alguém passa a ser pessoa e o que acontece com o bebê que ainda está na barriga. **Personalidade civil** é a qualidade de ser pessoa para o direito, que dá a capacidade de direito do art. 1º. **Nascituro** é quem já foi concebido (já existe no ventre da mãe), mas ainda não nasceu.\n\nPara entender o artigo, precisamos ler as duas partes dele separadamente."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Marta está grávida de seis meses quando sofre um acidente de carro e perde o bebê. Para o STJ, ela recebe a indenização do DPVAT prevista para o caso de morte."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 2º?",
+     "partes": [
+      "**Primeira parte: a personalidade começa do nascimento com vida.** Basta nascer vivo, ainda que por instantes. Não se exige que o bebê sobreviva por certo tempo.\n\n**Segunda parte: a lei põe a salvo os direitos do nascituro desde a concepção.** \"Pôr a salvo\" quer dizer proteger, guardar. Mesmo antes de nascer, o nascituro já tem direitos protegidos.\n\nImagine que Paulo morre quando a esposa, Marta, está grávida de cinco meses. O bebê pode herdar de Paulo: quem já estava concebido quando a herança se abriu pode ser herdeiro (art. 1.798). A herança fica guardada e se confirma com o nascimento com vida.\n\nAs questões costumam explorar essa tensão. O texto liga a personalidade ao nascimento com vida, e não à concepção. Mas protege o nascituro desde a concepção. Por isso não é correto dizer que a redação do art. 2º afirma expressamente que a personalidade começa na concepção."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Nascituro na jurisprudência",
-     "texto": "O STJ reconheceu à beneficiária legal que teve a gestação interrompida em acidente de trânsito o direito à indenização do seguro DPVAT prevista para o caso de morte (STJ, Informativo 547). O nascituro tem direitos postos a salvo desde a concepção (art. 2º). O STJ também admite dano moral ao nascituro, por exemplo pela morte do pai antes do nascimento."
+     "tipo": "secao",
+     "titulo": "2. O nascituro nos tribunais",
+     "partes": [
+      "**No STJ:** a mulher que perdeu o bebê por causa de acidente de trânsito tem direito à indenização do **seguro DPVAT** (seguro obrigatório de veículos) prevista para o caso de morte (STJ, Informativo 547). Imagine Marta, grávida de seis meses, que sofre um acidente de carro e perde o bebê: ela recebe a indenização por morte.\n\n**No STF:** na ADI 3.510, o STF julgou constitucional a pesquisa com células-tronco de **embriões** produzidos em laboratório (fertilização in vitro) e não usados no procedimento (art. 5º da Lei 11.105/2005). O voto do relator, que prevaleceu, ligou a pessoa ao nascimento com vida, citando o art. 2º (STF, Informativo 508)."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Embrião fora do útero",
-     "texto": "Na ADI 3.510, o STF julgou constitucional a pesquisa com células-tronco de embriões produzidos por fertilização in vitro e não usados no procedimento (art. 5º da Lei 11.105/2005). O voto do relator, que prevaleceu, ligou a pessoa natural ao nascimento com vida, citando o art. 2º do Código Civil (STF, Informativo 508)."
+     "tipo": "secao",
+     "titulo": "3. Diferença entre nascituro e embrião em laboratório",
+     "partes": [
+      {
+       "colunas": [
+        "Situação",
+        "Nascituro",
+        "Embrião fora do útero"
+       ],
+       "linhas": [
+        [
+         "Onde está",
+         "No ventre da mãe",
+         "Em laboratório, congelado"
+        ],
+        [
+         "Proteção",
+         "Direitos postos a salvo desde a concepção (art. 2º)",
+         "Pesquisa permitida nas condições da Lei 11.105/2005 (ADI 3.510)"
+        ]
+       ]
+      }
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Afirmar que a redação atual do art. 2º adota expressamente a teoria concepcionista. O texto diz que a personalidade começa do nascimento com vida; a proteção desde a concepção é dos direitos do nascituro. Também cai dizer que, na ADI 3.510, o STF proibiu a pesquisa com células-tronco embrionárias por equiparar o embrião à pessoa natural."
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre o art. 2º do Código Civil, assinale a correta.",
+     "alternativas": [
+      "A personalidade civil começa na concepção, segundo o texto do artigo.",
+      "A personalidade civil começa do nascimento com vida, e a lei põe a salvo os direitos do nascituro desde a concepção.",
+      "O nascituro não tem nenhum direito protegido antes de nascer.",
+      "Só adquire personalidade quem sobrevive ao menos 24 horas após o parto.",
+      "Para o STF, é inconstitucional a pesquisa com células-tronco embrionárias."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "pessoa, só depois de nascer com vida; mas o nascituro já tem seus direitos protegidos desde a concepção."
+      }
+     ]
     }
    ],
    "juris": [
@@ -131,7 +199,7 @@
     "q-reg-0057",
     "q-reg-0058"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-3",
@@ -142,20 +210,72 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Até a Lei 13.146/2015 entrar em vigor, em janeiro de 2016, o art. 3º tinha três incisos (menores de 16, enfermos ou deficientes mentais sem discernimento e quem não pudesse exprimir a vontade). O Estatuto da Pessoa com Deficiência (Lei 13.146/2015) revogou os incisos e deixou um critério só, o etário. Quem não pode exprimir a vontade passou para o rol dos relativamente incapazes (art. 4º, III)."
+     "texto": "O art. 3º diz quem é **absolutamente incapaz**: quem não pode praticar sozinho nenhum ato da vida civil (comprar, vender, alugar, assinar contrato). Hoje há um único grupo: os menores de 16 anos.\n\nPara entender o artigo, precisamos ver como o absolutamente incapaz age e por que o artigo ficou tão curto."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Rita, de 15 anos, quer vender uma bicicleta que ganhou. Ela é absolutamente incapaz: os pais a representam e praticam o ato por ela (art. 1.690). Se tivesse 16 anos, seria relativamente incapaz (art. 4º, I) e praticaria o ato com a assistência deles."
+     "tipo": "secao",
+     "titulo": "1. Como age o absolutamente incapaz?",
+     "partes": [
+      "Ele tem direitos (art. 1º), mas não os exerce pessoalmente. Quem age por ele é o **representante**: os pais ou, na falta deles, o **tutor** (pessoa nomeada pelo juiz para cuidar do menor). Representar é praticar o ato no lugar do incapaz (art. 1.690).\n\nImagine que Rita, de 15 anos, quer vender uma bicicleta que ganhou. Quem vende são os pais dela, em nome dela. Se Rita vendesse sozinha, o ato seria **nulo**, ou seja, não valeria desde o início (art. 166, I)."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Deficiência mental e curatela",
-     "texto": "O STJ decidiu que é inadmissível declarar a incapacidade absoluta de pessoa com enfermidade ou deficiência mental (REsp 1.927.423, Informativo 694). Mesmo quando cabe curatela, ela não converte o adulto em absolutamente incapaz."
+     "tipo": "secao",
+     "titulo": "2. Por que só os menores de 16 anos?",
+     "partes": [
+      "Até janeiro de 2016, o art. 3º tinha três incisos: os menores de 16 anos, os que por enfermidade ou deficiência mental não tinham discernimento e os que não podiam exprimir a vontade. O **Estatuto da Pessoa com Deficiência** (Lei 13.146/2015) revogou os incisos e deixou um critério só, o da idade.\n\nA finalidade foi deixar de tratar a pessoa com deficiência como alguém sem vontade. Hoje, quem não pode exprimir a vontade é relativamente incapaz (art. 4º, III), e não absolutamente.\n\n**No STJ:** é inadmissível declarar a incapacidade absoluta de pessoa com enfermidade ou deficiência mental (STJ, Informativo 694). Mesmo quando o adulto precisa de **curatela** (proteção por um curador nomeado pelo juiz), ele não vira absolutamente incapaz."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Incluir entre os absolutamente incapazes, depois da Lei 13.146/2015, as pessoas com enfermidade mental sem discernimento. Hoje só os menores de 16 anos estão no art. 3º."
+     "tipo": "secao",
+     "titulo": "3. Diferença para a incapacidade relativa",
+     "partes": [
+      {
+       "colunas": [
+        "Característica",
+        "Absolutamente incapaz (art. 3º)",
+        "Relativamente incapaz (art. 4º)"
+       ],
+       "linhas": [
+        [
+         "Quem",
+         "Só o menor de 16 anos",
+         "16 a 18 anos, ébrios habituais, viciados em tóxico, quem não pode exprimir a vontade, pródigos"
+        ],
+        [
+         "Como age",
+         "Representado (o representante age por ele)",
+         "Assistido (age junto com o assistente)"
+        ],
+        [
+         "Ato praticado sozinho",
+         "Nulo (art. 166, I)",
+         "Anulável (art. 171, I)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Após a Lei 13.146/2015, são absolutamente incapazes de exercer pessoalmente os atos da vida civil:",
+     "alternativas": [
+      "os menores de 16 anos e as pessoas com deficiência mental grave.",
+      "apenas os menores de 16 anos.",
+      "os menores de 18 anos.",
+      "os menores de 16 anos e os que não podem exprimir a vontade.",
+      "os pródigos e os ébrios habituais."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "absolutamente incapaz, hoje, só o menor de 16 anos; deficiência, por si só, não gera incapacidade absoluta."
+      }
+     ]
     }
    ],
    "juris": [
@@ -175,7 +295,7 @@
     "q-lsc-0036",
     "q-medleg-0139"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-4",
@@ -186,49 +306,79 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O art. 4º trata do meio-termo entre a capacidade plena e a incapacidade absoluta. A incapacidade relativa não apaga a vontade da pessoa: ela vale \"relativamente a certos atos ou à maneira de os exercer\". O menor entre 16 e 18 anos não é representado: age ele mesmo, assistido pelos pais ou pelo tutor, que o representam até os 16 anos e o assistem depois dessa idade (art. 1.634, VII; art. 1.690; art. 1.747, I). O ato praticado sem a assistência exigida é anulável (art. 171, I), e não nulo. O ato do absolutamente incapaz é nulo (art. 166, I). Hoje só o menor de 16 anos é absolutamente incapaz (art. 3º). O rol do art. 4º tem quatro incisos: I) idade, entre 16 e 18 anos incompletos; II) ébrios habituais e viciados em tóxico; III) quem, por causa transitória ou permanente, não pode exprimir a vontade; IV) pródigos. Os incisos II, III e IV são de pessoas sujeitas a curatela (art. 1.767). O parágrafo único tira os indígenas do regime do Código: a capacidade deles fica para a legislação especial."
+     "texto": "O art. 4º trata dos **relativamente incapazes**: pessoas que podem praticar atos da vida civil, mas, para alguns atos, precisam de ajuda. A incapacidade é \"relativa a certos atos ou à maneira de os exercer\". Ela fica no meio do caminho entre a capacidade plena e a incapacidade absoluta (art. 3º).\n\nPara entender o artigo, precisamos ver primeiro o que é ser assistido e depois cada inciso."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: Lucas, 17 anos, vende a moto sozinho, sem a assistência dos pais. A venda é anulável (art. 171, I). Inciso II: Paulo, ébrio habitual, pode ser posto sob curatela (art. 1.767, III) e continua relativamente incapaz, e não absolutamente. Inciso III: Marta fica em coma depois de um acidente e não pode exprimir a vontade, por causa transitória. Ela é relativamente incapaz e pode ter curador (art. 1.767, I). Não é absolutamente incapaz, porque essa categoria hoje só abrange o menor de 16 anos. Inciso IV: Roberto, pródigo interditado, não pode, sem curador, vender a casa, emprestar, dar quitação ou ir a juízo; os atos de mera administração ele pratica sozinho (art. 1.782). É a incapacidade \"relativa a certos atos\". Parágrafo único: se Lucas fosse indígena, a capacidade dele seria regulada pela legislação especial, e não pelo art. 4º."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "",
-      "Incapacidade absoluta (art. 3º)",
-      "Incapacidade relativa (art. 4º)"
-     ],
-     "linhas": [
-      [
-       "Quem",
-       "Só os menores de 16 anos",
-       "16 a 18 anos incompletos, ébrios habituais e viciados em tóxico, quem não pode exprimir a vontade, pródigos"
-      ],
-      [
-       "Como age o menor",
-       "Representado (art. 1.634, VII)",
-       "Assistido (art. 1.634, VII)"
-      ],
-      [
-       "Ato praticado sozinho",
-       "Nulo (art. 166, I)",
-       "Anulável (art. 171, I)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que é ser assistido?",
+     "partes": [
+      "O relativamente incapaz não é substituído por ninguém: ele mesmo pratica o ato, mas acompanhado de um **assistente**. Para o menor de 16 a 18 anos, os assistentes são os pais ou o tutor (art. 1.690). Para os adultos dos incisos II a IV, é o **curador**, pessoa nomeada pelo juiz num processo chamado **curatela** (art. 1.767).\n\nSe o relativamente incapaz pratica o ato sem o assistente, o ato é **anulável** (art. 171, I): vale até que alguém peça na Justiça a anulação. É diferente do ato do absolutamente incapaz, que é nulo (art. 166, I)."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Inciso III e a pessoa com deficiência",
-     "texto": "A deficiência, por si só, não torna a pessoa incapaz. O STF afirmou que a enfermidade ou doença mental, mesmo com curatela estabelecida, não basta, por si, para concluir que a pessoa com deficiência não tem discernimento para os atos da vida civil (RE 918.315; STF, Informativo 1080). No mesmo caso, o STF julgou inconstitucional a norma que condicionava o pagamento da aposentadoria por invalidez decorrente de doença mental à entrega exclusiva ao curador, mediante termo de curatela. O STJ, na mesma linha, não admite declarar absolutamente incapaz quem tem enfermidade ou deficiência mental (STJ, Informativo 694). O maior pode, no máximo, ser relativamente incapaz pelo inciso III."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 4º?",
+     "partes": [
+      "**Inciso I: os maiores de 16 e menores de 18 anos.** Lucas, 17 anos, vende sozinho a moto que ganhou, sem os pais. A venda é anulável.\n\n**Inciso II: os ébrios habituais e os viciados em tóxico.** **Ébrio habitual** é quem bebe a ponto de perder o controle da própria vida de forma constante. Paulo, nessa situação, pode ser posto sob curatela (art. 1.767, III) e é relativamente incapaz, não absolutamente.\n\n**Inciso III: os que, por causa transitória ou permanente, não puderem exprimir sua vontade.** Causa **transitória** é a passageira; **permanente**, a duradoura. Marta fica em coma depois de um acidente: não pode exprimir a vontade e pode ter um curador (art. 1.767, I). Ela é relativamente incapaz, porque a incapacidade absoluta hoje é só do menor de 16 anos.\n\n**Inciso IV: os pródigos.** **Pródigo** é quem gasta o patrimônio de forma descontrolada, a ponto de se arruinar. Roberto, pródigo **interditado** (posto sob curatela pelo juiz), não pode, sem o curador, vender a casa, pegar empréstimo, dar **quitação** (recibo de pagamento) ou ir a juízo. Os atos de mera administração do dia a dia ele faz sozinho (art. 1.782).\n\n**Parágrafo único: os indígenas.** A capacidade deles é regulada por lei especial, e não pelo Código Civil."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Incapacidade absoluta (art. 3º): só o menor de 16 anos; ele é representado, e o ato que pratica sozinho é nulo (art. 166, I). Incapacidade relativa (art. 4º): o menor entre 16 e 18 anos é assistido, e os demais incisos tratam de pessoas sujeitas a curatela (art. 1.767); o ato praticado sem a assistência exigida é anulável (art. 171, I). Deficiência não é sinônimo de incapacidade: a doença mental, mesmo com curatela, não basta para afastar o discernimento."
+     "tipo": "secao",
+     "titulo": "3. Deficiência não é incapacidade",
+     "partes": [
+      "A deficiência, sozinha, não torna ninguém incapaz. A pessoa com deficiência só entra no art. 4º se, em concreto, se encaixar num inciso, como o III.\n\n**No STF:** a doença mental, mesmo com curatela, não basta, por si, para concluir que a pessoa com deficiência não tem discernimento para os atos da vida civil (STF, Informativo 1080).\n\n**No STJ:** não se pode declarar absolutamente incapaz quem tem enfermidade ou deficiência mental (STJ, Informativo 694)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Trocar o grau: dizer que o pródigo ou o ébrio habitual é absolutamente incapaz. Os quatro incisos do art. 4º tratam de incapacidade relativa. Também cai dizer que, depois do Estatuto da Pessoa com Deficiência, o maior com enfermidade mental grave ainda pode ser declarado absolutamente incapaz, ou que a doença mental com curatela basta para presumir a falta de discernimento."
+     "tipo": "secao",
+     "titulo": "4. Diferença entre incapacidade absoluta e relativa",
+     "partes": [
+      {
+       "colunas": [
+        "Característica",
+        "Incapacidade absoluta (art. 3º)",
+        "Incapacidade relativa (art. 4º)"
+       ],
+       "linhas": [
+        [
+         "Quem",
+         "Só o menor de 16 anos",
+         "Os quatro incisos do art. 4º"
+        ],
+        [
+         "Como age",
+         "Representado",
+         "Assistido"
+        ],
+        [
+         "Ato praticado sozinho",
+         "Nulo (art. 166, I)",
+         "Anulável (art. 171, I)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "5. Questão para fixação",
+     "enunciado": "Roberto, maior de idade, foi interditado por prodigalidade. Sobre a situação dele, assinale a correta.",
+     "alternativas": [
+      "Roberto é absolutamente incapaz e não pode praticar nenhum ato sozinho.",
+      "Roberto é relativamente incapaz e precisa do curador para vender a casa.",
+      "Roberto é plenamente capaz, porque a prodigalidade não gera incapacidade.",
+      "Roberto precisa do curador até para os atos de mera administração.",
+      "A venda feita por Roberto sem o curador é nula."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "relativamente incapaz age junto com o assistente; o ato sem assistência é anulável, e não nulo."
+      }
+     ]
     }
    ],
    "juris": [
@@ -259,7 +409,7 @@
     "q-prof-3444",
     "q-prof-3445"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-5",
@@ -270,50 +420,98 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O caput fixa a regra: aos 18 anos completos cessa a menoridade, e a pessoa fica habilitada a todos os atos da vida civil. O parágrafo único antecipa o fim da incapacidade, e não da menoridade: o emancipado segue menor de idade para regras que olham a idade em si. São três espécies. Voluntária (inciso I, primeira parte): concessão dos pais, ou de um deles na falta do outro; exige (1) instrumento público e (2) menor com 16 anos completos; dispensa homologação judicial. Judicial (inciso I, segunda parte): sentença do juiz, ouvido o tutor, para o menor com 16 anos completos. Legal (incisos II a V): a incapacidade cessa pelo próprio fato, sem ato dos pais ou do juiz. Nas causas legais, a lei parte de situações que pressupõem vida de adulto: o casamento (II), o emprego público efetivo (III), a colação de grau em curso superior (IV) e o estabelecimento civil ou comercial ou a relação de emprego (V). No inciso V, os requisitos são cumulativos: (1) 16 anos completos; (2) estabelecimento ou relação de emprego; (3) economia própria em função deles. Faltando um, não há emancipação."
+     "texto": "O art. 5º diz quando a pessoa fica plenamente capaz. A regra é a **maioridade**, aos 18 anos completos. A exceção é a **emancipação**: o fim da incapacidade antes dos 18 anos.\n\nPara entender o artigo, precisamos separar o que acaba com a emancipação: a incapacidade, e não a menoridade."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Voluntária: os pais de Pedro, 16 anos, o emancipam por escritura pública no cartório, sem passar pelo juiz. O ato é registrado em registro público (art. 9º, II). Judicial: Júlia, 16 anos, é órfã e vive sob tutela; a emancipação dela depende de sentença do juiz, ouvido o tutor. Legal: Carlos, 17 anos, casa com autorização dos pais (art. 1.517) e deixa de ser incapaz pelo casamento. Ana, 17 anos, é aprovada em concurso e toma posse em cargo efetivo; se fosse contratação temporária, continuaria relativamente incapaz. Bruno, 17 anos, cola grau na faculdade; a simples matrícula não bastaria. Rafael, 16 anos completos, tem emprego e, com o salário, economia própria; se tivesse 15 anos, o inciso V não se aplicaria."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Espécie",
-      "Como",
-      "Idade mínima"
-     ],
-     "linhas": [
-      [
-       "Voluntária (I)",
-       "Concessão dos pais, ou de um deles na falta do outro, por instrumento público, sem homologação judicial",
-       "16 anos completos"
-      ],
-      [
-       "Judicial (I)",
-       "Sentença do juiz, ouvido o tutor",
-       "16 anos completos"
-      ],
-      [
-       "Legal (II a V)",
-       "Casamento, emprego público efetivo, colação de grau em curso superior, estabelecimento ou emprego com economia própria",
-       "O inciso V fixa 16 anos completos; o casamento exige 16 anos (arts. 1.517 e 1.520)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que é a emancipação?",
+     "partes": [
+      "Imagine Pedro, de 16 anos, relativamente incapaz (art. 4º, I). Para vender algo, precisa da assistência dos pais. Se for emancipado, passa a agir sozinho, como um adulto, para os atos da vida civil.\n\nMas Pedro continua com 16 anos. A emancipação antecipa a capacidade; não muda a idade. Regras que olham a idade em si continuam valendo para ele.\n\n**No STJ:** é ilegal o menor de 18 anos, mesmo emancipado ou com altas habilidades, antecipar a conclusão da educação básica pelo sistema de avaliação diferenciado dos Centros de Educação de Jovens e Adultos, ainda que para entrar na faculdade (STJ, Tema 1127 dos repetitivos)."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 9º e 1.517",
-     "texto": "A emancipação voluntária e a judicial são registradas em registro público (art. 9º, II); a legal não está nesse inciso. O inciso II do art. 5º não fixa idade, mas o casamento só é permitido a partir dos 16 anos (art. 1.520); até a maioridade, exige autorização de ambos os pais ou dos representantes legais (art. 1.517; na divergência entre os pais, art. 1.631, parágrafo único), que o juiz pode suprir se a denegação for injusta (art. 1.519)."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 5º?",
+     "partes": [
+      "**Caput: aos 18 anos completos cessa a menoridade.** A pessoa fica habilitada a todos os atos da vida civil.\n\n**Parágrafo único: as formas de emancipação.** São três espécies.\n\n**Voluntária (inciso I, primeira parte):** os pais concedem, ou um deles na falta do outro. Requisitos:\n- **instrumento público**, isto é, escritura feita em cartório;\n- menor com 16 anos completos.\n\nNão precisa de **homologação judicial** (aprovação do juiz). Os pais de Pedro vão ao cartório e o emancipam.\n\n**Judicial (inciso I, segunda parte):** por sentença do juiz, ouvido o tutor, se o menor tiver 16 anos completos. É o caso de Júlia, 16 anos, órfã e sob **tutela** (cuidada por um tutor nomeado pelo juiz).\n\n**Legal (incisos II a V):** a incapacidade acaba pelo próprio fato, sem ato dos pais ou do juiz.\n- **II, casamento:** Carlos, 17 anos, casa com autorização dos pais (art. 1.517) e deixa de ser incapaz.\n- **III, emprego público efetivo:** Ana, 17 anos, toma posse em cargo efetivo. Contratação temporária não emancipa.\n- **IV, colação de grau em curso superior:** Bruno, 17 anos, cola grau na faculdade. A simples matrícula não emancipa.\n- **V, estabelecimento civil ou comercial, ou relação de emprego, com economia própria:** Rafael, 16 anos completos, trabalha e vive do próprio salário. **Economia própria** é ter renda para se sustentar. Com 15 anos, não se emancipa."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Emancipado e educação básica",
-     "texto": "O STJ fixou em repetitivo que é ilegal o menor de 18 anos, mesmo emancipado ou com altas habilidades, antecipar a conclusão da educação básica pelo sistema de avaliação diferenciado dos Centros de Educação de Jovens e Adultos, ainda que o intuito seja obter o diploma de ensino médio para entrar no curso superior (STJ, Tema 1127 dos repetitivos). A emancipação não muda essa regra."
+     "tipo": "secao",
+     "titulo": "3. Regras importantes dos artigos relacionados",
+     "partes": [
+      {
+       "colunas": [
+        "Dispositivo",
+        "Regra"
+       ],
+       "linhas": [
+        [
+         "Art. 9º, II",
+         "A emancipação voluntária e a judicial são registradas em registro público."
+        ],
+        [
+         "Art. 1.517",
+         "Quem tem 16 ou 17 anos só casa com autorização de ambos os pais ou dos representantes legais."
+        ],
+        [
+         "Art. 1.520",
+         "Quem tem menos de 16 anos não pode casar."
+        ]
+       ]
+      }
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Trocar as idades: dizer que a menoridade cessa aos 21 anos (são 18 anos completos) ou que o menor com 15 anos completos, com emprego e economia própria, se emancipa (o inciso V exige 16). Também caem: exigir homologação judicial na emancipação concedida pelos pais; dizer que a matrícula em faculdade ou o emprego público temporário emancipam; e dizer que o emancipado pode antecipar a conclusão da educação básica pelo sistema de avaliação diferenciado."
+     "tipo": "secao",
+     "titulo": "4. Diferença entre as espécies de emancipação",
+     "partes": [
+      {
+       "colunas": [
+        "Espécie",
+        "Como",
+        "Idade mínima"
+       ],
+       "linhas": [
+        [
+         "Voluntária",
+         "Escritura pública dos pais, sem juiz",
+         "16 anos completos"
+        ],
+        [
+         "Judicial",
+         "Sentença do juiz, ouvido o tutor",
+         "16 anos completos"
+        ],
+        [
+         "Legal",
+         "Pelo próprio fato (casamento, emprego público efetivo, colação de grau, economia própria)",
+         "O inciso V exige 16 anos; o casamento, na prática, também (art. 1.520)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "5. Questão para fixação",
+     "enunciado": "Sobre a emancipação, assinale a correta.",
+     "alternativas": [
+      "A emancipação concedida pelos pais exige homologação judicial.",
+      "O menor de 15 anos com emprego e economia própria está emancipado.",
+      "A emancipação voluntária exige instrumento público e menor com 16 anos completos.",
+      "A matrícula em curso superior emancipa o menor.",
+      "O emancipado deixa de ser menor de idade para todos os fins."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "emancipação acaba com a incapacidade, não com a idade; a dos pais é por escritura pública, sem juiz, a partir dos 16 anos."
+      }
+     ]
     }
    ],
    "juris": [
@@ -339,7 +537,7 @@
     "q-prof-0265",
     "q-prof-0266"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-6",
@@ -350,31 +548,67 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo fecha o ciclo aberto pelo art. 2º: a personalidade, que começa com o nascimento com vida, termina com a morte. A segunda parte cria a morte presumida com ausência, que não acontece com a simples declaração de ausência (art. 22), mas só quando a lei permite abrir a sucessão definitiva: dez anos depois do trânsito em julgado da sentença da sucessão provisória (art. 37), ou antes, se o ausente tem 80 anos e as últimas notícias são de cinco anos atrás (art. 38)."
+     "texto": "O art. 6º fecha o ciclo aberto pelo art. 2º: a pessoa começa com o nascimento com vida e termina com a **morte**. O artigo traz ainda a **morte presumida** do ausente, que é a morte que a lei considera ocorrida sem que haja prova dela.\n\nPara entender o artigo, precisamos saber o que é o ausente e quando a lei presume a morte dele."
     },
     {
-     "tipo": "nao_confunda",
-     "colunas": [
-      "",
-      "Morte presumida com ausência (art. 6º)",
-      "Morte presumida sem ausência (art. 7º)"
-     ],
-     "linhas": [
-      [
-       "Quando",
-       "Ao se autorizar a sucessão definitiva",
-       "Perigo de vida ou desaparecido em campanha"
-      ],
-      [
-       "Passa pela ausência",
-       "Sim, com curadoria e sucessão provisória",
-       "Não"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que é a morte presumida do ausente?",
+     "partes": [
+      "**Ausente** é quem some de casa sem deixar notícia e sem deixar quem cuide dos bens dele; o juiz declara a ausência (art. 22). Imagine que Jorge desaparece e ninguém sabe dele. A família pede a declaração de ausência, e o juiz nomeia um curador para cuidar dos bens.\n\nDeclarar a ausência não é presumir a morte. O processo segue em etapas: curadoria dos bens, **sucessão provisória** (os herdeiros recebem os bens, mas podem ter de devolver) e **sucessão definitiva** (os herdeiros ficam de vez com os bens). Só quando a lei autoriza a sucessão definitiva é que a morte de Jorge se presume."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a morte do ausente se presume com a sentença que declara a ausência. A presunção vem com a autorização da sucessão definitiva."
+     "tipo": "secao",
+     "titulo": "2. Quando a lei autoriza a sucessão definitiva?",
+     "partes": [
+      "- Dez anos depois de a sentença da sucessão provisória se tornar definitiva, sem recurso (art. 37);\n- ou antes, se o ausente tem 80 anos e as últimas notícias dele são de cinco anos atrás (art. 38)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Diferença para a morte presumida sem ausência",
+     "partes": [
+      {
+       "colunas": [
+        "Característica",
+        "Morte presumida com ausência (art. 6º)",
+        "Morte presumida sem ausência (art. 7º)"
+       ],
+       "linhas": [
+        [
+         "Quando",
+         "Ao se autorizar a sucessão definitiva",
+         "Perigo de vida com morte extremamente provável, ou desaparecido em guerra"
+        ],
+        [
+         "Passa pela ausência?",
+         "Sim: curadoria, sucessão provisória e definitiva",
+         "Não"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Jorge desapareceu sem deixar notícias nem procurador. Sobre a morte presumida dele, assinale a correta.",
+     "alternativas": [
+      "A morte se presume com a sentença que declara a ausência.",
+      "A morte se presume quando a lei autoriza a abertura da sucessão definitiva.",
+      "A morte se presume com a abertura da sucessão provisória.",
+      "Não existe morte presumida no direito brasileiro.",
+      "A morte se presume um ano após o desaparecimento."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a morte do ausente só se presume quando a lei autoriza a sucessão definitiva, e não com a declaração de ausência."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -385,7 +619,7 @@
    "questoes_ids": [
     "q-prof-0267"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-7",
@@ -396,54 +630,72 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O art. 7º encurta o caminho quando as circunstâncias indicam a morte. Pelo art. 6º, a morte do ausente se presume quando a lei autoriza a sucessão definitiva: em regra, dez anos depois do trânsito em julgado da sentença da sucessão provisória (art. 37), ou quando o ausente tem 80 anos e as últimas notícias dele são de 5 anos atrás (art. 38). No art. 7º não há nada disso: declara-se a morte presumida sem decretação de ausência. São duas hipóteses alternativas. Inciso I: (1) a pessoa estava em perigo de vida e (2) a morte dela é extremamente provável. Inciso II: (1) a pessoa desapareceu em campanha ou foi feita prisioneira e (2) não foi encontrada até dois anos após o término da guerra. Nas duas, o parágrafo único exige mais um requisito, o de que o pedido só caiba depois de esgotadas as buscas e averiguações, e manda a sentença fixar a data provável do falecimento, que não é a data da sentença nem a do trânsito em julgado. A sentença declaratória de morte presumida é registrada em registro público (art. 9º, IV)."
+     "texto": "O art. 7º permite declarar a **morte presumida** de alguém sem passar pelo longo processo de ausência. **Morte presumida** é a morte que a lei considera ocorrida sem que o corpo tenha sido encontrado.\n\nPara entender o artigo, precisamos lembrar como seria o caminho normal e por que este artigo o encurta."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: um pescador some no mar durante a tempestade que afundou seu barco. Esgotadas as buscas, a família pede a declaração da morte presumida, sem passar pela ausência. A sentença fixa como data provável do óbito o dia do naufrágio e é registrada (art. 9º, IV). Inciso II: Marcos, soldado, é feito prisioneiro durante uma guerra. A guerra termina e, passados dois anos, ele não é encontrado. Esgotadas as buscas, a família pode pedir a morte presumida sem ausência. Antes de completados os dois anos após o fim da guerra, o inciso II ainda não se aplica."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "",
-      "Morte presumida com ausência (art. 6º)",
-      "Morte presumida sem ausência (art. 7º)"
-     ],
-     "linhas": [
-      [
-       "Quando",
-       "Nos casos em que a lei autoriza a sucessão definitiva (arts. 37 e 38)",
-       "Morte extremamente provável de quem estava em perigo de vida; desaparecido em campanha ou prisioneiro não encontrado até 2 anos após a guerra"
-      ],
-      [
-       "Caminho",
-       "Declaração de ausência e curadoria; depois, sucessão definitiva (arts. 37 e 38)",
-       "Pedido direto, depois de esgotadas as buscas e averiguações"
-      ],
-      [
-       "Data do óbito",
-       "O art. 6º não trata",
-       "A sentença fixa a data provável do falecimento"
-      ],
-      [
-       "Registro",
-       "Sentença declaratória de ausência (art. 9º, IV)",
-       "Sentença declaratória de morte presumida (art. 9º, IV)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. Para que serve o art. 7º?",
+     "partes": [
+      "Pelo caminho normal (art. 6º), a morte do desaparecido só se presume ao final do processo de ausência, em regra dez anos depois da sucessão provisória (art. 37). Há casos, porém, em que a morte é quase certa e esperar tanto não faz sentido. O art. 7º serve para eles."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Pessoa desaparecida e investigação",
-     "texto": "A declaração civil de morte presumida resolve efeitos patrimoniais e de estado, mas não encerra a busca da pessoa: pela Lei 13.812/2019, as investigações sobre o desaparecimento seguem até a efetiva localização. Pela mesma lei, pessoa desaparecida é todo ser humano de paradeiro desconhecido, qualquer que seja a causa do desaparecimento."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 7º?",
+     "partes": [
+      "**Inciso I: morte extremamente provável de quem estava em perigo de vida.** Dois requisitos ao mesmo tempo: a pessoa estava em perigo de vida e a morte é extremamente provável. Imagine um pescador que some no mar na tempestade que afundou o barco dele.\n\n**Inciso II: desaparecido em campanha ou feito prisioneiro, não encontrado até dois anos após o fim da guerra.** \"Em campanha\" quer dizer em operação militar. Imagine Marcos, soldado, feito prisioneiro numa guerra. Terminada a guerra, passam-se dois anos e ele não é encontrado. Antes dos dois anos, o inciso II ainda não se aplica.\n\n**Parágrafo único: buscas esgotadas e data provável.** O pedido só pode ser feito depois de esgotadas as buscas e averiguações. A sentença fixa a **data provável do falecimento**. No caso do pescador, o juiz pode fixar o dia do naufrágio.\n\nA sentença é registrada em registro público (art. 9º, IV). Pela Lei 13.812/2019, a declaração civil não encerra a investigação: as buscas sobre o desaparecimento continuam até a pessoa ser localizada."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 6º: a morte do ausente se presume quando a lei autoriza a sucessão definitiva, ao fim do procedimento da ausência. Art. 7º: a morte é declarada sem decretação de ausência, nas duas hipóteses dos incisos, com buscas esgotadas e data provável fixada na sentença. Art. 8º trata de outra coisa: a comoriência, quando não se sabe quem morreu primeiro."
+     "tipo": "secao",
+     "titulo": "3. Diferença para os arts. 6º e 8º",
+     "partes": [
+      {
+       "colunas": [
+        "Dispositivo",
+        "Trata de",
+        "Ponto-chave"
+       ],
+       "linhas": [
+        [
+         "Art. 6º",
+         "Morte presumida com ausência",
+         "Presume-se ao se autorizar a sucessão definitiva"
+        ],
+        [
+         "Art. 7º",
+         "Morte presumida sem ausência",
+         "Buscas esgotadas; a sentença fixa a data provável"
+        ],
+        [
+         "Art. 8º",
+         "Comoriência",
+         "Não se sabe quem morreu primeiro: presume-se que morreram juntos"
+        ]
+       ]
+      }
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Trocar o prazo do inciso II (são dois anos após o término da guerra, e não cinco) ou exigir prévia decretação de ausência nas hipóteses do art. 7º. Também cai dizer que a data do falecimento é sempre a do trânsito em julgado da sentença: a sentença fixa a data provável. E, pela Lei 13.812/2019, dizer que só é pessoa desaparecida quem some em circunstâncias que indiquem crime."
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Um soldado foi feito prisioneiro durante uma guerra, que terminou há três anos. Esgotadas as buscas, ele não foi encontrado. Assinale a correta.",
+     "alternativas": [
+      "A família precisa primeiro pedir a declaração de ausência.",
+      "A morte presumida pode ser declarada sem decretação de ausência, e a sentença fixará a data provável do falecimento.",
+      "A morte presumida só pode ser declarada cinco anos após o fim da guerra.",
+      "A data do falecimento será, sempre, a do trânsito em julgado da sentença.",
+      "Declarada a morte, encerram-se as investigações sobre o desaparecimento."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "morte quase certa (perigo de vida ou guerra + 2 anos) dispensa a ausência; buscas esgotadas, e o juiz fixa a data provável."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -462,7 +714,7 @@
     "q-reg-0038",
     "q-reg-0039"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-8",
@@ -473,15 +725,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A comoriência resolve uma dúvida de prova, e só se aplica quando não é possível apurar a ordem das mortes. Ela importa sobretudo na herança: só sucede quem existe quando a sucessão se abre (arts. 1.784 e 1.798). Mortos ao mesmo tempo, os comorientes não herdam um do outro, e a herança de cada um vai aos seus próprios herdeiros."
+     "texto": "O art. 8º trata da **comoriência**: duas ou mais pessoas morrem na mesma ocasião, e não há como saber quem morreu antes. **Comorientes** são essas pessoas. A lei, então, presume que todas morreram ao mesmo tempo.\n\nPara entender o artigo, precisamos ver por que importa saber quem morreu primeiro."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Paulo e o filho Davi, solteiro e sem filhos, morrem no mesmo acidente, sem prova de quem morreu primeiro. Presumem-se mortos ao mesmo tempo: Davi não herda de Paulo, nem Paulo de Davi. Os bens de Davi vão à mãe dele; os de Paulo, aos demais herdeiros de Paulo."
+     "tipo": "secao",
+     "titulo": "1. Por que a ordem das mortes importa?",
+     "partes": [
+      "Importa sobretudo para a herança. Só herda quem está vivo quando a herança se abre, e a herança se abre com a morte (arts. 1.784 e 1.798). Se o pai morre um minuto antes do filho, o filho chega a herdar do pai e, ao morrer, passa essa herança aos herdeiros dele. Se o filho morre antes, isso não acontece."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Presumir que o mais velho morreu antes, ou exigir que as mortes ocorram no mesmo lugar. O texto fala em \"mesma ocasião\" e presume a morte simultânea."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 8º?",
+     "partes": [
+      "Imagine que Paulo e o filho Davi, solteiro e sem filhos, morrem no mesmo acidente, sem prova de quem morreu primeiro. A lei presume que morreram juntos. Consequência: Davi não herda de Paulo, nem Paulo de Davi. Os bens de Davi vão à mãe dele; os de Paulo, aos outros herdeiros de Paulo.\n\nDois cuidados:\n- a presunção só vale quando **não se pode averiguar** a ordem; se houver prova de quem morreu antes, vale a prova;\n- o texto fala em \"mesma ocasião\", e não em mesmo lugar."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Pai e filho morrem no mesmo acidente, e não é possível saber quem morreu primeiro. Assinale a correta.",
+     "alternativas": [
+      "Presume-se que o mais velho morreu antes.",
+      "Presume-se que morreram ao mesmo tempo, e um não herda do outro.",
+      "Presume-se que o mais novo morreu antes.",
+      "A presunção só se aplica se as mortes ocorrerem no mesmo lugar.",
+      "O filho herda do pai, porque é descendente."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sem prova de quem morreu primeiro, presume-se que morreram juntos, e comoriente não herda de comoriente."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -494,7 +773,7 @@
     "q-prof-0125",
     "q-prof-19304"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-9",
@@ -505,45 +784,72 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O registro público dá publicidade a fatos que marcam o início, o estado e o fim da pessoa natural. Quem contrata com alguém pode saber, pelo registro, se a pessoa é emancipada, se foi interditada ou se teve a ausência declarada. O art. 9º lista os fatos que geram assento próprio, em quatro incisos: I) nascimentos, casamentos e óbitos; II) a emancipação por outorga dos pais ou por sentença do juiz, ou seja, a voluntária e a judicial do art. 5º, parágrafo único, I; a emancipação legal, como a do casamento, não está nesse inciso; III) a interdição, seja por incapacidade absoluta, seja por relativa; IV) a sentença declaratória de ausência e a de morte presumida. A emancipação por outorga dos pais só produz efeitos após o registro. O art. 10 trata de outra coisa: a averbação, anotação à margem de um registro que já existe."
+     "texto": "O art. 9º lista os fatos da vida da pessoa que devem ser registrados em **registro público**, isto é, num cartório que qualquer pessoa pode consultar. O registro dá **publicidade**: permite a todos saber do nascimento, do casamento, da capacidade e da morte de alguém.\n\nPara entender o artigo, precisamos ver para que serve essa publicidade."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: Ana e Paulo se casam e, um ano depois, nasce Lucas. O casamento e o nascimento são registrados. Inciso II: aos 16 anos, Lucas é emancipado pelos pais por instrumento público; o ato é registrado e só produz efeitos depois do registro. Inciso III: o avô de Lucas, Roberto, pródigo, é interditado; a interdição é registrada, embora a incapacidade dele seja relativa (art. 4º, IV). Inciso IV: o tio de Lucas some no mar numa tempestade e tem a morte presumida declarada (art. 7º, I); a sentença é registrada."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "",
-      "Registro (art. 9º)",
-      "Averbação (art. 10)"
-     ],
-     "linhas": [
-      [
-       "Forma",
-       "Assento próprio",
-       "Anotação à margem de um registro que já existe"
-      ],
-      [
-       "Casamento",
-       "O casamento (I)",
-       "Nulidade, anulação, divórcio, separação judicial e restabelecimento (I)"
-      ],
-      [
-       "Filiação e estado",
-       "Nascimento, óbito, emancipação voluntária e judicial, interdição",
-       "Atos judiciais ou extrajudiciais que declaram ou reconhecem a filiação (II)"
-      ],
-      [
-       "Desaparecimento",
-       "Sentença de ausência e de morte presumida (IV)",
-       "Não consta do art. 10"
-      ]
+     "tipo": "secao",
+     "titulo": "1. Para que serve o registro?",
+     "partes": [
+      "Imagine que Carlos vai comprar um carro de Pedro, de 17 anos, que diz ser emancipado. Como Carlos sabe se é verdade? Consultando o registro. O mesmo vale para saber se alguém foi interditado (posto sob curatela) ou se teve a ausência declarada. Quem negocia com outra pessoa precisa saber se ela pode agir sozinha."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a emancipação por outorga dos pais é averbada e só a judicial é registrada (as duas são registradas); que só a interdição por incapacidade absoluta é registrada (a relativa também é); ou que a sentença declaratória de ausência é apenas averbada."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 9º?",
+     "partes": [
+      "**Inciso I: nascimentos, casamentos e óbitos.** **Óbito** é a morte. Ana e Paulo se casam e, um ano depois, nasce Lucas: o casamento e o nascimento são registrados.\n\n**Inciso II: a emancipação por outorga dos pais ou por sentença do juiz.** **Outorga** é a concessão. São a emancipação voluntária e a judicial do art. 5º. A emancipação legal (pelo casamento, por exemplo) não está neste inciso.\n\n**Inciso III: a interdição por incapacidade absoluta ou relativa.** **Interdição** é a decisão do juiz que põe a pessoa sob curatela. Se o avô de Lucas, pródigo, é interditado, a interdição é registrada, ainda que a incapacidade dele seja relativa (art. 4º, IV).\n\n**Inciso IV: a sentença declaratória de ausência e a de morte presumida.** Se o tio de Lucas some no mar e tem a morte presumida declarada (art. 7º, I), a sentença é registrada."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Diferença entre registro e averbação",
+     "partes": [
+      {
+       "colunas": [
+        "Característica",
+        "Registro (art. 9º)",
+        "Averbação (art. 10)"
+       ],
+       "linhas": [
+        [
+         "O que é",
+         "Um assento novo, próprio",
+         "Uma anotação à margem de um registro que já existe"
+        ],
+        [
+         "Casamento",
+         "O casamento",
+         "Divórcio, anulação, separação, restabelecimento"
+        ],
+        [
+         "Filiação",
+         "O nascimento",
+         "O reconhecimento de filho"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Segundo o art. 9º do Código Civil, devem ser registrados em registro público:",
+     "alternativas": [
+      "apenas os nascimentos e os óbitos.",
+      "a emancipação por outorga dos pais, a interdição por incapacidade absoluta ou relativa e a sentença declaratória de ausência.",
+      "somente a interdição por incapacidade absoluta.",
+      "a sentença de divórcio.",
+      "a emancipação pelo casamento."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "registra-se o que marca a vida da pessoa: nascer, casar, morrer, ser emancipado (pelos pais ou juiz), ser interditado, sumir."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -558,7 +864,7 @@
     "q-ls-30153",
     "q-prof-0268"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-10",
@@ -569,45 +875,70 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Averbação é a anotação feita à margem de um registro que já existe, para lançar uma mudança no estado da pessoa. O art. 9º manda registrar o casamento e o nascimento; o art. 10 manda anotar, nesses registros, o que muda depois. Inciso I: sentenças que decretam a nulidade ou a anulação do casamento, o divórcio, a separação judicial e o restabelecimento da sociedade conjugal; todas mexem no casamento, que já tem registro. Inciso II: atos que declaram ou reconhecem a filiação, sejam judiciais, sejam extrajudiciais. O inciso III foi revogado pela Lei 12.010/2009."
+     "texto": "O art. 10 trata da **averbação**: uma anotação feita à margem de um registro que já existe, para lançar uma mudança. O casamento e o nascimento são registrados (art. 9º); o que muda depois neles é averbado.\n\nPara entender o artigo, basta pensar no registro como uma ficha que vai recebendo anotações."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: Carla e Rui se divorciam. A sentença de divórcio não gera registro novo: é averbada à margem do assento de casamento deles. O mesmo vale se o casamento for anulado, ou se, depois de uma separação judicial, os dois restabelecerem a sociedade conjugal. Inciso II: João reconhece a paternidade de Ana por escritura pública, sem processo. O ato extrajudicial é averbado à margem do registro de nascimento de Ana. Se a filiação fosse declarada por sentença, a averbação seria a mesma."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "",
-      "Registro (art. 9º)",
-      "Averbação (art. 10)"
-     ],
-     "linhas": [
-      [
-       "Forma",
-       "Assento próprio",
-       "Anotação à margem de um registro que já existe"
-      ],
-      [
-       "Casamento",
-       "O casamento (I)",
-       "Nulidade, anulação, divórcio, separação judicial e restabelecimento (I)"
-      ],
-      [
-       "Filiação e estado",
-       "Nascimento, óbito, emancipação voluntária e judicial, interdição",
-       "Atos judiciais ou extrajudiciais que declaram ou reconhecem a filiação (II)"
-      ],
-      [
-       "Desaparecimento",
-       "Sentença de ausência e de morte presumida (IV)",
-       "Não consta do art. 10"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 10?",
+     "partes": [
+      "**Inciso I: sentenças de nulidade ou anulação do casamento, divórcio, separação judicial e restabelecimento da sociedade conjugal.** Todas mexem num casamento que já tem registro. Carla e Rui se divorciam: a sentença não gera um registro novo, é anotada à margem do assento de casamento deles. **Restabelecimento da sociedade conjugal** é a volta do casal separado judicialmente à vida de casados.\n\n**Inciso II: atos judiciais ou extrajudiciais que declaram ou reconhecem a filiação.** **Extrajudicial** é o ato feito fora da Justiça, como uma escritura no cartório. João reconhece Ana como filha por escritura pública: o ato é anotado à margem do registro de nascimento de Ana. Se a filiação fosse declarada por sentença, a averbação seria a mesma.\n\n**Inciso III:** revogado pela Lei 12.010/2009."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a sentença de divórcio é objeto de registro, e não de averbação. Também cai restringir o inciso II aos atos judiciais: os atos extrajudiciais que reconhecem a filiação, como a escritura pública, também são averbados."
+     "tipo": "secao",
+     "titulo": "2. Diferença entre registro e averbação",
+     "partes": [
+      {
+       "colunas": [
+        "Característica",
+        "Registro (art. 9º)",
+        "Averbação (art. 10)"
+       ],
+       "linhas": [
+        [
+         "Forma",
+         "Assento próprio",
+         "Anotação à margem de registro existente"
+        ],
+        [
+         "Casamento",
+         "O casamento",
+         "Nulidade, anulação, divórcio, separação, restabelecimento"
+        ],
+        [
+         "Filiação",
+         "O nascimento",
+         "Atos judiciais ou extrajudiciais que reconhecem a filiação"
+        ],
+        [
+         "Ausência",
+         "Sentença de ausência e de morte presumida",
+         "Não está no art. 10"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sobre a averbação em registro público, assinale a correta.",
+     "alternativas": [
+      "A sentença de divórcio é objeto de registro próprio.",
+      "Só os atos judiciais de reconhecimento de filiação são averbados.",
+      "A escritura pública em que o pai reconhece o filho é averbada à margem do registro de nascimento.",
+      "A sentença declaratória de ausência é averbada.",
+      "O restabelecimento da sociedade conjugal não precisa ser averbado."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o que muda num registro que já existe (divórcio, anulação, reconhecimento de filho) é averbado, anotado à margem."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -621,7 +952,7 @@
     "q-ls-5868",
     "q-ls-5869"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-11",
@@ -632,45 +963,72 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo abre o capítulo dos direitos da personalidade com três traços: (1) intransmissíveis, não passam a outra pessoa; (2) irrenunciáveis, o titular não abre mão deles; (3) o exercício não sofre limitação voluntária. A ressalva inicial (\"com exceção dos casos previstos em lei\") vale para os três traços, e o próprio Código traz exceções, como a disposição do corpo para transplante (art. 13, parágrafo único) e para depois da morte (art. 14). O STJ admite a limitação voluntária do exercício, desde que não seja permanente nem geral. Os dois limites são cumulativos: a limitação precisa ser temporária e ter objeto definido. O STJ também entende que a pretensão de reconhecimento de ofensa a direito da personalidade é imprescritível. Repare no objeto: imprescritível é o pedido de reconhecimento da ofensa, que não se confunde com a cobrança de indenização."
+     "texto": "O art. 11 abre o capítulo dos **direitos da personalidade**: os direitos que protegem a própria pessoa, e não os bens dela. São exemplos o direito à vida, ao corpo, ao nome, à imagem, à honra e à privacidade (arts. 12 a 21).\n\nPara entender o artigo, precisamos ver as três características que ele dá a esses direitos."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Limitação voluntária: Bruno, atleta, cede a um patrocinador, por contrato de dois anos, o uso da própria imagem numa campanha. A limitação é admissível: tem prazo certo e objeto definido. Se o contrato cedesse a imagem para sempre, ou para qualquer uso, seria permanente ou geral, e o STJ não a admite. Prescrição: Clara foi ofendida em sua honra há muitos anos. O pedido para que se reconheça a ofensa não prescreve. A cobrança de indenização é outra pretensão, e a tese de imprescritibilidade não a alcança."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Característica",
-      "O que significa",
-      "Exceção ou limite"
-     ],
-     "linhas": [
-      [
-       "Intransmissível",
-       "Não passa a outra pessoa",
-       "Casos previstos em lei"
-      ],
-      [
-       "Irrenunciável",
-       "O titular não abre mão",
-       "Casos previstos em lei"
-      ],
-      [
-       "Exercício sem limitação voluntária",
-       "O titular não restringe o uso por vontade",
-       "Casos previstos em lei; para o STJ, a limitação que não seja permanente nem geral"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 11?",
+     "partes": [
+      "**Intransmissíveis:** não passam para outra pessoa. Ana não pode vender, doar ou deixar de herança o seu direito à honra ou ao nome. Diferente de um carro, que pode mudar de dono.\n\n**Irrenunciáveis:** a pessoa não pode abrir mão deles. Um contrato em que Ana \"renuncia para sempre\" ao direito à imagem não vale.\n\n**O exercício não pode sofrer limitação voluntária:** a pessoa não pode, por vontade própria, restringir o uso desses direitos.\n\n**Exceção: \"os casos previstos em lei\".** A própria lei permite algumas disposições, como doar órgãos para transplante (art. 13, parágrafo único) ou dispor do corpo para depois da morte (art. 14)."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 12 a 14",
-     "texto": "O art. 12 dá os meios de defesa contra a ameaça ou a lesão e, no parágrafo único, legitima parentes do morto. Os arts. 13 e 14 trazem exceções legais à indisponibilidade: a disposição do próprio corpo por exigência médica ou para transplante (art. 13) e a disposição do corpo para depois da morte, com objetivo científico ou altruístico (art. 14)."
+     "tipo": "secao",
+     "titulo": "2. A limitação voluntária na jurisprudência",
+     "partes": [
+      "Apesar da letra do artigo, o STJ admite que o exercício dos direitos da personalidade sofra limitação voluntária, desde que não seja **permanente** nem **geral** (STJ, Jurisprudência em Teses 137.1).\n\nImagine que Bruno, ator, autoriza uma emissora a usar a imagem dele numa novela por dois anos. A limitação é temporária (dois anos) e específica (aquela novela): vale. Se ele cedesse a própria imagem para sempre e para qualquer uso, a cessão seria permanente e geral: não valeria.\n\nO STJ também entende que a pretensão de reconhecer a ofensa a direito da personalidade é **imprescritível**, isto é, pode ser pedida a qualquer tempo (STJ, Jurisprudência em Teses 137.2). Não se confunde com o prazo de três anos para pedir indenização (art. 206, § 3º, V)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Afirmar que os direitos da personalidade jamais admitem limitação voluntária: a lei ressalva os casos previstos em lei, e o STJ aceita a limitação que não seja permanente nem geral. Também cai dizer que a pretensão de ver reconhecida a ofensa a direito da personalidade prescreve em três anos, como a reparação civil (art. 206, § 3º, V). Para o STJ, o reconhecimento da ofensa é imprescritível."
+     "tipo": "secao",
+     "titulo": "3. Regras importantes dos artigos seguintes",
+     "partes": [
+      {
+       "colunas": [
+        "Dispositivo",
+        "Regra"
+       ],
+       "linhas": [
+        [
+         "Art. 12",
+         "Pode-se exigir que pare a ameaça ou a lesão e pedir indenização."
+        ],
+        [
+         "Art. 13",
+         "Não se pode dispor do próprio corpo com diminuição permanente, salvo exigência médica ou transplante."
+        ],
+        [
+         "Art. 14",
+         "Pode-se doar o corpo para depois da morte, de graça, com fim científico ou altruístico."
+        ],
+        [
+         "Art. 15",
+         "Ninguém é obrigado a tratamento com risco de vida."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre os direitos da personalidade, assinale a correta.",
+     "alternativas": [
+      "São transmissíveis aos herdeiros, como qualquer direito.",
+      "Podem ser renunciados por contrato escrito.",
+      "Para o STJ, admitem limitação voluntária, desde que não seja permanente nem geral.",
+      "A pretensão de reconhecer a ofensa a eles prescreve em três anos.",
+      "Nunca admitem nenhuma forma de disposição."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "direitos da personalidade não se transmitem nem se renunciam; limitação só temporária e específica."
+      }
+     ]
     }
    ],
    "juris": [
@@ -696,7 +1054,7 @@
     "q-lsc-0038",
     "q-lsc-0039"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-12",
@@ -707,45 +1065,67 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O caput dá ao titular dois caminhos, que se somam. O primeiro é exigir que cesse a ameaça ou a lesão: pode-se agir antes do dano, contra a ameaça (tutela inibitória), ou durante ele, contra a lesão. O segundo é reclamar perdas e danos. E tudo \"sem prejuízo de outras sanções previstas em lei\". Não é preciso esperar a lesão se consumar. O parágrafo único resolve quem age quando o titular já morreu: o cônjuge sobrevivente, qualquer parente em linha reta (pais, avós, filhos, netos) ou colateral até o quarto grau (art. 1.592), como irmãos, tios, sobrinhos e primos."
+     "texto": "O art. 12 diz o que a pessoa pode fazer quando um direito da personalidade (nome, imagem, honra, corpo, privacidade) é ameaçado ou violado. Ela pode pedir que a ofensa pare e pode pedir indenização.\n\nPara entender o artigo, precisamos separar a ameaça da lesão e ver quem age quando o ofendido já morreu."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput, ameaça: um site anuncia que vai publicar amanhã um texto que atribui a Joana um crime que ela não cometeu. Joana não precisa esperar: pode exigir que a publicação não ocorra. Caput, lesão: se o texto já saiu, Joana pode exigir a retirada e, além disso, reclamar perdas e danos. Parágrafo único: Paulo, escritor, morreu, e um blog passa a ofender sua memória. Rafael, primo de Paulo e colateral de quarto grau, tem legitimidade para pedir que a ofensa cesse e reclamar perdas e danos."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "",
-      "Art. 12, parágrafo único",
-      "Art. 20, parágrafo único"
-     ],
-     "linhas": [
-      [
-       "Protege",
-       "Direitos da personalidade do morto, em geral",
-       "Escritos, palavra e imagem do morto ou do ausente"
-      ],
-      [
-       "Legitimados",
-       "Cônjuge sobrevivente, linha reta e colaterais até o 4º grau",
-       "Só cônjuge, ascendentes ou descendentes"
-      ],
-      [
-       "Irmão ou primo",
-       "Legitimado",
-       "Não legitimado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 12?",
+     "partes": [
+      "**Caput: fazer cessar a ameaça ou a lesão, e reclamar perdas e danos.** **Ameaça** é a ofensa que ainda não aconteceu, mas está para acontecer. **Lesão** é a ofensa que já aconteceu. **Perdas e danos** é a indenização pelo prejuízo.\n\nImagine que Carla descobre que uma revista vai publicar, no sábado, fotos íntimas dela. Ela não precisa esperar a publicação: pode pedir ao juiz que impeça (ameaça). Se a revista já publicou, ela pode pedir que retire as fotos de circulação e pagar indenização (lesão).\n\n\"Sem prejuízo de outras sanções previstas em lei\" quer dizer que essas medidas não excluem outras, como as penais.\n\n**Parágrafo único: e se o ofendido já morreu?** Quem pode pedir a proteção é:\n- o **cônjuge sobrevivente** (o viúvo ou a viúva);\n- qualquer **parente em linha reta** (pais, avós, filhos, netos, sem limite);\n- os **colaterais até o quarto grau** (irmãos, tios, sobrinhos, primos).\n\nImagine que, depois da morte de Jorge, um site publica mentiras sobre ele. O primo de Jorge (colateral de quarto grau) pode pedir que a ofensa pare."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Morte do ofendido e indenização",
-     "texto": "O parágrafo único legitima parentes para defender a personalidade de quem já morreu. Coisa diferente é a indenização que o próprio falecido tinha direito de receber: o direito à indenização por danos morais transmite-se com a morte do titular, e os herdeiros da vítima podem ajuizar ou prosseguir a ação (Súmula 642 do STJ)."
+     "tipo": "secao",
+     "titulo": "2. Indenização que o morto já tinha direito de receber",
+     "partes": [
+      "Coisa diferente é a indenização que o próprio falecido tinha direito de receber. O direito à indenização por danos morais passa aos herdeiros com a morte do titular, e eles podem entrar com a ação ou continuar a que ele já tinha começado (Súmula 642 do STJ)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a tutela dos direitos da personalidade só cabe depois de consumada a lesão, por meio de perdas e danos: o caput permite agir contra a ameaça. Também cai aplicar ao art. 12 o rol mais curto do art. 20, parágrafo único, tirando os colaterais até o quarto grau."
+     "tipo": "secao",
+     "titulo": "3. Diferença para o parágrafo único do art. 20",
+     "partes": [
+      {
+       "colunas": [
+        "Característica",
+        "Art. 12, parágrafo único",
+        "Art. 20, parágrafo único"
+       ],
+       "linhas": [
+        [
+         "Protege",
+         "Qualquer direito da personalidade do morto",
+         "Imagem, palavra e escritos do morto ou ausente"
+        ],
+        [
+         "Quem pode pedir",
+         "Cônjuge, linha reta e colaterais até o 4º grau",
+         "Cônjuge, ascendentes e descendentes"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Após a morte de Jorge, um site passou a divulgar ofensas à memória dele. Segundo o art. 12, pode pedir que a ofensa cesse:",
+     "alternativas": [
+      "apenas o cônjuge sobrevivente.",
+      "apenas os descendentes.",
+      "o cônjuge sobrevivente, qualquer parente em linha reta ou colateral até o quarto grau.",
+      "somente o Ministério Público.",
+      "ninguém, porque os direitos da personalidade acabam com a morte."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "contra ameaça ou lesão, pede-se que pare e indenização; morto o ofendido, agem cônjuge, linha reta e colaterais até o 4º grau."
+      }
+     ]
     }
    ],
    "juris": [
@@ -765,7 +1145,7 @@
     "q-ls-30155",
     "q-prof-1291"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-13",
@@ -776,49 +1156,65 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo protege a integridade física da pessoa até contra a vontade dela mesma, aplicando a regra do art. 11, que impede a limitação voluntária. As saídas que ele traz (a exigência médica e o transplante) são exceções legais do tipo de que fala o art. 11. A proibição exige (1) um ato de disposição do próprio corpo e (2) um de dois gatilhos alternativos: diminuição permanente da integridade física ou ofensa aos bons costumes. Sem nenhum dos gatilhos, o art. 13 não proíbe. Há duas saídas: a exigência médica, no caput, e o transplante, no parágrafo único, que segue a lei especial (Lei 9.434/1997). O art. 15 completa o quadro do outro lado: mesmo quando há exigência médica, ninguém pode ser constrangido a se submeter, com risco de vida, a tratamento médico ou intervenção cirúrgica."
+     "texto": "O art. 13 trata da **disposição do próprio corpo**: o que a pessoa pode ou não fazer com partes do próprio corpo em vida. \"Defeso\" quer dizer proibido.\n\nPara entender o artigo, precisamos ver a regra, as duas proibições e as duas exceções."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Parágrafo único: Cláudia doa um rim ao irmão, observada a Lei 9.434/1997; o ato é válido. Caput, exigência médica: a amputação da perna gangrenada de Jorge, indicada pelo médico, é válida, mesmo causando diminuição permanente. Se a cirurgia trouxer risco de vida, Jorge não pode ser constrangido a fazê-la (art. 15). Caput, sem saída: Marcos quer amputar um dedo sadio sem nenhuma indicação médica; há diminuição permanente, e o ato é vedado."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "",
-      "Art. 13 (em vida)",
-      "Art. 14 (depois da morte)"
-     ],
-     "linhas": [
-      [
-       "Regra",
-       "Vedado se diminuir permanentemente a integridade física ou contrariar os bons costumes",
-       "Válido"
-      ],
-      [
-       "Condições ou saídas",
-       "Exigência médica; transplante, na forma da lei especial",
-       "Sem contraprestação; objetivo científico ou altruístico"
-      ],
-      [
-       "Alcance",
-       "Ato de disposição do próprio corpo",
-       "O corpo no todo ou em parte"
-      ],
-      [
-       "Revogação",
-       "O artigo não trata",
-       "Livre, a qualquer tempo"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 13?",
+     "partes": [
+      "**Regra: é proibido dispor do próprio corpo em dois casos.**\n- quando causar **diminuição permanente da integridade física**, isto é, perda definitiva de parte ou função do corpo;\n- quando contrariar os **bons costumes**, ou seja, os padrões morais aceitos pela sociedade.\n\nImagine que Pedro quer vender um rim para pagar dívidas. Ele ficaria com perda permanente: o ato é proibido.\n\n**Exceção 1: exigência médica.** Se o médico indica a retirada de um órgão doente para salvar a vida do paciente, a perda permanente é permitida.\n\n**Exceção 2 (parágrafo único): transplante.** A doação de órgão em vida para transplante é admitida, na forma da lei especial. Imagine que Pedro doa um rim ao irmão, que precisa de transplante: é permitido, seguindo as regras dessa lei.\n\nA finalidade é proteger a pessoa de se mutilar por pressão econômica ou impulso, sem impedir o tratamento médico e a solidariedade do transplante."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 13: disposição do corpo em vida, vedada quando diminui permanentemente a integridade física ou contraria os bons costumes, salvo exigência médica ou transplante. Art. 14: disposição do corpo para depois da morte, válida se for sem contraprestação e com objetivo científico ou altruístico, e livremente revogável. Art. 15: trata da recusa a tratamento ou cirurgia com risco de vida, e não da disposição do corpo."
+     "tipo": "secao",
+     "titulo": "2. Diferença para o art. 14",
+     "partes": [
+      {
+       "colunas": [
+        "Característica",
+        "Art. 13",
+        "Art. 14"
+       ],
+       "linhas": [
+        [
+         "Quando",
+         "Em vida",
+         "Para depois da morte"
+        ],
+        [
+         "Regra",
+         "Proibido, se causar perda permanente ou ofender os bons costumes",
+         "Permitido, de graça, com fim científico ou altruístico"
+        ],
+        [
+         "Exceções",
+         "Exigência médica e transplante",
+         "Pode ser revogado a qualquer tempo"
+        ]
+       ]
+      }
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a disposição do próprio corpo que causa diminuição permanente da integridade física é vedada mesmo com exigência médica, ou mesmo para fins de transplante."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sobre a disposição do próprio corpo em vida, assinale a correta.",
+     "alternativas": [
+      "É sempre proibida, mesmo por exigência médica.",
+      "É proibida quando causar diminuição permanente da integridade física, salvo exigência médica, e admitida para transplante na forma da lei especial.",
+      "É livre, porque o corpo pertence à pessoa.",
+      "É permitida a venda de órgãos, desde que por contrato escrito.",
+      "É proibida para transplante entre parentes."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "perda permanente do próprio corpo só por exigência médica ou para transplante."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -831,7 +1227,7 @@
     "q-ls-30157",
     "q-prof-1293"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-14",
@@ -842,49 +1238,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O art. 14 é uma das exceções legais à indisponibilidade dos direitos da personalidade (art. 11). Ele valida a disposição do corpo para depois da morte quando presentes três requisitos cumulativos: (1) não onerosa, sem contraprestação; (2) com objetivo científico ou altruístico; (3) para depois da morte. Pode abranger o corpo inteiro ou só uma parte. Se faltar um requisito, o art. 14 não socorre o ato: a disposição onerosa não é válida; a que não tem objetivo científico nem altruístico não é validada pelo artigo; e a disposição em vida cai no art. 13. O parágrafo único protege a vontade do titular: ele pode revogar a disposição livremente, a qualquer tempo."
+     "texto": "O art. 14 permite que a pessoa decida, em vida, o destino do próprio corpo, ou de partes dele, para depois da morte.\n\nPara entender o artigo, precisamos ver os requisitos e a liberdade de voltar atrás."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Sônia deixa por escrito que, após sua morte, seu corpo vá para a faculdade de medicina da cidade, para estudo. A disposição é válida (objetivo científico). Lúcio deixa por escrito a doação das córneas, depois da morte, a quem precisar (objetivo altruístico, só uma parte do corpo). Se Sônia tivesse combinado receber dinheiro em troca, a disposição não seria válida. E, se mudar de ideia anos depois, ela pode revogar a disposição livremente."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "",
-      "Art. 13 (em vida)",
-      "Art. 14 (depois da morte)"
-     ],
-     "linhas": [
-      [
-       "Regra",
-       "Vedado se diminuir permanentemente a integridade física ou contrariar os bons costumes",
-       "Válido"
-      ],
-      [
-       "Condições ou saídas",
-       "Exigência médica; transplante, na forma da lei especial",
-       "Sem contraprestação; objetivo científico ou altruístico"
-      ],
-      [
-       "Alcance",
-       "Ato de disposição do próprio corpo",
-       "O corpo no todo ou em parte"
-      ],
-      [
-       "Revogação",
-       "O artigo não trata",
-       "Livre, a qualquer tempo"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 14?",
+     "partes": [
+      "**Caput: requisitos da disposição.**\n- **gratuita:** sem receber nada em troca;\n- com **objetivo científico** (estudo, pesquisa, ensino) ou **altruístico** (para ajudar outra pessoa, como a doação de órgãos);\n- para **depois da morte**;\n- **no todo ou em parte:** pode ser o corpo inteiro ou só alguns órgãos.\n\nImagine que Helena, professora de medicina, deixa por escrito que, após a morte, o corpo dela vai para uma faculdade de medicina, para estudo. É válido. Se ela \"vendesse\" o corpo à faculdade, não valeria, porque a disposição tem de ser gratuita.\n\n**Parágrafo único: pode ser revogada a qualquer tempo.** **Revogar** é desfazer. Helena pode mudar de ideia quando quiser, sem dar motivo."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 13: disposição em vida, vedada se diminuir permanentemente a integridade física ou contrariar os bons costumes, salvo exigência médica ou transplante. Art. 14: disposição para depois da morte, válida se não onerosa e com objetivo científico ou altruístico, revogável a qualquer tempo."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Sobre a disposição do próprio corpo para depois da morte, assinale a correta.",
+     "alternativas": [
+      "Pode ser onerosa, se o objetivo for científico.",
+      "É irrevogável quando feita com objetivo científico.",
+      "É válida se gratuita, com objetivo científico ou altruístico, e pode ser revogada a qualquer tempo.",
+      "Só pode abranger o corpo inteiro.",
+      "Depende de autorização judicial."
+     ],
+     "gabarito": "C"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Admitir disposição onerosa do corpo para depois da morte, mesmo com objetivo científico, ou dizer que a disposição com objetivo científico é irrevogável."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "corpo para depois da morte: de graça, para ciência ou para ajudar alguém, e revogável a qualquer tempo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -897,7 +1279,7 @@
     "q-ls-30158",
     "q-ls-30159"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-15",
@@ -908,16 +1290,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo protege a autonomia do paciente diante de tratamento arriscado. A recusa por motivos religiosos foi julgada pelo STF em dois temas de repercussão geral, que vão além do texto do art. 15."
+     "texto": "O art. 15 diz que ninguém pode ser **constrangido**, isto é, forçado, a se submeter a tratamento médico ou cirurgia que traga risco de vida.\n\nPara entender o artigo, precisamos ver o que ele protege e como os tribunais o leram nos casos de recusa por religião."
     },
     {
-     "tipo": "texto",
-     "titulo": "Testemunhas de Jeová",
-     "texto": "Para o STF, testemunhas de Jeová maiores e capazes têm o direito de recusar procedimento que envolva transfusão de sangue, com base na autonomia individual e na liberdade religiosa, e fazem jus aos procedimentos alternativos disponíveis no SUS, inclusive fora do domicílio (Tema 952 do STF). A recusa a tratamento por razões religiosas exige paciente no gozo pleno da capacidade civil e decisão inequívoca, livre, informada e esclarecida, que pode constar de diretivas antecipadas de vontade (Tema 1069 do STF)."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 15?",
+     "partes": [
+      "O artigo protege a **autonomia** da pessoa, ou seja, o poder de decidir sobre o próprio corpo. Imagine que Antônio, de 70 anos, recebe a indicação de uma cirurgia arriscada no coração. Se ele não quiser operar, ninguém pode obrigá-lo."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Estender o direito de recusa por motivo religioso a quem não está no gozo pleno da capacidade civil. As teses do STF falam em paciente maior e capaz."
+     "tipo": "secao",
+     "titulo": "2. A recusa por motivo religioso no STF",
+     "partes": [
+      "**Transfusão de sangue:** testemunhas de Jeová maiores e capazes têm o direito de recusar procedimento que envolva transfusão de sangue, com base na autonomia e na liberdade religiosa. E têm direito aos procedimentos alternativos disponíveis no SUS (Tema 952 do STF).\n\n**Requisitos da recusa:** o paciente tem de estar no **gozo pleno da capacidade civil**, e a decisão tem de ser **inequívoca, livre, informada e esclarecida** (Tema 1069 do STF). Inequívoca é a decisão clara, sem dúvida; informada é a tomada depois de saber dos riscos.\n\nImagine que Lúcia, de 40 anos, testemunha de Jeová, recusa a transfusão depois de ser informada dos riscos. A recusa vale. Se Lúcia tivesse 12 anos, a regra não se aplicaria a ela, porque as teses falam em paciente maior e capaz."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sobre a recusa de tratamento médico, assinale a correta.",
+     "alternativas": [
+      "O paciente pode ser obrigado a cirurgia com risco de vida, se o médico indicar.",
+      "Para o STF, o paciente maior e capaz pode recusar transfusão de sangue por motivo religioso, com decisão livre, informada e esclarecida.",
+      "A recusa por motivo religioso vale também para crianças, se os pais concordarem.",
+      "Quem recusa a transfusão perde o direito a tratamentos alternativos no SUS.",
+      "O art. 15 só se aplica a cirurgias, e não a tratamentos."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "ninguém é forçado a tratamento com risco de vida; recusa religiosa vale para quem é maior, capaz e decide informado."
+      }
+     ]
     }
    ],
    "juris": [
@@ -943,7 +1351,7 @@
     "q-cob-0558",
     "q-lsc-0040"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-16",
@@ -954,21 +1362,68 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O nome identifica a pessoa e a liga à família, e o artigo protege as duas partes: o prenome (o nome próprio) e o sobrenome (o nome de família). Por ser direito da personalidade, a regra é a imutabilidade do prenome, que só muda nos casos previstos em lei e nos admitidos pela jurisprudência."
+     "texto": "O art. 16 diz que toda pessoa tem **direito ao nome**, que é formado pelo **prenome** (o primeiro nome, como \"Ana\" ou \"João Pedro\") e pelo **sobrenome** (o nome de família, como \"Silva\").\n\nPara entender o artigo, precisamos ver por que o nome é um direito da personalidade e quando ele pode mudar."
     },
     {
-     "tipo": "texto",
-     "titulo": "Pessoa transgênero",
-     "texto": "Na ADI 4.275, o STF deu interpretação conforme ao art. 58 da Lei 6.015/1973 e reconheceu aos transgêneros, independentemente de cirurgia ou de tratamentos hormonais, o direito de alterar prenome e gênero diretamente no registro civil. Em repercussão geral, fixou que basta a manifestação de vontade, pela via judicial ou administrativa; a alteração é averbada à margem do assento de nascimento, sem o termo \"transgênero\", e as certidões não mencionam a origem do ato (Tema 761 do STF)."
+     "tipo": "secao",
+     "titulo": "1. Por que o nome é um direito?",
+     "partes": [
+      "O nome identifica a pessoa na sociedade. Por isso é protegido como direito da personalidade, junto com a imagem e a honra (arts. 17 a 19). Imagine Ana Souza: \"Ana\" é o prenome; \"Souza\", o sobrenome. Os dois fazem parte do direito ao nome."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Nome e casamento",
-     "texto": "O STJ permite restabelecer o nome de solteiro também quando o casamento termina pela morte do cônjuge, e não só no divórcio. Também trata a continuidade do uso do sobrenome do ex-cônjuge como direito ligado à identidade da pessoa, salvo os impedimentos da lei civil. A dupla cidadania pode justificar a mudança do nome para unificar os registros."
+     "tipo": "secao",
+     "titulo": "2. Quando o nome pode mudar?",
+     "partes": [
+      "A regra é que o prenome não muda. Ele só pode ser alterado nos casos da lei e em alguns casos aceitos pelos tribunais (STJ, Jurisprudência em Teses 138.5).\n\n**Pessoa transgênero:** o transgênero pode alterar o prenome e o gênero no registro civil sem cirurgia e sem tratamento hormonal. Basta a manifestação de vontade, e a mudança pode ser feita pelo juiz ou direto no cartório. A alteração é anotada no registro de nascimento sem a palavra \"transgênero\" (STF, Informativo 892 e Tema 761 do STF).\n\n**Casamento:** o STJ permite voltar ao nome de solteiro também quando o casamento termina pela morte do cônjuge, e não só no divórcio (STJ, Jurisprudência em Teses 138.9). Também trata a continuidade do uso do sobrenome do ex-cônjuge como direito ligado à identidade da pessoa, salvo os impedimentos da lei (STJ, Jurisprudência em Teses 138.8).\n\n**Dupla cidadania:** pode justificar a mudança do nome para unificar os registros dos dois países (STJ, Jurisprudência em Teses 138.7)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Condicionar a alteração do prenome da pessoa transgênero à cirurgia ou exigir ação judicial. Também é errado dizer que o direito ao nome abrange só o prenome."
+     "tipo": "secao",
+     "titulo": "3. Regras importantes dos artigos seguintes",
+     "partes": [
+      {
+       "colunas": [
+        "Dispositivo",
+        "Regra"
+       ],
+       "linhas": [
+        [
+         "Art. 17",
+         "O nome não pode ser usado em publicação que exponha a pessoa ao desprezo, mesmo sem intenção de difamar."
+        ],
+        [
+         "Art. 18",
+         "Sem autorização, o nome alheio não pode ser usado em propaganda comercial."
+        ],
+        [
+         "Art. 19",
+         "O pseudônimo usado em atividade lícita tem a mesma proteção do nome."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre o direito ao nome, assinale a correta.",
+     "alternativas": [
+      "O direito ao nome abrange só o prenome.",
+      "A pessoa transgênero só pode alterar o prenome após cirurgia.",
+      "A alteração do prenome do transgênero exige ação judicial.",
+      "O direito ao nome abrange o prenome e o sobrenome, e o transgênero pode alterar o prenome pela via administrativa, sem cirurgia.",
+      "Viúvo não pode voltar a usar o nome de solteiro."
+     ],
+     "gabarito": "D"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "nome = prenome + sobrenome; transgênero muda prenome só pela vontade, no cartório ou no juiz."
+      }
+     ]
     }
    ],
    "juris": [
@@ -1019,7 +1474,7 @@
     "q-prof-1296",
     "q-prof-1297"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-17",
@@ -1030,15 +1485,60 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O foco do art. 17 é o efeito sobre a pessoa, e não a intenção de quem publica: basta a exposição ao desprezo público. Na mesma linha, o STJ não exige prova inequívoca da má-fé da publicação (actual malice) para indenizar a ofensa ao nome ou à imagem."
+     "texto": "O art. 17 proíbe usar o nome de alguém em **publicações** (livros, jornais, sites) ou **representações** (peças, filmes, novelas) que exponham a pessoa ao **desprezo público**, isto é, ao ridículo ou à rejeição das pessoas.\n\nPara entender o artigo, o ponto central é a parte final: \"ainda quando não haja intenção difamatória\"."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um programa de humor usa o nome verdadeiro de um vizinho do apresentador num quadro que o retrata como ladrão. Ainda que a intenção fosse só fazer graça, o uso expõe o vizinho ao desprezo público e viola o art. 17."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 17?",
+     "partes": [
+      "**Difamar** é atribuir a alguém um fato que prejudica a reputação. O artigo diz que a proibição vale mesmo sem essa intenção.\n\nImagine que um humorista cria um personagem ridículo, um ladrão atrapalhado, e dá a ele o nome completo de um vizinho real, Rodrigo Mendes, só porque achou engraçado. Ele não quis ofender, mas o vizinho passou a ser alvo de chacota. O uso é proibido: basta o resultado, a exposição ao desprezo.\n\n**No STJ:** para indenizar a ofensa ao nome ou à imagem, não se exige prova inequívoca da má-fé de quem publicou (STJ, Jurisprudência em Teses 138.11)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Condicionar a proibição à intenção difamatória. O artigo diz \"ainda quando não haja intenção difamatória\"."
+     "tipo": "secao",
+     "titulo": "2. Diferença para o art. 18",
+     "partes": [
+      {
+       "colunas": [
+        "Característica",
+        "Art. 17",
+        "Art. 18"
+       ],
+       "linhas": [
+        [
+         "Uso proibido",
+         "Publicação que expõe ao desprezo",
+         "Propaganda comercial sem autorização"
+        ],
+        [
+         "Precisa ofender?",
+         "Sim, expor ao desprezo (sem precisar de intenção)",
+         "Não: basta usar sem autorização"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Um autor usa o nome de uma pessoa real num livro, expondo-a ao ridículo, mas sem intenção de ofender. Assinale a correta.",
+     "alternativas": [
+      "O uso é permitido, porque não houve intenção difamatória.",
+      "O uso é proibido, ainda que não haja intenção difamatória.",
+      "O uso só é proibido se a pessoa for famosa.",
+      "A indenização exige prova inequívoca da má-fé do autor.",
+      "O art. 17 só protege o sobrenome."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "expor o nome de alguém ao desprezo é proibido, mesmo sem querer ofender."
+      }
+     ]
     }
    ],
    "juris": [
@@ -1056,7 +1556,7 @@
    "questoes_ids": [
     "q-prof-1294"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-18",
@@ -1067,15 +1567,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O art. 18 não exige ofensa nem exposição ao desprezo: o uso comercial sem autorização basta. Para o STJ, no uso indevido do nome com intuito comercial o dano moral é in re ipsa, ou seja, presumido, sem necessidade de provar prejuízo. A publicidade que, sem mencionar o nome, divulga qualidades capazes de identificar a pessoa também viola direito da personalidade."
+     "texto": "O art. 18 proíbe usar o nome de outra pessoa em **propaganda comercial** sem a autorização dela.\n\nPara entender o artigo, basta perceber que aqui não importa se a propaganda ofende ou elogia: o que importa é a falta de autorização."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Uma loja de chuteiras anuncia \"a chuteira que o atacante Gabriel Souza usa\" sem autorização do jogador. A fama dele não dispensa o consentimento, e a indenização independe de prova de prejuízo."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 18?",
+     "partes": [
+      "Imagine que uma academia faz um cartaz: \"Treine onde treina Marcos Lima\", usando o nome de um atleta conhecido, sem pedir a ele. Mesmo que o anúncio fale bem dele, o uso é proibido, porque a academia lucra com o nome alheio sem permissão. Vale também para pessoas famosas.\n\n**No STJ:**\n- no uso indevido do nome com fim comercial, o dano moral é **in re ipsa**, ou seja, presumido: a pessoa não precisa provar que sofreu (STJ, Jurisprudência em Teses 138.10);\n- a propaganda que, sem autorização, divulga qualidades de uma pessoa de forma que permita identificá-la viola direito da personalidade, mesmo sem dizer o nome (STJ, Jurisprudência em Teses 137.7)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o nome de pessoa pública pode ser usado em propaganda sem autorização."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Uma empresa usa, sem autorização, o nome de um atleta famoso em propaganda, elogiando-o. Assinale a correta.",
+     "alternativas": [
+      "O uso é permitido, porque a propaganda elogia o atleta.",
+      "O uso é permitido, porque o atleta é pessoa pública.",
+      "O uso é proibido, e o dano moral é presumido.",
+      "O atleta precisa provar o prejuízo para ser indenizado.",
+      "O uso só é proibido se expuser o atleta ao desprezo."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "nome alheio em propaganda só com autorização, mesmo de famoso e mesmo elogiando."
+      }
+     ]
     }
    ],
    "juris": [
@@ -1101,7 +1621,7 @@
     "q-ls-5872",
     "q-lsc-0042"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-19",
@@ -1112,15 +1632,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Pseudônimo é o nome que a pessoa adota para uma atividade, como o nome artístico de um cantor ou o nome literário de um escritor. Ele recebe a proteção dos arts. 16 a 18 (contra uso que exponha ao desprezo e contra uso em propaganda sem autorização), mas só quando a atividade é lícita."
+     "texto": "O art. 19 estende ao **pseudônimo** a mesma proteção do nome. Pseudônimo é o nome que a pessoa adota em alguma atividade, diferente do nome de registro, como o nome artístico de um cantor ou o nome que um escritor usa nos livros."
     },
     {
-     "tipo": "exemplo",
-     "texto": "A cantora conhecida pelo nome artístico \"Lua Clara\" pode impedir que uma marca de cosméticos use esse nome em anúncio sem autorização, como faria com o nome de registro. Já o apelido usado por um chefe de quadrilha não tem essa proteção."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 19?",
+     "partes": [
+      "Imagine que a escritora Maria Souza publica romances como \"Clara Luz\". Se alguém usa \"Clara Luz\" numa propaganda sem autorização, ou num texto que a exponha ao desprezo, ela tem a mesma proteção que teria se usassem o nome verdadeiro (arts. 17 e 18).\n\n**Requisito: atividade lícita.** O pseudônimo só é protegido se usado em atividade permitida pela lei. O apelido usado para aplicar golpes não recebe essa proteção."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Estender a proteção ao pseudônimo adotado para \"quaisquer atividades\". O artigo exige atividade lícita."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Sobre o pseudônimo, assinale a correta.",
+     "alternativas": [
+      "Não tem proteção legal, porque não é o nome de registro.",
+      "Goza da proteção do nome, se adotado para atividades lícitas.",
+      "É protegido qualquer que seja a atividade.",
+      "Só é protegido se registrado em cartório.",
+      "Só protege artistas."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "pseudônimo de atividade lícita é protegido como o nome."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1132,7 +1672,7 @@
     "q-ls-5873",
     "q-ls-5874"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-20",
@@ -1143,54 +1683,74 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo protege escritos, palavra e imagem. A proibição depende de duas coisas. Primeiro, de um gatilho, e há dois, alternativos: (1) o uso atinge a honra, a boa fama ou a respeitabilidade; ou (2) se destina a fins comerciais. Basta um. Por isso, o uso comercial da foto de alguém sem autorização pode ser proibido mesmo que a foto seja elogiosa. Segundo, de não haver excludente: o uso autorizado, ou necessário à administração da justiça ou à manutenção da ordem pública, não pode ser proibido com base no artigo. A proibição é pedida pela própria pessoa e se soma à indenização que couber (\"sem prejuízo da indenização\"). O parágrafo único trata do morto e do ausente: legitimados são só o cônjuge, os ascendentes ou os descendentes."
+     "texto": "O art. 20 protege a **imagem** (a aparência da pessoa, em foto ou vídeo), a **palavra** (a voz, o que a pessoa disse) e os **escritos** (cartas, textos) contra a divulgação ou o uso sem autorização.\n\nPara entender o artigo, precisamos ver quando a pessoa pode proibir o uso, as exceções, e o que os tribunais decidiram sobre biografias e fotos."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Fins comerciais: uma loja usa, sem autorização, a foto de Carla num anúncio. A foto não a ofende, mas o uso é comercial: Carla pode pedir a proibição e a indenização, sem provar prejuízo (Súmula 403 do STJ). Autorização: se Carla tivesse autorizado o anúncio, não poderia proibi-lo. Administração da justiça: a divulgação da foto de um foragido para ajudar a localizá-lo pode se enquadrar na excludente do caput. Parágrafo único: depois que Carla morre, a loja volta a usar a foto. O filho dela pode pedir a proibição; o irmão de Carla, não, porque é colateral, e o art. 20 só legitima cônjuge, ascendentes ou descendentes."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "",
-      "Art. 20, parágrafo único",
-      "Art. 12, parágrafo único"
-     ],
-     "linhas": [
-      [
-       "Protege",
-       "Escritos, palavra e imagem do morto ou do ausente",
-       "Direitos da personalidade do morto, em geral"
-      ],
-      [
-       "Legitimados",
-       "Cônjuge, ascendentes ou descendentes",
-       "Cônjuge sobrevivente, linha reta e colaterais até o 4º grau"
-      ],
-      [
-       "Irmão",
-       "Não legitimado",
-       "Legitimado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 20?",
+     "partes": [
+      "**Regra: a pessoa pode proibir a divulgação ou o uso, e pedir indenização, em dois casos.**\n- se atingir a **honra**, a **boa fama** ou a **respeitabilidade** dela;\n- se a divulgação tiver **fins comerciais**.\n\n**Exceções: não pode proibir se o uso for:**\n- **autorizado** por ela;\n- necessário à **administração da justiça** (por exemplo, a foto de um foragido divulgada pela polícia);\n- necessário à **manutenção da ordem pública**.\n\nImagine que uma loja de roupas usa, num outdoor, a foto de Júlia tirada na praia, sem pedir a ela. É uso com fim comercial e sem autorização: Júlia pode exigir a retirada e indenização.\n\n**Parágrafo único: morto ou ausente.** Podem pedir a proteção o cônjuge, os **ascendentes** (pais, avós) e os **descendentes** (filhos, netos). Os colaterais (irmãos, tios, primos) não estão aqui, ao contrário do art. 12."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Biografias (ADI 4.815)",
-     "texto": "Na ADI 4.815, o STF declarou inexigível o consentimento do biografado para obras biográficas literárias ou audiovisuais, e também desnecessária a autorização de pessoas retratadas como coadjuvantes ou de familiares, no caso de pessoas falecidas ou ausentes (STF, Informativo 789). Isso não impede indenização posterior: para o STJ, a falta de autorização não gera dever de indenizar, mas o conteúdo do texto pode gerá-lo, se violar a imagem, a privacidade ou a intimidade da pessoa retratada."
+     "tipo": "secao",
+     "titulo": "2. Imagem na jurisprudência",
+     "partes": [
+      "**Fim comercial:** a indenização pela publicação não autorizada de imagem com fins econômicos ou comerciais não depende de prova do prejuízo (Súmula 403 do STJ). O uso não autorizado da imagem de menores gera dano moral presumido (STJ, Jurisprudência em Teses 137.9).\n\n**Foto em local público:**\n- a foto de manifestação política em local público, usada para ilustrar notícia, tem fim informativo, e não comercial (STJ, Jurisprudência em Teses 137.6);\n- já a empresa que usa, sem autorização, a foto de pessoa fotografada sozinha em local público, em destaque, comete dano moral, mesmo sem nada ofensivo (STJ, Jurisprudência em Teses 137.8).\n\n**Pessoa pública:** a proteção da imagem é menor, porque ela vive exposta, mas há abuso quando o uso da imagem invade a intimidade ou a vida privada dela (STJ, Jurisprudência em Teses 137.4).\n\n**Voz:** a voz humana também é protegida (STJ, Jurisprudência em Teses 138.3).\n\n**Documentário:** não há dano a quem aparece de forma acidental ou coadjuvante, por pouco tempo, em documentário sobre crime de grande repercussão (STJ, Informativo 875)."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Imagem na jurisprudência do STJ",
-     "texto": "A indenização pela publicação não autorizada de imagem com fins econômicos ou comerciais independe de prova do prejuízo (Súmula 403 do STJ). A foto que ilustra reportagem sobre manifestação político-ideológica em local público tem fim informativo, ainda que o jornal seja sociedade empresária, e a súmula não se aplica (STJ, Jurisprudência em Teses 137.6). O uso, por sociedade empresária e sem autorização, da imagem de pessoa fotografada isoladamente em local público, em cenário destacado, gera dano moral mesmo sem conotação ofensiva (STJ, Jurisprudência em Teses 137.8). O uso não autorizado da imagem de menores gera dano moral presumido, in re ipsa (STJ, Jurisprudência em Teses 137.9). Pessoas públicas têm tutela da imagem menos extensa, mas há abuso quando se fere a intimidade ou a vida privada (STJ, Jurisprudência em Teses 137.4). A voz é protegida como direito da personalidade (STJ, Jurisprudência em Teses 138.3). Quem aparece de forma acidental ou coadjuvante, por pouco tempo e sem informações a seu respeito, num documentário sobre crime de grande repercussão não sofre prejuízo à imagem (STJ, Informativo 875)."
+     "tipo": "secao",
+     "titulo": "3. Biografias",
+     "partes": [
+      "O STF decidiu que biografias, em livro ou filme, não dependem de autorização do biografado. Também não dependem de autorização das pessoas retratadas como coadjuvantes, nem dos familiares, no caso de falecidos ou ausentes (STF, Informativo 789).\n\nIsso não impede indenização depois: o dever de indenizar pode surgir do conteúdo, se ele violar a imagem, a privacidade ou a intimidade, e não da falta de autorização (STJ, Informativo 29)."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 20: protege escritos, palavra e imagem; o uso para fins comerciais basta para a proibição, mesmo sem ofensa. Art. 18: proíbe usar o nome alheio em propaganda comercial sem autorização. Art. 21: protege a vida privada, e o juiz adota as providências para impedir ou fazer cessar o ato contrário."
+     "tipo": "secao",
+     "titulo": "4. Diferença para o art. 12, parágrafo único",
+     "partes": [
+      {
+       "colunas": [
+        "Característica",
+        "Art. 12, parágrafo único",
+        "Art. 20, parágrafo único"
+       ],
+       "linhas": [
+        [
+         "Protege",
+         "Qualquer direito da personalidade do morto",
+         "Imagem, palavra e escritos do morto ou do ausente"
+        ],
+        [
+         "Quem pode pedir",
+         "Cônjuge, linha reta e colaterais até o 4º grau",
+         "Cônjuge, ascendentes e descendentes"
+        ]
+       ]
+      }
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Exigir prova do prejuízo na indenização pelo uso comercial da imagem, inclusive de criança, ou dizer que a proibição afasta a indenização. Também caem: incluir os colaterais até o quarto grau entre os legitimados do parágrafo único do art. 20; dizer que a foto tirada em local público pode ser usada em material comercial sem autorização; que a pessoa pública perde por completo a proteção da imagem; e que biografia depende de autorização do biografado ou dos familiares."
+     "tipo": "fixacao",
+     "titulo": "5. Questão para fixação",
+     "enunciado": "Uma loja usou, sem autorização, a foto de uma criança em propaganda. Assinale a correta.",
+     "alternativas": [
+      "A indenização depende da prova do prejuízo.",
+      "A proibição do uso afasta a indenização.",
+      "A indenização independe de prova do prejuízo, e o dano moral é presumido.",
+      "A foto tirada em local público pode ser usada em propaganda sem autorização.",
+      "Só os pais, e não a criança, têm direito à imagem dela."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "imagem com fim comercial só com autorização, e o dano se presume; biografia não precisa de autorização, mas abuso no conteúdo indeniza."
+      }
+     ]
     }
    ],
    "juris": [
@@ -1269,7 +1829,7 @@
     "q-prof-1295",
     "q-prof-17766"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-21",
@@ -1280,21 +1840,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo combina uma declaração (a vida privada é inviolável) com uma tutela inibitória: o juiz age para impedir ou fazer cessar a violação, mas só \"a requerimento do interessado\", e não de ofício. A liberdade de imprensa não é absoluta e encontra limite na preservação dos direitos da personalidade."
+     "texto": "O art. 21 protege a **vida privada**: aquilo que a pessoa não quer que os outros saibam, como a vida familiar, a saúde e os relacionamentos. **Inviolável** quer dizer que não pode ser invadida.\n\nPara entender o artigo, precisamos ver o que o juiz pode fazer e quais são os limites dessa proteção."
     },
     {
-     "tipo": "texto",
-     "titulo": "Direito ao esquecimento",
-     "texto": "O STF declarou incompatível com a Constituição a ideia de um direito ao esquecimento, entendido como o poder de impedir, pela passagem do tempo, a divulgação de fatos verídicos licitamente obtidos e publicados. Excessos e abusos se analisam caso a caso, a partir da proteção da honra, da imagem e da privacidade (Tema 786 do STF)."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 21?",
+     "partes": [
+      "**A vida privada é inviolável.** **E o juiz, a requerimento do interessado, adota as providências para impedir ou fazer cessar o ato contrário.** \"A requerimento\" quer dizer que alguém tem de pedir; o juiz não age sozinho.\n\nImagine que um vizinho instala uma câmera apontada para dentro do quarto de Laura. Laura pede ao juiz, e ele pode mandar retirar a câmera (fazer cessar). Se Laura souber que um site vai divulgar o diagnóstico médico dela, pode pedir que o juiz impeça a divulgação (impedir)."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Biografias",
-     "texto": "Na ADI 4.815, o STF deu interpretação conforme também ao art. 21: o biografado não precisa autorizar a obra biográfica, nem os coadjuvantes ou familiares de pessoas falecidas ou ausentes."
+     "tipo": "secao",
+     "titulo": "2. Limites: liberdade de imprensa e passagem do tempo",
+     "partes": [
+      "**Imprensa:** a liberdade de informação, opinião e crítica jornalística não é absoluta e encontra limite nos direitos da personalidade (STJ, Jurisprudência em Teses 137.3).\n\n**Direito ao esquecimento:** o STF decidiu que não existe, na Constituição, um direito de impedir, por causa da passagem do tempo, a divulgação de fatos verdadeiros obtidos e publicados de forma lícita. Os abusos são analisados caso a caso, com base na proteção da honra, da imagem e da privacidade (Tema 786 do STF).\n\n**Biografias:** o STF também aplicou ao art. 21 a regra de que biografia não depende de autorização do biografado (STF, Informativo 789)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o STF reconheceu o direito ao esquecimento, ou que o juiz adota as providências do art. 21 de ofício."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sobre a proteção da vida privada, assinale a correta.",
+     "alternativas": [
+      "O juiz adota as providências do art. 21 de ofício, sem pedido.",
+      "O STF reconheceu o direito ao esquecimento.",
+      "O juiz, a requerimento do interessado, adota as providências para impedir ou fazer cessar o ato contrário à vida privada.",
+      "A liberdade de imprensa é absoluta.",
+      "Biografias dependem de autorização do biografado."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "vida privada é inviolável; o juiz age a pedido; não há direito ao esquecimento."
+      }
+     ]
     }
    ],
    "juris": [
@@ -1329,7 +1910,7 @@
     "q-lsc-0043",
     "q-lsc-0048"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-22",
@@ -1340,15 +1921,72 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "É a primeira fase da ausência, a da curadoria dos bens. Três requisitos: desaparecimento do domicílio, falta de notícias e ausência de representante ou procurador que administre o patrimônio. A legitimidade é ampla: qualquer interessado ou o Ministério Público. Nesta fase, ainda não há presunção de morte (art. 6º)."
+     "texto": "O art. 22 inicia o capítulo da **ausência**. **Ausente** é a pessoa que some de casa sem deixar notícia e sem deixar ninguém para cuidar dos bens dela. A lei cria um caminho em três etapas para cuidar desses bens: curadoria (arts. 22 a 25), sucessão provisória (arts. 26 a 36) e sucessão definitiva (arts. 37 a 39).\n\nPara entender o artigo, precisamos ver os requisitos e o que o juiz faz."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Roberto sai de casa e some há meses, sem notícias e sem ter deixado procurador. A irmã pede ao juiz a declaração de ausência; o juiz declara e nomeia curador para cuidar dos bens dele."
+     "tipo": "secao",
+     "titulo": "1. Para que serve a ausência?",
+     "partes": [
+      "Imagine que Jorge, solteiro e dono de uma casa e de uma conta bancária, desaparece. Ninguém sabe dele. A casa fica fechada, as contas vencem, o imóvel começa a se deteriorar. Alguém precisa cuidar desse patrimônio até que Jorge volte ou que se saiba o que aconteceu. É para isso que serve a declaração de ausência."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Restringir o pedido aos herdeiros ou dizer que o Ministério Público não pode requerer a declaração de ausência."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 22?",
+     "partes": [
+      "**Requisitos (todos ao mesmo tempo):**\n- a pessoa desaparece do seu **domicílio** (o lugar onde mora);\n- não há notícia dela;\n- ela não deixou **representante** nem **procurador** (alguém com poderes para cuidar dos bens dela).\n\n**Quem pede:** qualquer **interessado** (um parente, um credor) ou o **Ministério Público**.\n\n**O que o juiz faz:** declara a ausência e nomeia um **curador**, a pessoa que vai administrar os bens do ausente."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Regras importantes dos artigos seguintes",
+     "partes": [
+      {
+       "colunas": [
+        "Dispositivo",
+        "Regra"
+       ],
+       "linhas": [
+        [
+         "Art. 23",
+         "Também se declara a ausência se o procurador deixado não quer, não pode ou não tem poderes suficientes."
+        ],
+        [
+         "Art. 24",
+         "O juiz fixa os poderes e as obrigações do curador."
+        ],
+        [
+         "Art. 25",
+         "O cônjuge é o curador; na falta dele, os pais e depois os descendentes."
+        ],
+        [
+         "Art. 26",
+         "Depois de 1 ano (ou 3, se havia procurador), pode-se pedir a sucessão provisória."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Jorge desapareceu de casa sem deixar notícias nem procurador. Assinale a correta.",
+     "alternativas": [
+      "Só os parentes de Jorge podem pedir a declaração de ausência.",
+      "O juiz, a pedido de qualquer interessado ou do Ministério Público, declara a ausência e nomeia curador.",
+      "Com a declaração de ausência, presume-se a morte de Jorge.",
+      "Os herdeiros recebem os bens de Jorge logo após a declaração de ausência.",
+      "A declaração de ausência exige que Jorge tenha deixado procurador."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sumiu sem notícia e sem procurador: o juiz declara a ausência e nomeia curador para os bens."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1359,7 +1997,7 @@
    "questoes_ids": [
     "q-prof-12027"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-23",
@@ -1370,15 +2008,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O art. 23 completa o art. 22: ter deixado procurador não impede a ausência se a procuração, na prática, não resolve. São três situações: o mandatário não quer agir, não pode agir (morreu, ficou incapaz) ou tem poderes insuficientes para administrar os bens."
+     "texto": "O art. 23 amplia o art. 22. Mesmo que o desaparecido tenha deixado um **mandatário** (procurador, pessoa com poderes para agir em nome dele), a ausência pode ser declarada em três casos."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Antes de sumir, Fábio deu procuração ao primo só para receber aluguéis. Os bens precisam de outros atos de administração que a procuração não cobre. Os poderes são insuficientes, e cabe declarar a ausência e nomear curador."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 23?",
+     "partes": [
+      "Declara-se a ausência e nomeia-se curador quando o mandatário:\n- **não quer** exercer ou continuar o mandato;\n- **não pode** exercer ou continuar (por exemplo, ficou doente ou morreu);\n- tem **poderes insuficientes**, isto é, a procuração não dá poderes para o que precisa ser feito.\n\nImagine que Jorge deixou o irmão Carlos com procuração só para pagar as contas de luz. A casa precisa de uma reforma urgente, mas a procuração não dá poderes para contratar obra. Os poderes são insuficientes: o juiz pode declarar a ausência e nomear curador.\n\nA finalidade é a mesma do art. 22: não deixar os bens sem quem cuide deles de verdade."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que quem deixa procurador nunca tem a ausência declarada."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O desaparecido deixou procurador com poderes apenas para pagar contas. Assinale a correta.",
+     "alternativas": [
+      "Como há procurador, nunca se declara a ausência.",
+      "Declara-se a ausência se os poderes do procurador forem insuficientes.",
+      "O procurador vira automaticamente curador.",
+      "A ausência só pode ser declarada se o procurador morrer.",
+      "O procurador passa a ter todos os poderes sobre os bens."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "procurador que não quer, não pode ou não tem poderes bastantes não impede a ausência."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1390,7 +2048,7 @@
     "q-ls-5877",
     "q-ls-5878"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-24",
@@ -1401,11 +2059,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Os poderes do curador não vêm prontos: o juiz os define caso a caso. Como base supletiva, aplicam-se as regras da tutela e da curatela (arts. 1.728 e seguintes) no que for aplicável, e não as do mandato. Assim, como o tutor, o curador presta contas da sua administração (art. 1.755)."
+     "texto": "O art. 24 diz que o juiz que nomeia o **curador** do ausente fixa os poderes e as obrigações dele, conforme o caso."
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que os poderes do curador do ausente são os do contrato de mandato, sem fixação pelo juiz."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 24?",
+     "partes": [
+      "O juiz não dá ao curador uma \"carta branca\". Ele define o que o curador pode e deve fazer, conforme as circunstâncias. Para completar, aplicam-se, no que couber, as regras sobre **tutores** (quem cuida de menores) e **curadores** (quem cuida de incapazes adultos).\n\nImagine que Jorge, o ausente, tem uma casa alugada e uma pequena loja. O juiz pode dar ao curador poderes para receber os aluguéis e manter a loja funcionando, e o dever de prestar contas."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Sobre o curador do ausente, assinale a correta.",
+     "alternativas": [
+      "Tem poderes ilimitados sobre os bens do ausente.",
+      "Tem os poderes e as obrigações fixados pelo juiz, conforme as circunstâncias, aplicando-se no que couber as regras sobre tutores e curadores.",
+      "Não precisa prestar contas.",
+      "É escolhido livremente pelos herdeiros.",
+      "Pode vender os imóveis do ausente sem autorização."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o juiz fixa os poderes do curador do ausente, usando as regras da tutela e da curatela."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1417,7 +2099,7 @@
     "q-ls-5879",
     "q-ls-5880"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-25",
@@ -1428,44 +2110,70 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Declarada a ausência, o juiz nomeia curador para os bens (art. 22) e lhe fixa poderes e obrigações (art. 24). O art. 25 diz quem deve ser, numa ordem fixa, que entrega os bens a quem tem vínculo mais próximo com o ausente. Caput: o cônjuge é o curador legítimo, desde que não esteja (1) separado judicialmente nem (2) separado de fato por mais de dois anos antes da declaração da ausência. § 1º: na falta do cônjuge, os pais e, depois, os descendentes, \"nesta ordem\", desde que não haja impedimento que os iniba de exercer o cargo. § 2º: entre os descendentes, os mais próximos precedem os mais remotos. § 3º: faltando todos, o juiz escolhe o curador."
+     "texto": "O art. 25 diz quem tem preferência para ser o **curador** do ausente, ou seja, quem vai administrar os bens dele."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: Marcos desaparece, e a ausência é declarada. Laura, a esposa, está separada de fato dele há um ano e meio: continua curadora legítima, porque a exclusão exige mais de dois anos. Se estivesse separada de fato havia três anos antes da declaração, seria excluída. § 1º: sem cônjuge, a curadoria vai a José, pai de Marcos, desde que nada o impeça. § 2º: se os pais tiverem morrido, vai aos descendentes, e Pedro, filho de Marcos, vem antes de Lucas, neto de Marcos. § 3º: se Marcos não tiver cônjuge, pais nem descendentes, o juiz escolhe o curador; o Ministério Público não faz essa escolha."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "",
-      "Curadoria (art. 25)",
-      "Sucessão provisória (art. 27, I)"
-     ],
-     "linhas": [
-      [
-       "Cônjuge separado judicialmente",
-       "Excluído",
-       "Excluído"
-      ],
-      [
-       "Separado de fato por mais de 2 anos antes da declaração",
-       "Excluído",
-       "O texto não exclui"
-      ],
-      [
-       "Separado de fato há menos tempo",
-       "Curador legítimo",
-       "Interessado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 25?",
+     "partes": [
+      "**Caput: o cônjuge é o curador.** Mas só se não estiver:\n- **separado judicialmente**;\n- ou **separado de fato** (o casal já não vive junto, mesmo sem processo) há mais de dois anos antes da declaração de ausência.\n\n**§ 1º: na falta do cônjuge, os pais; depois, os descendentes.** Nessa ordem, e desde que não haja impedimento.\n\n**§ 2º: entre os descendentes, os mais próximos vêm antes dos mais remotos.** Filho vem antes de neto.\n\n**§ 3º: na falta de todos, o juiz escolhe.**\n\nImagine que Jorge some. A esposa dele, Marta, está separada de fato há três anos: ela não será a curadora. Os pais de Jorge já morreram. Ele tem um filho, Lucas, e um neto. Lucas será o curador, por ser o descendente mais próximo."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "O art. 25 trata de quem administra os bens do ausente como curador, e exclui o cônjuge separado judicialmente ou de fato por mais de dois anos. O art. 27, I, trata de quem pode pedir a sucessão provisória, e só exclui o cônjuge separado judicialmente. A separação de fato de dois anos é critério só da curadoria. No exemplo, Laura, separada de fato havia três anos, perde a curadoria, mas ainda pode pedir a sucessão provisória."
+     "tipo": "secao",
+     "titulo": "2. A ordem de preferência",
+     "partes": [
+      {
+       "colunas": [
+        "Ordem",
+        "Quem",
+        "Observação"
+       ],
+       "linhas": [
+        [
+         "1º",
+         "Cônjuge",
+         "Se não separado judicialmente, nem de fato há mais de 2 anos"
+        ],
+        [
+         "2º",
+         "Pais",
+         "Na falta do cônjuge"
+        ],
+        [
+         "3º",
+         "Descendentes",
+         "Os mais próximos antes dos mais remotos"
+        ],
+        [
+         "4º",
+         "Escolhido pelo juiz",
+         "Na falta de todos"
+        ]
+       ]
+      }
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Trocar o prazo da separação de fato (são mais de dois anos, e não um), inverter a ordem do § 1º (são os pais e depois os descendentes) ou dar ao Ministério Público a escolha do curador, que o § 3º atribui ao juiz."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O ausente estava separado de fato da esposa havia três anos antes da declaração de ausência. Os pais dele são vivos. Será curador:",
+     "alternativas": [
+      "a esposa, porque o casamento não foi desfeito.",
+      "os pais do ausente.",
+      "o filho, porque os descendentes vêm antes dos pais.",
+      "quem o juiz escolher livremente.",
+      "o neto mais velho."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "curador do ausente: cônjuge (não separado), depois pais, depois descendentes (o mais próximo primeiro), depois quem o juiz escolher."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1481,7 +2189,7 @@
     "q-ls-5885",
     "q-ls-5886"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-26",
@@ -1492,42 +2200,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O art. 26 marca a passagem da curadoria para a segunda fase, a sucessão provisória. O prazo de um ano conta da arrecadação dos bens; se o ausente deixou representante ou procurador, o prazo é de três anos. Os interessados que podem pedir estão no art. 27; sem eles, pede o Ministério Público (art. 28, § 1º)."
+     "texto": "O art. 26 marca a passagem para a segunda etapa da ausência: a **sucessão provisória**. Nela, os herdeiros recebem os bens do ausente, mas de forma provisória, porque ele pode voltar."
     },
     {
-     "tipo": "tabela",
-     "titulo": "Prazos da ausência",
-     "colunas": [
-      "Etapa",
-      "Prazo",
-      "Artigo"
-     ],
-     "linhas": [
-      [
-       "Sucessão provisória",
-       "1 ano da arrecadação, ou 3 anos se deixou representante ou procurador",
-       "Art. 26"
-      ],
-      [
-       "Efeito da sentença da provisória",
-       "180 dias depois de publicada pela imprensa",
-       "Art. 28"
-      ],
-      [
-       "Sucessão definitiva",
-       "10 anos do trânsito da sentença da provisória, ou ausente com 80 anos e 5 anos sem notícias",
-       "Arts. 37 e 38"
-      ],
-      [
-       "Regresso do ausente",
-       "Nos 10 anos seguintes à abertura da definitiva",
-       "Art. 39"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 26?",
+     "partes": [
+      "Os interessados podem pedir a abertura da sucessão provisória depois de:\n- **um ano** da **arrecadação** dos bens do ausente (o momento em que o curador recolhe e passa a administrar os bens);\n- ou **três anos**, se o ausente deixou representante ou procurador.\n\nImagine que os bens de Jorge foram arrecadados em março de 2025. Em março de 2026, os interessados podem pedir a sucessão provisória. Se Jorge tivesse deixado um procurador, teriam de esperar até março de 2028.\n\nA finalidade do prazo maior é simples: se Jorge deixou alguém cuidando dos bens, o problema é menos urgente, e a lei espera mais antes de passar os bens adiante."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Encurtar o prazo para seis meses, ou aplicar o prazo de um ano a quem deixou procurador (para ele são três anos)."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O ausente deixou procurador. Os interessados podem pedir a abertura da sucessão provisória:",
+     "alternativas": [
+      "um ano após a arrecadação dos bens.",
+      "três anos após o desaparecimento, se ele deixou procurador.",
+      "dez anos após a arrecadação.",
+      "imediatamente após a declaração de ausência.",
+      "cinco anos após as últimas notícias."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sucessão provisória: 1 ano após a arrecadação, ou 3 anos se havia procurador."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1538,7 +2239,7 @@
    "questoes_ids": [
     "q-prof-12028"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-27",
@@ -1549,44 +2250,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Passado o prazo do art. 26 (um ano da arrecadação dos bens, ou três anos se o ausente deixou representante ou procurador), os interessados podem pedir a abertura da sucessão provisória. O art. 27 diz quem são, e o \"somente\" fecha o rol: quem não está nele não faz o pedido. Se ninguém o fizer, o pedido cabe ao Ministério Público (art. 28, § 1º). Cada inciso tem um recorte: I) o cônjuge, desde que não separado judicialmente; II) os herdeiros presumidos, legítimos ou testamentários, que são os que vão entrar na posse dos bens; III) quem tem sobre os bens do ausente direito que depende da morte dele; IV) os credores, mas só de obrigações já vencidas e não pagas."
+     "texto": "O art. 27 lista quem é considerado **interessado** para pedir a sucessão provisória. A palavra \"somente\" indica que a lista é fechada."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Marcos está ausente. Inciso I: Laura, esposa, separada de fato mas não judicialmente, pode pedir a sucessão provisória. Inciso II: Pedro, filho de Marcos (herdeiro legítimo), e Sílvia, amiga a quem Marcos deixou em testamento metade da herança (herdeira testamentária), também podem. Inciso III: Ana é nua-proprietária de um apartamento de que Marcos é usufrutuário; o usufruto se extingue com a morte do usufrutuário (art. 1.410, I), e o direito dela depende da morte de Marcos. Inciso IV: o banco que tem contra Marcos uma dívida vencida e não paga é interessado; se a dívida só vencer no ano que vem, o banco fica de fora."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "",
-      "Curadoria (art. 25)",
-      "Sucessão provisória (art. 27, I)"
-     ],
-     "linhas": [
-      [
-       "Cônjuge separado judicialmente",
-       "Excluído",
-       "Excluído"
-      ],
-      [
-       "Separado de fato por mais de 2 anos antes da declaração",
-       "Excluído",
-       "O texto não exclui"
-      ],
-      [
-       "Separado de fato há menos tempo",
-       "Curador legítimo",
-       "Interessado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 27?",
+     "partes": [
+      "**Inciso I: o cônjuge não separado judicialmente.**\n\n**Inciso II: os herdeiros presumidos, legítimos ou testamentários.** **Herdeiros legítimos** são os que a lei chama a herdar (filhos, pais, cônjuge). **Testamentários** são os indicados num testamento. \"Presumidos\" porque, enquanto não se sabe se o ausente morreu, eles só são herdeiros em tese.\n\n**Inciso III: os que têm sobre os bens do ausente direito que depende da morte dele.** Imagine que Jorge deixou em testamento um carro específico para Rita. Rita não é herdeira: é **legatária** (quem recebe um bem determinado por testamento), e o direito dela ao carro depende da morte de Jorge.\n\n**Inciso IV: os credores de obrigações vencidas e não pagas.** Imagine que Jorge devia R$ 20 mil a um banco, a dívida venceu e não foi paga. O banco é interessado.\n\nSe nenhum interessado pedir, o Ministério Público pede (art. 28, § 1º)."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 25: para ser curador, o cônjuge não pode estar separado judicialmente nem separado de fato por mais de dois anos antes da declaração da ausência. Art. 27, I: para pedir a sucessão provisória, basta o cônjuge não estar separado judicialmente. Art. 28, § 1º: sem interessados, quem requer é o Ministério Público."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Para pedir a abertura da sucessão provisória, consideram-se interessados, entre outros:",
+     "alternativas": [
+      "o cônjuge separado judicialmente.",
+      "os credores de obrigações ainda não vencidas.",
+      "os credores de obrigações vencidas e não pagas.",
+      "qualquer vizinho do ausente.",
+      "apenas os herdeiros legítimos."
+     ],
+     "gabarito": "C"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Incluir os credores de obrigações ainda não vencidas, ou trocar \"direito dependente de sua morte\" por \"direito independente\". Também cai tratar o rol como exemplificativo: o artigo diz \"somente\"."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "interessados na sucessão provisória: cônjuge não separado, herdeiros, quem depende da morte do ausente e credores de dívida vencida."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1600,7 +2292,7 @@
     "q-ls-5889",
     "q-ls-5890"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-28",
@@ -1611,45 +2303,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O caput separa dois marcos. Com o trânsito em julgado, já se abrem o testamento, se houver, e o inventário e partilha dos bens, \"como se o ausente fosse falecido\". Os efeitos da sentença, porém, só começam 180 dias depois de publicada pela imprensa. Assim, os atos de preparação andam antes, e os efeitos esperam o prazo. O § 1º trata da falta de interessados: findo o prazo do art. 26 sem que nenhum dos interessados do art. 27 peça a sucessão provisória, cabe ao Ministério Público requerê-la; o juiz não a abre de ofício. O § 2º trata da falta de pedido de inventário: se nenhum herdeiro ou interessado o requerer até 30 dias depois do trânsito em julgado, os bens do ausente são arrecadados pela forma dos arts. 1.819 a 1.823, os da herança jacente."
+     "texto": "O art. 28 diz quando a sentença que abre a sucessão provisória começa a valer e o que acontece depois dela."
     },
     {
-     "tipo": "exemplo",
-     "texto": "§ 1º: os bens de Marcos foram arrecadados, e passou um ano (art. 26) sem que ninguém pedisse a sucessão provisória. O Ministério Público a requer. Caput: a sentença que abre a sucessão provisória é publicada pela imprensa em 1º de março e passa em julgado em 10 de abril. A partir de 10 de abril, já se abre o testamento de Marcos e se faz o inventário e partilha. A sentença, porém, só produz efeito 180 dias depois de 1º de março, no fim de agosto. § 2º: se até 10 de maio, 30 dias depois do trânsito em julgado, nenhum herdeiro ou interessado pedir o inventário, os bens de Marcos são arrecadados como os da herança jacente."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Marco",
-      "Contado de",
-      "O que acontece"
-     ],
-     "linhas": [
-      [
-       "Fim do prazo do art. 26 sem interessados",
-       "Arrecadação (1 ano) ou 3 anos, se havia representante",
-       "O Ministério Público requer a sucessão provisória (§ 1º)"
-      ],
-      [
-       "Trânsito em julgado",
-       "A própria data",
-       "Abertura do testamento e inventário e partilha (caput)"
-      ],
-      [
-       "30 dias",
-       "Trânsito em julgado",
-       "Sem pedido de inventário, arrecadação dos bens (§ 2º)"
-      ],
-      [
-       "180 dias",
-       "Publicação pela imprensa",
-       "A sentença produz efeito (caput)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 28?",
+     "partes": [
+      "**Caput: a sentença só produz efeito 180 dias depois de publicada pela imprensa.** Esse prazo dá uma última chance de o ausente aparecer ou dar notícia. Mas, logo que a sentença transita em julgado (não cabe mais recurso), já se abre o testamento, se houver, e se faz o **inventário** (levantamento dos bens) e a **partilha** (divisão entre os herdeiros), como se o ausente tivesse morrido.\n\n**§ 1º: sem interessados, o Ministério Público pede.** Terminado o prazo do art. 26 e não havendo interessados, o MP requer a sucessão provisória.\n\n**§ 2º: sem herdeiro, os bens são arrecadados como herança sem dono.** Se nenhum herdeiro pedir o inventário até 30 dias depois do trânsito em julgado, os bens são arrecadados na forma dos arts. 1.819 a 1.823, que tratam da **herança jacente** (a herança sem herdeiro conhecido).\n\nImagine que a sentença de Jorge foi publicada em janeiro. Ela só produz efeito em julho (180 dias). Mas, já com o trânsito em julgado, o inventário pode começar."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a sentença da sucessão provisória produz efeitos logo após a publicação (são 180 dias depois), trocar os 30 dias do § 2º por 60, ou dizer que, sem interessados, o juiz declara a sucessão provisória de ofício (quem a requer é o Ministério Público)."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Sobre a sentença que determina a abertura da sucessão provisória, assinale a correta.",
+     "alternativas": [
+      "Produz efeito imediatamente após a publicação.",
+      "Só produz efeito 180 dias depois de publicada pela imprensa.",
+      "Produz efeito um ano após a publicação.",
+      "Não permite a abertura do testamento.",
+      "Se não houver interessados, a sucessão provisória não pode ser aberta."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sentença da sucessão provisória: efeito após 180 dias da publicação; sem interessado, o MP pede."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1664,7 +2346,7 @@
     "q-ls-5894",
     "q-prof-12029"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-29",
@@ -1675,11 +2357,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A regra protege o patrimônio para o caso de o ausente voltar. É faculdade do juiz (\"quando julgar conveniente\"), e só alcança os móveis que podem se deteriorar ou se extraviar. O art. 33 remete a este artigo para a capitalização de metade dos frutos pelos sucessores que não são descendentes, ascendentes ou cônjuge."
+     "texto": "O art. 29 permite ao juiz, antes da partilha, mandar transformar os **bens móveis** que se estragam ou se perdem facilmente em bens mais seguros."
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Tornar obrigatória a venda de todos os móveis do ausente antes da partilha."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 29?",
+     "partes": [
+      "**Bens móveis** são os que podem ser levados de um lugar para outro (carros, máquinas, mercadorias). Se eles estão sujeitos a **deterioração** (estragar) ou a **extravio** (sumir), o juiz pode ordenar que sejam convertidos em **imóveis** ou em **títulos garantidos pela União**.\n\nImagine que Jorge tinha um estoque de frutas e verduras na loja. Antes da partilha, o juiz pode mandar vendê-lo e usar o dinheiro na compra de títulos públicos. Assim, se Jorge voltar, o valor estará preservado.\n\nA finalidade é conservar o patrimônio do ausente, que pode reaparecer."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Antes da partilha dos bens do ausente, o juiz, quando julgar conveniente, pode ordenar:",
+     "alternativas": [
+      "a doação dos bens móveis a instituições de caridade.",
+      "a conversão dos móveis sujeitos a deterioração ou extravio em imóveis ou em títulos garantidos pela União.",
+      "a venda de todos os imóveis.",
+      "a entrega dos móveis ao credor mais antigo.",
+      "a destruição dos bens perecíveis."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o que pode estragar ou sumir vira imóvel ou título garantido pela União, para conservar o patrimônio do ausente."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1691,7 +2397,7 @@
     "q-ls-5895",
     "q-ls-5896"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-30",
@@ -1702,15 +2408,57 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A garantia existe porque a posse é provisória: se o ausente voltar, os bens têm de ser devolvidos. O § 2º dispensa os herdeiros mais próximos, desde que provem essa qualidade. Os demais, como os colaterais, precisam garantir."
+     "texto": "O art. 30 exige que os herdeiros deem uma garantia para receber os bens do ausente na sucessão provisória. **Imitir-se na posse** é receber os bens para ficar com eles."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O irmão e o filho do ausente são herdeiros. O filho entra na posse sem garantia. O irmão precisa dar penhor ou hipoteca do valor do seu quinhão; se não puder, fica excluído, e a parte dele fica com o curador ou com outro herdeiro designado que preste a garantia (§ 1º). O excluído, justificando falta de meios, pode pedir metade dos rendimentos dessa parte (art. 34)."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 30?",
+     "partes": [
+      "**Caput: garantia de devolução.** Como o ausente pode voltar, os herdeiros dão **penhores** (garantia sobre bens móveis) ou **hipotecas** (garantia sobre imóveis) de valor igual aos seus **quinhões** (a parte de cada um na herança).\n\n**§ 1º: quem não pode dar a garantia é excluído.** Os bens que lhe caberiam ficam com o curador, ou com outro herdeiro indicado pelo juiz que preste a garantia.\n\n**§ 2º: ascendentes, descendentes e cônjuge não precisam dar garantia.** Basta provarem que são herdeiros.\n\nImagine que Jorge deixou um filho, Lucas, e um sobrinho, Rui, herdeiro por testamento. Lucas recebe sua parte sem garantia (§ 2º). Rui precisa dar garantia; se não puder, é excluído da posse (§ 1º).\n\nA finalidade é assegurar que, se Jorge voltar, receba os bens de volta. Os parentes mais próximos ficam dispensados pela proximidade com o ausente."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Estender aos colaterais a dispensa de garantia do § 2º."
+     "tipo": "secao",
+     "titulo": "2. Regras importantes dos artigos relacionados",
+     "partes": [
+      {
+       "colunas": [
+        "Dispositivo",
+        "Regra"
+       ],
+       "linhas": [
+        [
+         "Art. 33",
+         "Os frutos e rendimentos dos bens: descendente, ascendente e cônjuge ficam com tudo; os outros capitalizam metade."
+        ],
+        [
+         "Art. 34",
+         "O herdeiro excluído por não dar garantia pode pedir metade dos rendimentos, se provar falta de meios."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Na sucessão provisória, independem de garantia para entrar na posse dos bens do ausente:",
+     "alternativas": [
+      "todos os herdeiros testamentários.",
+      "os ascendentes, os descendentes e o cônjuge, provada a qualidade de herdeiros.",
+      "os colaterais até o quarto grau.",
+      "os credores do ausente.",
+      "ninguém: todos precisam dar garantia."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "na posse provisória, todos dão garantia, menos ascendentes, descendentes e cônjuge."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1724,7 +2472,7 @@
     "q-ls-5899",
     "q-ls-5900"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-31",
@@ -1735,11 +2483,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na sucessão provisória, os herdeiros têm a posse, mas não podem dispor livremente dos imóveis. Venda ou hipoteca só com ordem judicial e com uma finalidade, evitar a ruína do bem. A desapropriação fica de fora porque é ato do poder público, que não depende da vontade dos sucessores."
+     "texto": "O art. 31 protege os **imóveis** do ausente durante a sucessão provisória."
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que os sucessores provisórios podem vender livremente os imóveis do ausente."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 31?",
+     "partes": [
+      "Os imóveis só podem ser **alienados** (vendidos, doados, transferidos) ou **hipotecados** (dados em garantia) por ordem do juiz, e para evitar a **ruína** deles. A única exceção é a **desapropriação**, em que o poder público toma o bem mediante indenização.\n\nImagine que a casa de Jorge está desabando e não há dinheiro para a reforma. O juiz pode autorizar a venda ou a hipoteca para salvar o valor do bem. Se não houver risco de ruína, os herdeiros provisórios não podem vender a casa.\n\nA finalidade: os herdeiros ainda são provisórios, e o ausente pode voltar."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Durante a sucessão provisória, os imóveis do ausente:",
+     "alternativas": [
+      "podem ser vendidos livremente pelos herdeiros.",
+      "só podem ser alienados, salvo desapropriação, ou hipotecados por ordem do juiz, para evitar a ruína.",
+      "não podem ser desapropriados.",
+      "podem ser hipotecados pelo curador sem autorização.",
+      "passam definitivamente aos herdeiros."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "imóvel do ausente só se vende ou hipoteca por ordem do juiz, para evitar a ruína."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1751,7 +2523,7 @@
     "q-ls-5901",
     "q-ls-5902"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-32",
@@ -1762,15 +2534,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Com a posse, os sucessores provisórios passam a ser os representantes do ausente em juízo, nos dois polos. Podem cobrar créditos do ausente e respondem às ações contra ele, inclusive as já em curso."
+     "texto": "O art. 32 diz que, uma vez na posse dos bens, os sucessores provisórios passam a **representar** o ausente na Justiça."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um credor do ausente já movia ação de cobrança contra o curador. Com a posse dos sucessores provisórios, a ação passa a correr contra eles."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 32?",
+     "partes": [
+      "Representar \"ativa e passivamente\" quer dizer: podem entrar com ações em nome do ausente (ativamente) e respondem às ações contra ele (passivamente). As ações que já estavam em curso e as que vierem a ser propostas correm contra eles.\n\nImagine que um fornecedor cobra uma dívida de Jorge. Depois que os herdeiros provisórios entram na posse dos bens, a ação corre contra eles."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que os sucessores provisórios representam o ausente só ativamente."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Empossados nos bens, os sucessores provisórios:",
+     "alternativas": [
+      "não podem ser demandados pelas dívidas do ausente.",
+      "representam ativa e passivamente o ausente, e contra eles correm as ações pendentes e futuras.",
+      "só podem propor ações, mas não respondem a elas.",
+      "passam a ser donos definitivos dos bens.",
+      "precisam de autorização do juiz para cada ação."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "na posse provisória, os sucessores representam o ausente: as ações correm contra eles."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1782,7 +2574,7 @@
     "q-ls-5903",
     "q-ls-5904"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-33",
@@ -1793,20 +2585,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A regra repete a lógica do art. 30: os herdeiros mais próximos têm tratamento melhor. Os outros, como os colaterais, guardam metade dos frutos, capitalizada na forma do art. 29, com o Ministério Público, porque o ausente pode voltar."
+     "texto": "O art. 33 trata dos **frutos e rendimentos** dos bens do ausente na sucessão provisória: aluguéis, juros, colheitas, lucros."
     },
     {
-     "tipo": "exemplo",
-     "texto": "A sobrinha do ausente é sucessora provisória e recebe R$ 2.000 por mês de aluguel de um imóvel dele. Ela fica com R$ 1.000, capitaliza os outros R$ 1.000 e presta contas ao juiz todo ano. Se fosse filha do ausente, ficaria com tudo."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 33?",
+     "partes": [
+      "**Caput: descendente, ascendente ou cônjuge ficam com todos os frutos.** Os outros sucessores (como um sobrinho herdeiro por testamento) devem **capitalizar** metade, isto é, guardar e aplicar essa metade, com o acompanhamento do Ministério Público, e prestar contas ao juiz todo ano.\n\n**Parágrafo único: o ausente que sumiu por vontade própria perde a parte dele.** Se o ausente aparecer e ficar provado que a ausência foi **voluntária e injustificada** (sumiu porque quis, sem motivo), ele perde, em favor do sucessor, a parte dele nos frutos.\n\nImagine que a casa de Jorge rende R$ 2 mil de aluguel por mês. O filho dele, Lucas, fica com tudo. O sobrinho Rui, herdeiro testamentário, fica com R$ 1 mil e aplica os outros R$ 1 mil. Se Jorge voltar e se provar que fugiu sem motivo, perde até a metade que Rui guardou."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Volta do ausente (parágrafo único)",
-     "texto": "Se o ausente aparecer e ficar provado que sumiu de forma voluntária e injustificada, ele perde, em favor do sucessor, a parte nos frutos e rendimentos. Ausência justificada não gera essa perda."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Na sucessão provisória, o sucessor que não é descendente, ascendente nem cônjuge:",
+     "alternativas": [
+      "fica com todos os frutos e rendimentos.",
+      "deve capitalizar metade dos frutos e rendimentos e prestar contas anualmente ao juiz.",
+      "não tem direito a nenhum fruto.",
+      "deve devolver todos os frutos se o ausente voltar, mesmo que a ausência tenha sido voluntária.",
+      "presta contas apenas ao final da sucessão."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Aplicar ao descendente a regra da capitalização de metade, ou punir com a perda dos frutos o ausente cuja ausência foi justificada."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "frutos: parente próximo (descendente, ascendente, cônjuge) fica com tudo; os outros guardam metade; quem sumiu sem motivo perde sua parte."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1820,7 +2627,7 @@
     "q-ls-5907",
     "q-ls-5908"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-34",
@@ -1831,11 +2638,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo ameniza a exclusão do art. 30, § 1º. Quem não teve como dar penhor ou hipoteca não fica totalmente sem nada: provando falta de meios, recebe metade dos rendimentos do seu quinhão, que segue administrado pelo curador ou pelo herdeiro designado pelo juiz que prestou a garantia (art. 30, § 1º)."
+     "texto": "O art. 34 protege o herdeiro que foi excluído da posse dos bens por não conseguir dar a garantia do art. 30."
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o excluído recebe a totalidade dos rendimentos, ou que o pedido dispensa justificar falta de meios."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 34?",
+     "partes": [
+      "O excluído pode pedir que lhe seja entregue **metade dos rendimentos** do quinhão (a parte da herança) que lhe caberia. Para isso, precisa **justificar falta de meios**, ou seja, mostrar que não tem recursos.\n\nImagine que Rui, herdeiro de Jorge, não tinha bens para dar em garantia e foi excluído da posse. A parte dele rende R$ 1 mil por mês. Se provar que não tem como se sustentar, pode receber R$ 500 por mês.\n\nA finalidade é não deixar sem nada quem só foi excluído por ser pobre."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O herdeiro excluído da posse provisória por não prestar garantia:",
+     "alternativas": [
+      "perde todos os direitos sobre a herança.",
+      "pode, justificando falta de meios, pedir metade dos rendimentos do quinhão que lhe tocaria.",
+      "recebe todos os rendimentos do seu quinhão.",
+      "pode exigir a venda dos bens.",
+      "só recebe algo se o ausente voltar."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "excluído por não dar garantia pode pedir metade dos rendimentos, se provar falta de meios."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1847,7 +2678,7 @@
     "q-ls-5909",
     "q-ls-5910"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-35",
@@ -1858,11 +2689,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A presunção cede à prova. Se aparece a data real da morte, a sucessão provisória se converte em sucessão comum, aberta na data provada, e os herdeiros são os daquele momento. Isso pode mudar quem herda: alguém que era herdeiro na data da morte e morreu depois transmite o quinhão aos seus próprios herdeiros."
+     "texto": "O art. 35 trata do caso em que, durante a sucessão provisória, aparece a prova da data exata da morte do ausente."
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, provada a data exata da morte, a sucessão se considera aberta na data da sentença de sucessão provisória."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 35?",
+     "partes": [
+      "Se se provar a **época exata do falecimento**, considera-se aberta a sucessão **nessa data**, e herdam os que eram herdeiros naquele momento.\n\nImagine que Jorge sumiu em 2020, e a sucessão provisória foi aberta em 2023. Em 2024, descobre-se que ele morreu em 2021, num acidente. A herança se considera aberta em 2021. Se um irmão de Jorge morreu em 2022, ele ainda era herdeiro em 2021, e a parte dele passa aos herdeiros dele.\n\nA finalidade é aplicar a regra comum da herança, que se abre com a morte (art. 1.784), assim que a data da morte é conhecida."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Durante a posse provisória, prova-se a data exata do falecimento do ausente. Assinale a correta.",
+     "alternativas": [
+      "A sucessão se considera aberta na data da sentença de ausência.",
+      "A sucessão se considera aberta na data do falecimento, em favor dos herdeiros daquele tempo.",
+      "Nada muda até a sucessão definitiva.",
+      "A sucessão se considera aberta na data da prova.",
+      "Os bens passam ao Município."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "provada a data da morte, a herança se abre nessa data, para quem era herdeiro então."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1874,7 +2729,7 @@
     "q-ls-5911",
     "q-ls-5912"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-36",
@@ -1885,11 +2740,60 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O fim das vantagens é imediato (\"para logo\"), mas os sucessores não ficam livres de deveres: até a entrega, respondem pelas medidas assecuratórias. O art. 36 trata da volta durante a sucessão provisória; a volta depois da definitiva está no art. 39, com efeitos bem mais limitados."
+     "texto": "O art. 36 diz o que acontece se o ausente aparece, ou se prova que está vivo, durante a sucessão provisória."
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, com a volta do ausente, os sucessores ficam dispensados de qualquer providência sobre os bens até a entrega."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 36?",
+     "partes": [
+      "**Cessam para logo as vantagens dos sucessores:** os herdeiros provisórios perdem, imediatamente, os benefícios que tinham (como os frutos). Mas continuam obrigados a tomar as **medidas assecuratórias**, isto é, as providências para proteger os bens, até entregá-los ao dono.\n\nImagine que Jorge reaparece em 2026. Os herdeiros param de receber os aluguéis da casa dele, mas precisam continuar cuidando do imóvel (pagando o seguro, por exemplo) até devolvê-lo."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Diferença para o retorno na sucessão definitiva",
+     "partes": [
+      {
+       "colunas": [
+        "Característica",
+        "Volta na sucessão provisória (art. 36)",
+        "Volta na sucessão definitiva (art. 39)"
+       ],
+       "linhas": [
+        [
+         "O que recebe",
+         "Os bens de volta",
+         "Só os bens que existirem, no estado em que estiverem, ou o que os substituiu"
+        ],
+        [
+         "Prazo",
+         "A qualquer tempo durante a provisória",
+         "Nos 10 anos seguintes à abertura da definitiva"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se o ausente aparecer depois de estabelecida a posse provisória:",
+     "alternativas": [
+      "os sucessores ficam com os bens definitivamente.",
+      "cessam de imediato as vantagens dos sucessores, que devem tomar as medidas para proteger os bens até a entrega.",
+      "o ausente só recebe os bens após 10 anos.",
+      "os sucessores podem vender os bens antes de devolvê-los.",
+      "o ausente perde sempre os frutos."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "ausente voltou na provisória: acabam as vantagens dos sucessores, que guardam os bens até devolvê-los."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1901,7 +2805,7 @@
     "q-ls-5913",
     "q-ls-5914"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-37",
@@ -1912,11 +2816,61 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "É a terceira fase. Com a sucessão definitiva, presume-se a morte do ausente (art. 6º), e as garantias dadas para entrar na posse (art. 30) são liberadas. O prazo de dez anos conta do trânsito em julgado da sentença da provisória, e não da arrecadação dos bens ou do desaparecimento."
+     "texto": "O art. 37 abre a terceira e última etapa da ausência: a **sucessão definitiva**. Nela, os herdeiros passam a ser donos dos bens, e a morte do ausente se presume (art. 6º)."
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Contar os dez anos do desaparecimento, ou dizer que as cauções continuam depois da sucessão definitiva."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 37?",
+     "partes": [
+      "Os interessados podem pedir a sucessão definitiva **dez anos** depois de **passada em julgado** (sem mais recurso) a sentença que abriu a sucessão provisória. Podem pedir também o **levantamento das cauções**, isto é, a liberação das garantias dadas pelos herdeiros (art. 30).\n\nImagine que a sentença da sucessão provisória de Jorge transitou em julgado em 2026. Em 2036, os herdeiros podem pedir a sucessão definitiva e liberar as hipotecas e penhores que deram em garantia."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Regras importantes dos artigos relacionados",
+     "partes": [
+      {
+       "colunas": [
+        "Dispositivo",
+        "Regra"
+       ],
+       "linhas": [
+        [
+         "Art. 6º",
+         "A morte do ausente se presume quando a lei autoriza a sucessão definitiva."
+        ],
+        [
+         "Art. 38",
+         "A sucessão definitiva pode vir antes: ausente com 80 anos e 5 anos sem notícias."
+        ],
+        [
+         "Art. 39",
+         "O ausente que volta em até 10 anos recebe os bens no estado em que estiverem."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "A sucessão definitiva pode ser requerida, em regra:",
+     "alternativas": [
+      "um ano após a arrecadação dos bens.",
+      "dez anos depois de passada em julgado a sentença que concedeu a sucessão provisória.",
+      "cinco anos após o desaparecimento.",
+      "três anos após a declaração de ausência.",
+      "imediatamente após a sucessão provisória."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sucessão definitiva: 10 anos após o trânsito da sentença da provisória, com liberação das garantias."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1927,7 +2881,7 @@
    "questoes_ids": [
     "q-prof-12030"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-38",
@@ -1938,15 +2892,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "É um atalho para a sucessão definitiva, sem esperar os dez anos do art. 37. Os dois requisitos são cumulativos: idade de 80 anos e cinco anos sem notícias. A questão costuma trocar um dos números."
+     "texto": "O art. 38 permite pedir a sucessão definitiva antes dos dez anos do art. 37, quando a idade do ausente torna a morte muito provável."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Seu Antônio sumiu aos 76 anos e está sem dar notícias há cinco. Hoje teria 81. Os filhos podem pedir direto a sucessão definitiva, pelo art. 38."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 38?",
+     "partes": [
+      "Dois requisitos ao mesmo tempo:\n- o ausente **tem 80 anos** de idade;\n- as **últimas notícias** dele são de **cinco anos** atrás.\n\nImagine que Dona Lia, de 82 anos, sumiu há cinco anos e não se tem notícia dela desde então. Os herdeiros podem pedir a sucessão definitiva sem esperar os dez anos do art. 37."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Trocar 80 anos por 70, ou cinco anos sem notícias por dez."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Pode-se requerer a sucessão definitiva antes do prazo geral, provando-se que o ausente:",
+     "alternativas": [
+      "tem 70 anos e as últimas notícias são de 3 anos.",
+      "tem 80 anos e as últimas notícias são de 5 anos.",
+      "tem 60 anos e as últimas notícias são de 10 anos.",
+      "tem 80 anos, qualquer que seja a data das últimas notícias.",
+      "deixou procurador."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "80 anos de idade e 5 anos sem notícias antecipam a sucessão definitiva."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -1957,7 +2931,7 @@
    "questoes_ids": [
     "q-prof-12031"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-39",
@@ -1968,54 +2942,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo fecha o regime da ausência. Depois de aberta a sucessão definitiva (arts. 37 e 38), os herdeiros podem ter alienado bens, como o próprio artigo supõe. Por isso, quem regressa não recupera o patrimônio como era. O caput exige dois requisitos: (1) quem regressa é o ausente ou algum descendente ou ascendente dele; (2) o regresso ocorre nos dez anos seguintes à abertura da sucessão definitiva. Presentes os dois, recebe só três coisas: (a) os bens existentes, no estado em que se acharem; (b) os bens sub-rogados, isto é, os que entraram no lugar dos antigos; (c) o preço que os herdeiros e demais interessados receberam pelos bens alienados depois daquele tempo. O texto manda receber os bens no estado em que estiverem, sem indenização pela deterioração, e o preço efetivamente recebido pelos alienados. O artigo não estende esse direito a quem regressa depois dos dez anos. O parágrafo único trata do caso em que ninguém se apresenta: se, nos dez anos a que se refere o artigo, o ausente não regressar e nenhum interessado promover a sucessão definitiva, os bens arrecadados passam ao domínio do Município ou do Distrito Federal, se estiverem nas respectivas circunscrições, ou da União, se situados em território federal."
+     "texto": "O art. 39 diz o que acontece se o ausente volta, ou se aparecem os descendentes ou ascendentes dele, depois da sucessão definitiva."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput, o ausente: Paulo desapareceu, e a sucessão definitiva foi aberta em favor da filha, Ana. No oitavo ano, Paulo regressa. A casa, que Ana manteve, está com o telhado estragado: Paulo a recebe assim, sem indenização. Ana vendeu um terreno e comprou um apartamento com o dinheiro: Paulo recebe o apartamento, que é o bem sub-rogado. Ana vendeu o carro por R$ 40 mil: Paulo recebe os R$ 40 mil que ela recebeu. Caput, o descendente ou ascendente: se, em vez de Paulo, quem regressa nesse prazo é um descendente ou ascendente dele, este tem os mesmos direitos, com os mesmos limites. Parágrafo único: se ninguém regressa nos dez anos a que se refere o artigo e nenhum interessado promove a sucessão definitiva, os bens arrecadados de Paulo passam ao Município onde estão, ou ao Distrito Federal, se ficam lá. Em território federal, vão para a União."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Momento",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "36",
-       "Ausente aparece durante a posse provisória",
-       "Cessam logo as vantagens dos sucessores, que tomam as medidas assecuratórias até a entrega"
-      ],
-      [
-       "37",
-       "Dez anos do trânsito em julgado da sentença da sucessão provisória",
-       "Pode-se requerer a sucessão definitiva e o levantamento das cauções"
-      ],
-      [
-       "38",
-       "Ausente com 80 anos e últimas notícias de 5 anos",
-       "Também se pode requerer a sucessão definitiva"
-      ],
-      [
-       "39, caput",
-       "Regresso nos dez anos seguintes à abertura da definitiva",
-       "Só bens existentes no estado em que se acharem, sub-rogados ou preço recebido"
-      ],
-      [
-       "39, p. único",
-       "Ninguém regressa nem promove a definitiva",
-       "Bens ao Município ou ao DF; à União em território federal"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 39?",
+     "partes": [
+      "**Caput: volta nos 10 anos seguintes à abertura da sucessão definitiva.** O ausente, ou seus descendentes ou ascendentes, recebem só:\n- os bens que ainda existirem, **no estado em que se acharem** (se a casa envelheceu, recebe a casa como está);\n- os bens **sub-rogados** em seu lugar, isto é, os que substituíram os originais (se o carro foi trocado por outro, recebe o outro);\n- ou o **preço** que os herdeiros receberam pelos bens vendidos depois daquele tempo.\n\nImagine que Jorge volta oito anos depois da sucessão definitiva. A casa dele foi vendida por R$ 300 mil. Ele recebe os R$ 300 mil, e não a casa.\n\n**Parágrafo único: ninguém volta e ninguém pede a sucessão definitiva.** Se, nesses dez anos, o ausente não regressa e nenhum interessado promove a sucessão definitiva, os bens arrecadados passam ao **Município** ou ao **Distrito Federal** onde estiverem, ou à **União**, se estiverem em território federal."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Regresso durante a posse provisória (art. 36): cessam para logo as vantagens dos sucessores, que ficam obrigados a tomar as medidas assecuratórias até entregar os bens ao dono. Regresso depois da abertura da sucessão definitiva (art. 39): o ausente recebe só o que restou, no estado em que se achar, os sub-rogados ou o preço recebido pelos alienados."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O ausente regressa sete anos depois de aberta a sucessão definitiva. Seu imóvel havia sido vendido pelos herdeiros. Assinale a correta.",
+     "alternativas": [
+      "Ele tem direito ao imóvel de volta, desfazendo-se a venda.",
+      "Ele tem direito ao preço que os herdeiros receberam pelo imóvel.",
+      "Ele não tem direito a nada, porque a sucessão era definitiva.",
+      "Os bens passam ao Município.",
+      "Ele recebe o valor de mercado atual do imóvel."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Trocar o prazo de dez anos por cinco, ou destinar os bens arrecadados ao Estado onde se localizam. O parágrafo único fala em Município ou Distrito Federal e, em território federal, em União."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "voltou em até 10 anos da definitiva: recebe o que existir, como estiver, o que o substituiu ou o preço; ninguém apareceu, os bens vão ao Município."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -2029,7 +2984,7 @@
     "q-ls-5917",
     "q-ls-5918"
    ],
-   "revisado_em": "2026-12-08"
+   "revisado_em": "2026-12-10"
   },
   {
    "unit": "n10406-2002-art-40",
