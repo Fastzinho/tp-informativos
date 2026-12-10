@@ -808,13 +808,9 @@
         pai.insertBefore(e, cta);
         return;
       }
-      /* Com sessão: "Continuar estudando" (no celular fica "Estudar") e o botão da conta ao lado. */
-      var t = Array.prototype.filter.call(cta.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })[0];
-      if (t) {
-        var longo = document.createElement('span'); longo.className = 'tpi-cta-longo'; longo.textContent = 'Continuar estudando';
-        var curto = document.createElement('span'); curto.className = 'tpi-cta-curto'; curto.textContent = t.textContent.trim();
-        cta.insertBefore(longo, t); cta.insertBefore(curto, t); cta.removeChild(t);
-      }
+      /* Com sessão: só o botão da conta ao lado. O "Estudar" fica igual para todos e em todas as páginas
+         (0.68.2): o rótulo trocado só nas páginas com este script deixava o mesmo botão com dois textos e
+         larguras pelo site, e empurrava o cabeçalho depois de carregar. */
       var mc = menuConta(s), bt = mc.querySelector('.tpi-nav-conta__botao');
       bt.style.fontFamily = getComputedStyle(cta).fontFamily;
       pai.insertBefore(mc, cta);
