@@ -522,11 +522,59 @@ function tpl_tabela( $b ) {
 	return $h . '</tbody></table></div>';
 }
 
+/* 0.59.0 (Jonatan, 09/12/2026: "comentar é fazer o iniciante entender o dispositivo"). Formato do modelo do art. 470:
+   seções numeradas com parágrafos, listas, negrito e tabelas no meio do texto, e a questão para fixação.
+   Marcação mínima: linha em branco separa parágrafos, linha que começa com "- " vira item de lista, **x** vira negrito. */
+function tpl_md( $t ) {
+	$h = '';
+	foreach ( preg_split( '/\n\s*\n/u', trim( (string) $t ) ) as $par ) {
+		$linhas = preg_split( '/\n/u', trim( $par ) );
+		$lista  = '';
+		$texto  = array();
+		foreach ( $linhas as $l ) {
+			if ( preg_match( '/^-\s+(.*)$/u', $l, $m ) ) {
+				$lista .= '<li>' . tpl_md_inline( $m[1] ) . '</li>';
+			} else {
+				$texto[] = tpl_md_inline( $l );
+			}
+		}
+		if ( $texto ) {
+			$h .= '<p>' . implode( ' ', $texto ) . '</p>';
+		}
+		if ( '' !== $lista ) {
+			$h .= '<ul class="tpl-lista">' . $lista . '</ul>';
+		}
+	}
+	return $h;
+}
+function tpl_md_inline( $t ) {
+	return preg_replace( '/\*\*(.+?)\*\*/u', '<strong>$1</strong>', esc_html( $t ) );
+}
+function tpl_fixacao( $b ) {
+	$h = '<section class="tpl-sec tpl-fix"><h2>' . esc_html( $b['titulo'] ?? 'Questão para fixação' ) . '</h2>' . tpl_md( $b['enunciado'] ?? '' ) . '<ol class="tpl-alt" type="A">';
+	foreach ( (array) ( $b['alternativas'] ?? array() ) as $alt ) {
+		$h .= '<li>' . tpl_md_inline( $alt ) . '</li>';
+	}
+	$h .= '</ol><details class="tpl-gab"><summary>Ver gabarito</summary><p><strong>Gabarito: ' . esc_html( $b['gabarito'] ?? '' ) . '.</strong></p>'
+		. ( ! empty( $b['explicacao'] ) ? tpl_md( $b['explicacao'] ) : '' ) . '</details>';
+	return $h . '</section>';
+}
+
 function tpl_bloco( $b ) {
 	$tit = esc_html( $b['titulo'] ?? '' );
 	switch ( $b['tipo'] ?? '' ) {
 		case 'contexto':
-			return '<p class="tpl-lede">' . esc_html( $b['texto'] ?? '' ) . '</p>';
+			return false !== strpos( (string) ( $b['texto'] ?? '' ), "\n" ) || false !== strpos( (string) ( $b['texto'] ?? '' ), '**' )
+				? '<div class="tpl-lede">' . tpl_md( $b['texto'] ?? '' ) . '</div>'
+				: '<p class="tpl-lede">' . esc_html( $b['texto'] ?? '' ) . '</p>';
+		case 'secao':
+			$h = '<section class="tpl-sec" id="' . esc_attr( sanitize_title( $b['titulo'] ?? '' ) ) . '"><h2>' . $tit . '</h2>';
+			foreach ( (array) ( $b['partes'] ?? array() ) as $pt ) {
+				$h .= is_array( $pt ) ? ( ! empty( $pt['titulo'] ) ? '<h3>' . esc_html( $pt['titulo'] ) . '</h3>' : '' ) . tpl_tabela( $pt ) : tpl_md( $pt );
+			}
+			return $h . '</section>';
+		case 'fixacao':
+			return tpl_fixacao( $b );
 		case 'exemplo':
 			return '<section class="tpl-sec"><h2>Exemplo prático</h2><p>' . esc_html( $b['texto'] ?? '' ) . '</p></section>';
 		case 'texto':
@@ -562,6 +610,9 @@ function tpl_juris_citado( $d, $j ) {
 		}
 		foreach ( (array) ( $b['itens'] ?? array() ) as $i ) {
 			$txt .= ' ' . ( $i['texto'] ?? '' );
+		}
+		foreach ( (array) ( $b['partes'] ?? array() ) as $pt ) {
+			$txt .= ' ' . ( is_array( $pt ) ? implode( ' ', array_map( function ( $l ) { return implode( ' ', (array) $l ); }, (array) ( $pt['linhas'] ?? array() ) ) ) : $pt );
 		}
 	}
 	return false !== mb_stripos( $txt, $chave );
