@@ -1296,14 +1296,11 @@ add_shortcode( 'tp_lei_seca', function () {
 	$h .= '<h2 class="tpv-secao">Leis comentadas</h2>'
 		. '<p class="tpv-secao__texto">Cada lei está inteira numa página, com sumário e busca, na ordem do texto oficial. Os artigos comentados têm página própria, com o comentário, a jurisprudência e as pegadinhas, e os comentários entram em ordem, do art. 1º ao fim.</p>'
 		. '<ul class="tpv-grade">' . $cards . '</ul>';
-	// 0.62.0 (Jonatan, 10/12/2026): normas federais recentes no mesmo formato de card das leis (includes/leis-novas.php).
-	if ( function_exists( 'tpn_por_idade' ) ) {
-		list( $rec, $ant ) = tpn_por_idade();
-		if ( $rec ) {
-			$h .= '<h2 class="tpv-secao" id="legislacao-recente">Legislação recente</h2><p class="tpv-secao__texto">Normas federais dos últimos 12 meses que mexem em matéria de prova: o que mudou, desde quando vale e o texto integral.</p>' . tpn_grade( $rec );
-		}
-		if ( $ant ) {
-			$h .= '<h2 class="tpv-secao">Outras normas comentadas</h2>' . tpn_grade( $ant );
+	// 0.68.3 (Jonatan, 10/12/2026): legislação no formato das edições dos informativos (número + data, por ano).
+	if ( function_exists( 'tpn_edicoes' ) ) {
+		$ed = tpn_edicoes();
+		if ( '' !== $ed ) {
+			$h .= '<h2 class="tpv-secao" id="legislacao-recente">Legislação comentada</h2><p class="tpv-secao__texto">Normas federais que mexem em matéria de prova: o que mudou, desde quando vale e o texto integral. Passe o mouse para ver o assunto.</p>' . $ed;
 		}
 	}
 	if ( $todas ) {
