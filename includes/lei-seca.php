@@ -141,9 +141,17 @@ add_action( 'init', function () {
 	}
 	// Lei que não tem arquivo (inclusive as cópias "-2" da corrida de 10/12/2026) sai do ar.
 	if ( $ok ) {
-		foreach ( get_posts( array( 'post_type' => 'lei_seca', 'post_parent' => 0, 'post_status' => 'publish', 'numberposts' => -1, 'meta_key' => 'tpl_tipo', 'meta_value' => 'lei' ) ) as $p ) {
+		$visto = array();
+		foreach ( get_posts( array( 'post_type' => 'lei_seca', 'post_parent' => 0, 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => -1, 'orderby' => 'ID', 'order' => 'ASC', 'meta_key' => 'tpl_tipo', 'meta_value' => 'lei' ) ) as $p ) {
 			if ( ! in_array( $p->post_name, $slugs, true ) ) {
-				wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'draft' ) );
+				if ( 'publish' === $p->post_status ) {
+					wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'draft' ) );
+				}
+			} elseif ( isset( $visto[ $p->post_name ] ) ) {
+				// Duas leis com o mesmo endereço (corrida de 10/12/2026): fica a mais antiga, a outra vai para a lixeira.
+				wp_trash_post( $p->ID );
+			} else {
+				$visto[ $p->post_name ] = $p->ID;
 			}
 		}
 	}
