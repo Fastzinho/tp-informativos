@@ -809,7 +809,7 @@
         return;
       }
       /* Com sessão: só o botão da conta ao lado. O "Estudar" fica igual para todos e em todas as páginas
-         (0.67.3): o rótulo trocado só nas páginas com este script deixava o mesmo botão com dois textos e
+         (0.68.2): o rótulo trocado só nas páginas com este script deixava o mesmo botão com dois textos e
          larguras pelo site, e empurrava o cabeçalho depois de carregar. */
       var mc = menuConta(s), bt = mc.querySelector('.tpi-nav-conta__botao');
       bt.style.fontFamily = getComputedStyle(cta).fontFamily;

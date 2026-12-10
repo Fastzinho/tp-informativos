@@ -1,23 +1,83 @@
 {
  "lei": "codigo-de-processo-civil",
- "LEIA": "Selos da lei seca. 'selos' e 'ignorar' à mão; 'auto' gerado por ferramentas/lei-seca/selos.py --gera (não editar). Regra: lei-seca/LEIA-ME.md, seção 9.",
+ "LEIA": "Selos da lei seca. 'selos', 'ignorar' e 'pratica' à mão; 'auto' gerado por ferramentas/lei-seca/selos.py --gera (não editar). Regra: lei-seca/LEIA-ME.md, seção 9.",
  "selos": [],
  "ignorar": {},
+ "pratica": [
+  {
+   "unit": "n13105-2015-art-927",
+   "norma": "Lei 15.484",
+   "rev": "4b585e124e34",
+   "texto": "Juízes e tribunais passam a observar também os acórdãos de recurso especial julgado no regime da relevância da questão federal."
+  },
+  {
+   "unit": "n13105-2015-art-932",
+   "norma": "Lei 15.484",
+   "rev": "a20187e0c5e8",
+   "texto": "O relator pode negar ou dar provimento sozinho também com base em acórdão de recurso especial com relevância da questão federal reconhecida."
+  },
+  {
+   "unit": "n13105-2015-art-979",
+   "norma": "Lei 15.484",
+   "rev": "2fdd0edd0504",
+   "texto": "O cadastro e a publicidade do art. 979 valem também para o recurso especial com relevância da questão federal reconhecida."
+  },
+  {
+   "unit": "n13105-2015-art-988",
+   "norma": "Lei 15.484",
+   "rev": "cc84e19e9714",
+   "texto": "Cabe reclamação, em casos excepcionais, para garantir acórdão de recurso especial julgado sob o regime de relevância."
+  },
+  {
+   "unit": "n13105-2015-art-998",
+   "norma": "Lei 15.484",
+   "rev": "5476b3ef7e24",
+   "texto": "Desistir do recurso não impede o julgamento de questão cuja relevância da questão federal já foi reconhecida."
+  },
+  {
+   "unit": "n13105-2015-art-1-030",
+   "norma": "Lei 15.484",
+   "rev": "5ace05c262ad",
+   "texto": "O tribunal de origem nega seguimento a recurso especial sem relevância da questão federal reconhecida pelo STJ e faz o juízo de retratação nesse regime."
+  },
+  {
+   "unit": "n13105-2015-art-1-035-a",
+   "norma": "Lei 15.484",
+   "rev": "c200f48e01ee",
+   "texto": "Novo filtro do recurso especial: o STJ, em decisão irrecorrível, não conhece do recurso quando a questão federal não for relevante."
+  },
+  {
+   "unit": "n13105-2015-art-1-039",
+   "norma": "Lei 15.484",
+   "rev": "760d45ac82bc",
+   "texto": "Negada a relevância da questão federal no recurso especial afetado, os recursos sobrestados com a mesma questão são automaticamente inadmitidos."
+  },
+  {
+   "unit": "n13105-2015-art-1-042",
+   "norma": "Lei 15.484",
+   "rev": "c838f3828eac",
+   "texto": "Não cabe agravo contra a inadmissão fundada em entendimento firmado no regime de relevância da questão federal."
+  }
+ ],
  "auto": {
   "n13105-2015-art-63": {
    "rev": "29010dd90b9a",
    "alterado": {
     "data": "2024-06-04",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 5º",
       "norma": "Lei 14.879",
-      "data": "2024-06-04"
-     },
-     {
-      "onde": "§ 1º",
-      "norma": "Lei 14.879",
-      "data": "2024-06-04"
+      "data": "2024-06-04",
+      "inc": [
+       "§ 5º"
+      ],
+      "red": [
+       "§ 1º"
+      ],
+      "linhas": [
+       "§ 1º",
+       "§ 5º"
+      ]
      }
     ]
    }
@@ -26,11 +86,16 @@
    "rev": "edc6d9ed4e1e",
    "alterado": {
     "data": "2025-03-13",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 3º",
       "norma": "Lei 15.109",
-      "data": "2025-03-13"
+      "data": "2025-03-13",
+      "inc": [
+       "§ 3º"
+      ],
+      "linhas": [
+       "§ 3º"
+      ]
      }
     ]
    }
@@ -39,11 +104,16 @@
    "rev": "49cb733faaba",
    "alterado": {
     "data": "2024-03-27",
-    "itens": [
+    "leis": [
      {
-      "onde": "Parágrafo único",
       "norma": "Lei 14.833",
-      "data": "2024-03-27"
+      "data": "2024-03-27",
+      "inc": [
+       "Parágrafo único"
+      ],
+      "linhas": [
+       "Parágrafo único"
+      ]
      }
     ]
    }
@@ -52,11 +122,16 @@
    "rev": "4b585e124e34",
    "alterado": {
     "data": "2026-08-04",
-    "itens": [
+    "leis": [
      {
-      "onde": "caput, III-A",
       "norma": "Lei 15.484",
-      "data": "2026-08-04"
+      "data": "2026-08-04",
+      "inc": [
+       "caput, III-A"
+      ],
+      "linhas": [
+       "caput, III-A"
+      ]
      }
     ]
    }
@@ -65,16 +140,18 @@
    "rev": "a20187e0c5e8",
    "alterado": {
     "data": "2026-08-04",
-    "itens": [
+    "leis": [
      {
-      "onde": "caput, V",
       "norma": "Lei 15.484",
-      "data": "2026-08-04"
-     },
-     {
-      "onde": "caput, IV",
-      "norma": "Lei 15.484",
-      "data": "2026-08-04"
+      "data": "2026-08-04",
+      "red": [
+       "caput, IV, b)",
+       "caput, V, b)"
+      ],
+      "linhas": [
+       "caput, IV",
+       "caput, V"
+      ]
      }
     ]
    }
@@ -83,11 +160,16 @@
    "rev": "2fdd0edd0504",
    "alterado": {
     "data": "2026-08-04",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 3º",
       "norma": "Lei 15.484",
-      "data": "2026-08-04"
+      "data": "2026-08-04",
+      "red": [
+       "§ 3º"
+      ],
+      "linhas": [
+       "§ 3º"
+      ]
      }
     ]
    }
@@ -96,26 +178,24 @@
    "rev": "cc84e19e9714",
    "alterado": {
     "data": "2026-08-04",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 5º, II",
       "norma": "Lei 15.484",
-      "data": "2026-08-04"
-     },
-     {
-      "onde": "§ 5º",
-      "norma": "Lei 15.484",
-      "data": "2026-08-04"
-     },
-     {
-      "onde": "§ 4º",
-      "norma": "Lei 15.484",
-      "data": "2026-08-04"
-     },
-     {
-      "onde": "caput, V",
-      "norma": "Lei 15.484",
-      "data": "2026-08-04"
+      "data": "2026-08-04",
+      "inc": [
+       "caput, V"
+      ],
+      "red": [
+       "§ 4º",
+       "§ 5º",
+       "§ 5º, II"
+      ],
+      "linhas": [
+       "caput, V",
+       "§ 4º",
+       "§ 5º",
+       "§ 5º, II"
+      ]
      }
     ]
    }
@@ -124,11 +204,16 @@
    "rev": "5476b3ef7e24",
    "alterado": {
     "data": "2026-08-04",
-    "itens": [
+    "leis": [
      {
-      "onde": "Parágrafo único",
       "norma": "Lei 15.484",
-      "data": "2026-08-04"
+      "data": "2026-08-04",
+      "red": [
+       "Parágrafo único"
+      ],
+      "linhas": [
+       "Parágrafo único"
+      ]
      }
     ]
    }
@@ -137,11 +222,16 @@
    "rev": "fd4b11599334",
    "alterado": {
     "data": "2024-07-30",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 6º",
       "norma": "Lei 14.939",
-      "data": "2024-07-30"
+      "data": "2024-07-30",
+      "red": [
+       "§ 6º"
+      ],
+      "linhas": [
+       "§ 6º"
+      ]
      }
     ]
    }
@@ -150,21 +240,22 @@
    "rev": "5ace05c262ad",
    "alterado": {
     "data": "2026-08-04",
-    "itens": [
+    "leis": [
      {
-      "onde": "caput, V",
       "norma": "Lei 15.484",
-      "data": "2026-08-04"
-     },
-     {
-      "onde": "caput, II",
-      "norma": "Lei 15.484",
-      "data": "2026-08-04"
-     },
-     {
-      "onde": "caput, I",
-      "norma": "Lei 15.484",
-      "data": "2026-08-04"
+      "data": "2026-08-04",
+      "inc": [
+       "caput, I, c)"
+      ],
+      "red": [
+       "caput, II",
+       "caput, V, a)"
+      ],
+      "linhas": [
+       "caput, I",
+       "caput, II",
+       "caput, V"
+      ]
      }
     ]
    }
@@ -173,11 +264,16 @@
    "rev": "c200f48e01ee",
    "alterado": {
     "data": "2026-08-04",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 8º",
       "norma": "Lei 15.484",
-      "data": "2026-08-04"
+      "data": "2026-08-04",
+      "inc": [
+       "artigo"
+      ],
+      "linhas": [
+       "caput"
+      ]
      }
     ]
    }
@@ -186,11 +282,16 @@
    "rev": "760d45ac82bc",
    "alterado": {
     "data": "2026-08-04",
-    "itens": [
+    "leis": [
      {
-      "onde": "Parágrafo único",
       "norma": "Lei 15.484",
-      "data": "2026-08-04"
+      "data": "2026-08-04",
+      "red": [
+       "Parágrafo único"
+      ],
+      "linhas": [
+       "Parágrafo único"
+      ]
      }
     ]
    }
@@ -199,16 +300,18 @@
    "rev": "c838f3828eac",
    "alterado": {
     "data": "2026-08-04",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 2º",
       "norma": "Lei 15.484",
-      "data": "2026-08-04"
-     },
-     {
-      "onde": "caput",
-      "norma": "Lei 15.484",
-      "data": "2026-08-04"
+      "data": "2026-08-04",
+      "red": [
+       "caput",
+       "§ 2º"
+      ],
+      "linhas": [
+       "caput",
+       "§ 2º"
+      ]
      }
     ]
    }
@@ -217,11 +320,16 @@
    "rev": "ca3dd980131d",
    "alterado": {
     "data": "2024-09-18",
-    "itens": [
+    "leis": [
      {
-      "onde": "caput",
       "norma": "Lei 14.976",
-      "data": "2024-09-18"
+      "data": "2024-09-18",
+      "red": [
+       "artigo"
+      ],
+      "linhas": [
+       "caput"
+      ]
      }
     ]
    }

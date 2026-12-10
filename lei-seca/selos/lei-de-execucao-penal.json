@@ -1,43 +1,115 @@
 {
  "lei": "lei-de-execucao-penal",
- "LEIA": "Selos da lei seca. 'selos' e 'ignorar' à mão; 'auto' gerado por ferramentas/lei-seca/selos.py --gera (não editar). Regra: lei-seca/LEIA-ME.md, seção 9.",
+ "LEIA": "Selos da lei seca. 'selos', 'ignorar' e 'pratica' à mão; 'auto' gerado por ferramentas/lei-seca/selos.py --gera (não editar). Regra: lei-seca/LEIA-ME.md, seção 9.",
  "selos": [],
  "ignorar": {},
+ "pratica": [
+  {
+   "unit": "n7210-1984-art-9-a",
+   "norma": "Lei 15.295",
+   "rev": "c0b3b9161c67",
+   "texto": "O condenado à reclusão em regime inicial fechado tem o perfil genético colhido ao entrar no presídio; o laudo é de perito oficial."
+  },
+  {
+   "unit": "n7210-1984-art-41-a",
+   "norma": "Lei 15.358",
+   "rev": "0e3f1e2b03ce",
+   "texto": "Encontros, no parlatório ou virtuais, de presos ligados a organização criminosa ultraviolenta ou milícia com visitantes podem ser gravados em áudio e vídeo."
+  },
+  {
+   "unit": "n7210-1984-art-41-b",
+   "norma": "Lei 15.358",
+   "rev": "1a940f4ee1de",
+   "texto": "A conversa monitorada entre advogado e cliente vai só ao juiz de controle da investigação, que decide se ela pode virar prova."
+  },
+  {
+   "unit": "n7210-1984-art-50",
+   "norma": "Lei 15.410",
+   "rev": "ba1860ad1100",
+   "texto": "É falta grave o preso em saída ou no aberto ou semiaberto se aproximar da residência ou do trabalho da vítima ou dos familiares dela."
+  },
+  {
+   "unit": "n7210-1984-art-52",
+   "norma": "Lei 15.410",
+   "rev": "3746bb248891",
+   "texto": "Vai para o regime disciplinar diferenciado o preso por violência doméstica contra a mulher que ameace ou agrida a vítima ou seus familiares."
+  },
+  {
+   "unit": "n7210-1984-art-52",
+   "norma": "Lei 15.407",
+   "rev": "3746bb248891",
+   "texto": "O pedido de inclusão no regime disciplinar diferenciado pode ser feito desde o recolhimento do preso, pelo diretor, outra autoridade administrativa ou o Ministério Público."
+  },
+  {
+   "unit": "n7210-1984-art-52",
+   "norma": "Lei 15.358",
+   "rev": "3746bb248891",
+   "texto": "A visita do preso no regime disciplinar diferenciado é gravada em áudio ou áudio e vídeo, com autorização judicial, e acompanhada por policial penal."
+  },
+  {
+   "unit": "n7210-1984-art-54",
+   "norma": "Lei 15.407",
+   "rev": "78e9858216d3",
+   "texto": "O juiz decide o pedido de regime disciplinar diferenciado em até 15 dias, mesmo sem manifestação do Ministério Público ou da defesa."
+  },
+  {
+   "unit": "n7210-1984-art-86",
+   "norma": "Lei 15.410",
+   "rev": "170c962cef7f",
+   "texto": "O preso por violência doméstica contra a mulher que ameace ou agrida a vítima ou familiares é transferido para presídio de outro estado ou federal."
+  },
+  {
+   "unit": "n7210-1984-art-86",
+   "norma": "Lei 15.358",
+   "rev": "170c962cef7f",
+   "texto": "Em motim ou rebelião, a administração pode transferir presos na hora e comunica ao juiz, que decide o destino em 24 horas."
+  },
+  {
+   "unit": "n7210-1984-art-112",
+   "norma": "Lei 15.402",
+   "rev": "9eb436171df6",
+   "texto": "Progressão: regra de 1/6 da pena e mérito; crime com violência ou grave ameaça exige 25% (primário) ou 30% (reincidente)."
+  },
+  {
+   "unit": "n7210-1984-art-112",
+   "norma": "Lei 15.358",
+   "rev": "9eb436171df6",
+   "texto": "Percentuais de hediondos reescritos; feminicídio de primário entrou no inciso VI (75%, sem livramento condicional) e o VI-A foi revogado."
+  },
+  {
+   "unit": "n7210-1984-art-126",
+   "norma": "Lei 15.402",
+   "rev": "3084e3e87049",
+   "texto": "Cumprir a pena em regime domiciliar não impede a remição."
+  }
+ ],
  "auto": {
   "n7210-1984-art-9-a": {
    "rev": "c0b3b9161c67",
    "alterado": {
     "data": "2025-12-19",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 9º",
       "norma": "Lei 15.295",
-      "data": "2025-12-19"
-     },
-     {
-      "onde": "§ 7º",
-      "norma": "Lei 15.295",
-      "data": "2025-12-19"
-     },
-     {
-      "onde": "§ 6º",
-      "norma": "Lei 15.295",
-      "data": "2025-12-19"
-     },
-     {
-      "onde": "§ 5º",
-      "norma": "Lei 15.295",
-      "data": "2025-12-19"
-     },
-     {
-      "onde": "§ 10",
-      "norma": "Lei 15.295",
-      "data": "2025-12-19"
-     },
-     {
-      "onde": "caput",
-      "norma": "Lei 15.295",
-      "data": "2025-12-19"
+      "data": "2025-12-19",
+      "inc": [
+       "§ 9º",
+       "§ 10"
+      ],
+      "red": [
+       "caput",
+       "§ 5º",
+       "§ 6º",
+       "§ 7º"
+      ],
+      "linhas": [
+       "caput",
+       "§ 5º",
+       "§ 6º",
+       "§ 7º",
+       "§ 9º",
+       "§ 10"
+      ]
      }
     ]
    }
@@ -46,16 +118,20 @@
    "rev": "3491b5778c64",
    "alterado": {
     "data": "2024-10-09",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 2º",
       "norma": "Lei 14.994",
-      "data": "2024-10-09"
-     },
-     {
-      "onde": "§ 1º",
-      "norma": "Lei 14.994",
-      "data": "2024-10-09"
+      "data": "2024-10-09",
+      "inc": [
+       "§ 2º"
+      ],
+      "red": [
+       "§ 1º"
+      ],
+      "linhas": [
+       "§ 1º",
+       "§ 2º"
+      ]
      }
     ]
    }
@@ -64,11 +140,16 @@
    "rev": "0e3f1e2b03ce",
    "alterado": {
     "data": "2026-03-24",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 2º",
       "norma": "Lei 15.358",
-      "data": "2026-03-24"
+      "data": "2026-03-24",
+      "inc": [
+       "artigo"
+      ],
+      "linhas": [
+       "caput"
+      ]
      }
     ]
    }
@@ -77,11 +158,16 @@
    "rev": "1a940f4ee1de",
    "alterado": {
     "data": "2026-03-24",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 3º",
       "norma": "Lei 15.358",
-      "data": "2026-03-24"
+      "data": "2026-03-24",
+      "inc": [
+       "artigo"
+      ],
+      "linhas": [
+       "caput"
+      ]
      }
     ]
    }
@@ -90,11 +176,16 @@
    "rev": "ba1860ad1100",
    "alterado": {
     "data": "2026-05-20",
-    "itens": [
+    "leis": [
      {
-      "onde": "caput, IX",
       "norma": "Lei 15.410",
-      "data": "2026-05-20"
+      "data": "2026-05-20",
+      "inc": [
+       "caput, IX"
+      ],
+      "linhas": [
+       "caput, IX"
+      ]
      }
     ]
    }
@@ -103,21 +194,36 @@
    "rev": "3746bb248891",
    "alterado": {
     "data": "2026-05-20",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 8º",
       "norma": "Lei 15.410",
-      "data": "2026-05-20"
+      "data": "2026-05-20",
+      "inc": [
+       "§ 8º"
+      ],
+      "linhas": [
+       "§ 8º"
+      ]
      },
      {
-      "onde": "§ 10",
       "norma": "Lei 15.407",
-      "data": "2026-05-11"
+      "data": "2026-05-11",
+      "inc": [
+       "§ 10"
+      ],
+      "linhas": [
+       "§ 10"
+      ]
      },
      {
-      "onde": "§ 6º",
       "norma": "Lei 15.358",
-      "data": "2026-03-24"
+      "data": "2026-03-24",
+      "red": [
+       "§ 6º"
+      ],
+      "linhas": [
+       "§ 6º"
+      ]
      }
     ]
    }
@@ -126,16 +232,20 @@
    "rev": "78e9858216d3",
    "alterado": {
     "data": "2026-05-11",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 3º",
       "norma": "Lei 15.407",
-      "data": "2026-05-11"
-     },
-     {
-      "onde": "§ 2º",
-      "norma": "Lei 15.407",
-      "data": "2026-05-11"
+      "data": "2026-05-11",
+      "inc": [
+       "§ 3º"
+      ],
+      "red": [
+       "§ 2º"
+      ],
+      "linhas": [
+       "§ 2º",
+       "§ 3º"
+      ]
      }
     ]
    }
@@ -144,11 +254,16 @@
    "rev": "515c069d8408",
    "alterado": {
     "data": "2024-04-11",
-    "itens": [
+    "leis": [
      {
-      "onde": "caput, V",
       "norma": "Lei 14.843",
-      "data": "2024-04-11"
+      "data": "2024-04-11",
+      "inc": [
+       "caput, V, j)"
+      ],
+      "linhas": [
+       "caput, V"
+      ]
      }
     ]
    }
@@ -157,21 +272,40 @@
    "rev": "170c962cef7f",
    "alterado": {
     "data": "2026-05-20",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 4º",
       "norma": "Lei 15.410",
-      "data": "2026-05-20"
+      "data": "2026-05-20",
+      "red": [
+       "§ 4º"
+      ],
+      "linhas": [
+       "§ 4º"
+      ]
      },
      {
-      "onde": "§ 5º",
       "norma": "Lei 15.358",
-      "data": "2026-03-24"
+      "data": "2026-03-24",
+      "inc": [
+       "§ 5º"
+      ],
+      "red": [
+       "§ 3º"
+      ],
+      "linhas": [
+       "§ 3º",
+       "§ 5º"
+      ]
      },
      {
-      "onde": "§ 3º",
-      "norma": "Lei 15.358",
-      "data": "2026-03-24"
+      "norma": "Lei 14.994",
+      "data": "2024-10-09",
+      "inc": [
+       "§ 4º"
+      ],
+      "linhas": [
+       "§ 4º"
+      ]
      }
     ]
    }
@@ -180,36 +314,66 @@
    "rev": "9eb436171df6",
    "alterado": {
     "data": "2026-05-08",
-    "itens": [
+    "leis": [
      {
-      "onde": "caput, III",
       "norma": "Lei 15.402",
-      "data": "2026-05-08"
+      "data": "2026-05-08",
+      "red": [
+       "caput",
+       "caput, I",
+       "caput, II",
+       "caput, III"
+      ],
+      "linhas": [
+       "caput",
+       "caput, I",
+       "caput, II",
+       "caput, III"
+      ]
      },
      {
-      "onde": "caput, II",
-      "norma": "Lei 15.402",
-      "data": "2026-05-08"
-     },
-     {
-      "onde": "caput, I",
-      "norma": "Lei 15.402",
-      "data": "2026-05-08"
-     },
-     {
-      "onde": "caput",
-      "norma": "Lei 15.402",
-      "data": "2026-05-08"
-     },
-     {
-      "onde": "caput, VIII",
       "norma": "Lei 15.358",
-      "data": "2026-03-24"
+      "data": "2026-03-24",
+      "inc": [
+       "caput, VI, d)"
+      ],
+      "red": [
+       "caput, V",
+       "caput, VI",
+       "caput, VI, b)",
+       "caput, VII",
+       "caput, VIII"
+      ],
+      "rev": [
+       "caput, VI-A"
+      ],
+      "linhas": [
+       "caput, V",
+       "caput, VI",
+       "caput, VI-A",
+       "caput, VII",
+       "caput, VIII"
+      ]
      },
      {
-      "onde": "caput, VII",
-      "norma": "Lei 15.358",
-      "data": "2026-03-24"
+      "norma": "Lei 14.994",
+      "data": "2024-10-09",
+      "inc": [
+       "caput, VI-A"
+      ],
+      "linhas": [
+       "caput, VI-A"
+      ]
+     },
+     {
+      "norma": "Lei 14.843",
+      "data": "2024-04-11",
+      "red": [
+       "§ 1º"
+      ],
+      "linhas": [
+       "§ 1º"
+      ]
      }
     ]
    }
@@ -218,11 +382,16 @@
    "rev": "f2c72910057a",
    "alterado": {
     "data": "2024-04-11",
-    "itens": [
+    "leis": [
      {
-      "onde": "caput, II",
       "norma": "Lei 14.843",
-      "data": "2024-04-11"
+      "data": "2024-04-11",
+      "red": [
+       "caput, II"
+      ],
+      "linhas": [
+       "caput, II"
+      ]
      }
     ]
    }
@@ -231,11 +400,16 @@
    "rev": "b352d51ad8c0",
    "alterado": {
     "data": "2024-04-11",
-    "itens": [
+    "leis": [
      {
-      "onde": "caput",
       "norma": "Lei 14.843",
-      "data": "2024-04-11"
+      "data": "2024-04-11",
+      "red": [
+       "caput"
+      ],
+      "linhas": [
+       "caput"
+      ]
      }
     ]
    }
@@ -244,11 +418,16 @@
    "rev": "5233dd42bb6d",
    "alterado": {
     "data": "2025-12-05",
-    "itens": [
+    "leis": [
      {
-      "onde": "caput",
       "norma": "Lei 15.280",
-      "data": "2025-12-05"
+      "data": "2025-12-05",
+      "inc": [
+       "artigo"
+      ],
+      "linhas": [
+       "caput"
+      ]
      }
     ]
    }
@@ -257,16 +436,20 @@
    "rev": "c00ac5b18513",
    "alterado": {
     "data": "2024-04-11",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 3º",
       "norma": "Lei 14.843",
-      "data": "2024-04-11"
-     },
-     {
-      "onde": "§ 2º",
-      "norma": "Lei 14.843",
-      "data": "2024-04-11"
+      "data": "2024-04-11",
+      "inc": [
+       "§ 3º"
+      ],
+      "red": [
+       "§ 2º"
+      ],
+      "linhas": [
+       "§ 2º",
+       "§ 3º"
+      ]
      }
     ]
    }
@@ -275,11 +458,16 @@
    "rev": "3084e3e87049",
    "alterado": {
     "data": "2026-05-08",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 9º",
       "norma": "Lei 15.402",
-      "data": "2026-05-08"
+      "data": "2026-05-08",
+      "inc": [
+       "§ 9º"
+      ],
+      "linhas": [
+       "§ 9º"
+      ]
      }
     ]
    }
@@ -288,11 +476,16 @@
    "rev": "d5d6bd57054b",
    "alterado": {
     "data": "2024-04-11",
-    "itens": [
+    "leis": [
      {
-      "onde": "§ 2º",
       "norma": "Lei 14.843",
-      "data": "2024-04-11"
+      "data": "2024-04-11",
+      "inc": [
+       "§ 2º, e)"
+      ],
+      "linhas": [
+       "§ 2º"
+      ]
      }
     ]
    }
@@ -301,21 +494,20 @@
    "rev": "433840b2f7cf",
    "alterado": {
     "data": "2024-04-11",
-    "itens": [
+    "leis": [
      {
-      "onde": "caput, VIII",
       "norma": "Lei 14.843",
-      "data": "2024-04-11"
-     },
-     {
-      "onde": "caput, VII",
-      "norma": "Lei 14.843",
-      "data": "2024-04-11"
-     },
-     {
-      "onde": "caput, VI",
-      "norma": "Lei 14.843",
-      "data": "2024-04-11"
+      "data": "2024-04-11",
+      "inc": [
+       "caput, VI",
+       "caput, VII",
+       "caput, VIII"
+      ],
+      "linhas": [
+       "caput, VI",
+       "caput, VII",
+       "caput, VIII"
+      ]
      }
     ]
    }
@@ -324,16 +516,18 @@
    "rev": "b012ba9d1276",
    "alterado": {
     "data": "2024-04-11",
-    "itens": [
+    "leis": [
      {
-      "onde": "Parágrafo único, VIII",
       "norma": "Lei 14.843",
-      "data": "2024-04-11"
-     },
-     {
-      "onde": "Parágrafo único, IX",
-      "norma": "Lei 14.843",
-      "data": "2024-04-11"
+      "data": "2024-04-11",
+      "inc": [
+       "Parágrafo único, VIII",
+       "Parágrafo único, IX"
+      ],
+      "linhas": [
+       "Parágrafo único, VIII",
+       "Parágrafo único, IX"
+      ]
      }
     ]
    }
@@ -342,11 +536,26 @@
    "rev": "55ca6feba9e7",
    "alterado": {
     "data": "2025-12-05",
-    "itens": [
+    "leis": [
      {
-      "onde": "caput",
       "norma": "Lei 15.280",
-      "data": "2025-12-05"
+      "data": "2025-12-05",
+      "red": [
+       "artigo"
+      ],
+      "linhas": [
+       "caput"
+      ]
+     },
+     {
+      "norma": "Lei 14.994",
+      "data": "2024-10-09",
+      "inc": [
+       "artigo"
+      ],
+      "linhas": [
+       "caput"
+      ]
      }
     ]
    }

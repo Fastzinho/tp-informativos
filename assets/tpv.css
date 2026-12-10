@@ -14,19 +14,21 @@
 .tpv * { box-sizing: border-box; }
 
 /* Painel de abertura */
-.tpv-hero { position: relative; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 18px; background: var(--tpv-verde); color: #fff; overflow: hidden; }
-.tpv-hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(242,227,191,.22), rgba(242,227,191,0) 70%); pointer-events: none; }
+/* 0.68.1: sem overflow:hidden (ele cortava a lista da busca dentro do painel); o brilho do canto virou fundo, que já respeita a borda arredondada. */
+.tpv-hero { position: relative; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 18px; background: radial-gradient(circle 156px at calc(100% - 50px) 50px, rgba(242,227,191,.22), rgba(242,227,191,0) 70%), var(--tpv-verde); color: #fff; }
 .tpv-hero__olho { margin: 0 0 .5rem; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tpv-marca); }
 .tpv-hero__titulo { display: block; margin: 0 0 1rem; font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: #fff; }
 .tpv-hero__nota { margin: 1rem 0 0; max-width: 46rem; font-size: 1rem; line-height: 1.55; color: rgba(255,255,255,.86); }
 
 /* Busca de temas */
-.tpv-busca { position: relative; max-width: 44rem; }
+.tpv-busca { position: relative; z-index: 30; max-width: 44rem; }
 .tpv-busca input { width: 100%; min-height: 54px; padding: .75rem 1rem; border: 2px solid transparent; border-radius: 12px; font: inherit; font-size: 1.05rem; color: var(--tpv-tinta); background: #fff; }
 .tpv-busca input:focus-visible { outline: 3px solid var(--tpv-marca); outline-offset: 2px; }
-.tpv-busca__lista { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: .35rem; list-style: none; border-radius: 12px; background: #fff; box-shadow: 0 14px 40px rgba(20,40,32,.22); max-height: 22rem; overflow: auto; }
+.tpv-busca__lista { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: .35rem; list-style: none; border-radius: 12px; background: #fff; box-shadow: 0 14px 40px rgba(20,40,32,.22); max-height: min(26rem, 60vh); max-height: min(26rem, 60dvh); overflow: auto; overscroll-behavior: contain; }
+.tpv-busca__lista li { margin: 0; }
 .tpv-busca__lista a { display: block; padding: .6rem .75rem; border-radius: 8px; color: var(--tpv-tinta); text-decoration: none; }
 .tpv-busca__lista a:hover, .tpv-busca__lista a:focus-visible, .tpv-busca__lista a.is-ativo { background: var(--tpv-nevoa); outline: none; }
+.tpv-busca__lista a.is-ativo { box-shadow: inset 3px 0 0 var(--tpv-verde); }
 .tpv-busca__lista small { display: block; color: var(--tpv-suave); font-size: .82rem; }
 .tpv-busca__vazio { padding: .6rem .75rem; color: var(--tpv-suave); }
 
