@@ -336,3 +336,6 @@ button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px cu
 .tpn-texto details summary { cursor: pointer; font-weight: 600; margin: .5rem 0 1rem; }
 .tpn-fonte { font-size: .9rem; color: var(--tp-suave, #666); }
 .tpv-chip.tpn-chip { background: var(--tp-destaque-claro, #fff3d6); }
+/* 0.64.0: ponte entre a página da norma (texto) e a comentada */
+.tpn-ponte { margin: 1.25rem 0; padding: .85rem 1rem; border: 1px solid var(--tp-borda, #e3e3e3); border-radius: 10px; background: var(--tp-fundo-suave, #f7f7f9); }
+.tpn-ponte a { text-decoration: none; }
