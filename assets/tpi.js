@@ -1649,7 +1649,7 @@
     if (i === atual) return;
     atual = i;
     links.forEach(function (a, j) { if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    var a = links[i], box = nav.closest(".tpi-lateral__fixo");
+    var a = links[i], box = nav;
     if (a && box && box.scrollHeight > box.clientHeight) {
       var r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
       if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - 40;
