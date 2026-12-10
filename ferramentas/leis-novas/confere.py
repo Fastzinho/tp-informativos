@@ -77,6 +77,9 @@ def confere(arq):
         site = alt.get("site")
         if site and not os.path.exists(os.path.join(RAIZ, "lei-seca", site + ".json")):
             erros.append(f"alteradas: lei-seca/{site}.json não existe (deixe site vazio)")
+    ls = d.get("lei_seca")
+    if ls and not os.path.exists(os.path.join(RAIZ, "lei-seca", ls + ".json")):
+        erros.append(f"lei_seca: lei-seca/{ls}.json não existe (lei autônoma só ganha o campo quando a lei seca dela entra)")
     for b in blocos:
         if b.get("tipo") == "fixacao" and b.get("gabarito") not in [a[:1] for a in b.get("alternativas", [])]:
             erros.append("fixação: gabarito não bate com nenhuma alternativa")

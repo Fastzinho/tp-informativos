@@ -32,6 +32,7 @@ Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex
 | `vigencia` | o que diz o artigo de vigência (data da publicação, vacatio de N dias...). MP: "perde a eficácia em ... se não for convertida em lei" |
 | `situacao` | "Em vigor", "Aguardando vigência", "MP em tramitação", "Convertida na Lei ...", "Perdeu a eficácia" |
 | `fonte` | link https oficial (Senado, Planalto, Câmara, LexML ou DOU) |
+| `lei_seca` | só lei autônoma que já tem lei seca completa: slug em `lei-seca/` (seção 6a); a página da norma vira redirecionamento |
 | `alteradas` | `[{lei, site, rotulos, mudanca}]`: `site` é o slug da lei em `lei-seca/` (vazio se não tem página); `rotulos` vira link para o artigo na lei seca |
 | `texto` | gerado por `texto.py` (nunca à mão): `[{t, cit}]`, `cit` = trecho entre aspas (dispositivo alterado). Norma com mais de 6 mil caracteres aparece recolhida |
 | `blocos` | o comentário, nos mesmos blocos da lei seca (`lei-seca/LEIA-ME.md`, seção Blocos, formato novo) |
@@ -49,6 +50,11 @@ Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex
 
 ## 6. Pacote completo (Jonatan, 10/12/2026)
 A página é só uma parte. Cada norma relevante sai resolvida no mesmo dia: texto no acervo do app e na lei seca do site, comentário do artigo alterado revisto, cadernos corrigidos, questões existentes atualizadas e questões novas para cada dispositivo novo ou alterado. Passo a passo em `docs/rotinas/leis-novas.md`.
+
+## 6a. Por tipo de norma (Jonatan, 10/12/2026)
+- **Norma que altera lei existente** (a maioria; ex.: Lei 15.438/2026): fica com a página própria (`/lei-seca/<slug>/`, texto integral + o que muda). Ela pega a busca pelo número enquanto a norma é notícia. O comentário de fundo vai para o **artigo alterado** (`/lei-seca/<lei>/art-N-comentado/`), onde a busca fica depois ("art. 103 CP"); a página da norma linka para ele em `alteradas`.
+- **Lei autônoma relevante** (cria estatuto, instituto ou regime próprio que cai em prova): primeiro sai a página da norma, como qualquer outra. Depois ela entra na lei seca completa (`lei-seca/<nome>.json`, comentário artigo por artigo, mesmo fluxo e régua do `lei-seca/LEIA-ME.md`), em levas próprias e com o tamanho anunciado ao Jonatan antes (tokens). Quando a página da lei seca estiver publicada, a norma ganha `"lei_seca": "<nome>"`: o endereço da norma passa a redirecionar (301) para a lei comentada, sai do sitemap e o card da vitrine aponta para lá.
+- Nunca duas páginas indexáveis para a mesma norma (texto numa, comentário noutra): disputariam a mesma busca.
 
 ## 7. Conferência
 `python3 -I ferramentas/leis-novas/confere.py` com zero problemas antes do PR. No PR, o workflow roda o mesmo e testa se as fontes respondem ao GitHub.
