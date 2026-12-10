@@ -61,7 +61,14 @@ jobs:
           sudo apt-get install -y -qq sshpass rsync >/dev/null
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           if [ -n "$CHAVE" ]; then printf '%s\n' "$CHAVE" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy; fi
-          ssh-keyscan -p "${PORT:-65002}" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          # Até 5 tentativas (10/12/2026): 3 deploys do dia falharam só aqui, por queda passageira do SSH da
+          # Hostinger, e o deploy seguinte passou sem mudança nenhuma.
+          for i in 1 2 3 4 5; do
+            if ssh-keyscan -T 15 -p "${PORT:-65002}" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null && [ -s ~/.ssh/known_hosts ]; then break; fi
+            [ "$i" = 5 ] && { echo "::error::O SSH da Hostinger não respondeu em 5 tentativas."; exit 1; }
+            echo "SSH não respondeu (tentativa $i de 5); nova tentativa em $((i * 10)) s."
+            sleep $((i * 10))
+          done
 
       - name: Enviar o plugin
         if: steps.cfg.outputs.ok == '1'
