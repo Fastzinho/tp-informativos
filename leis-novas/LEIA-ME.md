@@ -20,6 +20,7 @@ Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex
 ## 4. Onde fica
 - Um arquivo por norma: `leis-novas/<slug>.json`, com slug `lei-N-AAAA`, `lc-N-AAAA`, `mp-N-AAAA` ou `ec-N-AAAA` (N sem ponto). O nome nunca muda depois de publicado.
 - Estado do vigia (o que já foi visto e o que está pendente): `estado.json` no branch `vigia-leis-novas`. Não editar à mão. A norma vira "publicada" sozinha quando o arquivo dela chega ao main.
+- Norma pendente que a rotina leu e decidiu não virar página (ex.: o artigo que mexia na lei de prova foi vetado): entra em `ferramentas/leis-novas/fora.json` (`{"<slug>": "motivo"}`) no PR do dia. O vigia passa a norma para "fora" e ela sai das pendências.
 
 ### Campos
 | campo | uso |

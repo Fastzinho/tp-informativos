@@ -220,6 +220,9 @@ def main():
     estado = json.load(open(arq_estado, encoding="utf-8")) if os.path.exists(arq_estado) else {"normas": {}}
     normas = estado.setdefault("normas", {})
     paginas = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(a.main, "leis-novas"))} if os.path.isdir(os.path.join(a.main, "leis-novas")) else set()
+    # Normas que a rotina leu e decidiu não virar página (ex.: o trecho de prova foi vetado): {slug: motivo}
+    arq_fora = os.path.join(a.main, "ferramentas", "leis-novas", "fora.json")
+    fora = json.load(open(arq_fora, encoding="utf-8")) if os.path.exists(arq_fora) else {}
 
     novas = 0
     for d in docs:
@@ -255,6 +258,11 @@ def main():
             novas += 1
         if s in paginas:
             normas[s]["status"] = "publicada"
+
+    for s, motivo in fora.items():
+        if s in normas and normas[s]["status"] != "publicada":
+            normas[s]["status"] = "fora"
+            normas[s]["motivo_fora"] = motivo
 
     pend = sorted((k for k, v in normas.items() if v["status"] == "pendente"), key=lambda k: (normas[k]["prioridade"] != "alta", normas[k]["data"]))
     estado["atualizado"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
