@@ -356,7 +356,7 @@ function tpn_alteradas_html( $d ) {
    "Adicionar ao app" (tpi.js grava em tp_records) e mesmo .txt do Anki, com escolha card a card.
    Baralho "<disciplina>::Legislação recente": o 1º nível casa com a disciplina do app (Estudo inteligente). */
 function tpn_tag( $d ) {
-	return strtolower( str_replace( array( ' ', '/' ), array( '', '_' ), tpn_curto( $d ) ) ); // ec142_2026
+	return strtolower( str_replace( array( ' ', '.', '/' ), array( '', '', '_' ), tpn_curto( $d ) ) ); // ec142_2026
 }
 function tpn_cards_app( $id ) {
 	$d    = tpn_dados( $id );
