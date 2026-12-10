@@ -57,11 +57,22 @@ jobs:
 
       - name: Preparar SSH
         if: steps.cfg.outputs.ok == '1'
+        # 10/12/2026: deploys 383 e 387 caíram aqui em silêncio (ssh-keyscan sem resposta do servidor, erro escondido).
+        # Agora tenta 4 vezes, mostra o motivo e só instala o sshpass quando o deploy usa senha.
         run: |
-          sudo apt-get install -y -qq sshpass rsync >/dev/null
+          command -v rsync >/dev/null || sudo apt-get install -y -qq rsync
+          if [ -n "$SSHPASS" ] && [ -z "$CHAVE" ]; then command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass; fi
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           if [ -n "$CHAVE" ]; then printf '%s\n' "$CHAVE" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy; fi
-          ssh-keyscan -p "${PORT:-65002}" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          for i in 1 2 3 4; do
+            if ssh-keyscan -T 15 -p "${PORT:-65002}" "$HOST" > /tmp/kh 2>/tmp/kh.err && [ -s /tmp/kh ]; then
+              cat /tmp/kh >> ~/.ssh/known_hosts; exit 0
+            fi
+            echo "Tentativa $i: o servidor não respondeu ao SSH ($(tail -1 /tmp/kh.err 2>/dev/null)). Nova tentativa em $((i * 10)) s."
+            sleep $((i * 10))
+          done
+          echo "::error::O servidor da Hostinger não respondeu ao SSH em 4 tentativas. Rode de novo em Actions > Deploy > Run workflow."
+          exit 1
 
       - name: Enviar o plugin
         if: steps.cfg.outputs.ok == '1'
