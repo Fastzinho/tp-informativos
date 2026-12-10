@@ -339,3 +339,6 @@ button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px cu
 /* 0.64.0: ponte entre a página da norma (texto) e a comentada */
 .tpn-ponte { margin: 1.25rem 0; padding: .85rem 1rem; border: 1px solid var(--tp-borda, #e3e3e3); border-radius: 10px; background: var(--tp-fundo-suave, #f7f7f9); }
 .tpn-ponte a { text-decoration: none; }
+/* 0.68.3: legislação comentada no formato das edições dos informativos, até 3 colunas (Leis | EC e LC | MP) */
+@media (min-width: 1000px) { .tpn-edicoes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tpn-edicoes .tpi-edicoes__lista--grade { grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr)); }
