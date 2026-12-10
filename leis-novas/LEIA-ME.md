@@ -47,5 +47,8 @@ Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex
 6. MP: dizer o prazo (60 dias prorrogáveis por mais 60) e atualizar a `situacao` quando for convertida ou perder a eficácia (a rotina confere as MPs publicadas uma vez por semana).
 7. Vocabulário público: "questões"; nunca "grátis".
 
-## 6. Conferência
+## 6. Pacote completo (Jonatan, 10/12/2026)
+A página é só uma parte. Cada norma relevante sai resolvida no mesmo dia: texto no acervo do app e na lei seca do site, comentário do artigo alterado revisto, cadernos corrigidos, questões existentes atualizadas e questões novas para cada dispositivo novo ou alterado. Passo a passo em `docs/rotinas/leis-novas.md`.
+
+## 7. Conferência
 `python3 -I ferramentas/leis-novas/confere.py` com zero problemas antes do PR. No PR, o workflow roda o mesmo e testa se as fontes respondem ao GitHub.
