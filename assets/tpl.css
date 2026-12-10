@@ -309,3 +309,9 @@ button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px cu
 	.tpl-tab .tpl-selo-tab { font-size: .74rem; }
 	.tpl-tab .tpl-selo-tab th, .tpl-tab .tpl-selo-tab td { padding: .3rem .28rem; }
 }
+
+/* 0.60.0: busca dinâmica no texto da lei (tplb.js). */
+.tpl-busca-status { margin: -.2rem 0 0; font-size: .85rem; color: var(--tpi-suave); }
+.tpl-busca-status:empty { display: none; }
+.tpl-texto.is-buscando [hidden] { display: none !important; }
+::highlight(tpl-busca) { background-color: #ffcf70; color: #1f2a24; }

@@ -854,6 +854,7 @@ function tpl_pagina_lei( $id ) {
 	$h .= '<div class="tpc-grade">';
 
 	// Sumário: um item por Título, agrupado por Parte e Livro; a busca acha também o número e a rubrica dos artigos.
+	// 0.60.0: com 3+ letras, a busca filtra também o texto da lei (assets/tplb.js), artigo por artigo.
 	$h    .= '<nav class="tpc-sumario" aria-label="Sumário da lei"><label class="tpc-rotulo" for="tpc-busca">Buscar na lei</label><input id="tpc-busca" class="tpc-busca" type="search" placeholder="Ex.: 121, furto, prescrição" autocomplete="off" data-tpl-busca><ol class="tpc-sumario__lista">';
 	$grupo = null;
 	foreach ( $pts as $pt ) {
@@ -979,6 +980,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', $dep, TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ) ) );
+	// 0.60.0: busca dinâmica no texto da lei (tplb.js, ~3 KB), só na página da lei, depois do tpi.js (filtro dos títulos).
+	if ( tpl_eh_lei( get_queried_object_id() ) ) {
+		wp_enqueue_script( 'tp-lei-busca', TPI_URL . 'assets/tplb.js', array( 'tp-informativos' ), TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
 }, 11 );
 add_filter( 'body_class', function ( $c ) {
 	if ( is_singular( 'lei_seca' ) ) {
