@@ -58,7 +58,7 @@ function tpn_url_comentada( $p ) {
 /* H1 e title: a norma ("Lei 15.438/2026: texto integral") e o comentário ("Lei 15.438/2026 comentada: <assunto>"). */
 function tpn_titulo_vista( $id, $comentada ) {
 	$d = tpn_dados( $id );
-	$t = (string) get_the_title( $id );
+	$t = (string) get_post_field( 'post_title', $id ); // não get_the_title: o filtro the_title chama esta função (recursão)
 	if ( ! $comentada ) {
 		return tpn_curto( $d ) . ': texto integral';
 	}
