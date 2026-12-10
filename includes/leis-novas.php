@@ -41,7 +41,30 @@ add_action( 'init', function () {
 		)
 	);
 	add_rewrite_rule( '^lei-seca/((?:lei|lc|mp|ec)-[0-9]+-[0-9]{4})/?$', 'index.php?lei_nova=$matches[1]', 'top' );
+	// 0.64.0 (Jonatan, 10/12/2026): uma página para a norma (texto integral) e outra para o comentário, como a lei seca.
+	add_rewrite_rule( '^lei-seca/((?:lei|lc|mp|ec)-[0-9]+-[0-9]{4})/comentada/?$', 'index.php?lei_nova=$matches[1]&tpn_vista=comentada', 'top' );
 }, 20 );
+add_filter( 'query_vars', function ( $v ) {
+	$v[] = 'tpn_vista';
+	return $v;
+} );
+/* Página do comentário (/lei-seca/<slug>/comentada/) ou página da norma (/lei-seca/<slug>/, texto integral). */
+function tpn_comentada() {
+	return is_singular( 'lei_nova' ) && 'comentada' === get_query_var( 'tpn_vista' );
+}
+function tpn_url_comentada( $p ) {
+	return trailingslashit( get_permalink( $p ) ) . 'comentada/';
+}
+/* H1 e title: a norma ("Lei 15.438/2026: texto integral") e o comentário ("Lei 15.438/2026 comentada: <assunto>"). */
+function tpn_titulo_vista( $id, $comentada ) {
+	$d = tpn_dados( $id );
+	$t = (string) get_the_title( $id );
+	if ( ! $comentada ) {
+		return tpn_curto( $d ) . ': texto integral';
+	}
+	$c = tpn_curto( $d );
+	return 0 === strpos( $t, $c . ':' ) ? $c . ' comentada:' . substr( $t, strlen( $c ) + 1 ) : $t;
+}
 add_filter( 'post_type_link', function ( $link, $post ) {
 	return 'lei_nova' === $post->post_type ? home_url( '/lei-seca/' . $post->post_name . '/' ) : $link;
 }, 10, 2 );
@@ -205,13 +228,32 @@ add_filter( 'rank_math/sitemap/entry', function ( $url, $tipo, $obj ) {
 	return $url;
 }, 10, 3 );
 add_filter( 'rank_math/frontend/title', function ( $title ) {
-	return is_singular( 'lei_nova' ) ? get_the_title( get_queried_object_id() ) : $title;
+	return is_singular( 'lei_nova' ) ? tpn_titulo_vista( get_queried_object_id(), tpn_comentada() ) : $title;
 } );
 add_filter( 'rank_math/frontend/description', function ( $desc ) {
-	if ( '' !== (string) $desc || ! is_singular( 'lei_nova' ) ) {
+	if ( ! is_singular( 'lei_nova' ) ) {
 		return $desc;
 	}
-	return wp_strip_all_tags( (string) ( tpn_dados( get_queried_object_id() )['resumo'] ?? '' ) );
+	$d = tpn_dados( get_queried_object_id() );
+	if ( tpn_comentada() ) {
+		return wp_strip_all_tags( (string) ( $d['resumo'] ?? '' ) );
+	}
+	return wp_html_excerpt( 'Texto integral da ' . tpn_curto( $d ) . '. ' . (string) ( $d['ementa'] ?? '' ), 300, '...' );
+} );
+add_filter( 'rank_math/frontend/canonical', function ( $c ) {
+	return tpn_comentada() ? tpn_url_comentada( get_queried_object_id() ) : $c;
+} );
+add_filter( 'the_title', function ( $t, $id = 0 ) {
+	if ( is_singular( 'lei_nova' ) && (int) $id === get_queried_object_id() && ! is_admin() ) {
+		return tpn_titulo_vista( $id, tpn_comentada() );
+	}
+	return $t;
+}, 10, 2 );
+add_filter( 'document_title_parts', function ( $p ) {
+	if ( is_singular( 'lei_nova' ) ) {
+		$p['title'] = tpn_titulo_vista( get_queried_object_id(), tpn_comentada() );
+	}
+	return $p;
 } );
 
 /* Schema: Article sobre a Legislation, com a data da norma e a revisão. */
@@ -223,7 +265,7 @@ add_action( 'wp_head', function () {
 	$d      = tpn_dados( $id );
 	$a      = function_exists( 'tpi_autor' ) ? tpi_autor() : array( 'nome' => get_bloginfo( 'name' ), 'url' => home_url( '/' ) );
 	$pessoa = array( '@type' => 'Person', 'name' => $a['nome'], 'url' => $a['url'] );
-	$url    = get_permalink( $id );
+	$url    = tpn_comentada() ? tpn_url_comentada( $id ) : get_permalink( $id );
 	$tipos  = array( 'LEI' => 'Lei ordinária', 'LCP' => 'Lei complementar', 'MPV' => 'Medida provisória', 'EMC' => 'Emenda constitucional' );
 	$leg    = array_filter( array(
 		'@type'                 => 'Legislation',
@@ -234,7 +276,11 @@ add_action( 'wp_head', function () {
 		'legislationJurisdiction' => 'BR',
 		'url'                   => $d['fonte'] ?? '',
 	) );
-	$page = array( '@type' => 'WebPage', '@id' => $url, 'url' => $url, 'name' => wp_strip_all_tags( get_the_title( $id ) ), 'inLanguage' => 'pt-BR' );
+	$page = array( '@type' => 'WebPage', '@id' => $url, 'url' => $url, 'name' => wp_strip_all_tags( tpn_titulo_vista( $id, tpn_comentada() ) ), 'inLanguage' => 'pt-BR' );
+	if ( ! tpn_comentada() ) {
+		// Página da norma: o texto é a própria Legislation; o Article (comentário) fica na página /comentada/.
+		$page['about'] = $leg;
+	}
 	if ( ! empty( $d['revisado_em'] ) ) {
 		$page['reviewedBy']   = $pessoa;
 		$page['lastReviewed'] = $d['revisado_em'];
@@ -242,7 +288,7 @@ add_action( 'wp_head', function () {
 	$art = array(
 		'@type'               => 'Article',
 		'@id'                 => $url . '#article',
-		'headline'            => wp_strip_all_tags( get_the_title( $id ) ),
+		'headline'            => wp_strip_all_tags( tpn_titulo_vista( $id, tpn_comentada() ) ),
 		'description'         => wp_strip_all_tags( (string) ( $d['resumo'] ?? '' ) ),
 		'datePublished'       => get_post_time( 'c', true, $id ),
 		'dateModified'        => get_post_modified_time( 'c', true, $id ),
@@ -256,11 +302,15 @@ add_action( 'wp_head', function () {
 	$hub = get_page_by_path( 'lei-seca' );
 	$bc  = array( '@type' => 'BreadcrumbList', 'itemListElement' => array() );
 	$it  = $hub ? array( array( 'Lei seca', get_permalink( $hub ) ) ) : array();
-	$it[] = array( wp_strip_all_tags( get_the_title( $id ) ), $url );
+	$it[] = array( tpn_curto( $d ), get_permalink( $id ) );
+	if ( tpn_comentada() ) {
+		$it[] = array( 'Comentada', $url );
+	}
 	foreach ( $it as $i => $x ) {
 		$bc['itemListElement'][] = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => $x[0], 'item' => $x[1] );
 	}
-	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => array( $page, $art, $bc ) ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+	$graph = tpn_comentada() ? array( $page, $art, $bc ) : array( $page, $bc );
+	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }, 30 );
 
 /* Página: ficha da norma, o comentário (blocos da lei seca), leis alteradas com link para o artigo no site e a fonte. */
@@ -283,11 +333,32 @@ function tpn_link_alterada( $alt ) {
 	}
 	return implode( ', ', $out );
 }
-function tpn_pagina( $id ) {
+function tpn_texto_html( $d ) {
+	$h = '';
+	foreach ( (array) ( $d['texto'] ?? array() ) as $par ) {
+		$t  = (string) ( $par['t'] ?? '' );
+		$h .= '<p' . ( ! empty( $par['cit'] ) ? ' class="tpn-cit"' : ( preg_match( '/^Art\.\s/u', $t ) ? ' class="tpn-art"' : '' ) ) . '>' . esc_html( $t ) . '</p>';
+	}
+	return $h;
+}
+function tpn_alteradas_html( $d ) {
+	if ( empty( $d['alteradas'] ) ) {
+		return '';
+	}
+	$h = '<section class="tpl-sec" id="leis-alteradas"><h2>Leis alteradas</h2><ul>';
+	foreach ( (array) $d['alteradas'] as $alt ) {
+		$h .= '<li><strong>' . esc_html( $alt['lei'] ?? '' ) . '</strong>: ' . esc_html( $alt['mudanca'] ?? '' ) . ( ! empty( $alt['rotulos'] ) ? ' (' . tpn_link_alterada( $alt ) . ')' : '' ) . '</li>';
+	}
+	return $h . '</ul></section>';
+}
+/* 0.64.0 (Jonatan, 10/12/2026): como na lei seca, a norma tem duas páginas.
+   /lei-seca/<slug>/            página da norma: ficha, texto integral (aberto) e link para a comentada.
+   /lei-seca/<slug>/comentada/  página do comentário: o que muda, blocos, fixação, leis alteradas e link para o texto. */
+function tpn_pagina( $id, $comentada = false ) {
 	$d    = tpn_dados( $id );
 	$fich = array(
 		'Norma'     => esc_html( $d['norma'] ?? '' ),
-		'Ementa'    => esc_html( $d['ementa'] ?? '' ),
+		'Ementa'    => $comentada ? '' : esc_html( $d['ementa'] ?? '' ),
 		'Vigência'  => esc_html( $d['vigencia'] ?? '' ),
 		'Situação'  => esc_html( $d['situacao'] ?? '' ),
 	);
@@ -302,35 +373,27 @@ function tpn_pagina( $id ) {
 		$h .= '<dt>Texto oficial</dt><dd><a href="' . esc_url( $d['fonte'] ) . '" rel="nofollow noopener" target="_blank">abrir a publicação oficial</a></dd>';
 	}
 	$h .= '</dl>';
-	if ( function_exists( 'tpl_bloco' ) ) {
-		foreach ( (array) ( $d['blocos'] ?? array() ) as $b ) {
-			$h .= tpl_bloco( $b );
+	if ( $comentada ) {
+		if ( function_exists( 'tpl_bloco' ) ) {
+			foreach ( (array) ( $d['blocos'] ?? array() ) as $b ) {
+				$h .= tpl_bloco( $b );
+			}
 		}
-	}
-	// 0.62.0 (Jonatan, 10/12/2026): texto integral da norma, copiado por ferramentas/leis-novas/texto.py. Norma longa
-	// (mais de 6 mil caracteres) vem recolhida para o comentário não ficar soterrado; o texto segue no HTML (indexável).
-	if ( ! empty( $d['texto'] ) ) {
-		$tam = 0;
-		$txt = '';
-		foreach ( (array) $d['texto'] as $par ) {
-			$t    = (string) ( $par['t'] ?? '' );
-			$tam += strlen( $t );
-			$txt .= '<p' . ( ! empty( $par['cit'] ) ? ' class="tpn-cit"' : ( preg_match( '/^Art\.\s/u', $t ) ? ' class="tpn-art"' : '' ) ) . '>' . esc_html( $t ) . '</p>';
+		$h .= tpn_alteradas_html( $d );
+		if ( ! empty( $d['texto'] ) ) {
+			$h .= '<p class="tpn-ponte"><a href="' . esc_url( get_permalink( $id ) . '#texto-integral' ) . '">Ler o texto integral da ' . esc_html( tpn_curto( $d ) ) . ' <span aria-hidden="true">→</span></a></p>';
 		}
-		$h .= '<section class="tpl-sec tpn-texto" id="texto-integral"><h2>Texto integral da ' . esc_html( tpn_curto( $d ) ) . '</h2>'
-			. ( $tam > 6000 ? '<details><summary>Abrir o texto integral</summary>' . $txt . '</details>' : $txt )
-			. ( ! empty( $d['fonte'] ) ? '<p class="tpn-fonte">Fonte: <a href="' . esc_url( $d['fonte'] ) . '" rel="nofollow noopener" target="_blank">publicação oficial</a>.</p>' : '' )
-			. '</section>';
-	}
-	if ( ! empty( $d['alteradas'] ) ) {
-		$h .= '<section class="tpl-sec" id="leis-alteradas"><h2>Leis alteradas</h2><ul>';
-		foreach ( (array) $d['alteradas'] as $alt ) {
-			$h .= '<li><strong>' . esc_html( $alt['lei'] ?? '' ) . '</strong>: ' . esc_html( $alt['mudanca'] ?? '' ) . ( ! empty( $alt['rotulos'] ) ? ' (' . tpn_link_alterada( $alt ) . ')' : '' ) . '</li>';
+		if ( ! empty( $d['revisado_em'] ) ) {
+			$h .= '<p class="tpl-revisado">Conferido com o texto oficial em ' . esc_html( tpn_data_br( $d['revisado_em'] ) ) . '.</p>';
 		}
-		$h .= '</ul></section>';
-	}
-	if ( ! empty( $d['revisado_em'] ) ) {
-		$h .= '<p class="tpl-revisado">Conferido com o texto oficial em ' . esc_html( tpn_data_br( $d['revisado_em'] ) ) . '.</p>';
+	} else {
+		$h .= '<p class="tpn-ponte"><a href="' . esc_url( tpn_url_comentada( $id ) ) . '"><strong>' . esc_html( tpn_curto( $d ) ) . ' comentada:</strong> o que muda, desde quando vale e uma questão de fixação <span aria-hidden="true">→</span></a></p>';
+		if ( ! empty( $d['texto'] ) ) {
+			$h .= '<section class="tpl-sec tpn-texto" id="texto-integral"><h2>Texto integral da ' . esc_html( tpn_curto( $d ) ) . '</h2>' . tpn_texto_html( $d )
+				. ( ! empty( $d['fonte'] ) ? '<p class="tpn-fonte">Fonte: <a href="' . esc_url( $d['fonte'] ) . '" rel="nofollow noopener" target="_blank">publicação oficial</a>.</p>' : '' )
+				. '</section>';
+		}
+		$h .= tpn_alteradas_html( $d );
 	}
 	$hub = get_page_by_path( 'lei-seca' );
 	if ( $hub ) {
@@ -345,7 +408,7 @@ add_filter( 'the_content', function ( $content ) {
 	if ( ! is_singular( 'lei_nova' ) || get_the_ID() !== get_queried_object_id() || ! in_the_loop() ) {
 		return $content;
 	}
-	return tpn_pagina( get_the_ID() );
+	return tpn_pagina( get_the_ID(), tpn_comentada() );
 }, 20 );
 add_action( 'wp_enqueue_scripts', function () {
 	if ( ! is_singular( 'lei_nova' ) ) {
@@ -411,7 +474,7 @@ function tpn_card( $p ) {
 		$chips .= '<span class="tpv-chip">' . esc_html( 'Altera ' . $nome ) . '</span>';
 	}
 	$destino = tpn_destino_lei_seca( $p->ID );
-	return '<li class="tpv-card tpn-card"><a class="tpv-card__link" href="' . esc_url( '' !== $destino ? $destino : get_permalink( $p ) ) . '">'
+	return '<li class="tpv-card tpn-card"><a class="tpv-card__link" href="' . esc_url( '' !== $destino ? $destino : tpn_url_comentada( $p ) ) . '">'
 		. '<span class="tpv-card__topo"><span class="tpv-card__selo">' . esc_html( $selo[ $d['tipo'] ?? 'LEI' ] ?? 'Lei' ) . '</span><span class="tpv-card__tempo">' . esc_html( tpn_data_br( $d['data'] ?? '' ) ) . '</span></span>'
 		. '<span class="tpv-card__titulo">' . esc_html( tpn_curto( $d ) ) . '</span>'
 		. '<span class="tpv-card__texto">' . esc_html( ucfirst( $assunto ) ) . '</span>'
@@ -446,7 +509,7 @@ function tpn_lista( $posts ) {
 	foreach ( $posts as $p ) {
 		$d  = tpn_dados( $p->ID );
 		$destino = tpn_destino_lei_seca( $p->ID );
-		$h      .= '<li><a href="' . esc_url( '' !== $destino ? $destino : get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a>'
+		$h      .= '<li><a href="' . esc_url( '' !== $destino ? $destino : tpn_url_comentada( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a>'
 			. ( ! empty( $d['data'] ) ? ' <span class="tpn-data">' . esc_html( tpn_data_br( $d['data'] ) ) . '</span>' : '' ) . '</li>';
 	}
 	return $h . '</ul>';

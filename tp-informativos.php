@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.63.1
+ * Version:           0.64.0
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.63.1' );
+define( 'TPI_VERSION', '0.64.0' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -752,20 +752,12 @@ function tpi_lateral( $id, $tipo, $html ) {
 	$app_url = function_exists( 'tpi_app_questoes_ligado' ) && 'julgado' === $tipo && tpi_app_questoes_ligado()
 		? tpi_app_questoes_url( $id )
 		: add_query_arg( 'visitante', 1, $app_url );
-	/* 0.60.1 (10/12/2026): o Jonatan esperava ver o app "anunciado" junto da newsletter; o link de texto ficava
-	   abaixo da dobra. Virou cartão próprio, sempre visível (o sumário encolhe e rola dentro dele). */
-	$do_julgado = 'julgado' === $tipo && function_exists( 'tpi_app_questoes_ligado' ) && tpi_app_questoes_ligado();
-	$app = '<section class="tpi-lateral__app" aria-labelledby="tpi-lat-app-titulo">'
-		. '<p class="tpi-lateral__app-selo">App grátis</p>'
-		. '<p class="tpi-lateral__app-titulo" id="tpi-lat-app-titulo">' . ( $do_julgado ? 'Treine este julgado no app' : 'Estude no app do Tchau Pobreza' ) . '</p>'
-		. '<p class="tpi-lateral__app-desc">Questões com correção na hora e flashcards que voltam na hora certa.</p>'
-		. '<a class="tpi-lateral__app-btn" href="' . esc_url( $app_url ) . '" rel="nofollow" data-tpi-lateral-app="' . (int) $id . '"><span class="tpi-lat-fora">Começar sem cadastro</span><span class="tpi-lat-conta">Abrir o app</span> <span aria-hidden="true">→</span></a>'
-		. '</section>';
+	$app = '<p class="tpi-lateral__app">Prefere treinar? <a href="' . esc_url( $app_url ) . '" rel="nofollow" data-tpi-lateral-app="' . (int) $id . '">Estude no app, grátis: questões e flashcards com revisão automática</a></p>';
 
 	if ( '' === $sumario && '' === $nl ) {
 		return '';
 	}
-	return '<aside class="tpi-lateral" aria-label="Atalhos e inscrição"><div class="tpi-lateral__fixo">' . $nl . $app . $sumario . '</div></aside>';
+	return '<aside class="tpi-lateral" aria-label="Atalhos e inscrição"><div class="tpi-lateral__fixo">' . $sumario . $nl . $app . '</div></aside>';
 }
 
 /* 0.55.0: no celular não há coluna lateral; a inscrição entra no meio do julgado, antes de "Como o tema pode cair
