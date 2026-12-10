@@ -557,8 +557,7 @@ h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800;
 /* 0.10.0: estado da conta. Topo (cabeçalho do tema, ao lado do a.tp-nav-cta) e aviso perto das ações. */
 .tpi-nav-entrar { box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 .9rem; border: 1.5px solid var(--tpi-verde); border-radius: 10px; color: var(--tpi-verde) !important; font-weight: 700; text-decoration: none !important; white-space: nowrap; line-height: 1.2; }
 .tpi-nav-entrar:hover { background: var(--tpi-nevoa); }
-.tpi-cta-curto { display: none; }
-@media (max-width: 600px) { .tpi-cta-longo { display: none; } .tpi-cta-curto { display: inline; } .tpi-nav-entrar { padding: 0 .35rem; border-color: transparent; } }
+@media (max-width: 600px) { .tpi-nav-entrar { padding: 0 .35rem; border-color: transparent; } }
 /* No celular o cabeçalho do tema não encolhe: o "Entrar" fica no aviso perto das ações. */
 /* Celular estreito: o cabeçalho do tema não encolhe, então a inicial fica menor e cola no "Estudar".
    Abaixo de 340px ela some; o aviso perto das ações continua mostrando o estado. */

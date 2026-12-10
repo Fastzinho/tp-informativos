@@ -1,7 +1,7 @@
 # Vigia de leis novas (sem IA). Todo dia lê a lista de normas federais do Senado, aplica o filtro de relevância e grava
 # as candidatas em estado.json no branch `vigia-leis-novas` (fora do main: não dispara deploy). Quem lê e escreve as
 # páginas: docs/rotinas/leis-novas.md. Repositório público: minutos do Actions sem custo.
-# No PR que mexe nas leis novas: confere as páginas e testa se o Senado responde ao GitHub (sem gravar estado).
+# No PR, a conferência das páginas e o teste do Senado rodam no check "conferir" (conferir.yml).
 name: Leis novas
 
 on:
@@ -9,11 +9,6 @@ on:
     - cron: "17 10 * * *"   # 7h17 de Recife, todo dia (antes da rotina que escreve as páginas)
     - cron: "17 21 * * *"   # 18h17 de Recife: pega o que o Senado catalogou durante o dia
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'leis-novas/**'
-      - 'ferramentas/leis-novas/**'
-      - '.github/workflows/leis-novas.yml'
 
 permissions:
   contents: write
@@ -23,19 +18,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  conferir:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - name: Conferir páginas
-        run: python3 -I ferramentas/leis-novas/confere.py
-      - name: Testar o Senado a partir do GitHub (sem gravar)
-        run: python3 -I ferramentas/leis-novas/vigia.py --estado "$RUNNER_TEMP/estado" --main . | head -40
-
   vigiar:
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

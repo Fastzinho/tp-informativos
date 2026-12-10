@@ -488,6 +488,50 @@ function tpn_grade( $posts ) {
 	}
 	return '<ul class="tpv-grade">' . $h . '</ul>';
 }
+/* 0.68.3 (Jonatan, 10/12/2026): vitrine da legislação no formato das edições dos informativos (tpi-edicoes, tpi.css):
+   uma coluna por espécie, ano por ano (o mais recente aberto), um quadrinho por norma com número e data. */
+function tpn_edicoes() {
+	$cols = array(
+		'Leis'                            => array( 'LEI' ),
+		'Emendas e leis complementares'   => array( 'EMC', 'LCP' ),
+		'Medidas provisórias'             => array( 'MPV' ),
+	);
+	$sigla = array( 'LEI' => '', 'LCP' => 'LC ', 'MPV' => '', 'EMC' => 'EC ' );
+	$h     = '';
+	foreach ( $cols as $nome => $tipos ) {
+		$por_ano = array();
+		foreach ( tpn_recentes() as $p ) {
+			$d = tpn_dados( $p->ID );
+			if ( in_array( $d['tipo'] ?? 'LEI', $tipos, true ) ) {
+				$por_ano[ substr( (string) ( $d['data'] ?? '' ), 0, 4 ) ][] = array( $p, $d );
+			}
+		}
+		if ( ! $por_ano ) {
+			continue;
+		}
+		krsort( $por_ano );
+		$h       .= '<div class="tpi-edicoes__col"><h3 class="tpi-edicoes__trib">' . esc_html( $nome ) . '</h3>';
+		$primeiro = true;
+		foreach ( $por_ano as $ano => $lista ) {
+			$ul = '<ul class="tpi-edicoes__lista tpi-edicoes__lista--grade">';
+			foreach ( $lista as list( $p, $d ) ) {
+				$destino = tpn_destino_lei_seca( $p->ID );
+				$url     = '' !== $destino ? $destino : tpn_url_comentada( $p );
+				$titulo  = (string) get_post_field( 'post_title', $p->ID );
+				$ul     .= '<li class="tpi-edicao"><a href="' . esc_url( $url ) . '" title="' . esc_attr( $titulo ) . '">'
+					. '<span class="tpi-edicao__num">' . esc_html( ( $sigla[ $d['tipo'] ?? 'LEI' ] ?? '' ) . ( $d['numero'] ?? '' ) ) . '</span>'
+					. '<span class="tpi-edicao__info"><time datetime="' . esc_attr( $d['data'] ?? '' ) . '">' . esc_html( wp_date( 'd/m', strtotime( (string) ( $d['data'] ?? '' ) ) ) ) . '</time></span>'
+					. '<span class="tpi-sr"> (' . esc_html( $titulo ) . ')</span></a></li>';
+			}
+			$ul .= '</ul>';
+			$tit = '<h4 class="tpi-edicoes__ano">' . esc_html( $ano ) . '</h4>';
+			$h  .= $primeiro ? $tit . $ul : '<details class="tpi-edicoes__anterior"><summary>' . $tit . '<span class="tpi-edicoes__qtd">' . esc_html( count( $lista ) . ( 1 === count( $lista ) ? ' norma' : ' normas' ) ) . '</span></summary>' . $ul . '</details>';
+			$primeiro = false;
+		}
+		$h .= '</div>';
+	}
+	return '' !== $h ? '<div class="tpi-edicoes tpn-edicoes">' . $h . '</div>' : '';
+}
 /* Leis da lei seca alteradas por lei nova nos últimos 12 meses: slug em lei-seca/ => quantas. Chip no card da lei. */
 function tpn_alteradas_por_lei() {
 	$out = array();
