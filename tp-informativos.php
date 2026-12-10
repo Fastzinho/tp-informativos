@@ -33,6 +33,7 @@ require_once __DIR__ . '/includes/menu.php';
 require_once __DIR__ . '/includes/rodape.php';
 require_once __DIR__ . '/includes/cronograma.php';
 require_once __DIR__ . '/includes/app-questoes.php';
+require_once __DIR__ . '/includes/app-cta.php';
 require_once __DIR__ . '/includes/hub-informativos.php';
 define( 'TPI_URL', plugin_dir_url( __FILE__ ) );
 
@@ -758,14 +759,14 @@ function tpi_lateral( $id, $tipo, $html ) {
 	// 0.67.3: cartão redesenhado ("propagandazinha fuleira" — Jonatan, 10/12): título com benefício, 3 vantagens, botão em destaque.
 	$ok  = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 	$app = '<section class="tpi-lateral__app" aria-labelledby="tpi-lat-app-titulo">'
-		. '<p class="tpi-lateral__app-selo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>App do Tchau Pobreza · grátis</p>'
+		. '<p class="tpi-lateral__app-selo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>App do Tchau Pobreza</p>'
 		. '<p class="tpi-lateral__app-titulo" id="tpi-lat-app-titulo">' . ( 'periodico' === $tipo ? 'Não esqueça o que leu nesta edição' : 'Não esqueça este julgado na prova' ) . '</p>'
 		. '<ul class="tpi-lateral__app-lista">'
 		. '<li>' . $ok . 'Flashcards dos informativos com revisão espaçada</li>'
 		. '<li class="tpi-lateral__app-extra">' . $ok . 'Lei seca e jurisprudência no mesmo lugar</li>'
 		. '<li>' . $ok . 'Sem cadastro para começar</li>'
 		. '</ul>'
-		. '<a class="tpi-lateral__app-btn" href="' . esc_url( $app_url ) . '" rel="nofollow" data-tpi-lateral-app="' . (int) $id . '"><span class="tpi-lat-fora">Começar grátis agora</span><span class="tpi-lat-conta">Abrir o app</span> <span aria-hidden="true">→</span></a>'
+		. '<a class="tpi-lateral__app-btn" href="' . esc_url( $app_url ) . '" rel="nofollow" data-tpi-lateral-app="' . (int) $id . '"' . tpa_attr( 'informativo', 'lateral' ) . '><span class="tpi-lat-fora">Começar agora</span><span class="tpi-lat-conta">Abrir o app</span> <span aria-hidden="true">→</span></a>'
 		. '</section>';
 
 	if ( '' === $sumario && '' === $nl ) {

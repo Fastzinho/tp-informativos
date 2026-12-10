@@ -812,7 +812,7 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2, $solo = false ) {
 	}
 
 	$praticar = tpc_link_praticar( $p, $t );
-	$h       .= '<p class="tpc-cta"><span><strong>Pratique ' . esc_html( mb_strtolower( $p->post_title ) ) . ' agora.</strong> Questões no estilo da banca, com revisão espaçada.</span><a class="tpc-cta__botao" data-tpc-praticar="' . esc_attr( $p->ID ) . '" href="' . esc_url( $praticar ) . '">Praticar este tema</a></p>';
+	$h       .= '<p class="tpc-cta"><span><strong>Pratique ' . esc_html( mb_strtolower( $p->post_title ) ) . ' agora.</strong> Questões no estilo da banca, com revisão espaçada.</span><a class="tpc-cta__botao" data-tpc-praticar="' . esc_attr( $p->ID ) . '"' . tpa_attr( 'caderno', 'conteudo' ) . ' href="' . esc_url( $praticar ) . '">Praticar este tema</a></p>';
 
 	// Relacionados: os do JSON (slugs da mesma disciplina) ou, sem eles, os vizinhos de sumário.
 	$rel  = array();
@@ -1142,6 +1142,16 @@ function tpc_pagina_tema( $id ) {
 	// 0.66.0: autor e data à vista no topo (já estavam só no schema). A data muda só quando o texto do tema muda (tpc_hash).
 	$by  = tpi_byline( array( array( 'atualizado em', get_the_modified_date( 'Y-m-d', $p->ID ) ) ), tpc_autor( tpc_dados( $pai->ID ) ) );
 	$h   = '<div class="tpc tpc--solo">' . $by . tpc_card( $p, $pai, tpc_temas( $pai->ID ), 2, true );
+	// 0.70.0: cartão do app na lateral (desktop) com o convite a praticar ESTE tema (mesmo link do "Praticar este tema").
+	if ( ! tpc_eh_embed() ) {
+		$h = tpa_lateral( array(
+			'secao'  => 'caderno',
+			'titulo' => 'Pratique este tema no app',
+			'itens'  => array( 'Questões no estilo da banca', 'Revisão espaçada do que você errar', 'Sem cadastro para começar' ),
+			'url'    => tpc_link_praticar( $p, tpc_dados( $p->ID ) ),
+			'botao'  => 'Praticar este tema',
+		) ) . $h;
+	}
 	return $h . '<p class="tpc-voltar"><a href="' . esc_url( get_permalink( $pai ) ) . '">Ver o ' . esc_html( $pai->post_title ) . ' completo</a></p></div>';
 }
 
