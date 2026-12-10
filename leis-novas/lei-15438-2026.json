@@ -11,35 +11,170 @@
  "situacao": "Em vigor",
  "fonte": "https://legis.senado.leg.br/norma/43429374/publicacao/43432501",
  "alteradas": [
-  {"lei": "Código Penal", "site": "codigo-penal", "rotulos": ["Art. 103"], "mudanca": "Acrescenta o parágrafo único ao art. 103."},
-  {"lei": "Código de Processo Penal", "site": "codigo-de-processo-penal", "rotulos": ["Art. 38"], "mudanca": "Renumera o parágrafo único como § 1º e acrescenta o § 2º ao art. 38."},
-  {"lei": "Lei Maria da Penha (Lei 11.340/2006)", "site": "", "rotulos": ["Art. 16-A"], "mudanca": "Acrescenta o art. 16-A."}
+  {
+   "lei": "Código Penal",
+   "site": "codigo-penal",
+   "rotulos": [
+    "Art. 103"
+   ],
+   "mudanca": "Acrescenta o parágrafo único ao art. 103."
+  },
+  {
+   "lei": "Código de Processo Penal",
+   "site": "codigo-de-processo-penal",
+   "rotulos": [
+    "Art. 38"
+   ],
+   "mudanca": "Renumera o parágrafo único como § 1º e acrescenta o § 2º ao art. 38."
+  },
+  {
+   "lei": "Lei Maria da Penha (Lei 11.340/2006)",
+   "site": "",
+   "rotulos": [
+    "Art. 16-A"
+   ],
+   "mudanca": "Acrescenta o art. 16-A."
+  }
  ],
  "blocos": [
-  {"tipo": "contexto", "texto": "Em alguns crimes, o processo só começa se a vítima pedir. Esse pedido tem nome: **queixa**, quando a própria vítima, por advogado, é quem acusa (ação penal privada), e **representação**, quando a vítima autoriza o Ministério Público a acusar (ação penal pública condicionada).\n\nA vítima não tem tempo infinito para fazer esse pedido. Se deixar passar o prazo, perde o direito: é a **decadência**, que extingue a punibilidade do autor (art. 107, IV, do Código Penal).\n\nA Lei 15.438/2026 mudou esse prazo num caso só: nos crimes praticados no âmbito de violência doméstica e familiar contra a mulher, ele passou de 6 para **12 meses**."},
-  {"tipo": "secao", "titulo": "1. O que mudou?", "partes": [
-   {"colunas": ["", "Regra geral", "Violência doméstica e familiar contra a mulher"], "linhas": [
-    ["Prazo", "6 meses (art. 103, caput, do CP e art. 38, caput, do CPP)", "12 meses (art. 103, parágrafo único, do CP; art. 38, § 2º, do CPP; art. 16-A da Lei Maria da Penha)"],
-    ["Começa a contar", "Do dia em que a vítima soube quem é o autor do crime", "O mesmo: do dia em que a vítima soube quem é o autor do crime"],
-    ["Na ação privada subsidiária", "Do dia em que se esgota o prazo do Ministério Público para a denúncia", "O mesmo marco, com prazo de 12 meses"]
-   ]},
-   "A lei repetiu a mesma regra em três lugares (Código Penal, Código de Processo Penal e Lei Maria da Penha). Não são três prazos diferentes: é um prazo só, escrito em cada lei que trata do assunto."
-  ]},
-  {"tipo": "secao", "titulo": "2. Quando o prazo novo se aplica?", "partes": [
-   "Só quando juntar duas coisas:\n\n- o crime depende de **queixa** ou de **representação** da vítima;\n- o crime foi praticado no âmbito de **violência doméstica e familiar contra a mulher**, que é a situação definida pela Lei Maria da Penha.",
-   "Imagine que Carla descobre, em março, que foi o ex-companheiro, Rodrigo, quem a perseguia por mensagens e na porta do trabalho. A perseguição (art. 147-A do CP) só se processa mediante representação (§ 3º do mesmo artigo). Pela regra antiga, Carla teria 6 meses a partir de março para representar. Pela regra nova, como o crime se deu no âmbito de violência doméstica, ela tem 12 meses.",
-   "Agora imagine que a vítima de perseguição é Pedro, vizinho do autor, sem nenhuma relação doméstica ou familiar. Para ele vale o prazo geral de 6 meses: a mudança é só para a mulher em situação de violência doméstica e familiar."
-  ]},
-  {"tipo": "secao", "titulo": "3. Quando o prazo não importa?", "partes": [
-   "Se o crime é de **ação penal pública incondicionada**, o Ministério Público acusa sem depender de pedido da vítima. Aí não existe queixa nem representação, e nenhum prazo de decadência corre.",
-   "É o caso da lesão corporal praticada contra a mulher no contexto de violência doméstica: a Súmula 542 do STJ diz que a ação penal nesse crime é pública incondicionada. Para ela, a Lei 15.438/2026 não muda nada."
-  ]},
-  {"tipo": "secao", "titulo": "4. Vale para crimes antigos?", "partes": [
-   "A lei entrou em vigor na data da publicação (art. 5º). Como a decadência extingue a punibilidade, o prazo maior piora a situação do autor do crime. A Constituição proíbe que a lei penal retroaja para prejudicar o réu (art. 5º, XL). Por isso, a leitura mais segura para prova é que o prazo de 12 meses vale para os crimes praticados a partir da vigência da lei, e o de 6 meses continua para os anteriores."
-  ]},
-  {"tipo": "memorizar", "itens": [{"texto": "Violência doméstica e familiar contra a mulher: 12 meses para queixa ou representação, contados de quando a vítima soube quem é o autor."}]},
-  {"tipo": "pegadinha", "texto": "Afirmar que a Lei 15.438/2026 dobrou o prazo para todos os crimes de ação privada ou condicionada. O prazo de 12 meses vale só no âmbito da violência doméstica e familiar contra a mulher; fora disso, continuam os 6 meses."},
-  {"tipo": "fixacao", "titulo": "Questão para fixação", "enunciado": "Ana soube em 10/07/2026 que seu marido era o autor de um crime de perseguição (art. 147-A do CP) praticado contra ela no âmbito de violência doméstica. Sobre o prazo para Ana representar, é correto afirmar que:", "alternativas": ["A) é de 6 meses, contado da data do crime.", "B) é de 6 meses, contado de 10/07/2026.", "C) é de 12 meses, contado de 10/07/2026.", "D) não existe, porque todo crime de violência doméstica é de ação pública incondicionada.", "E) é de 12 meses, contado da data do crime."], "gabarito": "C", "explicacao": "Nos crimes praticados no âmbito de violência doméstica e familiar contra a mulher, o prazo é de 12 meses (art. 103, parágrafo único, do CP), contado do dia em que a vítima soube quem é o autor. A perseguição depende de representação (art. 147-A, § 3º), então o prazo corre."}
+  {
+   "tipo": "contexto",
+   "texto": "Em alguns crimes, o processo só começa se a vítima pedir. Esse pedido tem nome: **queixa**, quando a própria vítima, por advogado, é quem acusa (ação penal privada), e **representação**, quando a vítima autoriza o Ministério Público a acusar (ação penal pública condicionada).\n\nA vítima não tem tempo infinito para fazer esse pedido. Se deixar passar o prazo, perde o direito: é a **decadência**, que extingue a punibilidade do autor (art. 107, IV, do Código Penal).\n\nA Lei 15.438/2026 mudou esse prazo num caso só: nos crimes praticados no âmbito de violência doméstica e familiar contra a mulher, ele passou de 6 para **12 meses**."
+  },
+  {
+   "tipo": "secao",
+   "titulo": "1. O que mudou?",
+   "partes": [
+    {
+     "colunas": [
+      "",
+      "Regra geral",
+      "Violência doméstica e familiar contra a mulher"
+     ],
+     "linhas": [
+      [
+       "Prazo",
+       "6 meses (art. 103, caput, do CP e art. 38, caput, do CPP)",
+       "12 meses (art. 103, parágrafo único, do CP; art. 38, § 2º, do CPP; art. 16-A da Lei Maria da Penha)"
+      ],
+      [
+       "Começa a contar",
+       "Do dia em que a vítima soube quem é o autor do crime",
+       "O mesmo: do dia em que a vítima soube quem é o autor do crime"
+      ],
+      [
+       "Na ação privada subsidiária",
+       "Do dia em que se esgota o prazo do Ministério Público para a denúncia",
+       "O mesmo marco, com prazo de 12 meses"
+      ]
+     ]
+    },
+    "A lei repetiu a mesma regra em três lugares (Código Penal, Código de Processo Penal e Lei Maria da Penha). Não são três prazos diferentes: é um prazo só, escrito em cada lei que trata do assunto."
+   ]
+  },
+  {
+   "tipo": "secao",
+   "titulo": "2. Quando o prazo novo se aplica?",
+   "partes": [
+    "Só quando juntar duas coisas:\n\n- o crime depende de **queixa** ou de **representação** da vítima;\n- o crime foi praticado no âmbito de **violência doméstica e familiar contra a mulher**, que é a situação definida pela Lei Maria da Penha.",
+    "Imagine que Carla descobre, em março, que foi o ex-companheiro, Rodrigo, quem a perseguia por mensagens e na porta do trabalho. A perseguição (art. 147-A do CP) só se processa mediante representação (§ 3º do mesmo artigo). Pela regra antiga, Carla teria 6 meses a partir de março para representar. Pela regra nova, como o crime se deu no âmbito de violência doméstica, ela tem 12 meses.",
+    "Agora imagine que a vítima de perseguição é Pedro, vizinho do autor, sem nenhuma relação doméstica ou familiar. Para ele vale o prazo geral de 6 meses: a mudança é só para a mulher em situação de violência doméstica e familiar."
+   ]
+  },
+  {
+   "tipo": "secao",
+   "titulo": "3. Quando o prazo não importa?",
+   "partes": [
+    "Se o crime é de **ação penal pública incondicionada**, o Ministério Público acusa sem depender de pedido da vítima. Aí não existe queixa nem representação, e nenhum prazo de decadência corre.",
+    "É o caso da lesão corporal praticada contra a mulher no contexto de violência doméstica: a Súmula 542 do STJ diz que a ação penal nesse crime é pública incondicionada. Para ela, a Lei 15.438/2026 não muda nada."
+   ]
+  },
+  {
+   "tipo": "secao",
+   "titulo": "4. Vale para crimes antigos?",
+   "partes": [
+    "A lei entrou em vigor na data da publicação (art. 5º). Como a decadência extingue a punibilidade, o prazo maior piora a situação do autor do crime. A Constituição proíbe que a lei penal retroaja para prejudicar o réu (art. 5º, XL). Por isso, a leitura mais segura para prova é que o prazo de 12 meses vale para os crimes praticados a partir da vigência da lei, e o de 6 meses continua para os anteriores."
+   ]
+  },
+  {
+   "tipo": "memorizar",
+   "itens": [
+    {
+     "texto": "Violência doméstica e familiar contra a mulher: 12 meses para queixa ou representação, contados de quando a vítima soube quem é o autor."
+    }
+   ]
+  },
+  {
+   "tipo": "pegadinha",
+   "texto": "Afirmar que a Lei 15.438/2026 dobrou o prazo para todos os crimes de ação privada ou condicionada. O prazo de 12 meses vale só no âmbito da violência doméstica e familiar contra a mulher; fora disso, continuam os 6 meses."
+  },
+  {
+   "tipo": "fixacao",
+   "titulo": "Questão para fixação",
+   "enunciado": "Ana soube em 10/07/2026 que seu marido era o autor de um crime de perseguição (art. 147-A do CP) praticado contra ela no âmbito de violência doméstica. Sobre o prazo para Ana representar, é correto afirmar que:",
+   "alternativas": [
+    "A) é de 6 meses, contado da data do crime.",
+    "B) é de 6 meses, contado de 10/07/2026.",
+    "C) é de 12 meses, contado de 10/07/2026.",
+    "D) não existe, porque todo crime de violência doméstica é de ação pública incondicionada.",
+    "E) é de 12 meses, contado da data do crime."
+   ],
+   "gabarito": "C",
+   "explicacao": "Nos crimes praticados no âmbito de violência doméstica e familiar contra a mulher, o prazo é de 12 meses (art. 103, parágrafo único, do CP), contado do dia em que a vítima soube quem é o autor. A perseguição depende de representação (art. 147-A, § 3º), então o prazo corre."
+  }
  ],
- "revisado_em": "2026-12-10"
+ "revisado_em": "2026-12-10",
+ "texto": [
+  {
+   "t": "LEI Nº 15.438, DE 18 DE JUNHO DE 2026"
+  },
+  {
+   "t": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), a Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), e o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para aumentar o prazo decadencial do direito de queixa ou de representação quando se tratar de crime praticado no âmbito de violência doméstica e familiar contra a mulher."
+  },
+  {
+   "t": "O PRESIDENTE DA REPÚBLICA"
+  },
+  {
+   "t": "Faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:"
+  },
+  {
+   "t": "Art. 1º Esta Lei altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), a Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), e o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para aumentar o prazo decadencial do direito de queixa ou de representação quando se tratar de crime praticado no âmbito de violência doméstica e familiar contra a mulher."
+  },
+  {
+   "t": "Art. 2º O art. 103 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), passa a vigorar acrescido do seguinte parágrafo único:"
+  },
+  {
+   "t": "“Art. 103....................................................",
+   "cit": true
+  },
+  {
+   "t": "Parágrafo único. Nos crimes praticados no âmbito de violência doméstica e familiar contra a mulher, a ofendida decai do direito de queixa ou de representação se não o exerce no prazo de 12 (doze) meses, contado do dia em que veio a saber quem é o autor do crime, ou, no caso do § 3º do art. 100 deste Código, do dia em que se esgota o prazo para oferecimento da denúncia.” (NR)",
+   "cit": true
+  },
+  {
+   "t": "Art. 3º A Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), passa a vigorar acrescida do seguinte art. 16-A:"
+  },
+  {
+   "t": "“Art. 16-A. Nos crimes praticados no âmbito de violência doméstica e familiar contra a mulher, a ofendida decai do direito de queixa ou de representação se não o exerce no prazo de 12 (doze) meses, contado do dia em que veio a saber quem é o autor do crime, ou, no caso do § 3º do art. 100 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), do dia em que se esgota o prazo para oferecimento da denúncia.”",
+   "cit": true
+  },
+  {
+   "t": "Art. 4º O art. 38 do Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), passa a vigorar acrescido do seguinte § 2º, numerado o parágrafo único como § 1º:"
+  },
+  {
+   "t": "“Art. 38.....................................................",
+   "cit": true
+  },
+  {
+   "t": "§ 1º........................................................",
+   "cit": true
+  },
+  {
+   "t": "§ 2º Nos crimes praticados no âmbito de violência doméstica e familiar contra a mulher, a ofendida decairá do direito de queixa ou de representação se não o exercer no prazo de 12 (doze) meses, contado do dia em que vier a saber quem é o autor do crime, ou, no caso do art. 29 deste Código, do dia em que se esgotar o prazo para o oferecimento de denúncia.” (NR)",
+   "cit": true
+  },
+  {
+   "t": "Art. 5º Esta Lei entra em vigor na data de sua publicação."
+  }
+ ]
 }

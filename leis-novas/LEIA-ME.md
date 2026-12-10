@@ -1,12 +1,12 @@
 # Leis novas
 
-Versão 1, 10/12/2026 (pedido do Jonatan: pegar a cauda longa das buscas por normas federais recém-publicadas). Esta é a regra em vigor: mudou a regra, muda este arquivo no PR.
+Versão 2, 10/12/2026 (pedidos do Jonatan: pegar a cauda longa das buscas por normas federais recém-publicadas; texto integral na página; endereço sem "nova"). Esta é a regra em vigor: mudou a regra, muda este arquivo no PR.
 
 ## 1. O que é
-Uma página por norma federal nova que mexe em matéria de prova: `/leis-novas/<slug>/`, com o que mudou explicado para quem está começando, desde quando vale e uma questão de fixação. A lista fica em `/leis-novas/` e as 6 mais recentes aparecem na vitrine `/lei-seca/`.
+Uma página por norma federal nova que mexe em matéria de prova, ao lado das outras leis: `/lei-seca/<slug>/` (ex.: `/lei-seca/lei-15438-2026/`). Traz o que mudou explicado para quem está começando, desde quando vale, uma questão de fixação e o **texto integral** da norma. Na vitrine `/lei-seca/`, as dos últimos 12 meses ficam em "Legislação recente" (mesmo card das leis) e as mais antigas em "Outras normas comentadas"; a busca da vitrine acha pelo número. O endereço nunca diz "nova", porque a norma envelhece. `/leis-novas/...` (0.61.0) redireciona.
 
-## 2. Por que não copiar a lei
-O texto integral já está no Planalto, no Senado e em vários sites. Página que só copia o texto vira duplicata: o Google escolhe a versão oficial e a nossa cai em "Rastreada, mas não indexada" e pesa contra o site inteiro (política de conteúdo em escala do Google). Por isso a página **não transcreve a lei**: explica o que muda e linka a publicação oficial. Sem conteúdo próprio, não há página.
+## 2. Texto integral com comentário, nunca só o texto
+Decisão do Jonatan (10/12/2026), igual à lei seca: a página copia a norma inteira, **copiada por script** (`ferramentas/leis-novas/texto.py`, da publicação do Senado), nunca transcrita pelo modelo (tokens). Página só com o texto seria duplicata do Planalto (o Google escolhe a oficial; política de conteúdo em escala), por isso o comentário é obrigatório e vem antes: sem comentário, não há página.
 
 ## 3. Quais normas entram (filtro de relevância)
 O vigia diário (`ferramentas/leis-novas/vigia.py`, workflow `leis-novas.yml`, 7h17 e 18h17 de Recife) lê a resenha da Presidência e a lista do Senado e classifica pela ementa:
@@ -33,6 +33,7 @@ Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex
 | `situacao` | "Em vigor", "Aguardando vigência", "MP em tramitação", "Convertida na Lei ...", "Perdeu a eficácia" |
 | `fonte` | link https oficial (Senado, Planalto, Câmara, LexML ou DOU) |
 | `alteradas` | `[{lei, site, rotulos, mudanca}]`: `site` é o slug da lei em `lei-seca/` (vazio se não tem página); `rotulos` vira link para o artigo na lei seca |
+| `texto` | gerado por `texto.py` (nunca à mão): `[{t, cit}]`, `cit` = trecho entre aspas (dispositivo alterado). Norma com mais de 6 mil caracteres aparece recolhida |
 | `blocos` | o comentário, nos mesmos blocos da lei seca (`lei-seca/LEIA-ME.md`, seção Blocos, formato novo) |
 | `revisado_em` | AAAA-MM-DD da conferência com o texto oficial |
 | `indexar` | `false` tira do Google sem tirar do ar (raro) |
@@ -42,7 +43,7 @@ Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex
 2. Estrutura mínima: `contexto`; "O que mudou?" com tabela antes × depois; "A quem se aplica / quando vale" (inclusive o que fica de fora); "Desde quando vale" (vigência e, se for lei penal mais grave, a irretroatividade); `memorizar` de 1 item; `pegadinha`; `fixacao` autoral de 5 alternativas, sem atribuir a banca.
 3. Toda frase rastreável ao texto da norma, ao texto da lei alterada ou a julgado citado com tribunal, número e ano. Nada de "especialistas dizem", previsão de julgamento ou opinião sem autor.
 4. Mínimo de 350 palavras de conteúdo próprio (o `confere.py` barra). Sem teto.
-5. Não transcrever a norma inteira; citar só o trecho necessário entre aspas.
+5. No comentário, citar só o trecho necessário; o texto inteiro vai no campo `texto`.
 6. MP: dizer o prazo (60 dias prorrogáveis por mais 60) e atualizar a `situacao` quando for convertida ou perder a eficácia (a rotina confere as MPs publicadas uma vez por semana).
 7. Vocabulário público: "questões"; nunca "grátis".
 

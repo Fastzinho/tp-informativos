@@ -324,3 +324,10 @@ button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px cu
 .tpn-lista li { padding: .6rem 0; border-bottom: 1px solid var(--tp-borda, #eee); }
 .tpn-data { color: var(--tp-suave, #666); font-size: .85rem; white-space: nowrap; }
 @media (max-width: 600px) { .tpn-ficha { grid-template-columns: 1fr; } .tpn-ficha dd { margin-bottom: .5rem; } }
+/* 0.62.0: texto integral da norma e chip de alteração recente nos cards das leis */
+.tpn-texto p { margin: 0 0 .6rem; line-height: 1.6; }
+.tpn-texto .tpn-art { font-weight: 500; }
+.tpn-texto .tpn-cit { margin-left: 1.25rem; padding-left: .75rem; border-left: 3px solid var(--tp-borda, #ddd); color: var(--tp-suave, #444); }
+.tpn-texto details summary { cursor: pointer; font-weight: 600; margin: .5rem 0 1rem; }
+.tpn-fonte { font-size: .9rem; color: var(--tp-suave, #666); }
+.tpv-chip.tpn-chip { background: var(--tp-destaque-claro, #fff3d6); }

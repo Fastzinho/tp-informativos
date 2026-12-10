@@ -1,7 +1,9 @@
 <?php
 /**
- * 0.61.0: Leis novas (/leis-novas/<lei-N-ano>/). Pedido do Jonatan em 10/12/2026: pegar a cauda longa das buscas por
+ * 0.61.0: normas federais novas comentadas. Pedido do Jonatan em 10/12/2026: pegar a cauda longa das buscas por
  * normas federais recém-publicadas ("lei 15.438", "lei 15.438/2026 o que muda").
+ * 0.62.0 (Jonatan, 10/12/2026): o endereço não diz "nova" (a norma envelhece): /lei-seca/lei-15438-2026/, ao lado das
+ * outras leis; /leis-novas/... redireciona (301). Texto integral copiado por script; card igual ao das leis na vitrine.
  *
  * Fonte única: leis-novas/<slug>.json neste plugin (formato e regra em leis-novas/LEIA-ME.md). Quem descobre a norma é
  * o vigia diário (ferramentas/leis-novas/vigia.py, workflow leis-novas.yml); quem escreve a página é a rotina descrita em
@@ -31,13 +33,41 @@ add_action( 'init', function () {
 			'public'       => true,
 			'hierarchical' => false,
 			'has_archive'  => false,
-			'rewrite'      => array( 'slug' => 'leis-novas', 'with_front' => false ),
+			'rewrite'      => false, // endereço /lei-seca/<slug>/ pela regra abaixo (o lei_seca é hierárquico e pegaria tudo)
+			'query_var'    => 'lei_nova',
 			'menu_icon'    => 'dashicons-megaphone',
 			'show_in_rest' => false,
 			'supports'     => array( 'title', 'editor', 'excerpt', 'custom-fields', 'author' ),
 		)
 	);
+	add_rewrite_rule( '^lei-seca/((?:lei|lc|mp|ec)-[0-9]+-[0-9]{4})/?$', 'index.php?lei_nova=$matches[1]', 'top' );
 }, 20 );
+add_filter( 'post_type_link', function ( $link, $post ) {
+	return 'lei_nova' === $post->post_type ? home_url( '/lei-seca/' . $post->post_name . '/' ) : $link;
+}, 10, 2 );
+/* 0.62.0: /leis-novas/<slug>/ (0.61.0) → /lei-seca/<slug>/ e /leis-novas/ → vitrine, com 301. */
+add_action( 'template_redirect', function () {
+	$path = trim( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' );
+	if ( preg_match( '#^leis-novas/((?:lei|lc|mp|ec)-[0-9]+-[0-9]{4})$#', $path, $m ) ) {
+		wp_safe_redirect( home_url( '/lei-seca/' . $m[1] . '/' ), 301 );
+		exit;
+	}
+	if ( 'leis-novas' === $path ) {
+		wp_safe_redirect( home_url( '/lei-seca/#legislacao-recente' ), 301 );
+		exit;
+	}
+}, 1 );
+/* A página-hub /leis-novas/ criada na 0.61.0 sai do ar (a vitrine /lei-seca/ faz esse papel). Roda uma vez. */
+add_action( 'init', function () {
+	if ( get_option( 'tpn_hub_removido' ) ) {
+		return;
+	}
+	$hub = get_page_by_path( 'leis-novas' );
+	if ( $hub ) {
+		wp_update_post( array( 'ID' => $hub->ID, 'post_status' => 'draft', 'post_name' => 'leis-novas-antiga' ) );
+	}
+	update_option( 'tpn_hub_removido', 1, false );
+}, 41 );
 
 function tpn_dados( $id ) {
 	$d = json_decode( (string) get_post_meta( $id, 'tpn_dados', true ), true );
@@ -108,6 +138,7 @@ add_action( 'init', function () {
 		}
 	}
 	update_option( 'tpn_sync_assinatura', $sig, false );
+	delete_transient( 'tpl_busca' ); // a busca da vitrine /lei-seca/ inclui as leis novas
 	delete_transient( 'tpn_sync_trava' );
 	if ( get_option( 'tpn_rewrite_versao' ) !== TPI_VERSION ) {
 		flush_rewrite_rules( false );
@@ -203,9 +234,9 @@ add_action( 'wp_head', function () {
 		'inLanguage'          => 'pt-BR',
 		'isAccessibleForFree' => true,
 	);
-	$hub = get_page_by_path( 'leis-novas' );
+	$hub = get_page_by_path( 'lei-seca' );
 	$bc  = array( '@type' => 'BreadcrumbList', 'itemListElement' => array() );
-	$it  = $hub ? array( array( 'Leis novas', get_permalink( $hub ) ) ) : array();
+	$it  = $hub ? array( array( 'Lei seca', get_permalink( $hub ) ) ) : array();
 	$it[] = array( wp_strip_all_tags( get_the_title( $id ) ), $url );
 	foreach ( $it as $i => $x ) {
 		$bc['itemListElement'][] = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => $x[0], 'item' => $x[1] );
@@ -257,6 +288,21 @@ function tpn_pagina( $id ) {
 			$h .= tpl_bloco( $b );
 		}
 	}
+	// 0.62.0 (Jonatan, 10/12/2026): texto integral da norma, copiado por ferramentas/leis-novas/texto.py. Norma longa
+	// (mais de 6 mil caracteres) vem recolhida para o comentário não ficar soterrado; o texto segue no HTML (indexável).
+	if ( ! empty( $d['texto'] ) ) {
+		$tam = 0;
+		$txt = '';
+		foreach ( (array) $d['texto'] as $par ) {
+			$t    = (string) ( $par['t'] ?? '' );
+			$tam += strlen( $t );
+			$txt .= '<p' . ( ! empty( $par['cit'] ) ? ' class="tpn-cit"' : ( preg_match( '/^Art\.\s/u', $t ) ? ' class="tpn-art"' : '' ) ) . '>' . esc_html( $t ) . '</p>';
+		}
+		$h .= '<section class="tpl-sec tpn-texto" id="texto-integral"><h2>Texto integral da ' . esc_html( tpn_curto( $d ) ) . '</h2>'
+			. ( $tam > 6000 ? '<details><summary>Abrir o texto integral</summary>' . $txt . '</details>' : $txt )
+			. ( ! empty( $d['fonte'] ) ? '<p class="tpn-fonte">Fonte: <a href="' . esc_url( $d['fonte'] ) . '" rel="nofollow noopener" target="_blank">publicação oficial</a>.</p>' : '' )
+			. '</section>';
+	}
 	if ( ! empty( $d['alteradas'] ) ) {
 		$h .= '<section class="tpl-sec" id="leis-alteradas"><h2>Leis alteradas</h2><ul>';
 		foreach ( (array) $d['alteradas'] as $alt ) {
@@ -267,9 +313,9 @@ function tpn_pagina( $id ) {
 	if ( ! empty( $d['revisado_em'] ) ) {
 		$h .= '<p class="tpl-revisado">Conferido com o texto oficial em ' . esc_html( tpn_data_br( $d['revisado_em'] ) ) . '.</p>';
 	}
-	$hub = get_page_by_path( 'leis-novas' );
+	$hub = get_page_by_path( 'lei-seca' );
 	if ( $hub ) {
-		$h .= '<p class="tpn-volta"><a href="' . esc_url( get_permalink( $hub ) ) . '">Ver todas as leis novas</a></p>';
+		$h .= '<p class="tpn-volta"><a href="' . esc_url( get_permalink( $hub ) . '#legislacao-recente' ) . '">Ver a legislação recente e as leis comentadas</a></p>';
 	}
 	if ( function_exists( 'tpv_cta' ) ) {
 		$h .= tpv_cta( 'Estude a lei seca no app', 'No app você grifa, anota, responde às questões de cada artigo e o Estudo inteligente marca as revisões.', 'Abrir o app' );
@@ -306,8 +352,8 @@ add_action( 'init', function () {
 	register_block_template(
 		'tp-informativos//single-lei_nova',
 		array(
-			'title'       => 'Lei nova',
-			'description' => 'O que muda com cada norma federal nova.',
+			'title'       => 'Norma comentada',
+			'description' => 'O que muda com cada norma federal nova, com o texto integral.',
 			'post_types'  => array( 'lei_nova' ),
 			'content'     => '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 <!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
@@ -325,9 +371,55 @@ add_action( 'init', function () {
 	);
 } );
 
-/* Hub /leis-novas/ (página com o shortcode, criada uma vez) e bloco "Leis novas" na vitrine /lei-seca/. */
+/* Seção "Legislação recente" na vitrine /lei-seca/ (cards no formato das leis). */
 function tpn_recentes( $n = -1 ) {
 	return get_posts( array( 'post_type' => 'lei_nova', 'post_status' => 'publish', 'numberposts' => $n, 'orderby' => 'date', 'order' => 'DESC' ) );
+}
+/* "Lei 15.438/2026", "LC 240/2026", "MP 1.405/2026", "EC 142/2026" */
+function tpn_curto( $d ) {
+	$pre = array( 'LEI' => 'Lei', 'LCP' => 'LC', 'MPV' => 'MP', 'EMC' => 'EC' );
+	return ( $pre[ $d['tipo'] ?? 'LEI' ] ?? 'Lei' ) . ' ' . ( $d['numero'] ?? '' ) . '/' . substr( (string) ( $d['data'] ?? '' ), 0, 4 );
+}
+/* 0.62.0: card no mesmo formato dos cards das leis da vitrine (tpv-card), para a página da lei seca ficar coerente. */
+function tpn_card( $p ) {
+	$d      = tpn_dados( $p->ID );
+	$selo   = array( 'LEI' => 'Lei', 'LCP' => 'Lei complementar', 'MPV' => 'Medida provisória', 'EMC' => 'Emenda constitucional' );
+	$titulo = (string) get_the_title( $p );
+	$assunto = false !== strpos( $titulo, ': ' ) ? substr( $titulo, strpos( $titulo, ': ' ) + 2 ) : (string) ( $d['ementa'] ?? '' );
+	$chips  = '';
+	foreach ( (array) ( $d['alteradas'] ?? array() ) as $alt ) {
+		$nome   = preg_replace( '/\s*\(.*\)$/u', '', (string) ( $alt['lei'] ?? '' ) );
+		$chips .= '<span class="tpv-chip">' . esc_html( 'Altera ' . $nome ) . '</span>';
+	}
+	return '<li class="tpv-card tpn-card"><a class="tpv-card__link" href="' . esc_url( get_permalink( $p ) ) . '">'
+		. '<span class="tpv-card__topo"><span class="tpv-card__selo">' . esc_html( $selo[ $d['tipo'] ?? 'LEI' ] ?? 'Lei' ) . '</span><span class="tpv-card__tempo">' . esc_html( tpn_data_br( $d['data'] ?? '' ) ) . '</span></span>'
+		. '<span class="tpv-card__titulo">' . esc_html( tpn_curto( $d ) ) . '</span>'
+		. '<span class="tpv-card__texto">' . esc_html( ucfirst( $assunto ) ) . '</span>'
+		. ( $chips ? '<span class="tpv-chips">' . $chips . '</span>' : '' )
+		. '<span class="tpv-card__acao">Ver o que muda <span aria-hidden="true">→</span></span></a></li>';
+}
+function tpn_grade( $posts ) {
+	$h = '';
+	foreach ( $posts as $p ) {
+		$h .= tpn_card( $p );
+	}
+	return '<ul class="tpv-grade">' . $h . '</ul>';
+}
+/* Leis da lei seca alteradas por lei nova nos últimos 12 meses: slug em lei-seca/ => quantas. Chip no card da lei. */
+function tpn_alteradas_por_lei() {
+	$out = array();
+	foreach ( tpn_recentes() as $p ) {
+		$d = tpn_dados( $p->ID );
+		if ( empty( $d['data'] ) || strtotime( $d['data'] ) < time() - YEAR_IN_SECONDS ) {
+			continue;
+		}
+		foreach ( (array) ( $d['alteradas'] ?? array() ) as $alt ) {
+			if ( ! empty( $alt['site'] ) ) {
+				$out[ $alt['site'] ] = ( $out[ $alt['site'] ] ?? 0 ) + 1;
+			}
+		}
+	}
+	return $out;
 }
 function tpn_lista( $posts ) {
 	$h = '<ul class="tpn-lista">';
@@ -338,30 +430,18 @@ function tpn_lista( $posts ) {
 	}
 	return $h . '</ul>';
 }
-add_shortcode( 'tp_leis_novas', function () {
-	wp_enqueue_style( 'tp-informativos', TPI_URL . 'assets/tpi.css', array(), TPI_VERSION );
-	wp_enqueue_style( 'tp-lei-seca', TPI_URL . 'assets/tpl.css', array( 'tp-informativos' ), TPI_VERSION );
-	$p = tpn_recentes();
-	$h = '<div class="tpn-hub">';
-	$h .= $p ? tpn_lista( $p ) : '<p>As primeiras leis entram em breve.</p>';
-	if ( function_exists( 'tpv_cta' ) ) {
-		$h .= tpv_cta( 'Estude a lei seca no app', 'No app você grifa, anota, responde às questões de cada artigo e o Estudo inteligente marca as revisões.', 'Abrir o app' );
+
+/* Normas dos últimos 12 meses e as mais antigas, para a vitrine. */
+function tpn_por_idade() {
+	$rec = array();
+	$ant = array();
+	foreach ( tpn_recentes() as $p ) {
+		$d = tpn_dados( $p->ID );
+		if ( ! empty( $d['data'] ) && strtotime( $d['data'] ) < time() - YEAR_IN_SECONDS ) {
+			$ant[] = $p;
+		} else {
+			$rec[] = $p;
+		}
 	}
-	return $h . '</div>';
-} );
-add_action( 'init', function () {
-	if ( get_option( 'tpn_hub_criado' ) || ! tpn_arquivos() ) {
-		return;
-	}
-	if ( ! get_page_by_path( 'leis-novas' ) ) {
-		wp_insert_post( array(
-			'post_type'    => 'page',
-			'post_status'  => 'publish',
-			'post_title'   => 'Leis novas: o que muda para concursos',
-			'post_name'    => 'leis-novas',
-			'post_content' => "<!-- wp:paragraph -->\n<p>As normas federais novas que mexem em matéria cobrada em concursos, explicadas em linguagem simples: o que mudou, desde quando vale e como pode cair na prova.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:shortcode -->\n[tp_leis_novas]\n<!-- /wp:shortcode -->",
-			'post_author'  => 1,
-		) );
-	}
-	update_option( 'tpn_hub_criado', 1, false );
-}, 40 );
+	return array( $rec, $ant );
+}
