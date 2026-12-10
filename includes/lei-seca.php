@@ -1165,6 +1165,12 @@ function tpl_grupo( $d ) {
 	}
 	return 'Leis federais';
 }
+/* Pílulas do card de lei (Jonatan, 10/12/2026): alteração recente, questões no app e artigos com julgado, em todos os cards. */
+function tpl_chips_lei( $t, $alt ) {
+	return ( $alt ? '<span class="tpv-chip tpn-chip">' . esc_html( tpl_n( $alt, 'alteração recente', 'alterações recentes' ) ) . '</span>' : '' )
+		. ( ! empty( $t['questoes'] ) ? '<span class="tpv-chip">' . esc_html( tpl_n( $t['questoes'], 'questão no app', 'questões no app' ) ) . '</span>' : '' )
+		. ( ! empty( $t['com_julgado'] ) ? '<span class="tpv-chip">' . esc_html( tpl_n( $t['com_julgado'], 'artigo com julgado', 'artigos com julgado' ) ) . '</span>' : '' );
+}
 function tpl_busca_itens() {
 	$c = get_transient( 'tpl_busca' );
 	if ( is_array( $c ) ) {
@@ -1257,15 +1263,12 @@ add_shortcode( 'tp_lei_seca', function () {
 				. '<span class="tpv-card__topo"><span class="tpv-card__selo">' . esc_html( '' !== $esp ? $esp : 'Norma' ) . '</span><span class="tpv-card__tempo">' . esc_html( tpl_n( $t['artigos'] ?? 0, 'artigo', 'artigos' ) ) . '</span></span>'
 				. '<span class="tpv-card__titulo">' . esc_html( $d['lei'] ?? get_the_title( $p ) ) . '</span>'
 				. '<span class="tpv-card__texto">' . esc_html( ( '' !== $num && $num !== ( $d['lei'] ?? '' ) ? $esp . ' ' . $num . '. ' : '' ) . 'Texto em vigor, artigo por artigo.' ) . '</span>'
-				. ( ! empty( $t['questoes'] ) ? '<span class="tpv-chips"><span class="tpv-chip">' . esc_html( tpl_n( $t['questoes'], 'questão no app', 'questões no app' ) ) . '</span></span>' : '' )
+				. '<span class="tpv-chips">' . tpl_chips_lei( $t, (int) ( $alteradas[ $d['slug'] ?? $p->post_name ] ?? 0 ) ) . '</span>'
 				. '<span class="tpv-card__acao">Ler a lei <span aria-hidden="true">→</span></span></a></li>';
 			$grupos[ tpl_grupo( $d ) ][] = array( (int) ( $t['questoes'] ?? 0 ), $card );
 			continue;
 		}
-		$alt    = (int) ( $alteradas[ $d['slug'] ?? $p->post_name ] ?? 0 );
-		$chips  = ( $alt ? '<span class="tpv-chip tpn-chip">' . esc_html( tpl_n( $alt, 'alteração recente', 'alterações recentes' ) ) . '</span>' : '' )
-			. '<span class="tpv-chip">' . esc_html( tpl_n( $t['questoes'] ?? 0, 'questão no app', 'questões no app' ) ) . '</span>'
-			. ( ! empty( $t['com_julgado'] ) ? '<span class="tpv-chip">' . esc_html( tpl_n( $t['com_julgado'], 'artigo com julgado', 'artigos com julgado' ) ) . '</span>' : '' );
+		$chips  = tpl_chips_lei( $t, (int) ( $alteradas[ $d['slug'] ?? $p->post_name ] ?? 0 ) );
 		$cards .= '<li class="tpv-card' . ( ! empty( $t['comentados'] ) ? ' tpv-card--destaque' : '' ) . '"><a class="tpv-card__link" href="' . esc_url( get_permalink( $p ) ) . '">'
 			. '<span class="tpv-card__topo"><span class="tpv-card__selo">' . esc_html( $d['sigla'] ?? '' ) . '</span><span class="tpv-card__tempo">' . esc_html( tpl_n( $t['artigos'] ?? 0, 'artigo', 'artigos' ) ) . '</span></span>'
 			. '<span class="tpv-card__titulo">' . esc_html( $d['lei'] ?? get_the_title( $p ) ) . '</span>'
