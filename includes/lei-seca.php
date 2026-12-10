@@ -854,6 +854,7 @@ function tpl_pagina_lei( $id ) {
 	$h .= '<div class="tpc-grade">';
 
 	// Sumário: um item por Título, agrupado por Parte e Livro; a busca acha também o número e a rubrica dos artigos.
+	// 0.60.0: com 3+ letras, a busca filtra também o texto da lei (assets/tplb.js), artigo por artigo.
 	$h    .= '<nav class="tpc-sumario" aria-label="Sumário da lei"><label class="tpc-rotulo" for="tpc-busca">Buscar na lei</label><input id="tpc-busca" class="tpc-busca" type="search" placeholder="Ex.: 121, furto, prescrição" autocomplete="off" data-tpl-busca><ol class="tpc-sumario__lista">';
 	$grupo = null;
 	foreach ( $pts as $pt ) {
@@ -979,6 +980,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', $dep, TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ) ) );
+	// 0.60.0: busca dinâmica no texto da lei (tplb.js, ~3 KB), só na página da lei, depois do tpi.js (filtro dos títulos).
+	if ( tpl_eh_lei( get_queried_object_id() ) ) {
+		wp_enqueue_script( 'tp-lei-busca', TPI_URL . 'assets/tplb.js', array( 'tp-informativos' ), TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
 }, 11 );
 add_filter( 'body_class', function ( $c ) {
 	if ( is_singular( 'lei_seca' ) ) {
@@ -1112,18 +1117,20 @@ add_action( 'rest_api_init', function () {
 function tpl_leis() {
 	return get_posts( array( 'post_type' => 'lei_seca', 'post_parent' => 0, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC', 'meta_key' => 'tpl_tipo', 'meta_value' => 'lei' ) );
 }
-/* Próximas leis: as mais cobradas no app depois das que já estão no ar (contagem de 01/12/2026). */
-function tpl_proximas() {
-	return array(
-		array( 'Lei Geral do Esporte', 'Lei nº 14.597/2023' ),
-		array( 'Lei Geral de Telecomunicações', 'Lei nº 9.472/1997' ),
-		array( 'Código Florestal', 'Lei nº 12.651/2012' ),
-		array( 'Estatuto da Pessoa com Deficiência', 'Lei nº 13.146/2015' ),
-		array( 'Lei Geral de Proteção de Dados (LGPD)', 'Lei nº 13.709/2018' ),
-		array( 'Consolidação das Leis do Trabalho (CLT)', 'Decreto-Lei nº 5.452/1943' ),
-		array( 'Lei do Inquilinato', 'Lei nº 8.245/1991' ),
-		array( 'Lei dos Juizados Especiais', 'Lei nº 9.099/1995' ),
-	);
+/* 0.65.0 (Jonatan, 10/12/2026): todas as normas do acervo do app estão na lei seca (texto; comentário é outra frente).
+   Grupo da lista "Todas as leis" da vitrine, pela espécie que o importa-app.py grava. */
+function tpl_grupo( $d ) {
+	$e = (string) ( $d['especie'] ?? '' ) . ' ' . (string) ( $d['sigla'] ?? '' ) . ' ' . (string) ( $d['lei'] ?? '' );
+	if ( preg_match( '/estadual|^CE|\bCE-|Constitui[çc][ãa]o d[aoe] (?!Rep)|Estado d|de SP|de PE|da Para[íi]ba|do Acre|do Amazonas|de Minas|do Rio/u', $e ) ) {
+		return 'Normas estaduais';
+	}
+	if ( preg_match( '/CNJ|CNMP|Provimento|Regimento|Resolu[çc][ãa]o|NSCGJ|TJSP|Corregedoria|Portaria|Instru[çc][ãa]o/u', $e ) ) {
+		return 'CNJ, CNMP, tribunais e conselhos';
+	}
+	if ( preg_match( '/^\s*Decreto(?!-Lei)|Conven[çc][ãa]o|Pacto|Estatuto de Roma|Tratado/u', $e ) ) {
+		return 'Decretos, tratados e convenções';
+	}
+	return 'Leis federais';
 }
 function tpl_busca_itens() {
 	$c = get_transient( 'tpl_busca' );
@@ -1133,8 +1140,19 @@ function tpl_busca_itens() {
 	$out = array();
 	foreach ( tpl_leis() as $p ) {
 		$d   = tpl_dados( $p->ID );
-		$tx  = tpl_texto( $d['slug'] ?? $p->post_name );
 		$url = get_permalink( $p );
+		// 0.65.0: com ~300 leis, artigo por artigo pesaria megabytes; lei sem comentário entra pelo nome e pelo número.
+		if ( empty( $d['totais']['comentados'] ) ) {
+			$out[] = array(
+				't' => $d['lei'] ?? get_the_title( $p ),
+				'd' => $d['sigla'] ?? '',
+				'g' => trim( ( $d['norma'] ?? '' ) . ' ' . preg_replace( '/(\d)\.(\d)/', '$1$2', (string) ( $d['sigla'] ?? '' ) ) ),
+				'x' => 1,
+				'u' => $url,
+			);
+			continue;
+		}
+		$tx  = tpl_texto( $d['slug'] ?? $p->post_name );
 		foreach ( (array) ( $tx['partes'] ?? array() ) as $pt ) {
 			foreach ( $pt['artigos'] as $a ) {
 				if ( $a['revogado'] ) {
@@ -1147,6 +1165,20 @@ function tpl_busca_itens() {
 					'u' => $a['comentado'] ? trailingslashit( $url ) . $a['comentado'] . '/' : $url . '#' . tpl_ancora( $a['rotulo'] ),
 				);
 			}
+		}
+	}
+	// 0.62.0: as normas recentes (includes/leis-novas.php) também aparecem na busca, pelo número e pelo assunto.
+	if ( function_exists( 'tpn_recentes' ) ) {
+		foreach ( tpn_recentes() as $p ) {
+			$d     = tpn_dados( $p->ID );
+			$num   = (string) ( $d['numero'] ?? '' );
+			$out[] = array(
+				't' => get_the_title( $p ),
+				'd' => tpn_curto( $d ),
+				'g' => trim( ( $d['norma'] ?? '' ) . ' ' . str_replace( '.', '', $num ) ),
+				'x' => 1,
+				'u' => get_permalink( $p ),
+			);
 		}
 	}
 	set_transient( 'tpl_busca', $out, DAY_IN_SECONDS );
@@ -1171,15 +1203,28 @@ add_shortcode( 'tp_lei_seca', function () {
 	if ( function_exists( 'tpv_assets' ) ) {
 		tpv_assets();
 	}
-	$cards = '';
-	$narts = 0;
-	$ncom  = 0;
+	$cards     = '';
+	$narts     = 0;
+	$ncom      = 0;
+	$alteradas = function_exists( 'tpn_alteradas_por_lei' ) ? tpn_alteradas_por_lei() : array();
+	$nnormas   = function_exists( 'tpn_recentes' ) ? count( tpn_recentes() ) : 0;
+	$grupos = array();
 	foreach ( $leis as $p ) {
 		$d      = tpl_dados( $p->ID );
 		$t      = (array) ( $d['totais'] ?? array() );
 		$narts += (int) ( $t['artigos'] ?? 0 );
 		$ncom  += (int) ( $t['comentados'] ?? 0 );
-		$chips  = '<span class="tpv-chip">' . esc_html( tpl_n( $t['questoes'] ?? 0, 'questão no app', 'questões no app' ) ) . '</span>'
+		if ( empty( $t['comentados'] ) ) {
+			$sub = ( ( $d['sigla'] ?? '' ) !== ( $d['lei'] ?? '' ) ) ? (string) ( $d['sigla'] ?? '' ) : '';
+			if ( ! empty( $t['questoes'] ) ) {
+				$sub .= ( '' !== $sub ? ' · ' : '' ) . tpl_n( $t['questoes'], 'questão', 'questões' );
+			}
+			$grupos[ tpl_grupo( $d ) ][] = array( (int) ( $t['questoes'] ?? 0 ), '<li><a href="' . esc_url( get_permalink( $p ) ) . '"><strong>' . esc_html( $d['lei'] ?? get_the_title( $p ) ) . '</strong> <span>' . esc_html( $sub ) . '</span></a></li>' );
+			continue;
+		}
+		$alt    = (int) ( $alteradas[ $d['slug'] ?? $p->post_name ] ?? 0 );
+		$chips  = ( $alt ? '<span class="tpv-chip tpn-chip">' . esc_html( tpl_n( $alt, 'alteração recente', 'alterações recentes' ) ) . '</span>' : '' )
+			. '<span class="tpv-chip">' . esc_html( tpl_n( $t['questoes'] ?? 0, 'questão no app', 'questões no app' ) ) . '</span>'
 			. ( ! empty( $t['com_julgado'] ) ? '<span class="tpv-chip">' . esc_html( tpl_n( $t['com_julgado'], 'artigo com julgado', 'artigos com julgado' ) ) . '</span>' : '' );
 		$cards .= '<li class="tpv-card' . ( ! empty( $t['comentados'] ) ? ' tpv-card--destaque' : '' ) . '"><a class="tpv-card__link" href="' . esc_url( get_permalink( $p ) ) . '">'
 			. '<span class="tpv-card__topo"><span class="tpv-card__selo">' . esc_html( $d['sigla'] ?? '' ) . '</span><span class="tpv-card__tempo">' . esc_html( tpl_n( $t['artigos'] ?? 0, 'artigo', 'artigos' ) ) . '</span></span>'
@@ -1188,24 +1233,42 @@ add_shortcode( 'tp_lei_seca', function () {
 			. '<span class="tpv-chips">' . $chips . '</span>'
 			. '<span class="tpv-card__acao">Ler a lei <span aria-hidden="true">→</span></span></a></li>';
 	}
-	$prox = '';
-	foreach ( tpl_proximas() as $x ) {
-		$prox .= '<li><strong>' . esc_html( $x[0] ) . '</strong> <span>' . esc_html( $x[1] ) . '</span></li>';
+	$todas = '';
+	foreach ( array( 'Leis federais', 'Decretos, tratados e convenções', 'CNJ, CNMP, tribunais e conselhos', 'Normas estaduais' ) as $g ) {
+		if ( empty( $grupos[ $g ] ) ) {
+			continue;
+		}
+		usort( $grupos[ $g ], function ( $a, $b ) {
+			return $b[0] <=> $a[0];
+		} );
+		$todas .= '<details class="tpl-todas"' . ( 'Leis federais' === $g ? ' open' : '' ) . '><summary>' . esc_html( $g ) . ' <span>(' . count( $grupos[ $g ] ) . ')</span></summary><ul class="tpl-prox">' . implode( '', array_column( $grupos[ $g ], 1 ) ) . '</ul></details>';
 	}
 	$h  = '<div class="tpv alignwide">';
 	$h .= '<section class="tpv-hero" aria-label="Buscar na lei seca">'
-		. '<p class="tpv-hero__olho">' . esc_html( tpl_n( count( $leis ), 'lei', 'leis' ) . ' · ' . number_format_i18n( $narts ) . ' artigos · ' . tpl_n( $ncom, 'comentado', 'comentados' ) ) . '</p>'
+		. '<p class="tpv-hero__olho">' . esc_html( tpl_n( count( $leis ), 'lei', 'leis' ) . ' · ' . number_format_i18n( $narts ) . ' artigos · ' . tpl_n( $ncom, 'comentado', 'comentados' ) . ( $nnormas ? ' · ' . tpl_n( $nnormas, 'norma recente', 'normas recentes' ) : '' ) ) . '</p>'
 		. '<label class="tpv-hero__titulo" for="tpv-busca">Que artigo você procura?</label>'
-		. '<div class="tpv-busca"><input id="tpv-busca" type="search" autocomplete="off" placeholder="Ex.: art. 121 CP, prescrição, habeas corpus" data-tpv-busca>'
+		. '<div class="tpv-busca"><input id="tpv-busca" type="search" autocomplete="off" placeholder="Ex.: art. 121 CP, prescrição, lei 15.438" data-tpv-busca>'
 		. '<ul class="tpv-busca__lista" data-tpv-resultados hidden></ul></div>'
-		. '<p class="tpv-hero__nota">Digite o número do artigo, a sigla da lei ou um assunto. Cada artigo mostra o texto em vigor, quantas questões e julgados o app tem sobre ele e o link para praticar.</p>'
+		. '<p class="tpv-hero__nota">Digite o número do artigo, a sigla da lei, o número de uma lei recente ou um assunto. Cada artigo mostra o texto em vigor, quantas questões e julgados o app tem sobre ele e o link para praticar.</p>'
 		. '<script type="application/json" data-tpv-indice data-tpv-url="' . esc_url( rest_url( 'tp/v1/lei-seca-busca' ) ) . '">[]</script>'
 		. '</section>'
 		. tpi_byline( array( array( 'atualizado em', (string) get_the_modified_date( 'Y-m-d', $leis ? $leis[0]->ID : 0 ) ) ) );
-	$h .= '<h2 class="tpv-secao">Leis no ar</h2>'
+	$h .= '<h2 class="tpv-secao">Leis comentadas</h2>'
 		. '<p class="tpv-secao__texto">Cada lei está inteira numa página, com sumário e busca, na ordem do texto oficial. Os artigos comentados têm página própria, com o comentário, a jurisprudência e as pegadinhas, e os comentários entram em ordem, do art. 1º ao fim.</p>'
 		. '<ul class="tpv-grade">' . $cards . '</ul>';
-	$h .= '<h2 class="tpv-secao">Próximas leis</h2><p class="tpv-secao__texto">Entram na ordem do número de questões no app.</p><ul class="tpl-prox">' . $prox . '</ul>';
+	// 0.62.0 (Jonatan, 10/12/2026): normas federais recentes no mesmo formato de card das leis (includes/leis-novas.php).
+	if ( function_exists( 'tpn_por_idade' ) ) {
+		list( $rec, $ant ) = tpn_por_idade();
+		if ( $rec ) {
+			$h .= '<h2 class="tpv-secao" id="legislacao-recente">Legislação recente</h2><p class="tpv-secao__texto">Normas federais dos últimos 12 meses que mexem em matéria de prova: o que mudou, desde quando vale e o texto integral.</p>' . tpn_grade( $rec );
+		}
+		if ( $ant ) {
+			$h .= '<h2 class="tpv-secao">Outras normas comentadas</h2>' . tpn_grade( $ant );
+		}
+	}
+	if ( $todas ) {
+		$h .= '<h2 class="tpv-secao" id="todas-as-leis">Todas as leis do app</h2><p class="tpv-secao__texto">O texto em vigor de cada norma cobrada nos planos do app, artigo por artigo, com o número de questões e o link para praticar. Em ordem de questões.</p>' . $todas;
+	}
 	$h .= tpv_cta( 'Estude a lei seca no app', 'No app você grifa, anota, responde às questões de cada artigo e o Estudo inteligente marca as revisões.', 'Abrir o app' );
 	return $h . '</div>';
 } );
