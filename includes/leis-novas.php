@@ -465,7 +465,7 @@ function tpn_curto( $d ) {
 /* 0.62.0: card no mesmo formato dos cards das leis da vitrine (tpv-card), para a página da lei seca ficar coerente. */
 function tpn_card( $p ) {
 	$d      = tpn_dados( $p->ID );
-	$selo   = array( 'LEI' => 'Lei', 'LCP' => 'Lei complementar', 'MPV' => 'Medida provisória', 'EMC' => 'Emenda constitucional' );
+	$selo   = array( 'LEI' => 'Lei', 'LCP' => 'Lei complementar', 'MPV' => 'Medida provisória', 'EMC' => 'Emenda à CF' ); // selo curto: "Emenda constitucional" era cortado no card
 	$titulo = (string) get_the_title( $p );
 	$assunto = false !== strpos( $titulo, ': ' ) ? substr( $titulo, strpos( $titulo, ': ' ) + 2 ) : (string) ( $d['ementa'] ?? '' );
 	$chips  = '';

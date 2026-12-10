@@ -1297,10 +1297,11 @@ add_shortcode( 'tp_lei_seca', function () {
 		. '<p class="tpv-secao__texto">Cada lei está inteira numa página, com sumário e busca, na ordem do texto oficial. Os artigos comentados têm página própria, com o comentário, a jurisprudência e as pegadinhas, e os comentários entram em ordem, do art. 1º ao fim.</p>'
 		. '<ul class="tpv-grade">' . $cards . '</ul>';
 	// 0.68.3 (Jonatan, 10/12/2026): legislação no formato das edições dos informativos (número + data, por ano).
-	if ( function_exists( 'tpn_edicoes' ) ) {
-		$ed = tpn_edicoes();
+	// Jonatan 10/12 (tarde): voltou ao card padrão das vitrines (tpv-card), como as demais seções.
+	if ( function_exists( 'tpn_grade' ) && function_exists( 'tpn_recentes' ) ) {
+		$ed = tpn_recentes() ? tpn_grade( tpn_recentes() ) : '';
 		if ( '' !== $ed ) {
-			$h .= '<h2 class="tpv-secao" id="legislacao-recente">Legislação comentada</h2><p class="tpv-secao__texto">Normas federais que mexem em matéria de prova: o que mudou, desde quando vale e o texto integral. Passe o mouse para ver o assunto.</p>' . $ed;
+			$h .= '<h2 class="tpv-secao" id="legislacao-recente">Legislação comentada</h2><p class="tpv-secao__texto">Normas federais que mexem em matéria de prova: o que mudou, desde quando vale e o texto integral.</p>' . $ed;
 		}
 	}
 	if ( $todas ) {
