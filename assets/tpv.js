@@ -27,7 +27,7 @@
     var num = lei ? (q.match(/\d+(?:-[a-z])?/) || [''])[0] : '';
     var exato = num ? new RegExp('^art\\. ' + num + '(º|o)?( |$)') : null;
     var achados = temas.filter(function (t) {
-      return partes.every(function (p) { return exato && p === num ? exato.test(t.nt) : t.n.indexOf(p) !== -1; });
+      return partes.every(function (p) { return exato && p === num ? (exato.test(t.nt) || (t.x && t.n.indexOf(p) !== -1)) : t.n.indexOf(p) !== -1; });
     });
     achados.sort(function (a, b) { return (b.nt.indexOf(q) === 0) - (a.nt.indexOf(q) === 0) || (b.nt.indexOf(q) !== -1) - (a.nt.indexOf(q) !== -1); });
     lista.innerHTML = achados.length

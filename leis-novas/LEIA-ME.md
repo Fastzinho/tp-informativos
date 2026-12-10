@@ -1,0 +1,60 @@
+# Leis novas
+
+Versão 2, 10/12/2026 (pedidos do Jonatan: pegar a cauda longa das buscas por normas federais recém-publicadas; texto integral na página; endereço sem "nova"). Esta é a regra em vigor: mudou a regra, muda este arquivo no PR.
+
+## 1. O que é
+Uma página por norma federal nova que mexe em matéria de prova, ao lado das outras leis: `/lei-seca/<slug>/` (ex.: `/lei-seca/lei-15438-2026/`). Traz o que mudou explicado para quem está começando, desde quando vale, uma questão de fixação e o **texto integral** da norma. Na vitrine `/lei-seca/`, as dos últimos 12 meses ficam em "Legislação recente" (mesmo card das leis) e as mais antigas em "Outras normas comentadas"; a busca da vitrine acha pelo número. O endereço nunca diz "nova", porque a norma envelhece. `/leis-novas/...` (0.61.0) redireciona.
+
+## 2. Texto integral com comentário, nunca só o texto
+Decisão do Jonatan (10/12/2026), igual à lei seca: a página copia a norma inteira, **copiada por script** (`ferramentas/leis-novas/texto.py`, da publicação do Senado), nunca transcrita pelo modelo (tokens). Página só com o texto seria duplicata do Planalto (o Google escolhe a oficial; política de conteúdo em escala), por isso o comentário é obrigatório e vem antes: sem comentário, não há página.
+
+## 3. Quais normas entram (filtro de relevância)
+O vigia diário (`ferramentas/leis-novas/vigia.py`, workflow `leis-novas.yml`, 7h17 e 18h17 de Recife) lê a resenha da Presidência e a lista do Senado e classifica pela ementa:
+- **ignorar**: homenagem, dia/semana/mês, cultura, turismo, título de cidade, selo, crédito e orçamento, criação de cargos e varas, doação de bens, universidades;
+- **alta**: emenda constitucional; altera lei de prova (lista `LEIS_DE_PROVA` e nomes como Código, Estatuto, Lei Maria da Penha); matéria penal; tema de prova (violência contra a mulher, criança, idoso, pessoa com deficiência, família, recursos, servidores, tributos, segurança pública, organização do Executivo...);
+- **media**: norma geral nova (estatuto, marco legal, política ou sistema nacional);
+- **baixa**: ajuste setorial. Fica registrada, sem página.
+Vira página: toda **alta**; **media** só se a pessoa que escreve achar que cai em prova. Decretos e mensagens de veto não entram. Medição em 2026: cerca de 50 normas altas por ano (4 por mês) de cerca de 330 publicadas.
+Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex ou a lista no `vigia.py` no mesmo PR, com o exemplo no commit.
+
+## 4. Onde fica
+- Um arquivo por norma: `leis-novas/<slug>.json`, com slug `lei-N-AAAA`, `lc-N-AAAA`, `mp-N-AAAA` ou `ec-N-AAAA` (N sem ponto). O nome nunca muda depois de publicado.
+- Estado do vigia (o que já foi visto e o que está pendente): `estado.json` no branch `vigia-leis-novas`. Não editar à mão. A norma vira "publicada" sozinha quando o arquivo dela chega ao main.
+
+### Campos
+| campo | uso |
+|---|---|
+| `slug`, `tipo` (LEI, LCP, MPV, EMC), `numero` ("15.438") | identificação |
+| `norma` | nome oficial ("Lei nº 15.438, de 18 de junho de 2026") |
+| `titulo` | title e H1. Começa pelo número como as pessoas buscam ("Lei 15.438/2026: ...") e diz o assunto |
+| `resumo` | description do Google, até 320 caracteres |
+| `data`, `ementa` | do vigia |
+| `vigencia` | o que diz o artigo de vigência (data da publicação, vacatio de N dias...). MP: "perde a eficácia em ... se não for convertida em lei" |
+| `situacao` | "Em vigor", "Aguardando vigência", "MP em tramitação", "Convertida na Lei ...", "Perdeu a eficácia" |
+| `fonte` | link https oficial (Senado, Planalto, Câmara, LexML ou DOU) |
+| `lei_seca` | só lei autônoma que já tem lei seca completa: slug em `lei-seca/` (seção 6a); a página da norma vira redirecionamento |
+| `alteradas` | `[{lei, site, rotulos, mudanca}]`: `site` é o slug da lei em `lei-seca/` (vazio se não tem página); `rotulos` vira link para o artigo na lei seca |
+| `texto` | gerado por `texto.py` (nunca à mão): `[{t, cit}]`, `cit` = trecho entre aspas (dispositivo alterado). Norma com mais de 6 mil caracteres aparece recolhida |
+| `blocos` | o comentário, nos mesmos blocos da lei seca (`lei-seca/LEIA-ME.md`, seção Blocos, formato novo) |
+| `revisado_em` | AAAA-MM-DD da conferência com o texto oficial |
+| `indexar` | `false` tira do Google sem tirar do ar (raro) |
+
+## 5. Regras de escrita
+1. Mesma régua da lei seca comentada para iniciante (regra 15 do `lei-seca/LEIA-ME.md`): todo termo técnico explicado na primeira vez, abertura que diz o que é o assunto, seções numeradas em pergunta, "Imagine que..." com nomes comuns.
+2. Estrutura mínima: `contexto`; "O que mudou?" com tabela antes × depois; "A quem se aplica / quando vale" (inclusive o que fica de fora); "Desde quando vale" (vigência e, se for lei penal mais grave, a irretroatividade); `memorizar` de 1 item; `pegadinha`; `fixacao` autoral de 5 alternativas, sem atribuir a banca.
+3. Toda frase rastreável ao texto da norma, ao texto da lei alterada ou a julgado citado com tribunal, número e ano. Nada de "especialistas dizem", previsão de julgamento ou opinião sem autor.
+4. Mínimo de 350 palavras de conteúdo próprio (o `confere.py` barra). Sem teto.
+5. No comentário, citar só o trecho necessário; o texto inteiro vai no campo `texto`.
+6. MP: dizer o prazo (60 dias prorrogáveis por mais 60) e atualizar a `situacao` quando for convertida ou perder a eficácia (a rotina confere as MPs publicadas uma vez por semana).
+7. Vocabulário público: "questões"; nunca "grátis".
+
+## 6. Pacote completo (Jonatan, 10/12/2026)
+A página é só uma parte. Cada norma relevante sai resolvida no mesmo dia: texto no acervo do app e na lei seca do site, comentário do artigo alterado revisto, cadernos corrigidos, questões existentes atualizadas e questões novas para cada dispositivo novo ou alterado. Passo a passo em `docs/rotinas/leis-novas.md`.
+
+## 6a. Por tipo de norma (Jonatan, 10/12/2026)
+- **Norma que altera lei existente** (a maioria; ex.: Lei 15.438/2026): fica com a página própria (`/lei-seca/<slug>/`, texto integral + o que muda). Ela pega a busca pelo número enquanto a norma é notícia. O comentário de fundo vai para o **artigo alterado** (`/lei-seca/<lei>/art-N-comentado/`), onde a busca fica depois ("art. 103 CP"); a página da norma linka para ele em `alteradas`.
+- **Lei autônoma relevante** (cria estatuto, instituto ou regime próprio que cai em prova): primeiro sai a página da norma, como qualquer outra. Depois ela entra na lei seca completa (`lei-seca/<nome>.json`, comentário artigo por artigo, mesmo fluxo e régua do `lei-seca/LEIA-ME.md`), em levas próprias e com o tamanho anunciado ao Jonatan antes (tokens). Quando a página da lei seca estiver publicada, a norma ganha `"lei_seca": "<nome>"`: o endereço da norma passa a redirecionar (301) para a lei comentada, sai do sitemap e o card da vitrine aponta para lá.
+- Nunca duas páginas indexáveis para a mesma norma (texto numa, comentário noutra): disputariam a mesma busca.
+
+## 7. Conferência
+`python3 -I ferramentas/leis-novas/confere.py` com zero problemas antes do PR. No PR, o workflow roda o mesmo e testa se as fontes respondem ao GitHub.
