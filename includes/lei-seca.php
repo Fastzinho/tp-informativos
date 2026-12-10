@@ -118,11 +118,44 @@ add_action( 'init', function () {
 	if ( get_option( 'tpl_sync_assinatura' ) === $sig || get_transient( 'tpl_sync_trava' ) ) {
 		return;
 	}
-	set_transient( 'tpl_sync_trava', 1, 2 * MINUTE_IN_SECONDS );
-	$ok = true;
-	foreach ( tpl_arquivos() as $f ) {
-		$ok = tpl_sincroniza( $f ) && $ok;
+	// 0.65.1: com ~300 leis a sincronização passa de 2 min; trava atômica (add_option falha se já existe) e de 15 min,
+	// senão duas requisições sincronizam juntas e o WordPress cria cópias "-2".
+	$trava = get_option( 'tpl_sync_trava_ts' );
+	if ( $trava && time() - (int) $trava < 15 * MINUTE_IN_SECONDS ) {
+		return;
 	}
+	delete_option( 'tpl_sync_trava_ts' );
+	if ( ! add_option( 'tpl_sync_trava_ts', time(), '', false ) ) {
+		return;
+	}
+	set_transient( 'tpl_sync_trava', 1, 15 * MINUTE_IN_SECONDS );
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 600 ); // phpcs:ignore
+	}
+	$ok     = true;
+	$slugs  = array();
+	foreach ( tpl_arquivos() as $f ) {
+		$ok      = tpl_sincroniza( $f ) && $ok;
+		$c       = json_decode( (string) file_get_contents( $f ), true );
+		$slugs[] = sanitize_title( (string) ( $c['slug'] ?? '' ) );
+	}
+	// Lei que não tem arquivo (inclusive as cópias "-2" da corrida de 10/12/2026) sai do ar.
+	if ( $ok ) {
+		$visto = array();
+		foreach ( get_posts( array( 'post_type' => 'lei_seca', 'post_parent' => 0, 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => -1, 'orderby' => 'ID', 'order' => 'ASC', 'meta_key' => 'tpl_tipo', 'meta_value' => 'lei' ) ) as $p ) {
+			if ( ! in_array( $p->post_name, $slugs, true ) ) {
+				if ( 'publish' === $p->post_status ) {
+					wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'draft' ) );
+				}
+			} elseif ( isset( $visto[ $p->post_name ] ) ) {
+				// Duas leis com o mesmo endereço (corrida de 10/12/2026): fica a mais antiga, a outra vai para a lixeira.
+				wp_trash_post( $p->ID );
+			} else {
+				$visto[ $p->post_name ] = $p->ID;
+			}
+		}
+	}
+	delete_option( 'tpl_sync_trava_ts' );
 	if ( $ok ) {
 		update_option( 'tpl_sync_assinatura', $sig, true );
 	}
@@ -1142,7 +1175,8 @@ function tpl_busca_itens() {
 		$d   = tpl_dados( $p->ID );
 		$url = get_permalink( $p );
 		// 0.65.0: com ~300 leis, artigo por artigo pesaria megabytes; lei sem comentário entra pelo nome e pelo número.
-		if ( empty( $d['totais']['comentados'] ) ) {
+		// As leis da 1ª leva (ordem < 100, as mais cobradas) seguem artigo por artigo, comentadas ou não.
+		if ( empty( $d['totais']['comentados'] ) && (int) ( $d['ordem'] ?? 0 ) >= 100 ) {
 			$out[] = array(
 				't' => $d['lei'] ?? get_the_title( $p ),
 				'd' => $d['sigla'] ?? '',
@@ -1175,7 +1209,8 @@ function tpl_busca_itens() {
 			$out[] = array(
 				't' => get_the_title( $p ),
 				'd' => tpn_curto( $d ),
-				'g' => trim( ( $d['norma'] ?? '' ) . ' ' . str_replace( '.', '', $num ) ),
+				// número sem ponto, com ano curto (15438/26) e as palavras que as pessoas usam para norma recente.
+				'g' => trim( ( $d['norma'] ?? '' ) . ' ' . str_replace( '.', '', $num ) . ' ' . str_replace( '.', '', $num ) . '/' . substr( (string) ( $d['data'] ?? '' ), 2, 2 ) . ' lei nova recente' ),
 				'x' => 1,
 				'u' => get_permalink( $p ),
 			);
@@ -1215,11 +1250,16 @@ add_shortcode( 'tp_lei_seca', function () {
 		$narts += (int) ( $t['artigos'] ?? 0 );
 		$ncom  += (int) ( $t['comentados'] ?? 0 );
 		if ( empty( $t['comentados'] ) ) {
-			$sub = ( ( $d['sigla'] ?? '' ) !== ( $d['lei'] ?? '' ) ) ? (string) ( $d['sigla'] ?? '' ) : '';
-			if ( ! empty( $t['questoes'] ) ) {
-				$sub .= ( '' !== $sub ? ' · ' : '' ) . tpl_n( $t['questoes'], 'questão', 'questões' );
-			}
-			$grupos[ tpl_grupo( $d ) ][] = array( (int) ( $t['questoes'] ?? 0 ), '<li><a href="' . esc_url( get_permalink( $p ) ) . '"><strong>' . esc_html( $d['lei'] ?? get_the_title( $p ) ) . '</strong> <span>' . esc_html( $sub ) . '</span></a></li>' );
+			// 0.65.3 (Jonatan): mesmo card das leis comentadas e das normas recentes (tpv-card).
+			$esp  = (string) ( $d['especie'] ?? '' );
+			$num  = trim( preg_replace( '/^' . preg_quote( $esp, '/' ) . '\s*/u', '', (string) ( $d['sigla'] ?? '' ) ) );
+			$card = '<li class="tpv-card"><a class="tpv-card__link" href="' . esc_url( get_permalink( $p ) ) . '">'
+				. '<span class="tpv-card__topo"><span class="tpv-card__selo">' . esc_html( '' !== $esp ? $esp : 'Norma' ) . '</span><span class="tpv-card__tempo">' . esc_html( tpl_n( $t['artigos'] ?? 0, 'artigo', 'artigos' ) ) . '</span></span>'
+				. '<span class="tpv-card__titulo">' . esc_html( $d['lei'] ?? get_the_title( $p ) ) . '</span>'
+				. '<span class="tpv-card__texto">' . esc_html( ( '' !== $num && $num !== ( $d['lei'] ?? '' ) ? $esp . ' ' . $num . '. ' : '' ) . 'Texto em vigor, artigo por artigo.' ) . '</span>'
+				. ( ! empty( $t['questoes'] ) ? '<span class="tpv-chips"><span class="tpv-chip">' . esc_html( tpl_n( $t['questoes'], 'questão no app', 'questões no app' ) ) . '</span></span>' : '' )
+				. '<span class="tpv-card__acao">Ler a lei <span aria-hidden="true">→</span></span></a></li>';
+			$grupos[ tpl_grupo( $d ) ][] = array( (int) ( $t['questoes'] ?? 0 ), $card );
 			continue;
 		}
 		$alt    = (int) ( $alteradas[ $d['slug'] ?? $p->post_name ] ?? 0 );
@@ -1241,7 +1281,7 @@ add_shortcode( 'tp_lei_seca', function () {
 		usort( $grupos[ $g ], function ( $a, $b ) {
 			return $b[0] <=> $a[0];
 		} );
-		$todas .= '<details class="tpl-todas"' . ( 'Leis federais' === $g ? ' open' : '' ) . '><summary>' . esc_html( $g ) . ' <span>(' . count( $grupos[ $g ] ) . ')</span></summary><ul class="tpl-prox">' . implode( '', array_column( $grupos[ $g ], 1 ) ) . '</ul></details>';
+		$todas .= '<details class="tpl-todas"' . ( 'Leis federais' === $g ? ' open' : '' ) . '><summary>' . esc_html( $g ) . ' <span>(' . count( $grupos[ $g ] ) . ')</span></summary><ul class="tpv-grade">' . implode( '', array_column( $grupos[ $g ], 1 ) ) . '</ul></details>';
 	}
 	$h  = '<div class="tpv alignwide">';
 	$h .= '<section class="tpv-hero" aria-label="Buscar na lei seca">'
@@ -1250,7 +1290,7 @@ add_shortcode( 'tp_lei_seca', function () {
 		. '<div class="tpv-busca"><input id="tpv-busca" type="search" autocomplete="off" placeholder="Ex.: art. 121 CP, prescrição, lei 15.438" data-tpv-busca>'
 		. '<ul class="tpv-busca__lista" data-tpv-resultados hidden></ul></div>'
 		. '<p class="tpv-hero__nota">Digite o número do artigo, a sigla da lei, o número de uma lei recente ou um assunto. Cada artigo mostra o texto em vigor, quantas questões e julgados o app tem sobre ele e o link para praticar.</p>'
-		. '<script type="application/json" data-tpv-indice data-tpv-url="' . esc_url( rest_url( 'tp/v1/lei-seca-busca' ) ) . '">[]</script>'
+		. '<script type="application/json" data-tpv-indice data-tpv-url="' . esc_url( add_query_arg( 'v', substr( md5( TPI_VERSION . get_option( 'tpl_sync_assinatura' ) . get_option( 'tpn_sync_assinatura' ) ), 0, 8 ), rest_url( 'tp/v1/lei-seca-busca' ) ) ) . '">[]</script>'
 		. '</section>'
 		. tpi_byline( array( array( 'atualizado em', (string) get_the_modified_date( 'Y-m-d', $leis ? $leis[0]->ID : 0 ) ) ) );
 	$h .= '<h2 class="tpv-secao">Leis comentadas</h2>'

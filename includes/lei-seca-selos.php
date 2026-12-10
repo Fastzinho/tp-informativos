@@ -101,7 +101,7 @@ function tpls_do_artigo( $slug, $unit, $rev ) {
 }
 
 /*
- * 0.66.0 (10/12/2026, pedido do Jonatan: o quadro "Alterado" só listava dispositivo e lei). Sumário por lei nova dos
+ * 0.68.0 (10/12/2026, pedido do Jonatan: o quadro "Alterado" só listava dispositivo e lei). Sumário por lei nova dos
  * últimos 12 meses, com o verbo da própria nota oficial (incluiu, nova redação, revogou), sem corte de itens, e a
  * barrinha nos parágrafos que mudaram, gerados pelo selos.py --gera. A frase "Na prática" (até 25 palavras, só com o
  * texto em vigor) é à mão, em "pratica" do JSON da lei.
