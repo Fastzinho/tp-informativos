@@ -1,0 +1,32 @@
+# Check obrigatório do main ("conferir", Settings > Rules > Rulesets > Proteger main), desde 10/12/2026.
+# Roda em TODO PR, sem filtro de paths: com filtro, um PR que não casava (ex.: só concursos/) ficava sem check
+# e o auto-merge não disparava (PRs 371, 392 e 395). As checagens de cadernos, lei seca e leis novas, que antes
+# eram workflows separados, rodam aqui dentro, só quando o PR mexe na área (ferramentas/conferir.sh).
+# Repositório público: minutos do Actions sem custo. PR sem área pesada: ~10 s.
+name: Conferir
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conferir-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      # O checkout do PR é o commit de merge (refs/pull/N/merge): o 1º pai é o main de agora,
+      # então o diff contra ele é exatamente o que o PR muda.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Conferir
+        run: |
+          BASE="$(git rev-parse HEAD^1)"
+          export BASE
+          git diff --name-only "$BASE" HEAD | ferramentas/conferir.sh

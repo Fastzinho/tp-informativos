@@ -42,6 +42,19 @@ jobs:
             echo "ok=1" >> "$GITHUB_OUTPUT"
           fi
 
+      # Versão carimbada aqui, não no PR (desde 10/12/2026): cada PR subia a versão e quase todo PR dava
+      # conflito só nessas duas linhas. O main guarda 0.MINOR.0; o site recebe 0.MINOR.<nº deste deploy>,
+      # que sempre cresce, então o cache do CSS/JS e as regras de endereço se renovam a cada deploy.
+      - name: Carimbar versão
+        run: |
+          ARQ=tp-informativos.php
+          MINOR="$(sed -nE "s/^define\( 'TPI_VERSION', '([0-9]+\.[0-9]+)\.[0-9]+' \);.*/\1/p" "$ARQ")"
+          [ -n "$MINOR" ] || { echo "::error::Não achei TPI_VERSION em $ARQ."; exit 1; }
+          V="$MINOR.$GITHUB_RUN_NUMBER"
+          sed -i -E "s/^( \* Version:[[:space:]]+)[0-9]+\.[0-9]+\.[0-9]+/\1$V/; s/^(define\( 'TPI_VERSION', ')[0-9]+\.[0-9]+\.[0-9]+(' \);)/\1$V\2/" "$ARQ"
+          [ "$(grep -cE "^ \* Version:[[:space:]]+$V\$|^define\( 'TPI_VERSION', '$V' \);" "$ARQ")" = 2 ] || { echo "::error::Carimbo da versão falhou."; exit 1; }
+          echo "Versão deste deploy: $V"
+
       - name: Preparar SSH
         if: steps.cfg.outputs.ok == '1'
         run: |
