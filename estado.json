@@ -3,13 +3,13 @@
   "tribunais": {
     "STF": {
       "ultima_detectada": 1239,
-      "falhas_seguidas": 1,
+      "falhas_seguidas": 2,
       "ultimo_erro": "STF 1240: HTTP 403 text/html; charset=UTF-8"
     },
     "STJ": {
-      "ultima_detectada": 912,
-      "falhas_seguidas": 1,
-      "ultimo_erro": "STJ 913: HTTP 403"
+      "ultima_detectada": 913,
+      "falhas_seguidas": 0,
+      "ultimo_erro": ""
     }
   },
   "pendentes": [
@@ -21,16 +21,7 @@
       "detectada_em": "2026-12-09T08:35:49-03:00",
       "erro": "STF 1240: HTTP 403 text/html; charset=UTF-8",
       "avisado_em": null
-    },
-    {
-      "id": "falha-stj-913",
-      "tipo": "falha_acesso",
-      "tribunal": "STJ",
-      "numero": 913,
-      "detectada_em": "2026-12-09T08:35:50-03:00",
-      "erro": "STJ 913: HTTP 403",
-      "avisado_em": null
     }
   ],
-  "atualizado_em": "2026-12-09T08:35:50-03:00"
+  "atualizado_em": "2026-12-10T01:21:19-03:00"
 }
