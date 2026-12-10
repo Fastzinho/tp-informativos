@@ -1210,6 +1210,15 @@ add_shortcode( 'tp_lei_seca', function () {
 	$h .= '<h2 class="tpv-secao">Leis no ar</h2>'
 		. '<p class="tpv-secao__texto">Cada lei está inteira numa página, com sumário e busca, na ordem do texto oficial. Os artigos comentados têm página própria, com o comentário, a jurisprudência e as pegadinhas, e os comentários entram em ordem, do art. 1º ao fim.</p>'
 		. '<ul class="tpv-grade">' . $cards . '</ul>';
+	// 0.61.0: leis novas (includes/leis-novas.php) na vitrine: link interno para as páginas recém-publicadas.
+	if ( function_exists( 'tpn_recentes' ) ) {
+		$novas = tpn_recentes( 6 );
+		$hub   = get_page_by_path( 'leis-novas' );
+		if ( $novas ) {
+			$h .= '<h2 class="tpv-secao">Leis novas</h2><p class="tpv-secao__texto">O que mudou com as normas federais recentes que mexem em matéria de prova.</p>' . tpn_lista( $novas )
+				. ( $hub ? '<p><a href="' . esc_url( get_permalink( $hub ) ) . '">Ver todas as leis novas</a></p>' : '' );
+		}
+	}
 	$h .= '<h2 class="tpv-secao">Próximas leis</h2><p class="tpv-secao__texto">Entram na ordem do número de questões no app.</p><ul class="tpl-prox">' . $prox . '</ul>';
 	$h .= tpv_cta( 'Estude a lei seca no app', 'No app você grifa, anota, responde às questões de cada artigo e o Estudo inteligente marca as revisões.', 'Abrir o app' );
 	return $h . '</div>';
