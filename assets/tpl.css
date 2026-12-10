@@ -315,3 +315,12 @@ button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px cu
 .tpl-busca-status:empty { display: none; }
 .tpl-texto.is-buscando [hidden] { display: none !important; }
 ::highlight(tpl-busca) { background-color: #ffcf70; color: #1f2a24; }
+
+/* 0.61.0: leis novas (includes/leis-novas.php) */
+.tpn-ficha { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 1rem 0 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--tp-borda, #e3e3e3); border-radius: 10px; font-size: .95rem; }
+.tpn-ficha dt { font-weight: 600; }
+.tpn-ficha dd { margin: 0; }
+.tpn-lista { list-style: none; padding: 0; margin: 1rem 0; }
+.tpn-lista li { padding: .6rem 0; border-bottom: 1px solid var(--tp-borda, #eee); }
+.tpn-data { color: var(--tp-suave, #666); font-size: .85rem; white-space: nowrap; }
+@media (max-width: 600px) { .tpn-ficha { grid-template-columns: 1fr; } .tpn-ficha dd { margin-bottom: .5rem; } }
