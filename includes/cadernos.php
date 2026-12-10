@@ -492,13 +492,13 @@ function tpc_literalidades( $lits ) {
 
 /* 0.26.0: "Cada figura, em uma linha" (playbook, seção 13.2). Tabela de completude: toda figura, espécie ou classificação
    que a prova cobra recebe uma definição curta e, se houver, o ponto de atenção. Vem depois do esquema. */
-function tpc_figuras( $f, $hb = 'h3' ) {
+function tpc_figuras( $f, $hb = 'h3', $sec = null ) {
 	$linhas = is_array( $f['linhas'] ?? null ) ? $f['linhas'] : array();
 	if ( ! $linhas ) {
 		return '';
 	}
 	$col = is_array( $f['colunas'] ?? null ) && 3 === count( $f['colunas'] ) ? $f['colunas'] : array( 'Figura', 'O que é', 'Atenção' );
-	$h   = '<section class="tpc-bloco"><' . $hb . '>' . esc_html( $f['titulo'] ?? 'Cada figura, em uma linha' ) . ( ! empty( $f['rotulo'] ) ? ' <span class="tpc-tag">' . esc_html( $f['rotulo'] ) . '</span>' : '' ) . '</' . $hb . '>';
+	$h   = '<section class="tpc-bloco"><' . $hb . '>' . esc_html( $f['titulo'] ?? ( $sec ? $sec( 'cada figura, em uma linha' ) : 'Cada figura, em uma linha' ) ) . ( ! empty( $f['rotulo'] ) ? ' <span class="tpc-tag">' . esc_html( $f['rotulo'] ) . '</span>' : '' ) . '</' . $hb . '>';
 	$h  .= '<div class="tpc-rolagem"><table class="tpc-figuras"><thead><tr><th>' . esc_html( $col[0] ) . '</th><th>' . esc_html( $col[1] ) . '</th><th>' . esc_html( $col[2] ) . '</th></tr></thead><tbody>';
 	$grupo = null;
 	foreach ( $linhas as $l ) {
@@ -662,8 +662,22 @@ function tpc_incidencia( $inc ) {
 	return $h . '</p>';
 }
 
-function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
+/* 0.66.0 (Jonatan 10/12/2026, SEO on-page): na página própria do tema ($solo), os títulos das seções levam o termo
+   do tema ("Prisão preventiva: esquema", "Prisão preventiva na lei seca"), como fazem os concorrentes da 1ª página.
+   O termo é o título até os dois-pontos. No card dentro do caderno os títulos continuam curtos (o tema já está no h2). */
+function tpc_termo( $titulo ) {
+	return trim( explode( ':', (string) $titulo )[0] );
+}
+
+function tpc_card( $p, $disc, $irmaos, $nivel_h = 2, $solo = false ) {
 	$t    = tpc_dados( $p->ID );
+	$tm   = tpc_termo( $p->post_title );
+	$sec  = $solo ? function ( $s, $sep = ': ' ) use ( $tm ) {
+		return $tm . $sep . $s;
+	} : null;
+	$tit  = function ( $curto, $s, $sep = ': ' ) use ( $sec ) {
+		return esc_html( $sec ? $sec( $s, $sep ) : $curto );
+	};
 	$slug = $p->post_name;
 	$hn   = 'h' . $nivel_h;
 	$hb   = 'h' . ( $nivel_h + 1 );
@@ -693,10 +707,10 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
 	}
 
 	if ( ! empty( $t['esquema']['html'] ) ) {
-		$h .= '<section class="tpc-bloco"><' . $hb . '>Esquema' . ( ! empty( $t['esquema']['rotulo'] ) ? ' <span class="tpc-tag">' . esc_html( $t['esquema']['rotulo'] ) . '</span>' : '' ) . '</' . $hb . '><div class="tpc-rolagem">' . tpc_html( $t['esquema']['html'] ) . '</div></section>';
+		$h .= '<section class="tpc-bloco"><' . $hb . '>' . $tit( 'Esquema', 'esquema' ) . ( ! empty( $t['esquema']['rotulo'] ) ? ' <span class="tpc-tag">' . esc_html( $t['esquema']['rotulo'] ) . '</span>' : '' ) . '</' . $hb . '><div class="tpc-rolagem">' . tpc_html( $t['esquema']['html'] ) . '</div></section>';
 	}
 
-	$h .= tpc_figuras( $t['figuras'] ?? null, $hb );
+	$h .= tpc_figuras( $t['figuras'] ?? null, $hb, $sec );
 	$h .= tpc_figura( $t['figura'] ?? null, $hb );
 	$h .= tpc_mapa( $t['mapa'] ?? null, $hb );
 
@@ -704,7 +718,7 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
 		$so_regras = ! array_filter( $t['lei'], function ( $l ) {
 			return empty( $l['regras'] );
 		} );
-		$h .= '<section class="tpc-bloco"><' . $hb . '>' . ( $so_regras ? 'Na lei seca <span class="tpc-tag">o que cada dispositivo diz</span>' : 'Lei seca <span class="tpc-tag">texto oficial</span>' ) . '</' . $hb . '>';
+		$h .= '<section class="tpc-bloco"><' . $hb . '>' . ( $so_regras ? $tit( 'Na lei seca', 'na lei seca', ' ' ) . ' <span class="tpc-tag">o que cada dispositivo diz</span>' : $tit( 'Lei seca', 'na lei seca', ' ' ) . ' <span class="tpc-tag">texto oficial</span>' ) . '</' . $hb . '>';
 		foreach ( $t['lei'] as $l ) {
 			if ( ! empty( $l['regras'] ) && is_array( $l['regras'] ) ) {
 				$h .= tpc_lei_regras( $l );
@@ -725,7 +739,7 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
 	}
 
 	if ( ! empty( $t['detalhes'] ) && is_array( $t['detalhes'] ) ) { // 0.26.0: o que a prova cobra além do resumo, sempre à vista
-		$h .= '<section class="tpc-bloco"><' . $hb . '>Detalhes que caem</' . $hb . '><ul class="tpc-detalhes">';
+		$h .= '<section class="tpc-bloco"><' . $hb . '>' . $tit( 'Detalhes que caem', 'detalhes que caem em prova' ) . '</' . $hb . '><ul class="tpc-detalhes">';
 		foreach ( $t['detalhes'] as $x ) {
 			$h .= '<li>' . tpc_html( $x ) . '</li>';
 		}
@@ -733,7 +747,7 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
 	}
 
 	if ( ! empty( $t['macetes'] ) && is_array( $t['macetes'] ) ) {
-		$h .= '<section class="tpc-bloco"><' . $hb . '>Macete</' . $hb . '><div class="tpc-macetes">';
+		$h .= '<section class="tpc-bloco"><' . $hb . '>' . $tit( 'Macete', 'macete' ) . '</' . $hb . '><div class="tpc-macetes">';
 		foreach ( $t['macetes'] as $m ) {
 			$h .= '<div class="tpc-macete"><strong class="tpc-macete__sigla">' . esc_html( $m['sigla'] ?? '' ) . '</strong><span class="tpc-macete__texto">' . tpc_html( $m['texto'] ?? '' ) . '</span></div>';
 		}
@@ -741,7 +755,7 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
 	}
 
 	if ( ! empty( $t['juris'] ) && is_array( $t['juris'] ) ) {
-		$h .= '<section class="tpc-bloco"><' . $hb . '>Jurisprudência</' . $hb . '><ul class="tpc-juris">';
+		$h .= '<section class="tpc-bloco"><' . $hb . '>' . $tit( 'Jurisprudência', 'na jurisprudência', ' ' ) . '</' . $hb . '><ul class="tpc-juris">';
 		foreach ( $t['juris'] as $j ) {
 			$h .= '<li><span class="tpc-juris__quem">' . esc_html( $j['quem'] ?? '' ) . '</span><span>' . tpc_html( $j['texto'] ?? '' ) . '</span>';
 			if ( empty( $j['url'] ) ) {
@@ -758,18 +772,18 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2 ) {
 		$h .= '</ul></section>';
 	}
 
-	$h .= tpc_julgados_recentes( $p->ID, $hb ); // 0.49.0
+	$h .= tpc_julgados_recentes( $p->ID, $hb, $sec ); // 0.49.0
 
 	$pg = $t['pegadinha'] ?? null;
 	if ( is_array( $pg ) && ! empty( $pg['afirmacao'] ) && in_array( $pg['gabarito'] ?? '', array( 'C', 'E' ), true ) ) {
 		$gab = 'C' === $pg['gabarito'] ? 'Certo' : 'Errado';
-		$h  .= '<section class="tpc-bloco"><' . $hb . '>Pegadinha de banca <span class="tpc-tag">Questão</span></' . $hb . '>'
+		$h  .= '<section class="tpc-bloco"><' . $hb . '>' . $tit( 'Pegadinha de banca', 'pegadinha de banca' ) . ' <span class="tpc-tag">Questão</span></' . $hb . '>'
 			. '<div class="tpc-ce" data-gab="' . esc_attr( $pg['gabarito'] ) . '"><p class="tpc-ce__afirmacao">' . tpc_html( $pg['afirmacao'] ) . '</p>'
 			. '<details class="tpc-ce__gabarito"><summary>Ver gabarito</summary><p><strong>Gabarito: ' . $gab . '.</strong> ' . tpc_html( $pg['explicacao'] ?? '' ) . '</p></details></div></section>';
 	}
 
 	if ( ! empty( $t['pegadinhas'] ) && is_array( $t['pegadinhas'] ) ) { // 0.26.0: trocas reais de prova, Errado e Certo lado a lado
-		$h .= '<section class="tpc-bloco"><' . $hb . '>Pegadinhas que já caíram</' . $hb . '><ul class="tpc-trocas">';
+		$h .= '<section class="tpc-bloco"><' . $hb . '>' . $tit( 'Pegadinhas que já caíram', 'pegadinhas que já caíram' ) . '</' . $hb . '><ul class="tpc-trocas">';
 		foreach ( $t['pegadinhas'] as $x ) {
 			$h .= '<li><p><strong class="is-errado">Errado:</strong> ' . tpc_html( $x['errado'] ?? '' ) . '</p><p><strong class="is-certo">Certo:</strong> ' . tpc_html( $x['certo'] ?? '' ) . '</p>'
 				. ( ! empty( $x['fonte'] ) ? '<p class="tpc-fonte">' . esc_html( $x['fonte'] ) . '</p>' : '' ) . '</li>';
@@ -985,12 +999,12 @@ function tpc_julgados_por_tema() {
 	wp_cache_set( 'tpc_julgados_tema', $m, 'tpc' );
 	return $m;
 }
-function tpc_julgados_recentes( $tema_id, $hb ) {
+function tpc_julgados_recentes( $tema_id, $hb, $sec = null ) {
 	$lista = tpc_julgados_por_tema()[ (int) $tema_id ] ?? array();
 	if ( ! $lista ) {
 		return '';
 	}
-	$h = '<section class="tpc-bloco"><' . $hb . '>Julgados recentes <span class="tpc-tag">comentados</span></' . $hb . '><ul class="tpc-juris tpc-recentes">';
+	$h = '<section class="tpc-bloco"><' . $hb . '>' . esc_html( $sec ? $sec( 'julgados recentes' ) : 'Julgados recentes' ) . ' <span class="tpc-tag">comentados</span></' . $hb . '><ul class="tpc-juris tpc-recentes">';
 	foreach ( array_slice( $lista, 0, 5 ) as $j ) {
 		$h .= '<li><span class="tpc-juris__quem">' . esc_html( $j['q'] ) . '</span><a href="' . esc_url( $j['u'] ) . '">' . esc_html( $j['t'] ) . '</a></li>';
 	}
@@ -1125,7 +1139,9 @@ function tpc_ancoras_antigas( $disc_id ) {
 function tpc_pagina_tema( $id ) {
 	$p   = get_post( $id );
 	$pai = get_post( $p->post_parent );
-	$h   = '<div class="tpc tpc--solo">' . tpc_card( $p, $pai, tpc_temas( $pai->ID ), 2 );
+	// 0.66.0: autor e data à vista no topo (já estavam só no schema). A data muda só quando o texto do tema muda (tpc_hash).
+	$by  = tpi_byline( array( array( 'atualizado em', get_the_modified_date( 'Y-m-d', $p->ID ) ) ), tpc_autor( tpc_dados( $pai->ID ) ) );
+	$h   = '<div class="tpc tpc--solo">' . $by . tpc_card( $p, $pai, tpc_temas( $pai->ID ), 2, true );
 	return $h . '<p class="tpc-voltar"><a href="' . esc_url( get_permalink( $pai ) ) . '">Ver o ' . esc_html( $pai->post_title ) . ' completo</a></p></div>';
 }
 
@@ -1354,12 +1370,21 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
 	return $title;
 } );
 
-/* Descrição para o Rank Math quando ninguém escreveu uma no painel. */
+/* Descrição para o Rank Math. 0.66.0: o campo "descricao" do JSON vence sempre (o Rank Math já vinha com o resumo
+   inteiro, ~900 caracteres, e a descrição curta escrita para a busca nunca chegava ao HTML). Vale só no tema.
+   Sem ele, só preenche vazio. */
 add_filter( 'rank_math/frontend/description', function ( $desc ) {
-	if ( '' !== (string) $desc || ! is_singular( 'caderno' ) ) {
+	if ( ! is_singular( 'caderno' ) ) {
 		return $desc;
 	}
-	$d = tpc_dados( get_queried_object_id() );
+	$id = get_queried_object_id();
+	$d  = tpc_dados( $id );
+	if ( ! empty( $d['descricao'] ) && ! tpc_eh_disciplina( $id ) ) { // na disciplina "descricao" é o texto de abertura, longo
+		return wp_strip_all_tags( (string) $d['descricao'] );
+	}
+	if ( '' !== (string) $desc ) {
+		return $desc;
+	}
 	return wp_strip_all_tags( (string) ( $d['descricao'] ?? $d['resumo'] ?? '' ) );
 } );
 
