@@ -1,8 +1,16 @@
 {
  "lei": "lei-de-licitacoes",
- "LEIA": "Selos da lei seca. 'selos' e 'ignorar' à mão; 'auto' gerado por ferramentas/lei-seca/selos.py --gera (não editar). Regra: lei-seca/LEIA-ME.md, seção 9.",
+ "LEIA": "Selos da lei seca. 'selos', 'ignorar' e 'pratica' à mão; 'auto' gerado por ferramentas/lei-seca/selos.py --gera (não editar). Regra: lei-seca/LEIA-ME.md, seção 9.",
  "selos": [],
  "ignorar": {},
+ "pratica": [
+  {
+   "unit": "n14133-2021-art-75",
+   "norma": "Lei 15.471",
+   "rev": "5e0c96a663ff",
+   "texto": "O inciso XVI, sobre dispensa para compra de produtos estratégicos para a saúde de produtores públicos via fundação de apoio, recebeu nova redação."
+  }
+ ],
  "auto": {
   "n14133-2021-art-44-a": {
    "rev": "26048a5ee696",
@@ -13,8 +21,7 @@
       "norma": "Lei 15.210",
       "data": "2025-09-16",
       "inc": [
-       "caput",
-       "§ 1º"
+       "artigo"
       ],
       "linhas": [
        "caput",

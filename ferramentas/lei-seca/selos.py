@@ -101,7 +101,7 @@ JANELA = 3  # anos guardados no "auto" (o site mostra só os últimos 12 meses)
 NORMA_D = re.compile(r"(Lei Complementar|Lei|Emenda Constitucional|Medida Provis[óo]ria|Decreto-Lei)\s+n[º°o]\.?\s*([\d.]+),?\s+de\s+"
                      r"(?:(\d{1,2})[º°o]?/(\d{1,2})/\s*(\d{4})|(\d{4})\b)")
 VERBO = [("rev", re.compile(r"revogad", re.I)),
-         ("red", re.compile(r"reda[çc][ãa]o|transformad|renumerad|nome jur[íi]dico", re.I)),
+         ("red", re.compile(r"reda[çc][ãa]o|transformad|renumerad", re.I)),
          ("inc", re.compile(r"acrescid|inclu[íi]d|mantido pelo Congresso", re.I))]
 
 
@@ -136,7 +136,7 @@ def alteracoes(texto):
         par = cam.split(",")[0] if k in ("caput", "par", "inc", "ali", "pena", "outro") else par
         for m in NOTA.finditer(l):
             n = m.group(1)
-            if not MUDA.search(n) or n.strip().upper().startswith(("VETADO", "VIDE")):
+            if not MUDA.search(n) or re.match(r"\W*(vetad|vide|t[íi]tulo|cap[íi]tulo|se[çc][ãa]o|subse[çc][ãa]o|livro)", n, re.I):
                 continue
             onde, marca = _escopo(n, k, rot, cam, par)
             if k == "outro" and len(l) < 160 and not n.lower().startswith(("artigo", "parágrafo", "inciso", "alínea", "pena")):
@@ -184,6 +184,8 @@ def resumo_alteracoes(alt, desde):
             g["linhas"].append(marca)
     out = []
     for g in sorted(grupos.values(), key=lambda g: g["data"], reverse=True):
+        if "caput" in g["inc"]:  # caput incluído = artigo novo
+            g["inc"] = ["artigo"]
         inteiros = g["inc"] + g["rev"]
         for v in ("inc", "red", "rev"):
             g[v] = [o for o in g[v] if not any(_cobre(i, o) for i in inteiros if i != o)]
@@ -315,7 +317,7 @@ def le(slug):
 
 def grava(slug, d):
     SELOS.mkdir(exist_ok=True)
-    ordem = ["lei", "LEIA", "selos", "ignorar", "auto"]
+    ordem = ["lei", "LEIA", "selos", "ignorar", "pratica", "auto"]
     d = {k: d[k] for k in ordem if k in d} | {k: v for k, v in d.items() if k not in ordem}
     (SELOS / f"{slug}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -323,7 +325,7 @@ def grava(slug, d):
 def gera(slug):
     arts = artigos(slug)
     d = le(slug)
-    d["LEIA"] = "Selos da lei seca. 'selos' e 'ignorar' à mão; 'auto' gerado por ferramentas/lei-seca/selos.py --gera (não editar). Regra: lei-seca/LEIA-ME.md, seção 9."
+    d["LEIA"] = "Selos da lei seca. 'selos', 'ignorar' e 'pratica' à mão; 'auto' gerado por ferramentas/lei-seca/selos.py --gera (não editar). Regra: lei-seca/LEIA-ME.md, seção 9."
     auto = {}
     for u, a in arts.items():
         if a.get("revogado"):
@@ -440,6 +442,25 @@ def confere(app=None):
         velhos = [u for u, x in d.get("auto", {}).items() if u in arts and x.get("rev") != arts[u]["revisao"]]
         if velhos:
             avisos.append(f"{f.name}: 'auto' desatualizado em {len(velhos)} artigo(s); rode selos.py --gera")
+        # "Na prática" do selo Alterado (à mão): casa com uma lei do 'auto', curta, e com a trava de revisão.
+        grupos = {(u, g["norma"]): g for u, x in d.get("auto", {}).items() for g in x.get("alterado", {}).get("leis", [])}
+        feitos = set()
+        for i, p_ in enumerate(d.get("pratica", [])):
+            ref = f"{f.name} pratica[{i}] {p_.get('unit')} {p_.get('norma')}"
+            if any(not p_.get(c) for c in ("unit", "norma", "rev", "texto")):
+                erros.append(f"{ref}: falta unit, norma, rev ou texto")
+                continue
+            if (p_["unit"], p_["norma"]) not in grupos:
+                erros.append(f"{ref}: essa lei não aparece nas alterações do artigo (confira o nome da norma no 'auto')")
+            if len(p_["texto"].split()) > 25:
+                erros.append(f"{ref}: 'Na prática' com mais de 25 palavras")
+            if p_["unit"] in arts and p_["rev"] != arts[p_["unit"]]["revisao"]:
+                avisos.append(f"{ref}: o artigo mudou (revisão {p_['rev']} -> {arts[p_['unit']]['revisao']}); a frase sai do site até ser revista")
+            feitos.add((p_["unit"], p_["norma"]))
+        um_ano = date.fromordinal(date.today().toordinal() - 365).isoformat()
+        faltam = [k for k, g in grupos.items() if g["data"] >= um_ano and k not in feitos]
+        if faltam:
+            avisos.append(f"{f.name}: {len(faltam)} alteração(ões) dos últimos 12 meses sem 'Na prática' (ex.: {faltam[0][0]} {faltam[0][1]})")
     # Rol de hediondos ida e volta com a Lei 8.072 (precisa do app).
     if unid:
         rol = rol_hediondos(unid)
