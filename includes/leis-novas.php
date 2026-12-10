@@ -56,6 +56,13 @@ add_action( 'template_redirect', function () {
 		wp_safe_redirect( home_url( '/lei-seca/#legislacao-recente' ), 301 );
 		exit;
 	}
+	if ( is_singular( 'lei_nova' ) ) {
+		$destino = tpn_destino_lei_seca( get_queried_object_id() );
+		if ( '' !== $destino ) {
+			wp_safe_redirect( $destino, 301 );
+			exit;
+		}
+	}
 }, 1 );
 /* A página-hub /leis-novas/ criada na 0.61.0 sai do ar (a vitrine /lei-seca/ faz esse papel). Roda uma vez. */
 add_action( 'init', function () {
@@ -82,7 +89,19 @@ function tpn_pronta( $d ) {
 }
 function tpn_indexavel( $id ) {
 	$d = tpn_dados( $id );
-	return tpn_pronta( $d ) && ! ( isset( $d['indexar'] ) && false === $d['indexar'] );
+	return tpn_pronta( $d ) && ! ( isset( $d['indexar'] ) && false === $d['indexar'] ) && ! tpn_destino_lei_seca( $id );
+}
+/* 0.63.0 (Jonatan, 10/12/2026): lei autônoma que virou lei seca completa (campo "lei_seca" = slug em lei-seca/)
+   deixa de ter página própria: o endereço da norma redireciona (301) para a lei comentada artigo por artigo,
+   para não haver duas páginas na mesma busca. Só redireciona quando a página da lei seca está publicada. */
+function tpn_destino_lei_seca( $id ) {
+	$d    = tpn_dados( $id );
+	$slug = isset( $d['lei_seca'] ) ? sanitize_title( (string) $d['lei_seca'] ) : '';
+	if ( '' === $slug ) {
+		return '';
+	}
+	$q = get_posts( array( 'post_type' => 'lei_seca', 'post_parent' => 0, 'post_status' => 'publish', 'name' => $slug, 'numberposts' => 1 ) );
+	return $q ? (string) get_permalink( $q[0] ) : '';
 }
 
 /* Sincronização leis-novas/*.json → posts (mesmo modelo da lei seca: só muda quando o arquivo muda). */
@@ -391,7 +410,8 @@ function tpn_card( $p ) {
 		$nome   = preg_replace( '/\s*\(.*\)$/u', '', (string) ( $alt['lei'] ?? '' ) );
 		$chips .= '<span class="tpv-chip">' . esc_html( 'Altera ' . $nome ) . '</span>';
 	}
-	return '<li class="tpv-card tpn-card"><a class="tpv-card__link" href="' . esc_url( get_permalink( $p ) ) . '">'
+	$destino = tpn_destino_lei_seca( $p->ID );
+	return '<li class="tpv-card tpn-card"><a class="tpv-card__link" href="' . esc_url( '' !== $destino ? $destino : get_permalink( $p ) ) . '">'
 		. '<span class="tpv-card__topo"><span class="tpv-card__selo">' . esc_html( $selo[ $d['tipo'] ?? 'LEI' ] ?? 'Lei' ) . '</span><span class="tpv-card__tempo">' . esc_html( tpn_data_br( $d['data'] ?? '' ) ) . '</span></span>'
 		. '<span class="tpv-card__titulo">' . esc_html( tpn_curto( $d ) ) . '</span>'
 		. '<span class="tpv-card__texto">' . esc_html( ucfirst( $assunto ) ) . '</span>'
@@ -425,7 +445,8 @@ function tpn_lista( $posts ) {
 	$h = '<ul class="tpn-lista">';
 	foreach ( $posts as $p ) {
 		$d  = tpn_dados( $p->ID );
-		$h .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a>'
+		$destino = tpn_destino_lei_seca( $p->ID );
+		$h      .= '<li><a href="' . esc_url( '' !== $destino ? $destino : get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a>'
 			. ( ! empty( $d['data'] ) ? ' <span class="tpn-data">' . esc_html( tpn_data_br( $d['data'] ) ) . '</span>' : '' ) . '</li>';
 	}
 	return $h . '</ul>';
