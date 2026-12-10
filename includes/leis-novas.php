@@ -351,6 +351,99 @@ function tpn_alteradas_html( $d ) {
 	}
 	return $h . '</ul></section>';
 }
+/* 0.70.0 (Jonatan, 10/12/2026): flashcards na página comentada, no mesmo formato dos informativos.
+   Campo "flashcards": [{frente, verso}] no JSON da norma. Mesma marcação (.tpi-flashcards), mesmo botão
+   "Adicionar ao app" (tpi.js grava em tp_records) e mesmo .txt do Anki, com escolha card a card.
+   Baralho "<disciplina>::Legislação recente": o 1º nível casa com a disciplina do app (Estudo inteligente). */
+function tpn_tag( $d ) {
+	return strtolower( str_replace( array( ' ', '/' ), array( '', '_' ), tpn_curto( $d ) ) ); // ec142_2026
+}
+function tpn_cards_app( $id ) {
+	$d    = tpn_dados( $id );
+	$out  = array();
+	$deck = ( ! empty( $d['disciplina'] ) ? $d['disciplina'] . '::' : '' ) . 'Legislação recente';
+	$rot  = tpn_curto( $d );
+	foreach ( (array) ( $d['flashcards'] ?? array() ) as $c ) {
+		$frente = tpi_limpa_card( $c['frente'] ?? '' );
+		$verso  = tpi_limpa_card( $c['verso'] ?? '' );
+		if ( '' === $frente || '' === $verso ) {
+			continue;
+		}
+		$out[] = array(
+			'id'     => 'card:' . tpi_uuid_card( $id, $frente ),
+			'front'  => $frente,
+			'back'   => false === strpos( $verso, $rot ) ? $verso . ' (' . $rot . ')' : $verso,
+			'deck'   => $deck,
+			'tags'   => array( tpn_tag( $d ) ),
+			'source' => array( 'kind' => 'free', 'guid' => 'tpn:' . $id, 'title' => (string) get_post_field( 'post_title', $id ), 'label' => $rot ),
+		);
+	}
+	return $out;
+}
+function tpn_flashcards_html( $id, $d ) {
+	$cards = tpn_cards_app( $id );
+	$n     = count( $cards );
+	if ( ! $n ) {
+		return '';
+	}
+	$h = '<section class="tpl-sec tpn-flashcards"><h2 id="flashcards-para-fixar">Flashcards para fixar</h2><div class="tpi-flashcards">';
+	foreach ( (array) $d['flashcards'] as $c ) {
+		if ( '' === tpi_limpa_card( $c['frente'] ?? '' ) || '' === tpi_limpa_card( $c['verso'] ?? '' ) ) {
+			continue;
+		}
+		$h .= '<div class="tpi-flashcard"><p class="tpi-flashcard__frente">' . esc_html( tpi_limpa_card( $c['frente'] ) ) . '</p><p class="tpi-flashcard__verso">' . esc_html( tpi_limpa_card( $c['verso'] ) ) . '</p></div>';
+	}
+	$h  .= '</div>';
+	$ids = implode( ',', wp_list_pluck( $cards, 'id' ) );
+	$h  .= '<div class="tpi-app" data-tpi-cards="' . esc_url( rest_url( 'tp/v1/lei-nova-flashcards/' . $id ) ) . '" data-tpi-ids="' . esc_attr( $ids ) . '" data-tpi-n="' . $n . '" hidden>'
+		. '<button type="button" class="tpi-btn tpi-app__botao">' . esc_html( 'Adicionar ' . ( 1 === $n ? 'este flashcard' : 'estes ' . $n . ' flashcards' ) . ' ao app' ) . '</button>'
+		. '<p class="tpi-app__dica">Eles entram nos seus Flashcards do Tchau Pobreza e voltam na hora certa, sozinhos.</p>'
+		. '<p class="tpi-app__estado" role="status"></p></div>';
+	$h  .= '<p class="tpi-anki"><a class="tpi-btn tpi-btn--anki" href="' . esc_url( rest_url( 'tp/v1/lei-nova-anki/' . $id ) ) . '" download rel="nofollow"' . ( $n > 1 ? ' data-tpi-sel="' . $n . '"' : '' ) . '>Baixar estes flashcards para o Anki</a><span class="tpi-anki__dica">Arquivo .txt. No Anki, use Arquivo e depois Importar.</span></p>';
+	return $h . '</section>';
+}
+add_action( 'rest_api_init', function () {
+	$ok = function ( $id ) {
+		return 'lei_nova' === get_post_type( $id ) && 'publish' === get_post_status( $id );
+	};
+	register_rest_route( 'tp/v1', '/lei-nova-flashcards/(?P<id>\d+)', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true',
+		'callback'            => function ( WP_REST_Request $r ) use ( $ok ) {
+			$id = (int) $r['id'];
+			if ( ! $ok( $id ) ) {
+				return new WP_Error( 'tpn_invalido', 'Conteúdo não encontrado.', array( 'status' => 404 ) );
+			}
+			$res = new WP_REST_Response( array( 'cards' => tpn_cards_app( $id ) ) );
+			$res->header( 'Cache-Control', 'public, max-age=600' );
+			$res->header( 'X-Robots-Tag', 'noindex' );
+			return $res;
+		},
+	) );
+	register_rest_route( 'tp/v1', '/lei-nova-anki/(?P<id>\d+)', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true',
+		'callback'            => function ( WP_REST_Request $r ) use ( $ok ) {
+			$id = (int) $r['id'];
+			if ( ! $ok( $id ) ) {
+				return new WP_Error( 'tpn_invalido', 'Conteúdo não encontrado.', array( 'status' => 404 ) );
+			}
+			$d      = tpn_dados( $id );
+			$so     = preg_match( '/^\d+(,\d+)*$/', (string) $r['c'] ) ? array_flip( array_map( 'intval', explode( ',', $r['c'] ) ) ) : null;
+			$linhas = array( '#separator:tab', '#html:false', '#deck:Tchau Pobreza::Legislação recente::' . tpn_curto( $d ), '#tags column:3' );
+			foreach ( tpn_cards_app( $id ) as $i => $c ) {
+				if ( null === $so || isset( $so[ $i ] ) ) {
+					$linhas[] = $c['front'] . "\t" . $c['back'] . "\t" . $c['tags'][0];
+				}
+			}
+			header( 'Content-Type: text/plain; charset=utf-8' );
+			header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( 'flashcards-' . ( $d['slug'] ?? $id ) . '.txt' ) . '"' );
+			header( 'X-Robots-Tag: noindex' );
+			echo implode( "\n", $linhas ) . "\n";
+			exit;
+		},
+	) );
+} );
 /* 0.64.0 (Jonatan, 10/12/2026): como na lei seca, a norma tem duas páginas.
    /lei-seca/<slug>/            página da norma: ficha, texto integral (aberto) e link para a comentada.
    /lei-seca/<slug>/comentada/  página do comentário: o que muda, blocos, fixação, leis alteradas e link para o texto. */
@@ -379,6 +472,7 @@ function tpn_pagina( $id, $comentada = false ) {
 				$h .= tpl_bloco( $b );
 			}
 		}
+		$h .= tpn_flashcards_html( $id, $d );
 		$h .= tpn_alteradas_html( $d );
 		if ( ! empty( $d['texto'] ) ) {
 			$h .= '<p class="tpn-ponte"><a href="' . esc_url( get_permalink( $id ) . '#texto-integral' ) . '">Ler o texto integral da ' . esc_html( tpn_curto( $d ) ) . ' <span aria-hidden="true">→</span></a></p>';
@@ -387,7 +481,7 @@ function tpn_pagina( $id, $comentada = false ) {
 			$h .= '<p class="tpl-revisado">Conferido com o texto oficial em ' . esc_html( tpn_data_br( $d['revisado_em'] ) ) . '.</p>';
 		}
 	} else {
-		$h .= '<p class="tpn-ponte"><a href="' . esc_url( tpn_url_comentada( $id ) ) . '"><strong>' . esc_html( tpn_curto( $d ) ) . ' comentada:</strong> o que muda, desde quando vale e uma questão de fixação <span aria-hidden="true">→</span></a></p>';
+		$h .= '<p class="tpn-ponte"><a href="' . esc_url( tpn_url_comentada( $id ) ) . '"><strong>' . esc_html( tpn_curto( $d ) ) . ' comentada:</strong> o que muda, desde quando vale, questão de fixação e flashcards <span aria-hidden="true">→</span></a></p>';
 		if ( ! empty( $d['texto'] ) ) {
 			$h .= '<section class="tpl-sec tpn-texto" id="texto-integral"><h2>Texto integral da ' . esc_html( tpn_curto( $d ) ) . '</h2>' . tpn_texto_html( $d )
 				. ( ! empty( $d['fonte'] ) ? '<p class="tpn-fonte">Fonte: <a href="' . esc_url( $d['fonte'] ) . '" rel="nofollow noopener" target="_blank">publicação oficial</a>.</p>' : '' )
@@ -416,6 +510,12 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	wp_enqueue_style( 'tp-informativos', TPI_URL . 'assets/tpi.css', array(), TPI_VERSION );
 	wp_enqueue_style( 'tp-lei-seca', TPI_URL . 'assets/tpl.css', array( 'tp-informativos' ), TPI_VERSION );
+	// 0.70.0: tpi.js só na comentada com flashcards ("Adicionar ao app" e escolha card a card).
+	if ( tpn_comentada() && ! empty( tpn_dados( get_queried_object_id() )['flashcards'] ) ) {
+		$cfg = tpi_supabase();
+		wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', array(), TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ) ) );
+	}
 	if ( function_exists( 'tpv_assets' ) ) {
 		tpv_assets();
 	}

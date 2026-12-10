@@ -37,6 +37,8 @@ Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex
 | `alteradas` | `[{lei, site, rotulos, mudanca}]`: `site` é o slug da lei em `lei-seca/` (vazio se não tem página); `rotulos` vira link para o artigo na lei seca |
 | `texto` | gerado por `texto.py` (nunca à mão): `[{t, cit}]`, `cit` = trecho entre aspas (dispositivo alterado). Norma com mais de 6 mil caracteres aparece recolhida |
 | `blocos` | o comentário, nos mesmos blocos da lei seca (`lei-seca/LEIA-ME.md`, seção Blocos, formato novo) |
+| `disciplina` | nome exato da disciplina no app ("Direito Penal", "Direito Constitucional"...): 1º nível do baralho dos flashcards, para o Estudo inteligente |
+| `flashcards` | `[{frente, verso}]`, de 4 a 12 (regra 8 da seção 5); aparecem na comentada com "Adicionar ao app" e "Baixar para o Anki" |
 | `revisado_em` | AAAA-MM-DD da conferência com o texto oficial |
 | `indexar` | `false` tira do Google sem tirar do ar (raro) |
 
@@ -47,6 +49,7 @@ Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex
 4. Mínimo de 350 palavras de conteúdo próprio (o `confere.py` barra). Sem teto.
 5. No comentário, citar só o trecho necessário; o texto inteiro vai no campo `texto`.
 6. MP: dizer o prazo (60 dias prorrogáveis por mais 60) e atualizar a `situacao` quando for convertida ou perder a eficácia (a rotina confere as MPs publicadas uma vez por semana).
+8. **Flashcards** (Jonatan, 10/12/2026, como nos informativos): de 4 a 12 por norma, um por mudança cobrável (o que entrou, o que saiu, prazo, quem pode, desde quando, o que fica de fora). Frente = pergunta curta que se responde sem ver a página; verso = resposta direta com o dispositivo. Nada que não esteja no comentário. Nunca mudar a frente de um cartão publicado: o id no app sai dela (mudar a frente cria um cartão novo para quem já importou).
 7. Vocabulário público: "questões"; nunca "grátis".
 
 ## 6. Pacote completo (Jonatan, 10/12/2026)
