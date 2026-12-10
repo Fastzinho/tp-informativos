@@ -14,7 +14,7 @@
 .tpv * { box-sizing: border-box; }
 
 /* Painel de abertura */
-/* 0.67.2: sem overflow:hidden (ele cortava a lista da busca dentro do painel); o brilho do canto virou fundo, que já respeita a borda arredondada. */
+/* 0.68.1: sem overflow:hidden (ele cortava a lista da busca dentro do painel); o brilho do canto virou fundo, que já respeita a borda arredondada. */
 .tpv-hero { position: relative; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 18px; background: radial-gradient(circle 156px at calc(100% - 50px) 50px, rgba(242,227,191,.22), rgba(242,227,191,0) 70%), var(--tpv-verde); color: #fff; }
 .tpv-hero__olho { margin: 0 0 .5rem; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tpv-marca); }
 .tpv-hero__titulo { display: block; margin: 0 0 1rem; font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: #fff; }

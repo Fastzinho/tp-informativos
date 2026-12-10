@@ -1209,7 +1209,8 @@ function tpl_busca_itens() {
 			$out[] = array(
 				't' => get_the_title( $p ),
 				'd' => tpn_curto( $d ),
-				'g' => trim( ( $d['norma'] ?? '' ) . ' ' . str_replace( '.', '', $num ) ),
+				// número sem ponto, com ano curto (15438/26) e as palavras que as pessoas usam para norma recente.
+				'g' => trim( ( $d['norma'] ?? '' ) . ' ' . str_replace( '.', '', $num ) . ' ' . str_replace( '.', '', $num ) . '/' . substr( (string) ( $d['data'] ?? '' ), 2, 2 ) . ' lei nova recente' ),
 				'x' => 1,
 				'u' => get_permalink( $p ),
 			);

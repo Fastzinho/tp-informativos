@@ -85,15 +85,62 @@ function tpls_do_artigo( $slug, $unit, $rev ) {
 			}
 		}
 		if ( ! empty( $auto['alterado']['data'] ) && strtotime( $auto['alterado']['data'] ) >= strtotime( '-365 days' ) ) {
-			$itens = '';
-			foreach ( (array) ( $auto['alterado']['itens'] ?? array() ) as $i ) {
-				$data   = substr( (string) $i['data'], 5 ) === '12-31' ? substr( (string) $i['data'], 0, 4 ) : tpls_data_br( $i['data'] );
-				$itens .= '<li><b>' . esc_html( $i['onde'] ) . '</b>: ' . esc_html( $i['norma'] . ', de ' . $data ) . '</li>';
+			$pra = array(); // "Na prática" à mão, por lei nova, com a mesma trava de revisão
+			foreach ( (array) ( $d['pratica'] ?? array() ) as $p ) {
+				if ( ( $p['unit'] ?? '' ) === $unit && ( $p['rev'] ?? '' ) === $rev && ! empty( $p['norma'] ) ) {
+					$pra[ $p['norma'] ] = (string) ( $p['texto'] ?? '' );
+				}
 			}
-			$out[] = array( 'alt', 'alt', 'Alterado em ' . substr( $auto['alterado']['data'], 0, 4 ), '', '<p>Redação mudada nos últimos 12 meses. Confira se o seu material já traz o texto novo.</p><ul>' . $itens . '</ul><p class="tpl-selo-fonte">Fonte: notas de redação do texto oficial.</p>', array() );
+			$alt = tpls_alterado( (array) ( $auto['alterado']['leis'] ?? array() ), $pra );
+			if ( $alt ) {
+				$out[] = array( 'alt', 'alt', 'Alterado em ' . substr( $auto['alterado']['data'], 0, 4 ), '', $alt[0], $alt[1] );
+			}
 		}
 	}
 	return $out;
+}
+
+/*
+ * 0.68.0 (10/12/2026, pedido do Jonatan: o quadro "Alterado" só listava dispositivo e lei). Sumário por lei nova dos
+ * últimos 12 meses, com o verbo da própria nota oficial (incluiu, nova redação, revogou), sem corte de itens, e a
+ * barrinha nos parágrafos que mudaram, gerados pelo selos.py --gera. A frase "Na prática" (até 25 palavras, só com o
+ * texto em vigor) é à mão, em "pratica" do JSON da lei.
+ */
+function tpls_onde( $o ) {
+	$fixo = array( 'pena' => 'pena do caput', 'artigo' => 'artigo inteiro', 'Parágrafo único' => 'parágrafo único' );
+	if ( isset( $fixo[ $o ] ) ) {
+		return $fixo[ $o ];
+	}
+	$o = preg_replace( '/^caput, /', 'inciso ', (string) $o );
+	return preg_replace( '/, ([a-z])\)$/', ', alínea $1', $o );
+}
+function tpls_alterado( $leis, $pra = array() ) {
+	$rot   = array( 'inc' => 'Incluiu', 'red' => 'Nova redação', 'rev' => 'Revogou' );
+	$itens = '';
+	$marca = array();
+	foreach ( $leis as $g ) {
+		if ( empty( $g['data'] ) || strtotime( $g['data'] ) < strtotime( '-365 days' ) ) {
+			continue;
+		}
+		$data   = substr( (string) $g['data'], 5 ) === '12-31' ? substr( (string) $g['data'], 0, 4 ) : tpls_data_br( $g['data'] );
+		$itens .= '<li><b>' . esc_html( $g['norma'] . ', de ' . $data ) . '</b>';
+		foreach ( $rot as $k => $r ) {
+			if ( ! empty( $g[ $k ] ) ) {
+				$itens .= '<br>' . esc_html( $r . ': ' . implode( '; ', array_map( 'tpls_onde', (array) $g[ $k ] ) ) . '.' );
+			}
+		}
+		if ( ! empty( $pra[ $g['norma'] ] ) ) {
+			$itens .= '<br><i>Na prática:</i> ' . esc_html( $pra[ $g['norma'] ] );
+		}
+		$itens .= '</li>';
+		foreach ( (array) ( $g['linhas'] ?? array() ) as $l ) {
+			$marca[ $l ] = 1;
+		}
+	}
+	if ( '' === $itens ) {
+		return null;
+	}
+	return array( '<p>O que mudou nos últimos 12 meses. Confira se o seu material já traz o texto novo.</p><ul>' . $itens . '</ul><p class="tpl-selo-fonte">Fonte: notas de redação do texto oficial.</p>', array_keys( $marca ) );
 }
 
 /* "Benefícios em tese": selo pelo caput (ou pela 1ª figura) e tabela de todas as figuras no painel. */

@@ -29,7 +29,7 @@
     var achados = temas.filter(function (t) {
       return partes.every(function (p) { return exato && p === num ? (exato.test(t.nt) || (t.x && t.n.indexOf(p) !== -1)) : t.n.indexOf(p) !== -1; });
     });
-    /* 0.67.2: ordem por relevância. Antes valia só "o título contém a frase", e "atos admi" casava dentro de
+    /* 0.68.1: ordem por relevância. Antes valia só "o título contém a frase", e "atos admi" casava dentro de
        "contr-atos admi-nistrativos". Agora pesa mais a palavra do título que COMEÇA com o termo (com o plural
        simples tirado: "atos" acha "ato"), depois o termo solto no título e, por último, grupo e palavras-chave. */
     var regras = partes.map(function (p) {
@@ -55,7 +55,7 @@
       : '<li class="tpv-busca__vazio" role="option" aria-disabled="true">' + (lei && fonte ? 'Carregando os artigos…' : 'Nada encontrado. Tente outra palavra.') + '</li>';
     abre(true);
   }
-  /* 0.67.2: combobox acessível (leitor de tela anuncia a lista aberta e a opção marcada pelas setas). */
+  /* 0.68.1: combobox acessível (leitor de tela anuncia a lista aberta e a opção marcada pelas setas). */
   lista.id = lista.id || 'tpv-resultados';
   lista.setAttribute('role', 'listbox');
   input.setAttribute('role', 'combobox');

@@ -1191,7 +1191,7 @@ add_shortcode( 'tp_cadernos', function () {
 				continue;
 			}
 			$total++;
-			$busca[] = array( 't' => $t->post_title, 'd' => $nome, 'u' => tpc_link_tema( $t ), 'g' => (string) ( $td['grupo'] ?? '' ) ); // 0.67.2: sai o 'p' (palavras é lista; virava o texto "Array" em todos os temas)
+			$busca[] = array( 't' => $t->post_title, 'd' => $nome, 'u' => tpc_link_tema( $t ), 'g' => (string) ( $td['grupo'] ?? '' ) ); // 0.68.1: sai o 'p' (palavras é lista; virava o texto "Array" em todos os temas)
 			if ( count( $amostra ) < 4 ) {
 				$amostra[] = $t->post_title;
 			}
