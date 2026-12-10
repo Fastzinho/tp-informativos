@@ -28,6 +28,16 @@
 .tpl-sec h2 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 .6rem; color: var(--tpi-verde-escuro); }
 .tpl-sec p { line-height: 1.65; margin: 0 0 .75rem; }
 .tpl-mem ul { padding-left: 1.2rem; margin: 0; }
+.tpl-sec h3 { font-size: 1rem; margin: 1rem 0 .4rem; }
+.tpl-sec .tpl-tab { margin: .5rem 0 1rem; }
+.tpl-lista { padding-left: 1.2rem; margin: 0 0 .75rem; }
+.tpl-lista li { margin: .3rem 0; line-height: 1.6; }
+.tpl-lede p { margin: 0 0 .75rem; }
+.tpl-fix { padding: 1rem 1.1rem; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio-p); background: var(--tpi-nevoa); }
+.tpl-alt { padding-left: 1.6rem; margin: .5rem 0 .75rem; }
+.tpl-alt li { margin: .35rem 0; line-height: 1.55; }
+.tpl-gab summary { cursor: pointer; font-weight: 700; color: var(--tpi-verde-escuro); }
+.tpl-gab p { margin: .5rem 0 0; }
 .tpl-mem li { margin: .35rem 0; line-height: 1.55; }
 .tpl-tab { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio-p); }
 .tpl-tab table { width: 100%; border-collapse: collapse; font-size: .93rem; min-width: 30rem; }
@@ -299,3 +309,9 @@ button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px cu
 	.tpl-tab .tpl-selo-tab { font-size: .74rem; }
 	.tpl-tab .tpl-selo-tab th, .tpl-tab .tpl-selo-tab td { padding: .3rem .28rem; }
 }
+
+/* 0.60.0: busca dinâmica no texto da lei (tplb.js). */
+.tpl-busca-status { margin: -.2rem 0 0; font-size: .85rem; color: var(--tpi-suave); }
+.tpl-busca-status:empty { display: none; }
+.tpl-texto.is-buscando [hidden] { display: none !important; }
+::highlight(tpl-busca) { background-color: #ffcf70; color: #1f2a24; }

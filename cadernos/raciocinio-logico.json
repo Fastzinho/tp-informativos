@@ -2703,6 +2703,189 @@
     "porcentagem-e-juros",
     "juros-simples-e-compostos"
    ]
+  },
+  {
+   "slug": "metodo-cientifico-hipoteses-e-vieses",
+   "titulo": "Método científico: indução, dedução, hipóteses e vieses de pesquisa",
+   "grupo": "Raciocínio crítico e científico",
+   "base": "Metodologia científica",
+   "tax": [
+    "rlm.metodo-cientifico",
+    "rlm.hipoteses-teorias",
+    "rlm.vies-pesquisa"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "método indutivo",
+    "método dedutivo",
+    "falseabilidade",
+    "hipótese nula",
+    "viés de pesquisa"
+   ],
+   "palavras": [
+    "inducao",
+    "deducao",
+    "popper",
+    "falseabilidade",
+    "hipotetico-dedutivo",
+    "refutacao",
+    "correlacao",
+    "causalidade",
+    "variavel independente",
+    "variavel dependente",
+    "hipotese",
+    "teoria",
+    "erro do tipo i",
+    "erro do tipo ii",
+    "ad hoc",
+    "navalha de ockham",
+    "parcimonia",
+    "vies de sobrevivencia",
+    "vies de memoria",
+    "caso-controle",
+    "vies de confirmacao",
+    "randomizacao",
+    "cegamento",
+    "vies cognitivo"
+   ],
+   "resumo": "O <strong>método indutivo</strong> parte de casos particulares observados para uma generalização: a conclusão é <strong>provável</strong>, não necessária. O <strong>dedutivo</strong> parte de premissas gerais para uma conclusão particular: com premissas verdadeiras e forma válida, a conclusão é <strong>necessariamente verdadeira</strong>. Para <strong>Popper</strong>, uma hipótese é científica quando é <strong>falseável</strong> (é possível imaginar uma observação que a desminta); nenhum número de confirmações prova uma hipótese universal, e <strong>uma única refutação bem feita basta para rejeitá-la</strong>. <strong>Hipótese</strong> é resposta provisória a um problema, feita para ser testada; <strong>teoria</strong> não é palpite: é mais ampla e mais testada. <strong>Correlação não implica causalidade</strong>: duas variáveis podem variar juntas por acaso ou por uma terceira variável. A <strong>variável independente</strong> é a que o pesquisador manipula; a <strong>dependente</strong> é o efeito medido.",
+   "figuras": {
+    "linhas": [
+     {
+      "grupo": "Hipóteses",
+      "nome": "Erro do tipo I",
+      "o_que_e": "Rejeitar a hipótese nula quando ela é verdadeira.",
+      "atencao": "Tipo II é não rejeitá-la quando é falsa."
+     },
+     {
+      "grupo": "Hipóteses",
+      "nome": "Hipótese ad hoc",
+      "o_que_e": "Criada só para salvar uma teoria da refutação, sem evidência própria."
+     },
+     {
+      "grupo": "Hipóteses",
+      "nome": "Navalha de Ockham",
+      "o_que_e": "Princípio da parcimônia: entre explicações que dão conta dos mesmos fatos, prefere-se a que faz menos suposições."
+     },
+     {
+      "grupo": "Vieses",
+      "nome": "Viés (erro sistemático)",
+      "o_que_e": "Desvia o resultado sempre para o mesmo lado.",
+      "atencao": "Aumentar a amostra reduz o erro aleatório, mas não corrige um viés."
+     },
+     {
+      "grupo": "Vieses",
+      "nome": "Viés de sobrevivência",
+      "o_que_e": "Olhar só os casos que passaram por um filtro (os aviões que voltaram) e ignorar os que ficaram pelo caminho.",
+      "atencao": "É uma forma de viés de seleção."
+     },
+     {
+      "grupo": "Vieses",
+      "nome": "Viés de memória",
+      "o_que_e": "Grupos lembram o passado de modo desigual.",
+      "atencao": "É típico dos estudos de caso-controle."
+     },
+     {
+      "grupo": "Vieses",
+      "nome": "Viés de confirmação",
+      "o_que_e": "Buscar, interpretar e lembrar o que confirma o que já se acredita."
+     },
+     {
+      "grupo": "Vieses",
+      "nome": "Randomização x cegamento",
+      "o_que_e": "Randomização distribui os participantes ao acaso; o cegamento impede que participantes ou avaliadores saibam quem recebeu a intervenção.",
+      "atencao": "O cegamento reduz o viés de aferição e o do observador."
+     },
+     {
+      "grupo": "Vieses",
+      "nome": "Viés cognitivo na perícia",
+      "o_que_e": "Informação do caso desnecessária ao exame (ex.: saber que o suspeito confessou) influencia a conclusão do perito."
+     }
+    ]
+   },
+   "juris": [],
+   "pegadinha": {
+    "afirmacao": "Se as cidades com mais sorveterias têm mais afogamentos, conclui-se que sorvete causa afogamento.",
+    "gabarito": "E",
+    "explicacao": "Correlação não implica causalidade: o calor (terceira variável) explica as duas coisas."
+   },
+   "pegadinhas": [
+    {
+     "errado": "Na dedução, mesmo com premissas verdadeiras e forma válida, a conclusão é só provável.",
+     "certo": "Na dedução válida com premissas verdadeiras, a conclusão é necessária; provável é a indução.",
+     "fonte": "Questão do app"
+    },
+    {
+     "errado": "Rejeitar a hipótese nula verdadeira é o erro do tipo II.",
+     "certo": "É o erro do tipo I.",
+     "fonte": "Questão do app"
+    }
+   ],
+   "relacionados": [
+    "argumentacao-logica"
+   ]
+  },
+  {
+   "slug": "ecletismo-e-pensamento-lateral",
+   "titulo": "Ecletismo, pensamento lateral e pensamento vertical",
+   "grupo": "Raciocínio crítico e científico",
+   "base": "Filosofia e criatividade",
+   "tax": [
+    "rlm.ecletica",
+    "rlm.pensamento-lateral-vertical"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "ecletismo",
+    "pensamento lateral",
+    "pensamento vertical",
+    "seis chapéus do pensamento"
+   ],
+   "palavras": [
+    "ecletismo",
+    "eclética",
+    "eklegein",
+    "ceticismo",
+    "sincretismo",
+    "victor cousin",
+    "espiritualista",
+    "imperio",
+    "edward de bono",
+    "1967",
+    "gerativo",
+    "seletivo",
+    "julgamento adiado",
+    "seis chapeus",
+    "branco",
+    "vermelho",
+    "preto",
+    "amarelo",
+    "verde",
+    "azul"
+   ],
+   "resumo": "<strong>Ecletismo</strong> é a atitude que escolhe, em sistemas diferentes, os elementos que julga verdadeiros ou úteis e os combina, em vez de seguir uma única escola (do grego <em>eklegein</em>, escolher). Não é <strong>ceticismo</strong>: o eclético aceita verdades e as recolhe de várias fontes; o cético suspende o juízo. Precisa de um <strong>critério de escolha</strong>: sem ele, vira <strong>sincretismo</strong>, e a crítica clássica é o risco de incoerência. No século XIX, <strong>Victor Cousin</strong> defendeu um ecletismo espiritualista que marcou o ensino de filosofia no Brasil do Império. A expressão <strong>pensamento lateral</strong> foi criada por <strong>Edward de Bono</strong>, em 1967: buscar soluções por caminhos não óbvios. O lateral é <strong>gerativo</strong>, admite passos provisoriamente errados e <strong>adia o julgamento</strong>; o <strong>vertical</strong> é <strong>seletivo</strong> e julga a cada etapa. Os dois são <strong>complementares</strong>: um gera ideias, o outro as testa.",
+   "esquema": {
+    "rotulo": "Seis Chapéus do Pensamento (Edward de Bono)",
+    "html": "<table><thead><tr><th>Chapéu</th><th>Modo de pensar</th></tr></thead><tbody><tr><td>Branco</td><td>Fatos</td></tr><tr><td>Vermelho</td><td>Emoções</td></tr><tr><td>Preto</td><td>Cautela</td></tr><tr><td>Amarelo</td><td>Otimismo</td></tr><tr><td>Verde</td><td>Criatividade</td></tr><tr><td>Azul</td><td>Controle do processo</td></tr></tbody></table>"
+   },
+   "juris": [],
+   "pegadinha": {
+    "afirmacao": "O pensamento vertical é gerativo e admite passos errados; o lateral é seletivo.",
+    "gabarito": "E",
+    "explicacao": "Inverteu: o lateral é gerativo; o vertical é seletivo."
+   },
+   "pegadinhas": [
+    {
+     "errado": "No chapéu preto está a criatividade, e no verde, a cautela.",
+     "certo": "Preto é cautela; verde é criatividade.",
+     "fonte": "Questão do app"
+    },
+    {
+     "errado": "Ecletismo e ceticismo são sinônimos.",
+     "certo": "O cético suspende o juízo; o eclético aceita verdades de várias fontes.",
+     "fonte": "Questão do app"
+    }
+   ]
   }
  ]
 }
