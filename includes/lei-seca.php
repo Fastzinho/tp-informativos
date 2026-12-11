@@ -586,7 +586,9 @@ function tpl_md_inline( $t ) {
 function tpl_fixacao( $b ) {
 	$h = '<section class="tpl-sec tpl-fix"><h2>' . esc_html( $b['titulo'] ?? 'Questão para fixação' ) . '</h2>' . tpl_md( $b['enunciado'] ?? '' ) . '<ol class="tpl-alt" type="A">';
 	foreach ( (array) ( $b['alternativas'] ?? array() ) as $alt ) {
-		$h .= '<li>' . tpl_md_inline( $alt ) . '</li>';
+		// 0.71.0: a lista já numera em letra (type="A"); as leis novas trazem "A) ..." no texto (o confere delas exige),
+		// o que mostrava "A. A) ...". Tira o prefixo só na tela.
+		$h .= '<li>' . tpl_md_inline( preg_replace( '/^\s*\(?[A-E][\).]\s+/u', '', (string) $alt ) ) . '</li>';
 	}
 	$h .= '</ol><details class="tpl-gab"><summary>Ver gabarito</summary><p><strong>Gabarito: ' . esc_html( $b['gabarito'] ?? '' ) . '.</strong></p>'
 		. ( ! empty( $b['explicacao'] ) ? tpl_md( $b['explicacao'] ) : '' ) . '</details>';

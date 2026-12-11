@@ -5,7 +5,7 @@ Roda de segunda a sexta às 9h37 de Recife, em sessão nova. O vigia sem IA (wor
 ## Passos
 1. Ler as pendências, sem clonar nada:
    `gh api repos/Fastzinho/tp-informativos/contents/estado.json?ref=vigia-leis-novas --jq .content | base64 -d`
-   Campo `pendentes` (ordem: alta primeiro, mais antiga primeiro). **Lista vazia e `leis-novas/fila/` sem arquivo: encerrar a sessão aqui, sem PR e sem mensagem.** Com fila, seguir para "Fila de 2026" abaixo.
+   Campo `pendentes` (ordem: alta primeiro, mais antiga primeiro). **Lista vazia e `leis-novas/fila/` sem arquivo: encerrar a sessão aqui, sem PR e sem mensagem.** Com fila, seguir para "Fila de 2026" abaixo (hoje PAUSADA: ver a seção; com a fila pausada e sem pendência, encerrar aqui).
 2. Pegar no máximo **2 normas por dia** (tokens; o pacote completo pesa). O resto fica para o dia seguinte. Emenda constitucional e lei que mexe em código ou estatuto vêm antes.
 3. **Pacote completo por norma** (regra do Jonatan, 10/12/2026: "já resolve a legislação, atualiza os cadernos, as questões existentes e cria questões novas"; também no `docs/DECISOES.md` do app). Clone raso dos dois repositórios lado a lado (`tp-informativos` e `tchaupobreza`). Para cada norma:
    a. **Texto oficial:** o link `legis.senado.leg.br/norma/<id>` do campo `fontes` (o Planalto não abre do container). Sem ele, o LexML (`https://www.lexml.gov.br/urn/urn:lex:br:federal:lei:AAAA-MM-DD;NUMERO`).
@@ -24,6 +24,8 @@ Roda de segunda a sexta às 9h37 de Recife, em sessão nova. O vigia sem IA (wor
 6. Quando o PR do site entrar no main, a norma passa sozinha a "publicada" no estado na rodada seguinte do vigia.
 
 ## Fila de 2026 (Jonatan, 10/12/2026)
+**PAUSADA desde 11/12/2026 (auditoria geral do site, OK do Jonatan):** não pegar normas da fila. Volta quando o Google tiver indexado pelo menos 50% do sitemap (GSC > Páginas) ou em 15/01/2027, o que vier primeiro; quem retomar apaga esta linha. As pendências do dia (passo 1 em diante) seguem normais.
+
 Depois das pendências do dia (ou se não houver nenhuma, em vez de encerrar no passo 1), pegar até **8 normas** de `leis-novas/fila/2026.json`, na ordem, pulando as que já têm `leis-novas/<slug>.json`. Para estas, **só a página** (passo 3c: JSON + `texto.py`, comentário e flashcards pela régua do LEIA-ME), sem o pacote completo: o acervo do app já recebeu essas mudanças pela vigia semanal. Entram no mesmo PR do site do dia. Fila vazia: apagar o arquivo no PR e avisar o Jonatan que acabou.
 
 ## Uma vez por semana (sexta)

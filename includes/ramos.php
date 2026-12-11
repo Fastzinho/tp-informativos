@@ -156,6 +156,35 @@ add_filter( 'rank_math/sitemap/entry', function ( $url, $tipo, $obj ) {
 	return $url;
 }, 10, 3 );
 
+/* 0.71.0 (auditoria 11/12/2026): o title era só "Direito Penal", o termo de cabeça do caderno ("Resumo de Direito
+   Penal"), e não havia description. A página é o hub dos julgados do ramo: o title diz isso. O ramo indexável
+   (TPI_MIN_INDEX_RAMO julgados ou mais) entra no sitemap; o filtro de entrada acima tira os demais. */
+add_filter( 'rank_math/frontend/title', function ( $title ) {
+	$t = tpi_ramo_atual();
+	return ( $t && ! $t->parent ) ? 'Informativos de ' . $t->name . ': julgados do STJ e do STF' : $title;
+} );
+add_filter( 'rank_math/frontend/description', function ( $desc ) {
+	$t = tpi_ramo_atual();
+	if ( ! $t || $t->parent ) {
+		return $desc;
+	}
+	return sprintf( '%d julgados de %s nos informativos do STJ e do STF, comentados e separados por tópico, com o que pode cair em prova.', tpi_total_do_ramo( $t ), $t->name );
+} );
+add_filter( 'rank_math/sitemap/exclude_taxonomy', function ( $excluir, $tax ) {
+	return 'ramo_direito' === $tax ? false : $excluir;
+}, 10, 2 );
+add_action( 'init', function () {
+	$o = get_option( 'rank-math-options-sitemap' );
+	if ( ! is_array( $o ) || ( $o['tax_ramo_direito_sitemap'] ?? '' ) === 'on' ) {
+		return;
+	}
+	$o['tax_ramo_direito_sitemap'] = 'on';
+	update_option( 'rank-math-options-sitemap', $o );
+	if ( class_exists( '\\RankMath\\Sitemap\\Cache' ) && method_exists( '\\RankMath\\Sitemap\\Cache', 'invalidate_storage' ) ) {
+		\RankMath\Sitemap\Cache::invalidate_storage();
+	}
+}, 99 );
+
 /* --- Modelo da página do ramo (o tema mostraria a listagem de posts genérica) --- */
 add_action( 'init', function () {
 	register_block_type(
