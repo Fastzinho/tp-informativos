@@ -88,6 +88,28 @@
 .tpcon .tpcon-banca h3 { font-size: 1.1rem; font-weight: 800; margin: .5rem 0 .4rem; }
 .tpcon .tpcon-banca p { margin: 0 0 .7rem; font-size: 1rem; line-height: 1.6; }
 
+/* Cronograma pronto (0.70.0) */
+.tpcon-crono { padding-bottom: 2rem; }
+.tpcon .tpcon-crono > h2 { font-size: 1.45rem; font-weight: 800; margin: 0 0 .35rem; }
+.tpcon-crono-rolar { overflow-x: auto; max-width: 48rem; }
+.tpcon-crono-t { border-collapse: collapse; width: 100%; font-size: .95rem; background: #fff; }
+.tpcon-crono-t caption { text-align: left; font-weight: 800; font-size: .9rem; padding: 0 0 .4rem; color: var(--tpi-tinta); }
+.tpcon-crono-t th, .tpcon-crono-t td { border: 1px solid var(--tpi-linha); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+.tpcon-crono-t thead th, .tpcon-crono-t tfoot th, .tpcon-crono-t tfoot td { background: var(--tpi-nevoa); font-weight: 800; }
+.tpcon-crono-t tbody th { font-weight: 600; }
+.tpcon-crono-t td { white-space: nowrap; }
+@container (max-width: 560px) {
+  .tpcon-crono-t { font-size: .84rem; }
+  .tpcon-crono-t th, .tpcon-crono-t td { padding: .35rem .4rem; }
+  .tpcon-crono-t thead th { white-space: normal; }
+  .tpcon-crono-t td { white-space: normal; }
+}
+.tpcon-crono-rev th, .tpcon-crono-rev td { color: var(--tpi-suave); font-style: italic; }
+.tpcon-crono-de { color: var(--tpi-suave); font-size: .85em; }
+.tpcon-crono-reta, .tpcon-crono-obs { max-width: 48rem; margin: .9rem 0 0; font-size: .95rem; }
+.tpcon-crono-alerta { max-width: 48rem; margin: .7rem 0 0; padding: .6rem .9rem; border-radius: 10px; background: var(--tpcon-falta-fundo); color: var(--tpcon-falta); font-size: .9rem; }
+.tpcon-crono-obs { color: var(--tpi-suave); font-size: .88rem; }
+
 /* Edital verticalizado */
 .tpcon-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-bottom: 2rem; }
 @container (min-width: 900px) {
