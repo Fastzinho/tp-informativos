@@ -198,6 +198,8 @@ def avisos(arq):
         for n, ano in sorted(set(EC_RECENTE.findall(lei))):
             out.append(f"{r}: texto alterado pela EC {n}/{ano}; o comentário segue a redação nova?")
         n_pal = palavras(texto_blocos(a))
+        if a.get("questoes", 0) >= 4 and n_pal < 200:  # auditoria 11/12/2026: indexável (4+ questões) e curto
+            out.append(f"{r}: vai ao Google com {n_pal} palavras de comentário; cobre cada termo e cada parte do dispositivo (regra 14)?")
         if n_pal > 1200:
             out.append(f"{r}: comentário com {n_pal} palavras; cada bloco diz algo que a lei não diz (regra 9) e nada repete o caderno?")
         for n in sorted(set(re.findall(r"\bEC (\d+)", corpo_))):

@@ -189,8 +189,11 @@ add_action( 'init', function () {
 }, 30 );
 
 /* Robots e sitemap: página pronta vai ao Google; "indexar": false tira sem tirar do ar. */
+/* 0.71.0 (auditoria 11/12/2026): só a comentada vai ao Google. O texto integral é cópia do texto oficial (não ganha do
+   Planalto) e disputava a mesma busca ("Lei 15.438/2026") com a comentada: fica no ar e linkado, com noindex,follow,
+   como as normas só com texto. O sitemap passa a listar a comentada. */
 function tpn_nao_indexa() {
-	return is_singular( 'lei_nova' ) && ! tpn_indexavel( get_queried_object_id() );
+	return is_singular( 'lei_nova' ) && ( ! tpn_comentada() || ! tpn_indexavel( get_queried_object_id() ) );
 }
 add_filter( 'rank_math/frontend/robots', function ( $r ) {
 	if ( tpn_nao_indexa() ) {
@@ -224,6 +227,9 @@ add_filter( 'rank_math/sitemap/exclude_post_type', function ( $excluir, $tipo ) 
 add_filter( 'rank_math/sitemap/entry', function ( $url, $tipo, $obj ) {
 	if ( 'post' === $tipo && is_object( $obj ) && isset( $obj->post_type ) && 'lei_nova' === $obj->post_type && ! tpn_indexavel( $obj->ID ) ) {
 		return false;
+	}
+	if ( 'post' === $tipo && is_object( $obj ) && isset( $obj->post_type ) && 'lei_nova' === $obj->post_type && is_array( $url ) ) {
+		$url['loc'] = tpn_url_comentada( $obj ); // 0.71.0: a comentada é a página indexável
 	}
 	return $url;
 }, 10, 3 );
