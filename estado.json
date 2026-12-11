@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-10T11:26Z",
+ "atualizado": "2026-12-11T10:57Z",
  "falhas": [
   "Resenha 12/2026: [Errno 104] Connection reset by peer",
   "Resenha 11/2026: [Errno 104] Connection reset by peer"
@@ -65,7 +65,7 @@
    "nome": "Emenda Constitucional nº 142 de 03/12/2026",
    "numero": "142",
    "prioridade": "alta",
-   "status": "pendente",
+   "status": "publicada",
    "tipo": "EMC",
    "visto_em": "2026-12-10"
   },
@@ -318,10 +318,11 @@
     "https://legis.senado.leg.br/norma/44565132"
    ],
    "motivo": "altera Responsabilidade Fiscal",
+   "motivo_fora": "O único artigo que mudava a Lei de Responsabilidade Fiscal (art. 1º, novo § 2º-A do art. 9º) foi vetado. O resto mexe só na Lei 9.998/2000 (Fust), que não cai em prova.",
    "nome": "Lei Complementar nº 240 de 04/12/2026",
    "numero": "240",
    "prioridade": "alta",
-   "status": "pendente",
+   "status": "fora",
    "tipo": "LCP",
    "visto_em": "2026-12-10"
   },
@@ -4421,6 +4422,54 @@
    "tipo": "LEI",
    "visto_em": "2026-12-10"
   },
+  "lei-15578-2026": {
+   "apelido": "",
+   "data": "2026-12-09",
+   "dou": "",
+   "ementa": "Institui o mês de agosto como o Mês Nacional de Combate à Desigualdade Social e de Enfrentamento à Pobreza.",
+   "fontes": [
+    "https://legis.senado.leg.br/norma/44602461"
+   ],
+   "motivo": "fora do escopo (homenagem, data, orçamento, cargos, bens)",
+   "nome": "Lei nº 15.578 de 09/12/2026",
+   "numero": "15578",
+   "prioridade": "ignorar",
+   "status": "registrada",
+   "tipo": "LEI",
+   "visto_em": "2026-12-11"
+  },
+  "lei-15579-2026": {
+   "apelido": "",
+   "data": "2026-12-09",
+   "dou": "",
+   "ementa": "Altera a Lei nº 10.406, de 10 de janeiro de 2002 (Código Civil), para fixar em 20 (vinte) anos o prazo prescricional de pretensão de reparação civil das vítimas de crimes contra a dignidade sexual de crianças e adolescentes.",
+   "fontes": [
+    "https://legis.senado.leg.br/norma/44602498"
+   ],
+   "motivo": "altera lei de prova (10.406)",
+   "nome": "Lei nº 15.579 de 09/12/2026",
+   "numero": "15579",
+   "prioridade": "alta",
+   "status": "pendente",
+   "tipo": "LEI",
+   "visto_em": "2026-12-11"
+  },
+  "lei-15580-2026": {
+   "apelido": "",
+   "data": "2026-12-09",
+   "dou": "",
+   "ementa": "Institui a Mobilização Nacional dos 21 Dias de Ativismo pelo Fim da Violência e do Racismo contra as Mulheres.",
+   "fontes": [
+    "https://legis.senado.leg.br/norma/44602535"
+   ],
+   "motivo": "ajuste setorial",
+   "nome": "Lei nº 15.580 de 09/12/2026",
+   "numero": "15580",
+   "prioridade": "baixa",
+   "status": "registrada",
+   "tipo": "LEI",
+   "visto_em": "2026-12-11"
+  },
   "mp-1333-2026": {
    "apelido": "",
    "data": "2026-01-07",
@@ -5588,12 +5637,27 @@
    "status": "pendente",
    "tipo": "MPV",
    "visto_em": "2026-12-10"
+  },
+  "mp-1406-2026": {
+   "apelido": "",
+   "data": "2026-12-09",
+   "dou": "",
+   "ementa": "Abre crédito extraordinário, em favor do Ministério de Minas e Energia, no valor de R$ 15.400.000.000,00, para o fim que especifica.",
+   "fontes": [
+    "https://legis.senado.leg.br/norma/44602701"
+   ],
+   "motivo": "fora do escopo (homenagem, data, orçamento, cargos, bens)",
+   "nome": "Medida Provisória nº 1.406 de 09/12/2026",
+   "numero": "1406",
+   "prioridade": "ignorar",
+   "status": "registrada",
+   "tipo": "MPV",
+   "visto_em": "2026-12-11"
   }
  },
  "pendentes": [
   "mp-1405-2026",
-  "ec-142-2026",
   "lei-15573-2026",
-  "lc-240-2026"
+  "lei-15579-2026"
  ]
 }
