@@ -34292,45 +34292,76 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Os elementos da locação são a cessão do uso e gozo, a coisa não fungível e a retribuição, o aluguel. O prazo pode ser determinado ou não. A coisa é não fungível porque o locatário devolve a mesma coisa que recebeu; o empréstimo de coisa fungível para consumo é mútuo (art. 586). Sem retribuição, o empréstimo de coisa não fungível é comodato (art. 579). As regras do Código Civil valem para a locação de coisas em geral; a locação de prédio urbano sujeita a lei especial continua regida por ela (art. 2.036)."
+     "texto": "Os arts. 565 a 578 tratam da **locação de coisas**, o aluguel."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Uma construtora aluga um guindaste por seis meses, pagando valor mensal. Ao fim, devolve o mesmo guindaste."
-    },
-    {
-     "tipo": "tabela",
-     "titulo": "Locação, comodato e mútuo",
-     "colunas": [
-      "Contrato",
-      "Coisa",
-      "Retribuição",
-      "Propriedade"
-     ],
-     "linhas": [
-      [
-       "Locação (art. 565)",
-       "Não fungível",
-       "Sim, o aluguel",
-       "Não se transfere"
-      ],
-      [
-       "Comodato (art. 579)",
-       "Não fungível",
-       "Não há",
-       "Não se transfere"
-      ],
-      [
-       "Mútuo (art. 586)",
-       "Fungível",
-       "Pode ter juros; presumem-se devidos se o mútuo for para fins econômicos (art. 591)",
-       "Passa ao mutuário (art. 587)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Na locação de coisas, uma parte (o **locador**) se obriga a ceder à outra (o **locatário**) o **uso e gozo** de uma **coisa não fungível**, por tempo determinado ou não, mediante **retribuição** (o **aluguel**).\n\nOs termos:\n\n- **Uso e gozo:** usar a coisa e tirar proveito dela.\n- **Coisa não fungível:** coisa que não pode ser trocada por outra igual, porque o locatário tem de devolver **a mesma** (o mesmo carro, a mesma máquina). Se fosse fungível, como dinheiro ou arroz, o contrato seria **mútuo** (art. 586).\n\nExemplo: Flávio aluga de uma locadora uma betoneira por 15 dias, pagando R$ 600. Ao fim, devolve a mesma betoneira."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a locação tem por objeto coisa fungível."
+     "tipo": "secao",
+     "titulo": "2. Qual locação segue o Código Civil?",
+     "partes": [
+      "A locação de **imóvel urbano** (casa, apartamento, loja na cidade) tem lei própria, a **Lei do Inquilinato** (Lei 8.245/1991). O Código Civil se aplica sobretudo à locação de **bens móveis** (carros, equipamentos) e às locações que aquela lei deixa de fora."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Comparando os contratos de uso",
+     "partes": [
+      {
+       "colunas": [
+        "Contrato",
+        "Coisa",
+        "Paga?",
+        "Devolve"
+       ],
+       "linhas": [
+        [
+         "Locação (art. 565)",
+         "Não fungível",
+         "Sim (aluguel)",
+         "A mesma coisa"
+        ],
+        [
+         "Comodato (art. 579)",
+         "Não fungível",
+         "Não",
+         "A mesma coisa"
+        ],
+        [
+         "Mútuo (art. 586)",
+         "Fungível",
+         "Pode ter juros",
+         "Coisa do mesmo gênero, qualidade e quantidade"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Na locação de coisas, uma das partes se obriga a ceder à outra:",
+     "alternativas": [
+      "a propriedade de coisa fungível, mediante preço.",
+      "o uso e gozo de coisa não fungível, mediante certa retribuição.",
+      "o uso de coisa não fungível, sem retribuição.",
+      "coisa fungível, para ser restituída em igual quantidade.",
+      "o uso de coisa fungível, mediante retribuição, por prazo máximo de um ano."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "locação = uso de coisa não fungível mediante aluguel, devolvendo a mesma coisa; imóvel urbano segue a Lei do Inquilinato."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34342,7 +34373,7 @@
     "q-ls-18006",
     "q-ls-18007"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-566",
@@ -34353,44 +34384,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O locatário paga para usar e gozar da coisa (art. 565). Por isso o locador deve pôr e manter a coisa em condições de uso e deixar que o locatário a use em paz. Inciso I, três deveres: (1) entregar a coisa com as pertenças; (2) entregá-la em estado de servir ao uso a que se destina; (3) mantê-la nesse estado pelo tempo do contrato. A ressalva \"salvo cláusula expressa em contrário\" permite às partes afastar essa obrigação; a cláusula tem de ser expressa. Inciso II: garantir o uso pacífico durante todo o contrato, e não só no momento da entrega. O art. 568 detalha essa garantia quanto a terceiros, e o art. 569, III, obriga o locatário a avisar o locador das turbações."
+     "texto": "O art. 566 lista os deveres de quem aluga a coisa."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: Sérgio aluga a Paulo um trator por um ano. Deve entregá-lo com as pertenças, em condições de uso, e mantê-lo assim durante o contrato. Se uma cláusula expressa puser a manutenção a cargo de Paulo, vale a cláusula. Inciso II: no sexto mês, Carlos aparece dizendo ser o verdadeiro dono do trator e tenta retirá-lo. Paulo avisa Sérgio (art. 569, III), e Sérgio deve resguardar Paulo dessa turbação (art. 568)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "566, I",
-       "Locador entrega com pertenças, em estado de servir, e mantém assim, salvo cláusula expressa"
-      ],
-      [
-       "566, II",
-       "Locador garante o uso pacífico durante o contrato"
-      ],
-      [
-       "567",
-       "Deterioração sem culpa do locatário: redução proporcional do aluguel ou resolução, se a coisa já não serve"
-      ],
-      [
-       "568",
-       "Locador resguarda contra turbações de terceiros com pretensão de direito e responde por vícios anteriores"
-      ],
-      [
-       "569, III",
-       "Locatário leva ao locador as turbações de terceiros que se pretendam fundadas em direito"
-      ]
+     "tipo": "secao",
+     "titulo": "1. Inciso I: entregar e manter a coisa em condições de uso",
+     "partes": [
+      "O locador deve:\n\n- **entregar** a coisa com suas **pertenças** (acessórios que servem a ela, art. 93), em estado de servir ao uso a que se destina;\n- **mantê-la** nesse estado durante todo o contrato, salvo cláusula expressa em contrário.\n\nExemplo: a locadora entrega a betoneira com o cabo de força e o motor funcionando. Se o motor queimar por desgaste natural durante os 15 dias, a locadora deve consertar ou trocar."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que é nula a cláusula que afasta a obrigação de manutenção, ou que o uso pacífico só é garantido no momento da entrega."
+     "tipo": "secao",
+     "titulo": "2. Inciso II: garantir o uso pacífico",
+     "partes": [
+      "O locador deve garantir ao locatário o **uso pacífico** da coisa durante o contrato. Ou seja, nem ele nem ninguém por ele pode atrapalhar o uso.\n\nExemplo: a locadora não pode ir à obra de Flávio buscar a betoneira no meio do prazo para alugá-la a outro cliente."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O locador é obrigado a:",
+     "alternativas": [
+      "entregar a coisa e não se responsabilizar por sua conservação.",
+      "entregar a coisa em estado de servir ao uso a que se destina, mantê-la nesse estado e garantir o uso pacífico, salvo cláusula expressa em contrário quanto à manutenção.",
+      "pagar as despesas de uso da coisa.",
+      "reaver a coisa a qualquer tempo.",
+      "indenizar o locatário por qualquer dano, ainda que causado pelo próprio locatário."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o locador entrega a coisa pronta para o uso, a mantém assim e garante que o locatário use em paz."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34404,7 +34433,7 @@
     "q-ls-18010",
     "q-ls-19123"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-567",
@@ -34415,15 +34444,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O aluguel remunera o uso da coisa. Se ela se deteriora sem culpa do locatário, o equilíbrio do contrato muda, e a lei lhe dá duas saídas. Se a coisa ainda serve, ele pede redução proporcional do aluguel. Se ela já não serve ao fim a que se destinava, ele pode resolver o contrato. Se a deterioração for culpa do locatário, nenhuma das duas saídas se aplica."
+     "texto": "O art. 567 trata da deterioração da coisa durante o aluguel."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um galpão alugado é danificado por uma tempestade, sem culpa do locatário, e ainda pode ser usado em parte. O locatário pede redução proporcional do aluguel."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se a coisa alugada se **deteriorar** (estragar) durante a locação **sem culpa do locatário**, ele pode:\n\n- pedir **redução proporcional do aluguel**; ou\n- **resolver** (desfazer) o contrato, se a coisa já **não servir** para o fim a que se destinava.\n\nExemplo: Gilda aluga uma van para uma excursão de 10 dias. No 3º dia, o ar-condicionado para de funcionar, sem culpa dela. A van ainda serve, então Gilda pode pedir desconto no aluguel. Se o motor fundisse e a van não andasse mais, ela poderia desfazer o contrato."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o locatário pode pedir redução do aluguel ainda que a deterioração decorra de culpa sua."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque o aluguel é o pagamento pelo uso. Se o uso diminui, o pagamento diminui. Se o uso acaba, o contrato perde a razão de ser."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se, durante a locação, a coisa alugada se deteriorar sem culpa do locatário, este poderá:",
+     "alternativas": [
+      "apenas exigir perdas e danos.",
+      "pedir redução proporcional do aluguel ou resolver o contrato, se a coisa já não servir ao fim a que se destinava.",
+      "continuar pagando o aluguel integral.",
+      "reter a coisa sem pagar nada até o fim do contrato.",
+      "exigir a substituição por coisa nova e melhor."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "estragou sem culpa do locatário: desconto no aluguel ou, se não serve mais, fim do contrato."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34435,7 +34491,7 @@
     "q-ls-18011",
     "q-ls-18012"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-568",
@@ -34446,15 +34502,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo detalha a garantia do uso pacífico (art. 566, II). O locador defende o locatário contra terceiros que aleguem direito sobre a coisa, e o locatário, por sua vez, deve avisá-lo dessas turbações (art. 569, III). O locador também responde pelos vícios e defeitos da coisa que já existiam antes da locação."
+     "texto": "O art. 568 completa os deveres do locador."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Uma empresa aluga um caminhão cujo freio tinha defeito desde antes do contrato. O locador responde por esse vício."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O locador deve:\n\n- **resguardar** (proteger) o locatário contra **embaraços e turbações de terceiros** que tenham ou digam ter direitos sobre a coisa;\n- **responder pelos vícios ou defeitos anteriores** à locação.\n\n**Turbação** é a perturbação da posse, um incômodo que atrapalha o uso.\n\nExemplo 1: um homem aparece dizendo que a betoneira é dele e tenta levá-la da obra de Flávio. A locadora deve defender Flávio e resolver a disputa.\n\nExemplo 2: a van alugada por Gilda já tinha um defeito nos freios antes do aluguel. Se esse defeito causar prejuízo, a locadora responde."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que cabe ao locatário, sozinho, defender-se de terceiro que pretenda direito sobre a coisa, sem responsabilidade do locador."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O locador responderá pelos vícios ou defeitos da coisa alugada:",
+     "alternativas": [
+      "que surgirem por mau uso do locatário.",
+      "anteriores à locação.",
+      "apenas se previstos expressamente no contrato.",
+      "em nenhuma hipótese.",
+      "apenas se o locatário provar dolo do locador."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o locador protege o locatário de terceiros que reclamam a coisa e responde pelos defeitos que ela já tinha."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34466,7 +34542,7 @@
     "q-ls-18013",
     "q-ls-18014"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-569",
@@ -34477,36 +34553,77 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O art. 566 lista os deveres do locador; este artigo lista os do locatário, que recebe uma coisa alheia para usar e deve devolvê-la. Inciso I, dois deveres: usar a coisa nos usos convencionados ou presumidos, conforme a natureza dela e as circunstâncias; e tratá-la com o mesmo cuidado como se fosse sua. Se descumprir, com uso diverso ou dano por abuso, o locador pode rescindir o contrato e ainda exigir perdas e danos (art. 570). Inciso II: pagar pontualmente nos prazos ajustados; sem ajuste, segundo o costume do lugar. O Código não fixa data supletiva. Inciso III: avisar o locador das turbações de terceiros que se pretendam fundadas em direito. O aviso permite que o locador resguarde o locatário (art. 568). Inciso IV: restituir no estado em que recebeu; o desgaste natural do uso regular fica ressalvado."
+     "texto": "O art. 569 lista os deveres de quem aluga a coisa."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Marta aluga de Renato uma caminhonete para passeio. Inciso I: ela deve usá-la para passeio, que foi o uso combinado, e cuidar dela como se fosse sua. Se a usasse no transporte de carga, Renato poderia rescindir e cobrar perdas e danos (art. 570). Inciso II: o contrato não fixou data de pagamento; vale o costume do lugar. Inciso III: Carlos aparece dizendo ser o dono da caminhonete e tenta retirá-la. Marta deve avisar Renato. Inciso IV: no fim do contrato, os pneus estão gastos pelo uso normal. Marta não responde por esse desgaste."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Inciso",
-      "Leia junto"
-     ],
-     "linhas": [
-      [
-       "I",
-       "Art. 570: uso diverso ou dano por abuso permite rescindir e exigir perdas e danos"
-      ],
-      [
-       "III",
-       "Art. 568: o locador resguarda o locatário das turbações de terceiros"
-      ],
-      [
-       "IV",
-       "Art. 567: deterioração sem culpa do locatário permite redução proporcional do aluguel ou resolução, se a coisa já não serve ao fim a que se destinava"
-      ]
+     "tipo": "secao",
+     "titulo": "1. Os incisos",
+     "partes": [
+      {
+       "colunas": [
+        "Inciso",
+        "O locatário deve...",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "I",
+         "usar a coisa para o **fim combinado** ou presumido e tratá-la **como se fosse sua**",
+         "Usar o carro alugado para passeio, sem fazer corrida de rua com ele"
+        ],
+        [
+         "II",
+         "**pagar o aluguel em dia**, no prazo combinado ou, se nada se combinou, segundo o **costume do lugar**",
+         "Pagar a mensalidade da máquina no dia 5"
+        ],
+        [
+         "III",
+         "**avisar o locador** das **turbações de terceiros** que se digam com direito sobre a coisa",
+         "Avisar a locadora quando alguém diz ser dono da betoneira"
+        ],
+        [
+         "IV",
+         "**devolver a coisa**, no fim, **no estado em que a recebeu**, salvo o **desgaste natural** do uso",
+         "Devolver o carro inteiro, aceitando-se pneus mais gastos"
+        ]
+       ]
+      }
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, sem ajuste, o aluguel vence no último dia útil do mês; que o locatário responde pelas deteriorações naturais ao uso regular; ou que ele não precisa comunicar ao locador as turbações de terceiros que se pretendam fundadas em direito."
+     "tipo": "secao",
+     "titulo": "2. O desgaste natural",
+     "partes": [
+      "O inciso IV não exige que a coisa volte nova. O desgaste que vem do uso normal (pneus gastos, pequenas marcas) não é de responsabilidade do locatário. Já um amassado por batida é."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Por que avisar das turbações (inciso III)?",
+     "partes": [
+      "Porque só o locador pode defender seus direitos sobre a coisa. Se o locatário fica quieto, o locador pode perder a chance de se defender, e o locatário responde pelo prejuízo."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "O locatário é obrigado a restituir a coisa, finda a locação:",
+     "alternativas": [
+      "em estado de nova.",
+      "no estado em que a recebeu, salvas as deteriorações naturais ao uso regular.",
+      "no estado em que estiver, sem qualquer responsabilidade.",
+      "reparada às custas do locador.",
+      "com valor acrescido de 10%."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "locatário usa com cuidado e para o fim combinado, paga em dia, avisa de terceiros e devolve como recebeu, salvo o desgaste normal."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34522,7 +34639,7 @@
     "q-ls-18019",
     "q-ls-19124"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-570",
@@ -34533,15 +34650,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo sanciona o descumprimento do art. 569, I. Três hipóteses: uso diverso do ajustado, uso diverso da destinação da coisa e dano por abuso do locatário. Em qualquer delas, o locador pode rescindir o contrato e, além disso, exigir perdas e danos. As duas medidas se somam."
+     "texto": "O art. 570 dá a consequência para o locatário que descumpre o art. 569, I."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um carro é alugado para passeio, e o locatário o usa em corridas e o danifica. O locador pode rescindir o contrato e cobrar o prejuízo."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se o locatário:\n\n- usa a coisa de modo **diferente do combinado** ou do fim a que ela se destina; ou\n- a **danifica por abuso**;\n\no locador pode **rescindir** (desfazer) o contrato **e** exigir **perdas e danos** (o prejuízo).\n\nExemplo: Wesley aluga um carro de passeio e o usa para transportar sacos de cimento, estragando a suspensão. A locadora pode encerrar o contrato e cobrar o conserto."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o locador deve escolher entre rescindir o contrato e exigir perdas e danos, sem poder cumular as medidas."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Se o locatário empregar a coisa em uso diverso do ajustado, o locador poderá:",
+     "alternativas": [
+      "apenas advertir o locatário.",
+      "rescindir o contrato e exigir perdas e danos.",
+      "apenas aumentar o aluguel.",
+      "exigir perdas e danos, mas não rescindir o contrato.",
+      "reter o depósito, sem rescindir o contrato."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "usou para outro fim ou estragou por abuso: o locador encerra o contrato e cobra o prejuízo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34553,7 +34690,7 @@
     "q-ls-18020",
     "q-ls-18021"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-571",
@@ -34564,19 +34701,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O prazo da locação vincula as duas partes, e o artigo diz o preço de sair antes dele. (1) O locador que quer reaver a coisa antes do vencimento tem de ressarcir ao locatário as perdas e danos resultantes. (2) O locatário que quer devolver antes paga a multa prevista no contrato, de forma proporcional ao tempo que falta. O parágrafo único dá ao locatário um meio de garantir o ressarcimento da hipótese (1): o direito de retenção. Enquanto não for ressarcido, ele pode ficar com a coisa. A regra só se aplica quando há prazo estipulado; sem prazo, o art. 571 não incide. Se pagar o aluguel pelo tempo que faltar constituir indenização excessiva, o art. 572 permite ao juiz fixá-la em bases razoáveis."
+     "texto": "O art. 571 trata da locação com **prazo determinado** encerrada antes da hora."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput, 2ª parte: Lucas aluga de Marta uma máquina por doze meses, com multa de três aluguéis. No sexto mês quer devolvê-la. Paga a multa proporcional ao tempo que falta, metade: um aluguel e meio. Caput, 1ª parte: no mesmo contrato, é Marta quem quer a máquina de volta no sexto mês. Ela só pode retomá-la ressarcindo a Lucas as perdas e danos que a retomada lhe causar. Parágrafo único: Marta exige a máquina sem pagar as perdas e danos. Lucas pode retê-la até ser ressarcido."
+     "tipo": "secao",
+     "titulo": "1. O caput: as duas pontas",
+     "partes": [
+      "Quando há prazo, antes do vencimento:\n\n- o **locador** só pode **reaver** a coisa se **indenizar** o locatário pelas **perdas e danos**;\n- o **locatário** só pode **devolver** a coisa se pagar a **multa** prevista no contrato, **proporcionalmente** ao tempo que falta.\n\nExemplo: Glória alugou um trator por 12 meses, com multa de R$ 12 mil para devolução antecipada. Se devolve no 6º mês, paga metade da multa (R$ 6 mil), porque cumpriu metade do prazo."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Retenção do art. 571, parágrafo único: o locador retomou a coisa antes do prazo e não pagou as perdas e danos; o locatário retém até ser ressarcido. Retenção do art. 578: o locatário fez benfeitorias; retém pelas necessárias e, pelas úteis, só se feitas com expresso consentimento do locador, salvo disposição em contrário. A primeira garante a indenização pela retomada antecipada; a segunda, a indenização pelas benfeitorias."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: direito de retenção",
+     "partes": [
+      "Se o locador quiser o trator de volta antes do prazo, Glória pode **reter** o trator (ficar com ele) **até ser indenizada**.\n\n**Direito de retenção** é o direito de segurar a coisa de outra pessoa até que ela pague o que deve."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, havendo prazo, o locador pode reaver a coisa antes do vencimento livremente, sem indenizar o locatário. Ou dizer que, retomada a coisa antes do prazo, o locatário não tem direito de retenção e só pode cobrar perdas e danos."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Na locação por prazo determinado, se o locatário devolver a coisa antes do vencimento:",
+     "alternativas": [
+      "nada deverá pagar.",
+      "deverá pagar, proporcionalmente, a multa prevista no contrato.",
+      "deverá pagar todos os aluguéis até o fim do prazo, sem redução.",
+      "perderá o direito de retenção.",
+      "deverá pagar o dobro da multa."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "antes do prazo: o locador que retoma indeniza (e o locatário retém até ser pago); o locatário que devolve paga a multa proporcional."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34590,7 +34750,7 @@
     "q-ls-18024",
     "q-ls-19125"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-572",
@@ -34601,15 +34761,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo dá ao juiz o poder de reduzir a indenização excessiva cobrada do locatário que devolve a coisa antes do prazo. A autonomia das partes não impede essa intervenção. A regra segue a mesma lógica da redução da cláusula penal manifestamente excessiva (art. 413)."
+     "texto": "O art. 572 dá ao juiz um freio contra exageros."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O contrato manda o locatário que devolver antes pagar todos os aluguéis até o fim, e faltam trinta meses. Se isso for excessivo, o juiz fixa a indenização em bases razoáveis."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se a obrigação de pagar os aluguéis do **tempo que falta** representar uma **indenização excessiva**, o juiz pode fixá-la em **bases razoáveis**.\n\nExemplo: o contrato de Glória dizia que, se devolvesse o trator antes, pagaria todos os aluguéis restantes. Ela devolve no 1º mês de um contrato de 5 anos. Pagar 59 aluguéis de uma vez seria desproporcional, já que o locador pode alugar o trator a outro. O juiz reduz."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o juiz não pode intervir na indenização excessiva, em respeito à autonomia privada."
+     "tipo": "secao",
+     "titulo": "2. Ligação com outros artigos",
+     "partes": [
+      "É a mesma ideia do art. 413, que manda o juiz reduzir a cláusula penal manifestamente excessiva."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se a obrigação de pagar o aluguel pelo tempo que faltar constituir indenização excessiva:",
+     "alternativas": [
+      "o locatário deverá pagá-la integralmente.",
+      "será facultado ao juiz fixá-la em bases razoáveis.",
+      "o contrato será nulo.",
+      "o locador perderá o direito a qualquer indenização.",
+      "a indenização será convertida em aluguel em dobro."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "cobrança de todos os aluguéis restantes pode ser reduzida pelo juiz se for excessiva."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34621,7 +34808,7 @@
     "q-ls-18025",
     "q-ls-18026"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-573",
@@ -34632,15 +34819,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na locação de coisas regida pelo Código Civil, o fim do prazo basta para encerrar o contrato. Não é preciso notificar nem avisar. Se o locatário continuar com a coisa sem oposição do locador, porém, a locação se prorroga por prazo indeterminado (art. 574)."
+     "texto": "O art. 573 diz quando acaba a locação com prazo."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um equipamento é alugado até 30 de junho. A locação cessa nessa data, sem necessidade de notificação."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "A locação por **tempo determinado** termina **de pleno direito** (automaticamente) no fim do prazo, **sem precisar de notificação** ou aviso.\n\nExemplo: Flávio alugou a betoneira de 1º a 15 de março. Em 15 de março o contrato acaba sozinho. A locadora não precisa avisar."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a locação por tempo determinado só cessa mediante notificação prévia de trinta dias."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "A locação por tempo determinado:",
+     "alternativas": [
+      "depende de notificação para cessar.",
+      "cessa de pleno direito findo o prazo estipulado, independentemente de notificação.",
+      "renova-se automaticamente por igual período.",
+      "só cessa por decisão judicial.",
+      "cessa com aviso prévio de trinta dias."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "locação com prazo acaba sozinha no último dia, sem aviso."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34652,7 +34859,7 @@
     "q-ls-18027",
     "q-ls-18028"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-574",
@@ -34663,15 +34870,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A prorrogação tácita depende de dois fatos: o locatário continua na posse e o locador não se opõe. O aluguel continua o mesmo, mas o prazo não se repete: a locação passa a vigorar por tempo indeterminado. Para retomar a coisa, o locador notifica o locatário, e o art. 575 trata da consequência se ele não a restituir."
+     "texto": "O art. 574 trata do locatário que fica com a coisa depois do prazo."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Terminado o prazo de um ano, o locatário continua com a coisa, e o locador nada diz. A locação segue pelo mesmo aluguel, por prazo indeterminado, e não por mais um ano."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se, terminado o prazo, o locatário **continua com a coisa** e o locador **não se opõe**, **presume-se** que a locação foi **prorrogada**:\n\n- pelo **mesmo aluguel**;\n- mas **sem prazo determinado**.\n\nExemplo: o prazo da betoneira acabou em 15 de março, mas Flávio continuou com ela e a locadora nada disse. A locação continua, pelo mesmo valor, agora sem data para acabar."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a prorrogação tácita se dá pelo mesmo prazo do contrato original."
+     "tipo": "secao",
+     "titulo": "2. Por que \"sem prazo\"?",
+     "partes": [
+      "Porque não se pode presumir que as partes quiseram renovar pelo mesmo período. Fica uma locação por tempo indeterminado, que pode ser encerrada com notificação (art. 575)."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se, findo o prazo, o locatário continuar na posse da coisa alugada, sem oposição do locador:",
+     "alternativas": [
+      "a locação se presume prorrogada pelo mesmo aluguel, mas sem prazo determinado.",
+      "a locação se presume prorrogada por igual prazo e aluguel em dobro.",
+      "o locatário passa a ser possuidor de má-fé.",
+      "o contrato se converte em comodato.",
+      "o locador perde a propriedade da coisa."
+     ],
+     "gabarito": "A"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "ficou com a coisa depois do prazo, sem oposição: a locação continua pelo mesmo aluguel e sem prazo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34683,7 +34917,7 @@
     "q-ls-18029",
     "q-ls-18030"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-575",
@@ -34694,44 +34928,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo pressiona o locatário a devolver a coisa. Os requisitos são dois, ao mesmo tempo: (1) o locatário foi notificado; (2) não restituiu a coisa. Presentes os dois, surgem duas consequências: ele paga, enquanto tiver a coisa em seu poder, o aluguel que o locador arbitrar, e responde pelo dano que a coisa sofrer, ainda que por caso fortuito. Quem arbitra o aluguel é o locador, e não o juiz. O parágrafo único limita o abuso: se o aluguel arbitrado for manifestamente excessivo, o juiz pode reduzi-lo. Mas a redução leva em conta que esse aluguel é uma pena. Por isso não há limite no valor do aluguel contratado: o juiz pode manter um valor acima dele."
+     "texto": "O art. 575 trata do locatário que não devolve a coisa depois de avisado."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: Rafael aluga de Sônia um barco por R$ 1.000 mensais. Notificado para devolvê-lo, não o faz, e o barco afunda num temporal. Rafael responde pelo dano, embora causado por caso fortuito, e paga, enquanto ficou com o barco, o aluguel que Sônia arbitrou. Parágrafo único: Sônia arbitrou R$ 10.000 mensais. Se o juiz achar o valor manifestamente excessivo, pode reduzi-lo, por exemplo, a R$ 2.000; como o aluguel é pena, não precisa baixá-lo até os R$ 1.000 do contrato."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Situação",
-      "Efeito"
-     ],
-     "linhas": [
-      [
-       "574",
-       "Findo o prazo, locatário fica com a coisa sem oposição do locador",
-       "Locação prorrogada pelo mesmo aluguel, sem prazo determinado"
-      ],
-      [
-       "575",
-       "Locatário notificado não restitui",
-       "Aluguel arbitrado pelo locador e dano mesmo por caso fortuito"
-      ],
-      [
-       "575, p. único",
-       "Aluguel arbitrado manifestamente excessivo",
-       "Juiz pode reduzir, tendo em conta o caráter de pena"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "Se o locatário for **notificado** para devolver e **não devolver**:\n\n- paga, enquanto ficar com a coisa, o **aluguel que o locador arbitrar** (fixar);\n- responde pelos **danos** que a coisa sofrer, **mesmo por caso fortuito** (acontecimento que ninguém podia evitar, art. 393).\n\nExemplo: a locadora notifica Flávio para devolver a betoneira até 20 de março. Ele não devolve. A locadora fixa um aluguel de R$ 100 por dia (o normal era R$ 40). E se um raio destruir a betoneira no canteiro, Flávio responde, porque ela já deveria ter sido devolvida."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Aluguel-pena da locação (art. 575): o locador arbitra, e o parágrafo único permite ao juiz reduzir o valor manifestamente excessivo. Aluguel do comodatário em mora (art. 582): quem arbitra é o comodante; o texto do art. 582 não repete a regra de redução pelo juiz. Também não confunda com o art. 574: lá não houve oposição do locador, e a locação se prorroga pelo mesmo aluguel; aqui houve notificação, e o aluguel passa a ser o arbitrado."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: o juiz pode reduzir",
+     "partes": [
+      "Se o aluguel arbitrado for **manifestamente excessivo**, o juiz pode **reduzi-lo**, levando em conta que ele tem caráter de **penalidade**. Ou seja, o valor pode ser maior que o aluguel normal, porque serve para punir e pressionar a devolução, mas não pode ser absurdo."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o locatário notificado que não restitui paga o aluguel fixado pelo juiz. Ou dizer que, sendo o aluguel arbitrado manifestamente excessivo, o juiz deve limitá-lo ao valor do aluguel contratado."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Notificado o locatário e não restituída a coisa, ele:",
+     "alternativas": [
+      "pagará apenas o aluguel original.",
+      "pagará o aluguel que o locador arbitrar e responderá pelo dano, embora proveniente de caso fortuito.",
+      "não responderá por danos decorrentes de caso fortuito.",
+      "adquirirá a propriedade da coisa.",
+      "pagará aluguel fixado exclusivamente pelo juiz."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "notificado e não devolveu: paga o aluguel-pena fixado pelo locador (reduzível se exagerado) e responde até por caso fortuito."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34745,7 +34977,7 @@
     "q-ls-18033",
     "q-ls-18034"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-576",
@@ -34756,45 +34988,64 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quem compra a coisa alugada não foi parte da locação. O registro serve para dar a esse adquirente conhecimento do contrato, e a cláusula de vigência mostra que as partes quiseram que a locação sobrevivesse à venda. Para o adquirente ficar obrigado a respeitar a locação, os requisitos são cumulativos: (1) cláusula de vigência no caso de alienação; (2) registro do contrato. Faltando qualquer um, o adquirente fica livre: tanto quando há cláusula sem registro quanto quando há registro sem cláusula. O § 1º indica o registro pela natureza da coisa: móvel, Títulos e Documentos do domicílio do locador; imóvel, Registro de Imóveis da circunscrição. O § 2º protege o locatário de imóvel: mesmo quando não há obrigação de respeitar o contrato, a despedida só ocorre observado o prazo de noventa dias após a notificação."
+     "texto": "O art. 576 resolve o que acontece com a locação se o locador vende a coisa."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput e § 2º: Paulo aluga a Renata uma casa. O contrato tem cláusula de vigência, mas não foi registrado. Paulo vende a casa a Júlio. Júlio não precisa respeitar a locação, mas, por ser imóvel, só pode despedir Renata depois de noventa dias da notificação. Se o contrato estivesse registrado no Registro de Imóveis da circunscrição e tivesse a cláusula, Júlio teria de respeitá-lo. § 1º: Paulo, que mora em Campinas, aluga a Renata, que mora em Santos, uma máquina industrial. Para obrigar quem comprar a máquina, o contrato, com a cláusula de vigência, deve ser registrado no Registro de Títulos e Documentos de Campinas, domicílio do locador. Coisa móvel não tem o prazo de noventa dias do § 2º."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Cláusula de vigência",
-      "Registro",
-      "Adquirente"
-     ],
-     "linhas": [
-      [
-       "Sim",
-       "Sim",
-       "Obrigado a respeitar a locação"
-      ],
-      [
-       "Sim",
-       "Não",
-       "Livre; se imóvel, noventa dias após a notificação"
-      ],
-      [
-       "Não",
-       "Sim",
-       "Livre; se imóvel, noventa dias após a notificação"
-      ],
-      [
-       "Não",
-       "Não",
-       "Livre; se imóvel, noventa dias após a notificação"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput: o comprador não precisa respeitar a locação, salvo...",
+     "partes": [
+      "Se a coisa for **alienada** (vendida, doada) durante a locação, o **adquirente** (quem comprou) **não é obrigado** a respeitar o contrato, a menos que haja, **ao mesmo tempo**:\n\n- **cláusula de vigência** no contrato (cláusula que diz que a locação continua mesmo em caso de venda); **e**\n- **registro** do contrato.\n\nExemplo: Glória alugou um trator por 2 anos. No 6º mês, o dono vende o trator a Sílvio. Se o contrato tinha cláusula de vigência e estava registrado, Sílvio tem de respeitar a locação até o fim. Se faltou qualquer um dos dois, Sílvio pode pedir o trator de volta."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que basta a cláusula de vigência ou o registro (trocar o \"e\" por \"ou\"); que o registro de coisa móvel é feito no domicílio do locatário; ou que o prazo para despedir o locatário de imóvel é de trinta dias após a notificação."
+     "tipo": "secao",
+     "titulo": "2. O § 1º: onde se registra",
+     "partes": [
+      {
+       "colunas": [
+        "Coisa",
+        "Onde se registra"
+       ],
+       "linhas": [
+        [
+         "Móvel",
+         "Registro de **Títulos e Documentos** do domicílio do locador"
+        ],
+        [
+         "Imóvel",
+         "**Registro de Imóveis** da circunscrição do imóvel"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O § 2º: imóvel, prazo de 90 dias",
+     "partes": [
+      "Se a coisa for **imóvel**, mesmo quando o adquirente não é obrigado a respeitar o contrato, ele só pode **despedir** (mandar sair) o locatário **90 dias depois da notificação**.\n\nExemplo: Sílvio comprou um galpão rural alugado, sem cláusula de vigência registrada. Ele notifica o locatário, que tem 90 dias para sair."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Alienada a coisa durante a locação, o adquirente ficará obrigado a respeitar o contrato se:",
+     "alternativas": [
+      "o locatário estiver em dia com os aluguéis.",
+      "no contrato constar cláusula de vigência em caso de alienação e o contrato estiver registrado.",
+      "o contrato for escrito, ainda que sem registro.",
+      "o adquirente souber da locação, em qualquer caso.",
+      "a locação for de coisa móvel."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "comprador só respeita a locação com cláusula de vigência mais registro; se imóvel, mesmo sem isso, dá 90 dias para sair."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34810,7 +35061,7 @@
     "q-ls-18039",
     "q-ls-18040"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-577",
@@ -34821,15 +35072,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A locação não é contrato personalíssimo. A morte de qualquer das partes não a extingue: a locação por tempo determinado passa aos herdeiros, que assumem a posição do falecido até o fim do prazo."
+     "texto": "O art. 577 diz o que acontece com a locação se uma das partes morre."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O locatário de um equipamento alugado por dois anos morre no primeiro ano. Seus herdeiros assumem a locação até o fim do prazo."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Na locação **por tempo determinado**, se o locador ou o locatário morre, a locação **passa aos herdeiros**.\n\nExemplo: Bernardo alugou uma colheitadeira por 2 anos e morreu no 5º mês. Os herdeiros dele continuam com a colheitadeira até o fim do prazo, pagando o aluguel com os bens da herança. Se quem morreu foi o locador, os herdeiros dele passam a receber os aluguéis."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a morte do locador ou do locatário extingue a locação por tempo determinado, por ser contrato personalíssimo."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque a locação não é um contrato pessoal: o que importa é a coisa e o aluguel, não quem é o locatário. A morte não desfaz o contrato."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Morrendo o locador ou o locatário, a locação por tempo determinado:",
+     "alternativas": [
+      "extingue-se automaticamente.",
+      "transfere-se aos seus herdeiros.",
+      "converte-se em comodato.",
+      "depende de autorização judicial para continuar.",
+      "extingue-se apenas se morrer o locatário."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "locação com prazo passa aos herdeiros de quem morreu."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34841,7 +35119,7 @@
     "q-ls-18041",
     "q-ls-18042"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-578",
@@ -34852,23 +35130,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O direito de retenção permite ao locatário ficar com a coisa até ser indenizado pelas benfeitorias. A finalidade é garantir esse pagamento. O artigo separa as benfeitorias: (1) necessárias: dão retenção sem outro requisito; (2) úteis: só dão retenção se feitas com expresso consentimento do locador. Faltando o consentimento expresso, a benfeitoria útil não dá retenção. As voluptuárias não estão no artigo. A regra é supletiva: vale \"salvo disposição em contrário\", e o contrato pode dispor de outro modo."
+     "texto": "O art. 578 trata das melhorias feitas pelo locatário."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Márcio aluga um sítio de Helena. Conserta o telhado que ameaçava cair, benfeitoria necessária: pode reter o sítio até ser indenizado. Instala, com autorização expressa de Helena, um sistema de irrigação útil: também pode reter. Se tivesse instalado a irrigação sem esse consentimento, não teria retenção por ela. E, se o contrato dissesse que não há retenção, valeria o contrato."
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "**Benfeitorias** são obras ou despesas feitas na coisa (art. 96):\n\n- **necessárias:** conservam a coisa ou evitam que ela se estrague (consertar um vazamento);\n- **úteis:** aumentam ou facilitam o uso (instalar um portão eletrônico);\n- **voluptuárias:** só embelezam ou dão prazer (uma fonte decorativa)."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Retenção do art. 571, parágrafo único: o locador retomou a coisa antes do prazo e não pagou as perdas e danos; o locatário retém até ser ressarcido. Retenção do art. 578: o locatário fez benfeitorias; retém pelas necessárias e, pelas úteis, só se feitas com expresso consentimento do locador, salvo disposição em contrário. A primeira garante a indenização pela retomada antecipada; a segunda, a indenização pelas benfeitorias."
+     "tipo": "secao",
+     "titulo": "2. O que diz o artigo?",
+     "partes": [
+      "Salvo combinação em contrário, o locatário tem **direito de retenção** (pode ficar com a coisa até ser reembolsado):\n\n- pelas benfeitorias **necessárias**, sempre;\n- pelas benfeitorias **úteis**, só se feitas com **consentimento expresso** do locador.\n\nExemplo: Luciano aluga uma casa de campo. Troca o telhado que estava caindo (necessária): pode segurar a casa até ser reembolsado. Instala um portão eletrônico com autorização escrita do locador (útil): também pode. Faz uma fonte decorativa (voluptuária): não tem retenção."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Locatário (art. 578): retém pelas necessárias e, pelas úteis, só com expresso consentimento do locador; a regra cede à disposição em contrário. Possuidor de boa-fé (art. 1.219): tem direito à indenização das necessárias e úteis e pode exercer a retenção pelo valor delas; o texto do art. 1.219 não exige consentimento do proprietário para as úteis. Quanto às voluptuárias, o possuidor de boa-fé pode levantá-las, se não lhe forem pagas, quando o puder sem detrimento da coisa."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Salvo disposição em contrário, o locatário goza do direito de retenção no caso de:",
+     "alternativas": [
+      "quaisquer benfeitorias.",
+      "benfeitorias necessárias, ou úteis feitas com expresso consentimento do locador.",
+      "benfeitorias voluptuárias apenas.",
+      "benfeitorias úteis, ainda que sem consentimento.",
+      "nenhuma benfeitoria."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, na locação de coisas, o locatário tem direito de retenção pelas benfeitorias úteis, ainda que feitas sem consentimento do locador. É a regra do possuidor de boa-fé (art. 1.219) aplicada no lugar errado."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "locatário retém a coisa pelas benfeitorias necessárias, e pelas úteis só se o locador consentiu expressamente."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34880,7 +35177,7 @@
     "q-ls-18043",
     "q-ls-18044"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-579",
@@ -34891,15 +35188,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Três traços definem o comodato. Não há retribuição: se houver contraprestação periódica pelo uso, o contrato é locação. Recai sobre coisa não fungível, porque o comodatário devolve a mesma coisa; o empréstimo de fungíveis é mútuo (art. 586). E é contrato real: só se forma com a entrega da coisa. Antes da tradição, há no máximo promessa de comodato."
+     "texto": "Os arts. 579 a 592 tratam do **empréstimo**, que tem duas espécies: **comodato** (arts. 579 a 585) e **mútuo** (arts. 586 a 592)."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ana empresta a Bruno, sem cobrar nada, o próprio carro por um mês. O comodato se forma quando Bruno recebe as chaves, e não quando eles assinam o contrato na véspera."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "**Comodato** é o empréstimo **sem qualquer pagamento** de **coisas não fungíveis**, isto é, coisas que têm de ser devolvidas **elas mesmas**.\n\n- **Comodante:** quem empresta.\n- **Comodatário:** quem recebe emprestado.\n\nExemplo: Valéria empresta seu carro ao vizinho Saulo por um fim de semana, sem cobrar nada. Saulo devolve o mesmo carro na segunda-feira."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o comodato recai sobre coisas fungíveis, que existe comodato oneroso ou que o contrato se forma antes da entrega da coisa."
+     "tipo": "secao",
+     "titulo": "2. Só se forma com a entrega",
+     "partes": [
+      "O comodato **se perfaz com a tradição** (a entrega da coisa). Ou seja, é um contrato **real**: só existe quando a coisa é entregue. Se Valéria apenas promete emprestar o carro e não entrega, ainda não há comodato.\n\nCompare com a compra e venda, que nasce do simples acordo (art. 482)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Se houver pagamento, não é comodato",
+     "partes": [
+      "Se Valéria cobrar pelo uso do carro, o contrato vira **locação** (art. 565)."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "O comodato:",
+     "alternativas": [
+      "é o empréstimo de coisas fungíveis, mediante juros.",
+      "é o empréstimo, sem retribuição, de coisas não fungíveis, e perfaz-se com a tradição do objeto.",
+      "perfaz-se com o simples acordo de vontades.",
+      "transfere a propriedade da coisa ao comodatário.",
+      "exige pagamento de aluguel."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "comodato = empréstimo de coisa que se devolve ela mesma, sem pagamento, e só nasce com a entrega."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34912,7 +35243,7 @@
     "q-dpu-0515",
     "q-ls-2124"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-580",
@@ -34923,15 +35254,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Emprestar de graça um bem alheio não é ato de simples administração, porque não traz proveito ao dono. Por isso quem administra bens de outra pessoa precisa de autorização especial para dá-los em comodato. A regra alcança tutores, curadores e, em geral, todos os administradores de bens alheios."
+     "texto": "O art. 580 protege bens de pessoas que estão sob os cuidados de outras."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O tutor de um menor empresta a um amigo, em comodato, o carro do pupilo, sem autorização especial. O ato contraria a lei."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "**Tutores** (que cuidam de menores sem pais), **curadores** (que cuidam de adultos incapazes) e, em geral, **todos os administradores de bens alheios** **não podem dar em comodato**, **sem autorização especial**, os bens confiados à sua guarda.\n\nExemplo: Raquel é tutora do sobrinho Tomás e administra o sítio que ele herdou. Ela não pode emprestar o sítio a um amigo sem autorização do juiz."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o curador pode dar em comodato os bens do curatelado sem autorização, por ser ato de mera administração."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque o comodato não traz nenhum ganho ao dono e ainda expõe a coisa a desgaste e risco. Quem administra bens dos outros deve protegê-los, e não emprestá-los de graça."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Os tutores, curadores e administradores de bens alheios:",
+     "alternativas": [
+      "podem dar em comodato os bens confiados à sua guarda, livremente.",
+      "não podem dar em comodato, sem autorização especial, os bens confiados à sua guarda.",
+      "podem dar em comodato apenas bens móveis.",
+      "podem dar em comodato apenas a parentes.",
+      "só podem dar em comodato bens de pequeno valor."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "quem administra bens alheios não os empresta sem autorização especial."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34943,7 +35301,7 @@
     "q-ls-18045",
     "q-ls-18046"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-581",
@@ -34954,15 +35312,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O comodato tem prazo, ainda que as partes não o fixem. Na falta de prazo convencional, vale o necessário para o uso que foi concedido. Durante esse prazo, o comodante não pode retomar a coisa por simples vontade ou notificação. A exceção é a necessidade imprevista e urgente, que precisa ser reconhecida pelo juiz."
+     "texto": "O art. 581 trata da duração do comodato."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ana empresta a Bia uma barraca para uma viagem de duas semanas, sem fixar prazo. O prazo presumido é o da viagem. Se, no meio dela, Ana precisar da barraca por uma emergência, terá de pedir ao juiz."
+     "tipo": "secao",
+     "titulo": "1. Sem prazo combinado",
+     "partes": [
+      "Se o comodato **não tiver prazo**, presume-se o **necessário para o uso concedido**.\n\nExemplo: Valéria empresta uma furadeira a Saulo \"para ele montar os armários da cozinha\". O prazo é o tempo necessário para montar os armários."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o comodante pode retomar a coisa a qualquer tempo por simples notificação."
+     "tipo": "secao",
+     "titulo": "2. O comodante não pode pedir antes",
+     "partes": [
+      "O comodante **não pode** suspender o uso **antes** do fim do prazo (combinado ou presumido), **salvo** se tiver uma **necessidade imprevista e urgente**, **reconhecida pelo juiz**.\n\nExemplo: Valéria emprestou seu carro a Saulo por 30 dias. No 10º dia, o carro dela mesma quebra e ela precisa levar o pai ao hospital diariamente. Pode pedir ao juiz a devolução antecipada."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. E o comodato sem prazo nem uso definido?",
+     "partes": [
+      "Quando não há prazo e nem dá para saber qual o uso (por exemplo, \"pode morar na casa\"), a jurisprudência admite que o comodante peça a devolução a qualquer tempo, **notificando** o comodatário com prazo razoável."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Não tendo o comodato prazo convencional:",
+     "alternativas": [
+      "o comodante pode reaver a coisa a qualquer momento, sem justificativa.",
+      "presume-se o prazo necessário para o uso concedido.",
+      "o comodato é nulo.",
+      "presume-se o prazo de um ano.",
+      "o comodatário pode ficar com a coisa para sempre."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "comodato sem prazo dura o necessário para o uso; antes disso, o comodante só retoma por necessidade urgente e imprevista reconhecida pelo juiz."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -34974,7 +35366,7 @@
     "q-ls-18047",
     "q-ls-18048"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-582",
@@ -34985,40 +35377,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O comodatário recebe a coisa emprestada sem pagar por ela. Em troca, a 1ª parte do artigo lhe impõe dois deveres: (1) conservar a coisa como se fosse sua; (2) usá-la apenas de acordo com o contrato ou com a natureza dela. Descumprido qualquer dos dois, responde por perdas e danos. A 2ª parte trata da mora na restituição. O comodatário em mora sofre duas consequências: responde pela mora e paga, até restituir a coisa, o aluguel arbitrado pelo comodante. Quem arbitra é o comodante, e não o juiz. O aluguel pressiona a devolução: quanto mais demora, mais paga."
+     "texto": "O art. 582 diz como o comodatário deve tratar a coisa e o que acontece se atrasar a devolução."
     },
     {
-     "tipo": "exemplo",
-     "texto": "1ª parte: Vítor empresta a Bruna seu carro para um passeio no fim de semana. Bruna usa o carro para fazer fretes, uso fora do contrato, e o motor se desgasta. Ela responde por perdas e danos. Também responderia se deixasse o carro sem os cuidados que teria com um carro próprio. 2ª parte: Vítor empresta a Bruna um apartamento. Notificada para devolvê-lo, ela fica nele. Responde pela mora e, até restituí-lo, paga o aluguel que Vítor arbitrar."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Ponto",
-      "Comodato (582)",
-      "Locação (575)"
-     ],
-     "linhas": [
-      [
-       "Quando surge o aluguel",
-       "Comodatário constituído em mora",
-       "Locatário notificado que não restitui"
-      ],
-      [
-       "Quem arbitra",
-       "O comodante",
-       "O locador"
-      ],
-      [
-       "Redução pelo juiz",
-       "O texto não prevê",
-       "Se manifestamente excessivo, tendo em conta o caráter de pena"
-      ]
+     "tipo": "secao",
+     "titulo": "1. A primeira parte: cuidar como se fosse sua",
+     "partes": [
+      "O comodatário deve:\n\n- **conservar** a coisa **como se fosse sua**;\n- **usá-la** só conforme o **contrato** ou a **natureza** dela;\n\nsob pena de responder por **perdas e danos**.\n\nExemplo: Saulo pegou o carro de passeio de Valéria e o usou para puxar um reboque pesado, estragando a embreagem. Ele paga o conserto."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o comodatário constituído em mora paga, até restituir a coisa, aluguel fixado pelo juiz com base no valor de mercado. Quem arbitra é o comodante."
+     "tipo": "secao",
+     "titulo": "2. A segunda parte: atraso na devolução",
+     "partes": [
+      "O comodatário **em mora** (que não devolveu no prazo):\n\n- responde pela mora (os prejuízos do atraso);\n- paga, **até devolver**, o **aluguel** que o comodante **arbitrar**.\n\nExemplo: Saulo devia devolver o carro na segunda e só devolveu na sexta. Valéria pode cobrar um aluguel pelos quatro dias, além dos prejuízos (por exemplo, o táxi que ela teve de pegar).\n\nA doutrina entende que esse aluguel tem natureza de **pena**, para forçar a devolução, e que o juiz pode reduzi-lo se for exagerado (como no art. 575, parágrafo único)."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O comodatário constituído em mora:",
+     "alternativas": [
+      "nada deverá ao comodante além da coisa.",
+      "além de responder pela mora, pagará, até restituir a coisa, o aluguel arbitrado pelo comodante.",
+      "adquire a propriedade da coisa.",
+      "só responde se agir com dolo.",
+      "pagará multa de 10% sobre o valor da coisa."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "comodatário cuida da coisa como sua; se atrasa a devolução, paga aluguel arbitrado pelo comodante, além do prejuízo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35030,7 +35424,7 @@
     "q-ls-18049",
     "q-ls-18050"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-583",
@@ -35041,15 +35435,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Em regra, ninguém responde por caso fortuito ou força maior (art. 393). O art. 583 é exceção: se o comodatário, diante do perigo, salva primeiro as suas coisas e abandona a emprestada, responde pelo dano, ainda que o perigo seja fortuito. A lei exige que ele trate a coisa emprestada, ao menos, como trata as suas."
+     "texto": "O art. 583 cuida de uma situação de emergência."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Num incêndio, o comodatário salva os próprios móveis e abandona o quadro que lhe fora emprestado, que se perde. Ele responde pelo quadro, embora o incêndio seja caso fortuito."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se a coisa emprestada e as coisas do próprio comodatário **correm risco ao mesmo tempo**, e o comodatário **salva as suas**, **abandonando** a do comodante, ele **responde pelo dano**, **mesmo que o dano venha de caso fortuito ou força maior** (fatos que ninguém podia evitar, art. 393).\n\nExemplo: Saulo guarda na garagem o carro emprestado de Valéria e o seu próprio. A casa pega fogo. Saulo tira seu carro e deixa o de Valéria queimar. Ele responde pelo carro dela, embora o incêndio não tenha sido culpa dele."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o comodatário não responde, por se tratar de força maior."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque o comodatário recebeu um favor. A lei espera que ele trate a coisa emprestada **pelo menos** tão bem quanto as suas. Preferir as próprias coisas é quebrar essa confiança."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se, correndo risco o objeto do comodato juntamente com outros do comodatário, este antepuser a salvação dos seus:",
+     "alternativas": [
+      "não responderá, se o dano decorrer de força maior.",
+      "responderá pelo dano ocorrido, ainda que se possa atribuir a caso fortuito ou força maior.",
+      "responderá apenas pela metade do dano.",
+      "responderá apenas se agir com dolo.",
+      "ficará isento, porque o comodato é sem retribuição."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "salvou o seu e largou o emprestado: responde, mesmo que o dano seja de caso fortuito."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35061,7 +35482,7 @@
     "q-ls-18051",
     "q-ls-18052"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-584",
@@ -35072,15 +35493,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quem usa a coisa de graça arca com os gastos desse uso. O comodatário não pode cobrar do comodante, nem em parte, as despesas com o uso e gozo da coisa. A palavra jamais, no texto, afasta qualquer reembolso dessas despesas."
+     "texto": "O art. 584 é curto e direto."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Quem recebe um carro emprestado e paga combustível e lavagens não pode cobrar esses gastos do dono."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O comodatário **nunca** pode cobrar do comodante as **despesas feitas com o uso e gozo** da coisa emprestada.\n\nExemplo: Saulo pegou o carro de Valéria emprestado e gastou R$ 300 de gasolina e R$ 50 de estacionamento. Ele não pode pedir esse dinheiro a Valéria."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o comodatário pode recobrar do comodante metade das despesas com o uso da coisa."
+     "tipo": "secao",
+     "titulo": "2. Despesa de uso x despesa extraordinária",
+     "partes": [
+      "O artigo fala de despesas **de uso** (combustível, limpeza, pequenas manutenções do dia a dia). Despesas **extraordinárias e urgentes** para salvar a coisa (por exemplo, um conserto inesperado para o carro não se perder) a doutrina admite que sejam reembolsadas, como benfeitorias necessárias."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O comodatário:",
+     "alternativas": [
+      "pode cobrar do comodante as despesas feitas com o uso da coisa.",
+      "não poderá jamais recobrar do comodante as despesas feitas com o uso e gozo da coisa emprestada.",
+      "pode compensar as despesas com o valor da coisa.",
+      "pode reter a coisa até ser reembolsado das despesas de uso.",
+      "divide as despesas de uso com o comodante."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "quem pega emprestado paga sozinho as despesas do uso."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35092,7 +35540,7 @@
     "q-ls-18053",
     "q-ls-18054"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-585",
@@ -35103,15 +35551,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A solidariedade não se presume: resulta da lei ou da vontade das partes (art. 265). O art. 585 é um caso de solidariedade legal. Se várias pessoas recebem juntas a mesma coisa em comodato, cada uma responde pelo todo perante o comodante, e não só por uma quota."
+     "texto": "O art. 585 trata do empréstimo a mais de uma pessoa ao mesmo tempo."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Dois amigos pegam juntos, em comodato, uma lancha, que é danificada. O dono pode cobrar o prejuízo inteiro de qualquer deles."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se duas ou mais pessoas são **ao mesmo tempo** comodatárias de uma coisa, elas ficam **solidariamente responsáveis** perante o comodante.\n\n**Solidariedade** quer dizer que o comodante pode cobrar **de qualquer uma delas o prejuízo inteiro** (art. 275).\n\nExemplo: Valéria empresta sua casa de praia a três amigos, Ana, Davi e Eva, por um feriado. A casa fica com a janela quebrada. Valéria pode cobrar o conserto todo de Davi, por exemplo. Depois, Davi acerta com Ana e Eva."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que os comodatários simultâneos respondem cada qual por sua quota."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Se duas ou mais pessoas forem simultaneamente comodatárias de uma coisa:",
+     "alternativas": [
+      "cada uma responde apenas por sua parte.",
+      "ficarão solidariamente responsáveis para com o comodante.",
+      "só responde quem estiver com a coisa no momento do dano.",
+      "o comodato é nulo.",
+      "responde apenas a primeira que recebeu a coisa."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "vários comodatários respondem juntos, cada um pelo todo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35123,7 +35591,7 @@
     "q-ls-18055",
     "q-ls-18056"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-586",
@@ -35134,15 +35602,70 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "No mútuo, a coisa emprestada é fungível e normalmente é consumida, como dinheiro ou grãos. Por isso o mutuário não devolve a mesma coisa, e sim outra do mesmo gênero, qualidade e quantidade. Esse é o contraste com o comodato, que é empréstimo de coisas não fungíveis e exige a devolução da própria coisa (art. 579). Como consequência, o mútuo transfere a propriedade ao mutuário (art. 587)."
+     "texto": "O art. 586 inicia o **mútuo**, o empréstimo de coisas fungíveis."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Quem toma emprestados 50 sacos de café de determinada qualidade para devolver no fim da safra cumpre a obrigação entregando outros 50 sacos do mesmo gênero e qualidade."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "**Mútuo** é o empréstimo de **coisas fungíveis**, isto é, coisas que podem ser substituídas por outras do mesmo gênero, qualidade e quantidade (art. 85), como **dinheiro**, arroz, combustível.\n\n- **Mutuante:** quem empresta.\n- **Mutuário:** quem recebe emprestado.\n\nO mutuário deve devolver **coisa do mesmo gênero, qualidade e quantidade**, e não a mesma coisa.\n\nExemplo: Jaqueline empresta R$ 2.000 a Wellington. Ele não devolve as mesmas notas, mas outros R$ 2.000. Ou: Cristiano empresta 10 sacas de feijão carioca tipo 1 ao vizinho, que devolve outras 10 sacas de feijão carioca tipo 1."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o mútuo é o empréstimo de coisas não fungíveis, ou que o mutuário deve devolver a mesma coisa recebida."
+     "tipo": "secao",
+     "titulo": "2. Diferença em relação ao comodato",
+     "partes": [
+      {
+       "colunas": [
+        "Ponto",
+        "Comodato (art. 579)",
+        "Mútuo (art. 586)"
+       ],
+       "linhas": [
+        [
+         "Coisa",
+         "Não fungível",
+         "Fungível"
+        ],
+        [
+         "O que se devolve",
+         "A mesma coisa",
+         "Outra do mesmo gênero, qualidade e quantidade"
+        ],
+        [
+         "Propriedade",
+         "Continua com quem emprestou",
+         "Passa a quem recebeu (art. 587)"
+        ],
+        [
+         "Pagamento",
+         "Nunca",
+         "Pode haver juros (art. 591)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O mútuo é o empréstimo de:",
+     "alternativas": [
+      "coisas não fungíveis, sem retribuição.",
+      "coisas fungíveis, devendo o mutuário restituir coisa do mesmo gênero, qualidade e quantidade.",
+      "coisas imóveis, mediante aluguel.",
+      "coisas fungíveis, devendo o mutuário restituir a mesma coisa recebida.",
+      "qualquer coisa, sempre sem juros."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "mútuo = empréstimo de coisa fungível (como dinheiro); devolve-se outra igual em gênero, qualidade e quantidade."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35154,7 +35677,7 @@
     "q-dpu-0514",
     "q-ls-2125"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-587",
@@ -35165,15 +35688,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Com a entrega, o mutuário se torna dono da coisa emprestada. Por isso pode consumi-la, e por isso os riscos passam a ele desde a tradição: a coisa perece para o dono. No comodato é diferente: o comodatário só tem a posse, e o domínio não se transfere a ele."
+     "texto": "O art. 587 explica uma diferença importante entre mútuo e comodato."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O mutuário recebe sacas de arroz emprestadas, e elas se perdem num incêndio depois da entrega. O prejuízo é dele, que continua obrigado a devolver a mesma quantidade."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O mútuo **transfere o domínio** (a propriedade) da coisa ao **mutuário**. Por isso, **todos os riscos** da coisa correm por conta dele **desde a tradição** (a entrega).\n\nExemplo: Wellington recebe R$ 2.000 de Jaqueline e, no caminho de casa, é assaltado. O prejuízo é dele: continua devendo os R$ 2.000 a Jaqueline."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o mútuo transfere ao mutuário só a posse, permanecendo o mutuante como proprietário."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque o dinheiro emprestado foi feito para ser **gasto**. Se Wellington tivesse de devolver as mesmas notas, não poderia usá-las. Por isso ele se torna dono e, sendo dono, a perda é dele."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "No mútuo:",
+     "alternativas": [
+      "o domínio permanece com o mutuante, que suporta os riscos.",
+      "o domínio é transferido ao mutuário, por cuja conta correm todos os riscos desde a tradição.",
+      "os riscos são divididos entre as partes.",
+      "o domínio só se transfere com a devolução.",
+      "o mutuário só responde por perda culposa."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "no mútuo, quem recebe vira dono e arca com qualquer perda desde a entrega."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35185,7 +35735,7 @@
     "q-ls-18057",
     "q-ls-18058"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-588",
@@ -35196,20 +35746,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A lei protege o menor que toma dinheiro emprestado sem o controle de quem o tem sob guarda. Os requisitos são cumulativos: (1) o mutuário é menor; (2) não houve prévia autorização daquele sob cuja guarda ele estiver. Presentes os dois, o mutuante não pode reaver o valor nem do menor nem dos fiadores. A menção aos fiadores impede que a proteção seja contornada pela fiança. Faltando um requisito, por exemplo, se houve autorização prévia, a regra não se aplica. As exceções estão no art. 589."
+     "texto": "O art. 588 protege o menor que pega dinheiro emprestado."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Diego, de dezesseis anos, toma R$ 3.000 emprestados de Fábio, sem autorização dos pais, e o tio Sérgio assina como fiador. Em regra, Fábio não pode cobrar o valor nem de Diego nem de Sérgio. Se os pais de Diego tivessem autorizado antes o empréstimo, Fábio poderia cobrar."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O mútuo feito a **pessoa menor** (com menos de 18 anos), **sem prévia autorização** de quem tem a guarda dela (pais ou tutor), **não pode ser cobrado** nem do menor, nem dos seus **fiadores** (quem garantiu a dívida).\n\nExemplo: Rafa, de 16 anos, pega R$ 3.000 emprestados com um agiota, sem os pais saberem, e um amigo maior de idade assina como fiador. O agiota não pode cobrar de Rafa nem do fiador."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com o art. 824",
-     "texto": "O art. 824 diz que as obrigações nulas não admitem fiança, exceto se a nulidade resultar apenas de incapacidade pessoal do devedor. Por essa exceção, a fiança poderia valer mesmo sendo o devedor incapaz. Mas o parágrafo único do art. 824 diz que a exceção não abrange o mútuo feito a menor. Os dois artigos se completam: no mútuo feito a menor sem autorização prévia, o fiador também não paga."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Para proteger o menor de se endividar sem a orientação de quem cuida dele, e para desestimular quem empresta dinheiro a menores.\n\nRepare que até o **fiador** fica livre. É uma exceção à regra de que o fiador responde mesmo quando a dívida é anulável por incapacidade (art. 824, parágrafo único, que faz expressamente a ressalva do mútuo a menor)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o mútuo feito a menor sem prévia autorização do responsável não pode ser reavido do mutuário, mas pode ser cobrado dos fiadores."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O mútuo feito a pessoa menor, sem prévia autorização daquele sob cuja guarda estiver:",
+     "alternativas": [
+      "pode ser cobrado apenas dos fiadores.",
+      "não pode ser reavido nem do mutuário, nem de seus fiadores.",
+      "pode ser cobrado do menor quando completar 18 anos.",
+      "é válido e pode ser cobrado normalmente.",
+      "pode ser cobrado dos pais do menor."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "emprestou a menor sem autorização dos responsáveis: não cobra do menor nem do fiador (salvo as exceções do art. 589)."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35221,7 +35793,7 @@
     "q-ls-18059",
     "q-ls-18060"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-589",
@@ -35232,55 +35804,82 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O art. 588 protege o menor; o art. 589 diz quando a proteção não se justifica, e o mútuo pode ser cobrado. Inciso I: a ratificação posterior do responsável supre a falta de autorização prévia. Inciso II exige três requisitos ao mesmo tempo: (1) a pessoa de cuja autorização o menor precisava estava ausente; (2) o menor se viu obrigado a contrair o empréstimo; (3) o empréstimo foi para os seus alimentos habituais. Faltando um, volta a regra do art. 588; por isso o empréstimo para quaisquer despesas pessoais não entra. Inciso III: se o menor tem bens ganhos com seu trabalho, responde, mas a execução não pode ultrapassar as forças desses bens. Inciso IV: o empréstimo reverteu em benefício do menor. Inciso V: o menor obteve o empréstimo maliciosamente; a lei não protege quem age de má-fé."
+     "texto": "O art. 589 lista os casos em que o mútuo feito a menor **pode** ser cobrado."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Em todos os casos, Diego, de dezesseis anos, toma dinheiro emprestado de Fábio sem autorização prévia dos pais. Inciso I: o pai de Diego, depois, ratifica o empréstimo; Fábio pode cobrar. Inciso II: com os pais viajando, Diego se vê obrigado a pedir dinheiro para comprar comida; o empréstimo pode ser cobrado. Se o dinheiro fosse para um videogame, não. Inciso III: Diego, menor aprendiz, juntou R$ 2.000 do salário; Fábio cobra, mas a execução fica limitada a esses R$ 2.000, sem alcançar o resto do patrimônio de Diego. Inciso IV: Diego usa o dinheiro para pagar a matrícula escolar; revertido em seu benefício, pode ser cobrado. Inciso V: Diego mente a idade, com documento falso, para obter o empréstimo; Fábio pode reaver o valor."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Inciso",
-      "Hipótese",
-      "Detalhe"
-     ],
-     "linhas": [
-      [
-       "I",
-       "Ratificação posterior do responsável",
-       "Supre a falta de autorização prévia"
-      ],
-      [
-       "II",
-       "Alimentos habituais",
-       "Responsável ausente e menor obrigado a contrair; não vale para quaisquer despesas"
-      ],
-      [
-       "III",
-       "Bens ganhos com o trabalho",
-       "A execução não ultrapassa as forças desses bens"
-      ],
-      [
-       "IV",
-       "Benefício do menor",
-       "O empréstimo reverteu em seu proveito"
-      ],
-      [
-       "V",
-       "Malícia",
-       "Por exemplo, mentir a idade"
-      ]
+     "tipo": "secao",
+     "titulo": "1. Os incisos",
+     "partes": [
+      {
+       "colunas": [
+        "Inciso",
+        "Pode cobrar quando...",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "I",
+         "o responsável **ratifica** (aprova) o empréstimo **depois**",
+         "Os pais de Rafa, sabendo do empréstimo, concordam com ele"
+        ],
+        [
+         "II",
+         "o menor, com o responsável **ausente**, precisou do empréstimo para seus **alimentos habituais**",
+         "Rafa, com os pais viajando e sem dinheiro, pegou emprestado para comprar comida"
+        ],
+        [
+         "III",
+         "o menor tem **bens ganhos com seu trabalho**",
+         "Rafa trabalha como jovem aprendiz e tem economias próprias"
+        ],
+        [
+         "IV",
+         "o empréstimo **reverteu em benefício** do menor",
+         "O dinheiro foi usado para pagar o curso técnico de Rafa"
+        ],
+        [
+         "V",
+         "o menor obteve o empréstimo **maliciosamente**",
+         "Rafa mentiu que tinha 19 anos e mostrou documento falso"
+        ]
+       ]
+      }
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com o art. 180",
-     "texto": "O inciso V conversa com o art. 180: o menor entre dezesseis e dezoito anos não pode, para eximir-se de uma obrigação, invocar a sua idade se dolosamente a ocultou quando inquirido pela outra parte, ou se, no ato de obrigar-se, declarou-se maior. Nos dois artigos, quem engana a outra parte sobre a idade perde a proteção."
+     "tipo": "secao",
+     "titulo": "2. O limite do inciso III",
+     "partes": [
+      "No caso do inciso III, a cobrança **não pode ultrapassar as forças** dos bens ganhos com o trabalho. Se Rafa tem R$ 1.000 de economias e devia R$ 3.000, só se cobram R$ 1.000."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a ratificação posterior não produz efeito, pois a autorização tinha de ser prévia; que, ausente o responsável, o mútuo contraído para quaisquer despesas pessoais pode ser cobrado; que, com bens ganhos pelo trabalho, a execução alcança todo o patrimônio do menor; ou que o mútuo não pode ser reavido ainda que o menor tenha agido maliciosamente."
+     "tipo": "secao",
+     "titulo": "3. A lógica das exceções",
+     "partes": [
+      "Em todos os casos, a proteção perde o sentido: ou o responsável aprovou (I), ou o empréstimo era necessário (II) ou útil (IV), ou o menor tem meios próprios (III), ou ele agiu de má-fé (V). O inciso V lembra o art. 180: o menor que mente sobre a idade não pode depois invocá-la para fugir da obrigação."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "O mútuo feito a menor sem autorização do responsável pode ser cobrado se:",
+     "alternativas": [
+      "o mutuante agiu de boa-fé, em qualquer caso.",
+      "o menor obteve o empréstimo maliciosamente.",
+      "o menor tiver mais de 16 anos.",
+      "houver fiador maior de idade.",
+      "o valor for inferior a um salário mínimo."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "cobra-se o mútuo do menor se o responsável aprovou, se foi para alimentos na ausência dele, até o limite dos bens do trabalho do menor, se o beneficiou ou se ele agiu com malícia."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35299,7 +35898,7 @@
     "q-ls-19126",
     "q-ls-19127"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-590",
@@ -35310,19 +35909,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "No mútuo, o mutuante entrega a coisa e espera o vencimento para recebê-la de volta. Se nesse intervalo o mutuário piora de situação, o risco de não receber cresce. O artigo dá ao mutuante um remédio: exigir garantia da restituição. Os requisitos são cumulativos: (1) a mudança ocorre antes do vencimento; (2) é uma mudança na situação econômica do mutuário; (3) a mudança é notória. Faltando um, por exemplo, uma dificuldade que não é notória, o artigo não se aplica. O artigo não autoriza cobrar a dívida antes do vencimento: o remédio é a garantia."
+     "texto": "O art. 590 protege quem emprestou."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Gustavo empresta R$ 50.000 a Tiago, para devolução em um ano. No sexto mês, a empresa de Tiago tem a falência decretada, e ele cai em notória ruína. Gustavo pode exigir de Tiago uma garantia da restituição, mas não pode, com base neste artigo, exigir a devolução imediata dos R$ 50.000."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O mutuante pode **exigir garantia** de que vai receber de volta se, **antes do vencimento**, o mutuário sofrer **notória mudança** (piora visível) na sua **situação econômica**.\n\nExemplo: Jaqueline emprestou R$ 20 mil a Wellington para pagar em 1 ano. No 4º mês, Wellington perde o emprego, tem o nome protestado e vende o carro. Jaqueline pode exigir uma garantia, como um fiador ou um bem empenhado."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 590 (mútuo): diante da notória mudança econômica do mutuário antes do vencimento, o mutuante pode exigir garantia da restituição. Art. 477 (contratos em geral): se, depois de concluído o contrato, sobrevier a uma parte diminuição patrimonial capaz de comprometer ou tornar duvidosa sua prestação, a outra pode recusar-se à prestação que lhe incumbe, até que aquela cumpra ou dê garantia bastante. No art. 590, o mutuante já entregou a coisa e pede garantia; no art. 477, a parte ainda tem a própria prestação a cumprir e pode segurá-la."
+     "tipo": "secao",
+     "titulo": "2. Ligação com outros artigos",
+     "partes": [
+      "É a mesma ideia dos arts. 477 e 495: quando o patrimônio de uma parte piora a ponto de ameaçar o cumprimento, a outra pode pedir garantia. E se a garantia não vier, o art. 333, III, permite cobrar a dívida antes do vencimento quando as garantias se mostram insuficientes e o devedor não as reforça."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a notória mudança na situação econômica do mutuário antes do vencimento autoriza o mutuante a exigir desde logo a restituição integral do valor."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O mutuante pode exigir garantia da restituição se, antes do vencimento:",
+     "alternativas": [
+      "o mutuário mudar de domicílio.",
+      "o mutuário sofrer notória mudança em sua situação econômica.",
+      "a taxa de juros de mercado subir.",
+      "o mutuário se casar.",
+      "o mutuante precisar do dinheiro."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "mutuário empobreceu visivelmente antes do vencimento: o mutuante pode exigir garantia."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35334,7 +35956,7 @@
     "q-ls-18068",
     "q-ls-18069"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-591",
@@ -35345,15 +35967,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O caput liga a presunção de juros à finalidade do empréstimo. Quando o mútuo se destina a fins econômicos, como o capital de giro de uma empresa, os juros são devidos mesmo que o contrato nada diga sobre eles. A presunção só existe nesse caso: se o mútuo não se destina a fins econômicos, o artigo não presume juros, e eles dependem do que as partes combinarem. O parágrafo único resolve a falta de taxa: se as partes não pactuaram a taxa, aplica-se a taxa legal do art. 406. Pelo art. 406, § 1º, a taxa legal é a Selic, deduzido o índice de atualização monetária do art. 389, parágrafo único (o IPCA, se outro índice não foi convencionado nem está previsto em lei específica). Por isso não é um percentual fixo como \"1% ao mês\"."
+     "texto": "O art. 591 trata dos **juros** no mútuo. Ele tem redação dada pela **Lei 14.905/2024**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: a empresa de Larissa toma R$ 100.000 emprestados de Eduardo para capital de giro, e o contrato nada diz sobre juros. Eles são devidos, porque o mútuo tem fins econômicos. Parágrafo único: como não se pactuou a taxa, aplica-se a taxa legal do art. 406. Contraste: Larissa empresta R$ 500 ao amigo Pedro para ele pagar uma conta de casa, sem nada combinar sobre juros. O mútuo não tem fins econômicos, e o art. 591 não presume juros."
+     "tipo": "secao",
+     "titulo": "1. O caput: presunção de juros",
+     "partes": [
+      "Se o mútuo se destina a **fins econômicos** (para o mutuário ganhar dinheiro com ele, como num negócio), **presumem-se devidos juros**.\n\n**Juros** são o preço pelo uso do dinheiro alheio.\n\nExemplo: Jaqueline empresta R$ 50 mil a Wellington para ele abrir uma lanchonete. Mesmo que o contrato não fale em juros, eles são devidos.\n\nSe o empréstimo for **entre amigos**, sem finalidade econômica (para pagar uma conta de luz, por exemplo), não se presumem juros: só serão devidos se combinados."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, no mútuo destinado a fins econômicos, os juros só são devidos se expressamente pactuados. Ou dizer que, se a taxa de juros não for pactuada, aplicam-se juros de um por cento ao mês."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: taxa não combinada",
+     "partes": [
+      "Se as partes **não combinaram** a taxa, aplica-se a **taxa legal** do **art. 406**. Pela redação atual do art. 406 (também da Lei 14.905/2024), a taxa legal é a **Selic** menos a inflação medida pelo **IPCA**."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Destinando-se o mútuo a fins econômicos:",
+     "alternativas": [
+      "os juros só são devidos se expressamente pactuados.",
+      "presumem-se devidos juros, aplicando-se a taxa legal do art. 406 se a taxa não for pactuada.",
+      "os juros são proibidos.",
+      "os juros são fixados livremente pelo mutuante após o vencimento.",
+      "aplica-se sempre a taxa de 1% ao mês."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "mútuo para fins econômicos presume juros; sem taxa combinada, vale a taxa legal do art. 406."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35367,7 +36016,7 @@
     "q-ls-18072",
     "q-ls-18073"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-592",
@@ -35378,36 +36027,72 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo é supletivo: só se aplica se as partes não convencionaram expressamente o prazo. Havendo prazo expresso, vale o contrato. Na falta dele, o prazo depende do objeto emprestado. Inciso I: produtos agrícolas, para consumo ou para semeadura, até a próxima colheita; é quando o mutuário terá como devolver. Inciso II: dinheiro, trinta dias, pelo menos. O \"pelo menos\" quer dizer que o mutuante não pode exigir a devolução antes de trinta dias. Inciso III: qualquer outra coisa fungível, o espaço de tempo que o mutuante declarar; não é o juiz quem fixa."
+     "texto": "O art. 592 fixa o prazo do mútuo quando as partes não o combinaram expressamente."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: Antônio empresta a Joana sacas de sementes de milho para plantio, sem prazo. Ela devolve até a próxima colheita. Inciso II: Antônio empresta R$ 5.000 a Joana, sem prazo. No décimo dia, ele não pode exigir a devolução; o prazo é de trinta dias, pelo menos. Inciso III: Antônio empresta a Joana mil tijolos, sem prazo. Vale o prazo que Antônio declarar. Em todos os casos, se o contrato tivesse prazo expresso, valeria esse prazo."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Objeto",
-      "Prazo sem convenção expressa"
-     ],
-     "linhas": [
-      [
-       "Produtos agrícolas (consumo ou semeadura)",
-       "Até a próxima colheita"
-      ],
-      [
-       "Dinheiro",
-       "Trinta dias, pelo menos"
-      ],
-      [
-       "Outra coisa fungível",
-       "O que o mutuante declarar"
-      ]
+     "tipo": "secao",
+     "titulo": "1. Os incisos",
+     "partes": [
+      {
+       "colunas": [
+        "Inciso",
+        "Coisa emprestada",
+        "Prazo"
+       ],
+       "linhas": [
+        [
+         "I",
+         "**Produtos agrícolas** (para consumo ou para plantar)",
+         "Até a **próxima colheita**"
+        ],
+        [
+         "II",
+         "**Dinheiro**",
+         "**Pelo menos 30 dias**"
+        ],
+        [
+         "III",
+         "**Qualquer outra coisa fungível**",
+         "O prazo que o **mutuante declarar**"
+        ]
+       ]
+      }
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Trocar os prazos: dizer que o mútuo de dinheiro sem prazo tem sessenta dias, pelo menos; que o de produtos agrícolas tem trinta dias; ou que o prazo das demais coisas fungíveis é fixado pelo juiz."
+     "tipo": "secao",
+     "titulo": "2. Exemplos",
+     "partes": [
+      "- I: Cristiano empresta 10 sacas de sementes de milho ao vizinho para o plantio. O vizinho devolve depois da próxima colheita, quando terá milho para isso.\n- II: Jaqueline empresta R$ 2.000 a Wellington sem falar em prazo. Ela só pode cobrar depois de 30 dias, no mínimo.\n- III: Saulo empresta 20 litros de óleo diesel ao vizinho. O prazo é o que Saulo disser ao pedir de volta."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Por que \"pelo menos 30 dias\" no dinheiro?",
+     "partes": [
+      "Para que o empréstimo tenha alguma utilidade. Se o mutuante pudesse pedir o dinheiro de volta no dia seguinte, o mutuário não poderia usá-lo."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Não se tendo convencionado expressamente, o prazo do mútuo de dinheiro será de:",
+     "alternativas": [
+      "até a próxima colheita.",
+      "trinta dias, pelo menos.",
+      "um ano.",
+      "o espaço de tempo que declarar o mutuário.",
+      "dez dias."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sem prazo combinado: produto agrícola, até a próxima colheita; dinheiro, ao menos 30 dias; outra coisa fungível, o que o mutuante declarar."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35422,7 +36107,7 @@
     "q-ls-18077",
     "q-ls-19128"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-593",
@@ -35433,15 +36118,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O capítulo é residual. Ele só rege a prestação de serviço que não esteja sujeita às leis trabalhistas nem a lei especial. Se há relação de emprego, aplica-se a legislação trabalhista. O Código Civil não prevalece sobre ela; cobre o espaço que ela e as leis especiais deixam."
+     "texto": "Os arts. 593 a 609 tratam da **prestação de serviço**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um eletricista autônomo é contratado para refazer a fiação de uma casa, sem subordinação nem vínculo de emprego. O contrato é regido pelo Código Civil."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "A prestação de serviço que **não estiver sujeita às leis trabalhistas** ou a **lei especial** é regida pelo Código Civil.\n\nExemplo: Natan contrata uma pintora autônoma, Simone, para pintar sua casa. Simone não é empregada dele: trabalha por conta própria, sem subordinação. O contrato segue o Código Civil."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que as regras do Código Civil sobre prestação de serviço se aplicam a toda relação de trabalho e prevalecem sobre a legislação trabalhista."
+     "tipo": "secao",
+     "titulo": "2. Quando é emprego, e não prestação de serviço?",
+     "partes": [
+      "Se o trabalho tem as características de uma **relação de emprego** (trabalho pessoal, contínuo, com salário e sob as ordens do contratante), aplica-se a **CLT** (Consolidação das Leis do Trabalho), e não o Código Civil. O Código Civil é **residual**: vale para o que sobra.\n\nOutras leis especiais também afastam o Código Civil, como o **Código de Defesa do Consumidor** quando o serviço é prestado a um consumidor por um fornecedor no mercado."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "A prestação de serviço regida pelo Código Civil é aquela que:",
+     "alternativas": [
+      "envolve relação de emprego.",
+      "não estiver sujeita às leis trabalhistas ou a lei especial.",
+      "é prestada exclusivamente por pessoa jurídica.",
+      "é prestada ao poder público.",
+      "dura mais de quatro anos."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o Código Civil rege a prestação de serviço que não é emprego nem tem lei especial."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35453,7 +36165,7 @@
     "q-ls-18078",
     "q-ls-18079"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-594",
@@ -35464,15 +36176,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O objeto é amplo: qualquer serviço ou trabalho lícito, seja material, como uma reforma, seja imaterial, como uma consultoria intelectual. O único limite do artigo é a licitude. A retribuição faz parte do contrato; se não for ajustada, o art. 596 manda fixá-la por arbitramento."
+     "texto": "O art. 594 diz o objeto da prestação de serviço."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Podem ser contratadas mediante retribuição tanto a reforma de um telhado quanto a elaboração de um parecer técnico."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "**Toda espécie de serviço ou trabalho lícito**, **material** ou **imaterial**, pode ser contratada mediante **retribuição** (pagamento).\n\n- **Material:** trabalho físico (pintar uma casa, consertar um carro).\n- **Imaterial:** trabalho intelectual (uma consultoria, uma tradução, um parecer).\n- **Lícito:** permitido pelo direito. Não se pode contratar, por exemplo, alguém para cometer um crime.\n\nExemplo: Natan contrata Simone para pintar a casa (material) e um arquiteto para fazer o projeto da reforma (imaterial). Os dois contratos são prestação de serviço."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o Código Civil só admite contratar trabalho material, regendo-se o imaterial por lei especial."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Pode ser objeto do contrato de prestação de serviço:",
+     "alternativas": [
+      "apenas trabalho material.",
+      "apenas trabalho intelectual.",
+      "toda espécie de serviço ou trabalho lícito, material ou imaterial.",
+      "apenas serviços prestados por profissionais com diploma.",
+      "qualquer serviço, ainda que ilícito, se houver consentimento."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "qualquer trabalho lícito, braçal ou intelectual, pode ser contratado como prestação de serviço."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35484,7 +36216,7 @@
     "q-ls-18080",
     "q-ls-18081"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-595",
@@ -35495,20 +36227,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Assinatura a rogo é a feita por outra pessoa, a pedido de quem não sabe assinar. O artigo exige, além dela, a subscrição de duas testemunhas. A formalidade protege quem não pode ler o que está assinando. O STJ aplicou a exigência a contrato bancário celebrado por analfabeto em terminal de autoatendimento."
+     "texto": "O art. 595 protege quem não é alfabetizado."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um agricultor que não sabe ler contrata a colheita de sua lavoura. O instrumento é assinado a rogo por sua filha e subscrito por duas testemunhas."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "No contrato de prestação de serviço, se uma das partes **não souber ler nem escrever**, o documento pode ser **assinado a rogo** e **subscrito por duas testemunhas**.\n\n- **Assinado a rogo:** outra pessoa assina **a pedido** de quem não sabe escrever.\n- **Subscrito por duas testemunhas:** duas pessoas também assinam, confirmando que o contrato foi feito daquela forma.\n\nExemplo: Sebastião, que não sabe ler, contrata um serviço de reforma. Sua filha assina a rogo, e dois vizinhos assinam como testemunhas."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "É nulo o contrato bancário celebrado por analfabeto em terminal de autoatendimento sem observância da formalidade do art. 595 do Código Civil (STJ, Informativo 889)."
+     "tipo": "secao",
+     "titulo": "2. A regra vale além da prestação de serviço",
+     "partes": [
+      "O STJ (Informativo 889) aplicou essa formalidade a um **contrato bancário** e decidiu que é **nulo** o contrato feito por **analfabeto** em **terminal de autoatendimento** (caixa eletrônico) sem a assinatura a rogo e as duas testemunhas."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o instrumento deve ser subscrito por três testemunhas."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "No contrato de prestação de serviço, quando qualquer das partes não souber ler nem escrever, o instrumento:",
+     "alternativas": [
+      "deve ser feito por escritura pública.",
+      "poderá ser assinado a rogo e subscrito por duas testemunhas.",
+      "é nulo.",
+      "depende de homologação judicial.",
+      "pode ser assinado apenas com a impressão digital, sem testemunhas."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "quem não sabe ler nem escrever contrata com assinatura a rogo e duas testemunhas."
+      }
+     ]
     }
    ],
    "juris": [
@@ -35528,7 +36282,7 @@
     "q-ls-18083",
     "q-lsc-0088"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-596",
@@ -35539,15 +36293,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A falta de preço não anula a prestação de serviço. Se as partes não estipularam a retribuição e não chegam a acordo, ela é fixada por arbitramento, com três critérios: o costume do lugar, o tempo de serviço e a qualidade do serviço."
+     "texto": "O art. 596 resolve a falta de acordo sobre o preço do serviço."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um pintor é contratado sem combinar o preço, e as partes não chegam a acordo depois. A retribuição será arbitrada segundo o costume do lugar, o tempo e a qualidade da pintura."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se as partes **não fixaram** a retribuição nem chegaram a acordo, ela será fixada por **arbitramento** (decisão de um terceiro, normalmente o juiz com ajuda de um perito), segundo:\n\n- o **costume do lugar**;\n- o **tempo de serviço**;\n- a **qualidade** do serviço.\n\nExemplo: Simone pintou a casa de Natan sem combinar o preço. Natan acha que vale R$ 2.000; Simone, R$ 4.000. O juiz fixa o valor considerando quanto se cobra na cidade por esse serviço, quantos dias levou e a qualidade da pintura."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a prestação de serviço sem retribuição estipulada é nula por falta de preço."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Não tendo as partes estipulado a retribuição nem chegado a acordo, ela será fixada:",
+     "alternativas": [
+      "pelo prestador do serviço.",
+      "por arbitramento, segundo o costume do lugar, o tempo de serviço e sua qualidade.",
+      "pelo salário mínimo vigente.",
+      "por quem recebeu o serviço.",
+      "por sorteio."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sem preço combinado, o serviço é pago por arbitramento: costume do lugar, tempo e qualidade."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35559,7 +36333,7 @@
     "q-ls-18084",
     "q-ls-18085"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-597",
@@ -35570,15 +36344,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A regra é o pagamento depois do serviço. A convenção ou o costume podem prever o pagamento adiantado ou em prestações. Sem convenção nem costume, o prestador cumpre primeiro e recebe depois."
+     "texto": "O art. 597 diz o momento do pagamento."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Sem convenção nem costume em contrário, quem contrata um técnico para consertar a geladeira paga depois do conserto."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "A retribuição é paga **depois** de prestado o serviço, **salvo** se, por **convenção** (acordo) ou **costume**, deva ser **adiantada** ou paga **em prestações**.\n\nExemplo: Simone pinta a casa e recebe ao terminar. Mas, se combinaram 50% no início e 50% no fim, vale o combinado. E há costumes, como pagar um sinal ao marceneiro antes de ele comprar o material."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, salvo convenção, a retribuição deve ser paga antes de iniciado o serviço."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Em regra, a retribuição na prestação de serviço será paga:",
+     "alternativas": [
+      "antes de iniciado o serviço.",
+      "depois de prestado o serviço, salvo convenção ou costume em contrário.",
+      "em prestações mensais, obrigatoriamente.",
+      "na metade do serviço.",
+      "somente após um ano."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "serviço se paga depois de feito, salvo acordo ou costume de pagar antes ou em parcelas."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35590,7 +36384,7 @@
     "q-ls-18086",
     "q-ls-18087"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-598",
@@ -35601,15 +36395,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O limite de quatro anos impede que o prestador fique vinculado por tempo excessivo. Ele vale mesmo quando o contrato serve para pagar dívida do próprio prestador e mesmo quando se destina a obra certa e determinada. Neste último caso, passados quatro anos, o contrato termina, ainda que a obra não tenha sido concluída."
+     "texto": "O art. 598 limita a duração do contrato."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Contratado para executar uma obra determinada, o prestador completa quatro anos de serviço sem terminá-la. O contrato se dá por findo."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "A prestação de serviço **não pode ser contratada por mais de 4 anos**, ainda que:\n\n- tenha por causa o **pagamento de uma dívida** de quem presta o serviço; ou\n- se destine à execução de uma **obra determinada**.\n\nNo caso da obra, passados 4 anos, o contrato **termina**, mesmo que a obra não esteja concluída.\n\nExemplo: Jonas deve R$ 100 mil a Heitor e combina pagar trabalhando para ele. Mesmo assim, o contrato não pode passar de 4 anos."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o limite é de cinco anos, ou que ele não se aplica quando o contrato tem por causa o pagamento de dívida do prestador."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Para evitar uma espécie de **servidão**: ninguém pode ficar preso por muito tempo a trabalhar para outra pessoa. É uma proteção da **liberdade** de quem trabalha.\n\nNada impede que, terminados os 4 anos, as partes façam um **novo contrato**."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O contrato de prestação de serviço regido pelo Código Civil não pode ser convencionado por mais de:",
+     "alternativas": [
+      "2 anos.",
+      "3 anos.",
+      "4 anos.",
+      "5 anos.",
+      "10 anos."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "prestação de serviço: no máximo 4 anos por contrato, mesmo para pagar dívida ou terminar obra."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35622,7 +36443,7 @@
     "q-ls-18089",
     "q-ls-18090"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-599",
@@ -35633,40 +36454,73 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Sem prazo, ninguém fica preso indefinidamente ao contrato. O caput exige três condições ao mesmo tempo: (1) não há prazo estipulado; (2) o prazo não se pode inferir da natureza do contrato; (3) nem do costume do lugar. Presentes as três, qualquer das partes, prestador ou tomador, pode resolver o contrato a seu arbítrio, desde que dê aviso prévio. Se o prazo resulta do contrato, da natureza dele ou do costume, não se aplica o aviso do art. 599. O parágrafo único gradua a antecedência: oito dias, se o salário se fixou por um mês ou mais; quatro dias, se por semana ou quinzena (I e II, critério do salário); véspera, quando se tenha contratado por menos de sete dias (III, critério da duração)."
+     "texto": "O art. 599 trata do contrato de prestação de serviço **sem prazo**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: Clara presta serviço de faxina a Rodrigo, sem prazo, com pagamento mensal. Quer parar: avisa com oito dias de antecedência. Rodrigo, se quiser encerrar, também avisa com oito dias. Inciso II: Clara recebe por quinzena; o aviso é de quatro dias. Inciso III: Rodrigo contrata Clara para ajudar numa mudança que levará cinco dias; o aviso é de véspera."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Situação",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "Sem prazo (599)",
-       "Qualquer parte resolve, a seu arbítrio, com aviso prévio"
-      ],
-      [
-       "Com prazo ou obra: prestador sai sem justa causa (602, p. único)",
-       "Recebe o vencido e responde por perdas e danos"
-      ],
-      [
-       "Com prazo ou obra: prestador despedido por justa causa (602, p. único)",
-       "Recebe o vencido e responde por perdas e danos"
-      ],
-      [
-       "Com prazo ou obra: prestador despedido sem justa causa (603)",
-       "Recebe o vencido por inteiro e metade do que tocaria até o termo"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "Se **não há prazo** combinado, nem se pode deduzir um prazo da natureza do contrato ou do costume, **qualquer das partes**, quando quiser, pode encerrar o contrato, desde que dê **aviso prévio**."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que apenas o tomador do serviço pode resolver o contrato sem prazo; que, com retribuição mensal, o aviso é de trinta dias; que, com retribuição semanal ou quinzenal, o aviso é de oito dias; ou que, contratado o serviço por menos de sete dias, o aviso é de dois dias de antecedência."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: a antecedência do aviso",
+     "partes": [
+      {
+       "colunas": [
+        "Inciso",
+        "Como se fixou a retribuição",
+        "Antecedência do aviso"
+       ],
+       "linhas": [
+        [
+         "I",
+         "Por **mês** ou mais",
+         "**8 dias**"
+        ],
+        [
+         "II",
+         "Por **semana** ou **quinzena**",
+         "**4 dias**"
+        ],
+        [
+         "III",
+         "Contrato por **menos de 7 dias**",
+         "**De véspera** (um dia antes)"
+        ]
+       ]
+      },
+      "Exemplo: Natan contratou um jardineiro, sem prazo, pagando R$ 1.500 por mês. Para encerrar, Natan (ou o jardineiro) avisa com 8 dias de antecedência."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Atenção para não confundir",
+     "partes": [
+      "Esses prazos são do **Código Civil**. O aviso prévio da relação de **emprego** segue a CLT e outras regras, com prazos diferentes."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "No contrato de prestação de serviço sem prazo, com retribuição fixada por mês, o aviso prévio deve ser dado com antecedência de:",
+     "alternativas": [
+      "30 dias.",
+      "15 dias.",
+      "8 dias.",
+      "4 dias.",
+      "de véspera."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sem prazo, qualquer parte encerra com aviso: 8 dias (pagamento mensal), 4 dias (semanal ou quinzenal), véspera (contrato de menos de 7 dias)."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35683,7 +36537,7 @@
     "q-ls-18096",
     "q-ls-19129"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-600",
@@ -35694,15 +36548,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Se o prestador deixa de servir por culpa própria, esse tempo não conta para o prazo do contrato. O contrato se estende pelo tempo perdido. Se ele deixou de servir sem culpa, por exemplo por doença, o tempo conta normalmente."
+     "texto": "O art. 600 trata do tempo perdido por culpa do prestador."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um prestador contratado por um ano falta dois meses por culpa própria. Esses dois meses não contam no prazo, e ele deve servir até completar o ano."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "**Não se conta** no prazo do contrato o tempo em que o prestador, **por culpa sua**, deixou de servir.\n\nExemplo: Simone foi contratada por 6 meses para cuidar do jardim de uma pousada. Ela sumiu por 1 mês sem justificativa. Esse mês não conta: o contrato vai durar até completar 6 meses de trabalho efetivo, ou seja, termina 1 mês depois do previsto."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que não se conta no prazo o tempo em que o prestador deixou de servir por doença."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque o contratante pagou (ou vai pagar) por 6 meses de serviço. Se o prestador falta por culpa própria, não pode usar essa falta para \"encurtar\" o que deve.\n\nSe a falta não for por culpa do prestador (uma doença, por exemplo), o tempo conta normalmente."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "No contrato de prestação de serviço, o tempo em que o prestador, por culpa sua, deixou de servir:",
+     "alternativas": [
+      "conta-se normalmente no prazo do contrato.",
+      "não se conta no prazo do contrato.",
+      "é descontado em dobro.",
+      "gera a nulidade do contrato.",
+      "conta-se apenas se for inferior a 30 dias."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "falta por culpa do prestador não conta no prazo do contrato."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35714,7 +36595,7 @@
     "q-ls-18097",
     "q-ls-18098"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-601",
@@ -35725,15 +36606,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Se o contrato não diz qual trabalho o prestador fará, a lei presume que ele se obrigou a qualquer serviço. O limite é a compatibilidade com as suas forças e condições. O tomador não pode exigir tarefa que ultrapasse a capacidade física ou as condições do prestador."
+     "texto": "O art. 601 resolve o contrato que não diz exatamente qual é o trabalho."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Contratado para ajudar num sítio, sem tarefa definida, o prestador pode ser chamado a cuidar da horta ou do pomar, mas não a fazer um trabalho além das suas forças, como carregar sozinho cargas que não consegue levantar."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se o prestador **não** foi contratado para um **trabalho certo e determinado**, entende-se que ele se obrigou a **todo e qualquer serviço compatível com suas forças e condições**.\n\nExemplo: Davi contrata Nelson para \"ajudar no sítio\". Nelson pode ser chamado a cuidar dos animais, capinar, consertar uma cerca. Mas não pode ser obrigado a carregar sozinho uma caixa d'água de mil litros, que está além das suas forças, nem a fazer a parte elétrica, que exige conhecimento técnico que ele não tem."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, sem trabalho determinado, o prestador se obriga a qualquer serviço que o tomador determinar, sem limite."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Não sendo o prestador de serviço contratado para certo e determinado trabalho, entender-se-á que se obrigou:",
+     "alternativas": [
+      "apenas ao serviço que escolher.",
+      "a todo e qualquer serviço compatível com as suas forças e condições.",
+      "a qualquer serviço, sem limites.",
+      "apenas a serviços braçais.",
+      "a nenhum serviço, sendo o contrato nulo."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "contrato genérico obriga a qualquer serviço que caiba nas forças e condições do prestador."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35745,7 +36646,7 @@
     "q-ls-18099",
     "q-ls-18100"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-602",
@@ -35756,40 +36657,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quem se obriga por tempo certo ou por obra determinada deve ir até o fim. O caput proíbe a saída antecipada sem justa causa. O parágrafo único diz o que acontece quando ela ocorre: o prestador não perde o que já ganhou, pois recebe a retribuição vencida, mas responde por perdas e danos pelo prejuízo que causou. A 2ª frase estende a mesma consequência ao prestador despedido por justa causa: também recebe o vencido e responde por perdas e danos. O art. 603 trata do caso inverso, o do prestador despedido sem justa causa."
+     "texto": "O art. 602 trata do prestador contratado por **prazo certo** ou **obra determinada**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "1ª frase: Henrique é contratado por Beatriz por um ano para cuidar da contabilidade da loja dela. No oitavo mês, sai sem justa causa. Recebe os oito meses vencidos, mas indeniza Beatriz pelo prejuízo da saída antecipada. 2ª frase: Henrique fica, mas passa a faltar sem motivo e Beatriz o despede por justa causa no oitavo mês. A consequência é a mesma: recebe o vencido e responde por perdas e danos. Contraste com o art. 599: se o contrato de Henrique não tivesse prazo, ele poderia sair a seu arbítrio, com aviso prévio."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Situação",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "Sem prazo (599)",
-       "Qualquer parte resolve, a seu arbítrio, com aviso prévio"
-      ],
-      [
-       "Com prazo ou obra: prestador sai sem justa causa (602, p. único)",
-       "Recebe o vencido e responde por perdas e danos"
-      ],
-      [
-       "Com prazo ou obra: prestador despedido por justa causa (602, p. único)",
-       "Recebe o vencido e responde por perdas e danos"
-      ],
-      [
-       "Com prazo ou obra: prestador despedido sem justa causa (603)",
-       "Recebe o vencido por inteiro e metade do que tocaria até o termo"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "O prestador **não pode se ausentar** nem **se despedir** (ir embora) **sem justa causa** antes de terminar o prazo ou concluir a obra."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o prestador contratado por tempo certo que se despede sem justa causa perde a retribuição vencida, ou que ele pode despedir-se livremente antes do fim do prazo, sem consequência."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: as consequências",
+     "partes": [
+      "Se ele **se despedir sem justa causa**:\n\n- recebe a **retribuição vencida** (o que já trabalhou);\n- mas **responde por perdas e danos** (o prejuízo que causou ao contratante).\n\nO mesmo acontece se ele for **despedido por justa causa** (por culpa dele, como faltar sempre ou fazer serviço malfeito de propósito).\n\nExemplo: Simone foi contratada por R$ 3.000 por mês, por 6 meses, para pintar uma pousada. No 3º mês, sai sem motivo. Recebe os R$ 9.000 dos 3 meses trabalhados, mas paga à pousada o prejuízo, como a diferença para contratar outro pintor às pressas por preço maior."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O prestador de serviço contratado por tempo certo que se despedir sem justa causa:",
+     "alternativas": [
+      "perde o direito a qualquer retribuição.",
+      "terá direito à retribuição vencida, mas responderá por perdas e danos.",
+      "terá direito à retribuição por todo o período contratado.",
+      "não responderá por perdas e danos.",
+      "deverá devolver em dobro tudo o que recebeu."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "prestador que larga o serviço sem justa causa (ou é mandado embora por justa causa) recebe o que trabalhou, mas paga o prejuízo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35803,7 +36706,7 @@
     "q-ls-18103",
     "q-ls-19130"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-603",
@@ -35814,19 +36717,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A lei fixa a indenização do prestador despedido sem justa causa: o vencido por inteiro e a metade do que ele receberia até o fim do contrato. A metade é a regra; não se paga o restante por inteiro."
+     "texto": "O art. 603 é o outro lado do art. 602."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O prestador contratado por doze meses, a R$ 2.000 mensais, é despedido sem justa causa ao fim do oitavo mês. Recebe os R$ 16.000 vencidos e mais R$ 4.000, metade dos quatro meses restantes."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se o **contratante despede** o prestador **sem justa causa**, ele tem de pagar:\n\n- **por inteiro**, a retribuição **vencida** (o que o prestador já trabalhou);\n- **pela metade**, a retribuição que o prestador receberia **daquele momento até o fim do contrato**."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Prestador sai sem justa causa: recebe o vencido e paga perdas e danos (art. 602). Prestador é despedido sem justa causa: recebe o vencido e metade do vincendo (art. 603)."
+     "tipo": "secao",
+     "titulo": "2. Exemplo com números",
+     "partes": [
+      "Simone foi contratada por 6 meses, a R$ 3.000 por mês. No fim do 2º mês, a pousada a dispensa sem motivo.\n\n- Retribuição vencida: 2 meses = R$ 6.000 (por inteiro).\n- Retribuição do tempo que faltava: 4 meses = R$ 12.000; pela metade = R$ 6.000.\n- Total: R$ 12.000."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o prestador despedido sem justa causa recebe por inteiro a retribuição que lhe tocaria até o termo do contrato."
+     "tipo": "secao",
+     "titulo": "3. Por que só metade do restante?",
+     "partes": [
+      "Porque o prestador, livre do contrato, pode trabalhar para outras pessoas nesse tempo. A metade compensa o prejuízo sem lhe dar o valor integral de um trabalho que ele não fez."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Se o prestador de serviço for despedido sem justa causa, a outra parte será obrigada a pagar-lhe:",
+     "alternativas": [
+      "apenas a retribuição vencida.",
+      "por inteiro a retribuição vencida, e por metade a que lhe tocaria até o termo do contrato.",
+      "por inteiro toda a retribuição até o termo do contrato.",
+      "a metade da retribuição vencida.",
+      "o dobro da retribuição vencida."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "despedido sem justa causa: recebe tudo o que trabalhou e metade do que ganharia até o fim do contrato."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35838,7 +36771,7 @@
     "q-ls-18104",
     "q-ls-18105"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-604",
@@ -35849,15 +36782,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O prestador tem direito a um documento que comprove o fim do contrato. Esse direito existe em três situações: o contrato terminou, ele foi despedido sem justa causa ou teve motivo justo para sair."
+     "texto": "O art. 604 garante ao prestador um documento."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Despedido sem justa causa, o prestador pede ao tomador uma declaração de que o contrato acabou. O tomador é obrigado a fornecê-la."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Terminado o contrato, o prestador tem direito de exigir do contratante uma **declaração de que o contrato acabou**. O mesmo direito existe se ele:\n\n- foi **despedido sem justa causa**; ou\n- teve **motivo justo** para deixar o serviço.\n\nExemplo: Simone termina o serviço na pousada e pede uma declaração de que o contrato foi cumprido e encerrado. Com ela, prova que está livre para outros trabalhos e evita que a pousada diga depois que ela abandonou o serviço."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o prestador despedido sem justa causa não tem direito à declaração de fim do contrato."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Findo o contrato de prestação de serviço, o prestador tem direito a:",
+     "alternativas": [
+      "exigir da outra parte a declaração de que o contrato está findo.",
+      "receber o dobro da última retribuição.",
+      "permanecer no serviço por mais 30 dias.",
+      "exigir a renovação automática.",
+      "nada, pois o contrato se encerra de pleno direito."
+     ],
+     "gabarito": "A"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "ao fim do contrato, o prestador pode exigir declaração de que ele terminou."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35869,7 +36822,7 @@
     "q-ls-18106",
     "q-ls-18107"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-605",
@@ -35880,15 +36833,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A prestação de serviço tem caráter pessoal para os dois lados. O tomador não pode ceder a terceiro o direito aos serviços, e o prestador não pode mandar outra pessoa em seu lugar. Nos dois casos, a concordância da outra parte (aprazimento) resolve."
+     "texto": "O art. 605 mostra que a prestação de serviço depende das pessoas envolvidas."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Contratado para dar aulas particulares, o professor não pode mandar um colega em seu lugar sem a concordância do aluno. O aluno, por sua vez, não pode ceder as aulas a um amigo sem a concordância do professor."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Sem concordância da outra parte:\n\n- quem **recebe** o serviço **não pode transferir** a outra pessoa o direito aos serviços combinados;\n- o **prestador** **não pode colocar um substituto** para fazer o serviço no lugar dele.\n\n**Aprazimento** quer dizer concordância.\n\nExemplo 1: Natan contratou Simone para pintar sua casa. Ele não pode \"passar\" Simone para pintar a casa do irmão dele, sem que ela concorde.\n\nExemplo 2: Simone não pode mandar o primo pintar a casa de Natan no lugar dela, sem que Natan concorde."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o tomador pode transferir livremente o direito aos serviços, e só o prestador está impedido de dar substituto."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque, na prestação de serviço, **a pessoa importa**. Natan escolheu Simone pela qualidade do trabalho dela. E Simone aceitou trabalhar para Natan, e não para qualquer um."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Na prestação de serviço, sem concordância da outra parte:",
+     "alternativas": [
+      "o prestador pode dar substituto que preste os serviços.",
+      "aquele a quem os serviços são prestados pode transferir a outrem o direito a eles.",
+      "nem o tomador pode transferir o direito aos serviços, nem o prestador pode dar substituto.",
+      "ambos podem ceder livremente sua posição.",
+      "o prestador pode substituir-se por parente."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "prestação de serviço é pessoal: sem concordância do outro, ninguém transfere o serviço nem coloca substituto."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35900,7 +36880,7 @@
     "q-ls-18108",
     "q-ls-18109"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-606",
@@ -35911,40 +36891,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo equilibra dois valores. De um lado, quem não tem o título de habilitação ou outro requisito exigido em lei não pode cobrar como se fosse habilitado: perde a retribuição normal. De outro, seria injusto que o contratante ficasse com o benefício sem pagar nada. Por isso o juiz atribui uma compensação razoável, que não é a retribuição normal: é fixada pelo juiz. Os requisitos da compensação são cumulativos: (1) do serviço resultou benefício para a outra parte; (2) o prestador agiu com boa-fé. Sem benefício, ou sem boa-fé, ele nada recebe. O parágrafo único afasta a compensação quando a proibição da prestação resultar de lei de ordem pública."
+     "texto": "O art. 606 trata do serviço feito por quem não tem o título ou requisito que a lei exige."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: Otávio, sem o título exigido em lei, faz de boa-fé um serviço técnico para Patrícia, que traz benefício a ela. Ele não cobra o preço normal, mas o juiz lhe atribui compensação razoável. Se o serviço nada tivesse rendido a Patrícia, ou se Otávio tivesse agido de má-fé, ele nada receberia. Parágrafo único: se a proibição da atividade sem o título resultar de lei de ordem pública, Otávio não recebe nem a compensação, ainda que de boa-fé e ainda que o serviço tenha beneficiado Patrícia."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Situação",
-      "O que o prestador recebe"
-     ],
-     "linhas": [
-      [
-       "Sem habilitação, em qualquer caso",
-       "Não cobra a retribuição normal"
-      ],
-      [
-       "Benefício para a outra parte e boa-fé",
-       "Compensação razoável fixada pelo juiz"
-      ],
-      [
-       "Sem benefício ou sem boa-fé",
-       "Nada"
-      ],
-      [
-       "Proibição resulta de lei de ordem pública",
-       "Nada, nem a compensação"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput: não pode cobrar o preço normal, mas pode receber compensação",
+     "partes": [
+      "Se o serviço for prestado por quem **não possui título de habilitação** (diploma, registro profissional) ou não cumpre outros requisitos legais:\n\n- ele **não pode cobrar** a retribuição normal daquele trabalho;\n- mas, se o trabalho **beneficiou** a outra parte, o juiz pode lhe dar uma **compensação razoável**, desde que ele tenha agido de **boa-fé**.\n\nExemplo: Wanderley fez a planta de uma casa achando que podia, embora não fosse arquiteto nem engenheiro registrado. O cliente usou a planta. Wanderley não pode cobrar os honorários de um arquiteto, mas o juiz pode fixar uma compensação, se ele agiu de boa-fé."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que quem presta serviço sem o título de habilitação exigido em lei pode cobrar normalmente a retribuição. Ou dizer que o prestador sem habilitação que agiu de boa-fé recebe compensação razoável, ainda que a proibição resulte de lei de ordem pública."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: proibição por lei de ordem pública",
+     "partes": [
+      "A compensação **não cabe** se a proibição de prestar o serviço vier de uma **lei de ordem pública**, isto é, uma lei que protege interesses fundamentais da sociedade, como a saúde.\n\nExemplo: alguém sem formação em medicina faz cirurgias. Ainda que o paciente tenha melhorado, não recebe compensação nenhuma: o exercício ilegal da medicina é proibido para proteger a vida e a saúde de todos."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O serviço prestado por quem não possua título de habilitação exigido em lei:",
+     "alternativas": [
+      "deve ser pago pelo valor normal.",
+      "não pode ser cobrado pela retribuição normal, mas, se dele resultar benefício, o juiz pode atribuir compensação razoável a quem agiu de boa-fé, salvo proibição decorrente de lei de ordem pública.",
+      "gera sempre compensação, ainda que haja proibição de ordem pública.",
+      "obriga o prestador a devolver em dobro o que recebeu.",
+      "é válido se houver contrato escrito."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sem habilitação, não cobra o preço normal; se beneficiou e agiu de boa-fé, pode receber compensação, salvo proibição de ordem pública."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35958,7 +36940,7 @@
     "q-ls-18112",
     "q-ls-19131"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-607",
@@ -35969,19 +36951,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo lista as causas de extinção. A primeira é a morte de qualquer das partes, coerente com o caráter pessoal do contrato (art. 605). As demais são o fim do prazo, a conclusão da obra, a rescisão com aviso prévio (art. 599), o inadimplemento de qualquer das partes e a força maior que impeça a continuação. A empreitada segue regra diferente quanto à morte: não se extingue por ela, salvo se ajustada em consideração às qualidades pessoais do empreiteiro (art. 626)."
+     "texto": "O art. 607 lista as causas de extinção do contrato."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Morto o tomador do serviço, o contrato de prestação de serviço se extingue; os herdeiros dele não ficam obrigados a mantê-lo."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O contrato de prestação de serviço acaba:\n\n- com a **morte de qualquer das partes**;\n- pelo **escoamento do prazo** (fim do tempo combinado);\n- pela **conclusão da obra**;\n- pela **rescisão** mediante **aviso prévio** (art. 599);\n- por **inadimplemento** (descumprimento) de qualquer das partes;\n- pela **impossibilidade** de continuar, causada por **força maior** (um fato que ninguém pode evitar)."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Prestação de serviço: acaba com a morte de qualquer das partes (art. 607). Empreitada: não se extingue pela morte de qualquer das partes, salvo se ajustada em consideração às qualidades pessoais do empreiteiro (art. 626)."
+     "tipo": "secao",
+     "titulo": "2. Por que a morte encerra?",
+     "partes": [
+      "Porque o contrato é **pessoal** (art. 605). Se Simone morre, os filhos dela não têm de terminar a pintura. Compare com a locação por prazo determinado, que passa aos herdeiros (art. 577)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a prestação de serviço só se extingue com a morte do prestador, transmitindo-se aos herdeiros do tomador."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O contrato de prestação de serviço:",
+     "alternativas": [
+      "transmite-se aos herdeiros do prestador em caso de morte.",
+      "acaba com a morte de qualquer das partes.",
+      "só termina por decisão judicial.",
+      "não pode ser extinto por força maior.",
+      "só termina com a conclusão da obra."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a prestação de serviço acaba com a morte de qualquer parte, fim do prazo, conclusão da obra, aviso prévio, descumprimento ou força maior."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -35993,7 +36998,7 @@
     "q-ls-18113",
     "q-ls-18114"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-608",
@@ -36004,15 +37009,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo responsabiliza o terceiro que alicia o prestador e faz com que ele rompa o contrato. É uma hipótese em que o terceiro responde por interferir num contrato de que não é parte. A indenização é tarifada: o valor que o prestador receberia durante dois anos. A regra exige contrato escrito."
+     "texto": "O art. 608 protege o contratante de quem \"rouba\" o seu prestador."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Uma empresa alicia um técnico que tem contrato escrito com outra, oferecendo salário maior. A aliciadora paga à prejudicada o que o técnico receberia em dois anos."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Quem **aliciar** (atrair, convencer a sair) pessoas obrigadas em **contrato escrito** a prestar serviço a outra deve pagar a esta o valor que o prestador **receberia durante 2 anos** pelo contrato desfeito.\n\nExemplo: Simone tem contrato escrito para fazer os acabamentos de uma pousada, recebendo R$ 3.000 por mês. Um hotel concorrente oferece mais e a convence a largar a pousada. O hotel deve pagar à pousada R$ 72 mil (R$ 3.000 x 24 meses)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a indenização corresponde a quatro anos de retribuição."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "É uma aplicação da **função social do contrato** (art. 421) e da ideia de que **terceiros** também devem respeitar os contratos alheios. Quem interfere de má-fé num contrato que sabe existir responde pelo prejuízo."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Aquele que aliciar pessoa obrigada em contrato escrito a prestar serviço a outrem pagará a este a importância que ao prestador caberia durante:",
+     "alternativas": [
+      "6 meses.",
+      "1 ano.",
+      "2 anos.",
+      "4 anos.",
+      "o tempo restante do contrato, apenas."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "quem alicia prestador com contrato escrito paga ao contratante o equivalente a 2 anos de retribuição."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -36024,7 +37056,7 @@
     "q-ls-18115",
     "q-ls-18116"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-609",
@@ -36035,15 +37067,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A venda da propriedade rural onde o serviço é prestado não rompe o contrato. A escolha é do prestador: continuar trabalhando para o comprador ou seguir com o antigo contratante."
+     "texto": "O art. 609 trata do serviço prestado em um imóvel agrícola que é vendido."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Vendida a fazenda onde trabalha o prestador, o contrato continua. Ele escolhe se fica com o novo dono ou se segue com o antigo."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "A **alienação** (venda) do **prédio agrícola** (imóvel rural, como uma fazenda ou um sítio) onde o serviço é prestado **não desfaz** o contrato.\n\nO **prestador** escolhe se quer continuar o contrato:\n\n- com o **adquirente** (o novo dono); ou\n- com o **contratante original**.\n\nExemplo: Nelson trabalha como prestador de serviço na fazenda de Davi. Davi vende a fazenda a Lúcio. Nelson pode continuar trabalhando na fazenda, agora para Lúcio, ou continuar o contrato com Davi (se Davi tiver outro lugar onde precise do serviço)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a alienação do prédio agrícola rescinde automaticamente o contrato, ou que a escolha é do adquirente."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Para proteger o prestador, que muitas vezes vive e trabalha naquele lugar. A venda não pode tirar dele, de surpresa, o trabalho."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "A alienação do prédio agrícola onde a prestação dos serviços se opera:",
+     "alternativas": [
+      "importa a rescisão automática do contrato.",
+      "não importa a rescisão do contrato, cabendo ao prestador optar entre continuá-lo com o adquirente ou com o primitivo contratante.",
+      "obriga o prestador a continuar com o adquirente.",
+      "obriga o adquirente a indenizar o prestador.",
+      "transforma o contrato em relação de emprego."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "vendida a fazenda, o contrato continua, e o prestador escolhe seguir com o novo dono ou com o antigo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -36055,7 +37114,7 @@
     "q-ls-18117",
     "q-ls-18118"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-610",
