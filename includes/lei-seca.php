@@ -844,12 +844,16 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
 	// dentro do card, abaixo do texto, e a linha "Ver artigo comentado" de fora do card sai.
 	$jj     = (array) ( $a['jj'] ?? array() );
 	$nj     = tpl_n( $a['julgados'], 'julgado', 'julgados' );
-	$martelo = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>';
-	$livro   = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></svg>';
-	$chips = ( $a['julgados'] ? ( $jj ? '<button type="button" class="tpl-chip-jj" aria-controls="jj-' . esc_attr( $anc ) . '" aria-expanded="false" title="Jurisprudência sobre o artigo">' . $martelo . '<span>' . esc_html( $nj ) . '</span></button>' : '<span class="tpl-chip-jjs" title="Jurisprudência sobre o artigo">' . $martelo . esc_html( $nj ) . '</span>' ) : '' )
-		. ( $a['comentado'] ? '<a class="tpl-chip-com" href="' . esc_url( trailingslashit( get_permalink( $lei_id ) ) . $a['comentado'] . '/' ) . '" data-tpl-modal data-tpl-praticar="' . esc_url( $a['questoes'] ? tpl_link_pratica( $lei, $a['unit'] ) : '' ) . '" title="Ver artigo comentado">' . $livro . '<span>Comentado</span><span class="tpi-sr"> · ' . esc_html( $a['rotulo'] ) . ' comentado</span></a>' : '' );
+	// 0.71.0 (auditoria 11/12/2026): os ícones saem do HTML e vêm do CSS (::before em tpl.css). A página do Código Civil
+	// tinha 3,8 MB, 1,2 MB só de SVG repetido, e o Googlebot lê os primeiros 2 MB. O link de praticar do modal vem do
+	// botão Praticar do mesmo card (tpi.js), não de um atributo repetido no chip.
+	$chips = ( $a['julgados'] ? ( $jj ? '<button type="button" class="tpl-chip-jj" aria-controls="jj-' . esc_attr( $anc ) . '" aria-expanded="false"><span>' . esc_html( $nj ) . '</span></button>' : '<span class="tpl-chip-jjs" title="Jurisprudência sobre o artigo">' . esc_html( $nj ) . '</span>' ) : '' )
+		. ( $a['comentado'] ? '<a class="tpl-chip-com" href="' . esc_attr( $a['comentado'] ) . '/" data-tpl-modal><span>Comentado</span><span class="tpi-sr"> · ' . esc_html( $a['rotulo'] ) . ' comentado</span></a>' : '' );
 	// 0.36.3: "Praticar" vira botãozinho no canto direito do card, como no app (pedido do Jonatan em 01/12/2026).
-	$praticar = $a['questoes'] ? '<a class="tpl-praticar" href="' . esc_url( tpl_link_pratica( $lei, $a['unit'] ) ) . '" rel="nofollow" data-tpl-app="' . esc_attr( $a['unit'] ) . '" aria-label="' . esc_attr( 1 === (int) $a['questoes'] ? 'Praticar a questão deste artigo no app' : 'Praticar as ' . $a['questoes'] . ' questões deste artigo no app' ) . '"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Praticar ' . (int) $a['questoes'] . '</a>' : '';
+	// 0.71.0: o endereço do app (o mesmo para todos os cards, muda só o artigo), o rel e o rótulo completo para leitor
+	// de tela são montados pelo tpi.js a partir do data-tpl-unit do card e do data-tpl-pratica da página. O app só
+	// funciona com JS. O link do chip "Comentado" é relativo à página da lei (o artigo comentado é filho dela).
+	$praticar = $a['questoes'] ? '<a class="tpl-praticar" data-n="' . (int) $a['questoes'] . '">Praticar ' . (int) $a['questoes'] . '</a>' : '';
 	// 0.37.0: unidade e redação do artigo para o botão de lido (tpi.js), o mesmo registro "law" do app.
 	// 0.37.1: a linha de cima (chips, lido e Praticar) vai para dentro do card, e o rótulo "Art. 1º" não se repete
 	// (o texto da lei já começa com ele). O h4 continua no HTML para leitor de tela e sumário: o rótulo fica oculto
@@ -874,7 +878,7 @@ function tpl_pagina_lei( $id ) {
 	$tx  = tpl_texto( $d['slug'] ?? get_post_field( 'post_name', $id ) );
 	$tot = (array) ( $tx['totais'] ?? $d['totais'] ?? array() );
 	$pts = (array) ( $tx['partes'] ?? array() );
-	$h   = '<div class="tpc alignwide tpl-lei-pg">';
+	$h   = '<div class="tpc alignwide tpl-lei-pg" data-tpl-pratica="' . esc_url( tpl_link_pratica( $d, '__ART__' ) ) . '">'; // 0.71.0: base do Praticar (tpi.js)
 	$h  .= tpi_byline( array( array( 'atualizado em', (string) ( $tx['gerado_em'] ?? get_the_modified_date( 'Y-m-d', $id ) ) ) ) );
 	$h  .= '<p class="tpc-lede">' . esc_html( tpl_descricao_lei( $d, $tx ) ) . '</p>';
 	if ( $tot ) {

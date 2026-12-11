@@ -1062,7 +1062,9 @@ function tpi_lista_julgados( $periodico_id ) {
 				$html .= '<p class="tpi-card__ramo">' . esc_html( $proc . ( tpi_meta( $f->ID, 'tp_orgao' ) ? ' · ' . tpi_meta( $f->ID, 'tp_orgao' ) : '' ) ) . '</p>';
 			}
 			$html .= tpi_chips( $f->ID );
-			$html .= '<h4 class="tpi-card__titulo"><a href="' . esc_url( get_permalink( $f ) ) . '">' . esc_html( get_the_title( $f ) ) . '</a></h4>';
+			// 0.71.0: sem o h3 do ramo (edição numerada), o título do card é h3, para não pular do h2 ao h4.
+			$hn    = '' === $ramo ? 'h3' : 'h4';
+			$html .= '<' . $hn . ' class="tpi-card__titulo"><a href="' . esc_url( get_permalink( $f ) ) . '">' . esc_html( get_the_title( $f ) ) . '</a></' . $hn . '>';
 			$resumo = $f->post_excerpt ? $f->post_excerpt : tpi_meta( $f->ID, 'tp_destaque' );
 			if ( $resumo ) {
 				$html .= '<p class="tpi-card__resumo">' . esc_html( wp_trim_words( $resumo, 40 ) ) . '</p>';

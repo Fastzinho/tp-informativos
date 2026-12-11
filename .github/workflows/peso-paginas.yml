@@ -1,0 +1,17 @@
+# Peso do HTML das páginas grandes (auditoria de 11/12/2026): o Googlebot lê só os primeiros 2 MB de cada página.
+# Segunda de manhã e à mão. Só avisa (anotação ::warning::), não falha. ~1 minuto por execução.
+name: Peso das páginas
+
+on:
+  schedule:
+    - cron: '17 11 * * 1'
+  workflow_dispatch:
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Medir
+        run: python3 ferramentas/peso_paginas.py 1.8
