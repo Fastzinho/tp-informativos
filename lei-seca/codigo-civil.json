@@ -23378,49 +23378,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O caput, na redação da Lei 14.905/2024, diz o que o devedor deve quando não cumpre a obrigação: perdas e danos, mais juros, atualização monetária e honorários de advogado. Os honorários estão na lista do próprio caput. O parágrafo único, criado pela mesma lei, resolve um problema prático: se a dívida deve ser atualizada, por qual índice? A resposta segue uma ordem. Primeiro vale o índice que as partes convencionaram. Se não convencionaram, vale o índice previsto em lei específica. Só quando faltam os dois entra o índice supletivo: a variação do IPCA, apurado e divulgado pelo IBGE, ou do índice que vier a substituí-lo. Assim, nenhuma dívida fica sem critério de atualização. O mesmo índice do parágrafo único é usado no art. 406, § 1º, para chegar à taxa legal de juros."
+     "texto": "O art. 389 abre o título do **inadimplemento** das obrigações. **Inadimplemento** é o **descumprimento**: o devedor não cumpre o que devia, no tempo, lugar ou forma combinados."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: Bruno deixou de pagar a Ana o preço de um serviço. Ele responde por perdas e danos, juros, atualização monetária e honorários de advogado. Parágrafo único: o contrato de Ana e Bruno não escolheu índice de correção, e não há lei específica para o caso. A dívida é atualizada pelo IPCA. Outra situação: Carla e Diego escolheram, no contrato, um índice próprio de correção. Esse índice convencionado vale, e o IPCA não entra, porque ele só se aplica quando falta índice convencionado ou previsto em lei específica."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Situação",
-      "O que o devedor paga"
-     ],
-     "linhas": [
-      [
-       "389",
-       "Não cumpriu a obrigação",
-       "Perdas e danos, juros, atualização monetária e honorários de advogado"
-      ],
-      [
-       "395",
-       "Está em mora",
-       "Prejuízos da mora, juros, atualização dos valores monetários e honorários de advogado"
-      ],
-      [
-       "404",
-       "Obrigação de pagar em dinheiro",
-       "Atualização monetária, juros, custas e honorários, sem prejuízo da pena convencional"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput: as consequências do descumprimento",
+     "partes": [
+      "Não cumprida a obrigação, o devedor responde por:\n- **perdas e danos:** o prejuízo do credor (o que perdeu e o que deixou de ganhar, art. 402);\n- **juros:** a remuneração pelo tempo em que o credor ficou sem o que lhe era devido;\n- **atualização monetária:** a correção do valor pela inflação, para manter o poder de compra;\n- **honorários de advogado:** o que o credor gastou com advogado para cobrar.\n\nExemplo: Ana devia entregar a Bruno, em 1º de março, um lote de 1.000 camisetas por R$ 20 mil e não entregou. Bruno perdeu vendas e precisou contratar advogado. Ana responde pelo prejuízo, com juros, correção e honorários."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 395 e 404",
-     "texto": "A lista do art. 389 reaparece em dois artigos vizinhos, com diferenças de texto que caem em prova. O art. 395 aplica a mesma ideia à mora: o devedor responde pelos prejuízos a que sua mora der causa, mais juros, atualização dos valores monetários e honorários de advogado. O art. 404 trata das obrigações de pagamento em dinheiro e acrescenta as custas, além de ressalvar a pena convencional (as perdas e danos são pagas sem prejuízo dela). As custas, portanto, estão na lista do art. 404, e não na do art. 389."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: o índice de correção",
+     "partes": [
+      "Se as partes **não combinaram** o índice de atualização monetária, e nenhuma **lei específica** prevê outro, aplica-se o **IPCA** (Índice Nacional de Preços ao Consumidor Amplo), calculado pelo IBGE, ou o índice que o substituir. Essa regra foi trazida pela Lei 14.905/2024."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "O IPCA é o índice supletivo de atualização monetária (art. 389, parágrafo único). A Selic, deduzido esse índice, é a taxa legal de juros (art. 406, § 1º). Atualização monetária e juros são parcelas diferentes da mesma lista do caput."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Não havendo índice de atualização monetária convencionado nem previsto em lei específica, aplica-se:",
+     "alternativas": [
+      "o IGP-M.",
+      "a variação do IPCA, apurado e divulgado pelo IBGE.",
+      "a taxa Selic.",
+      "a TR.",
+      "o índice escolhido pelo credor."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, na falta de índice convencionado ou previsto em lei específica, a atualização segue a Selic; o índice supletivo é o IPCA. Também cai a versão que tira os honorários de advogado da lista do caput, dizendo que dependem de condenação em processo judicial; o art. 389 os inclui entre as consequências do inadimplemento."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "descumpriu: perdas e danos + juros + correção + honorários; sem índice combinado ou legal, a correção é pelo IPCA."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -23434,7 +23427,7 @@
     "q-ls-25168",
     "q-ls-25169"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-390",
@@ -23445,40 +23438,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na obrigação negativa, ou de não fazer, o devedor se compromete a se abster de um ato. O descumprimento é o próprio ato proibido. Não há o que avisar nem prazo a esperar: no dia em que o devedor pratica o ato, ele já descumpriu. Por isso o artigo marca o inadimplemento a partir desse dia, sem exigir interpelação. É diferente da obrigação positiva sem termo, em que o credor precisa interpelar o devedor para constituí-lo em mora (art. 397, parágrafo único)."
+     "texto": "O art. 390 diz **quando** o devedor de uma **obrigação de não fazer** fica inadimplente."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno vendeu sua padaria a Ana e se obrigou a não abrir outra na mesma rua. No dia em que Bruno inaugura uma padaria ali, ele já é havido por inadimplente. Ana não precisa notificá-lo antes. Compare: se Bruno tivesse se obrigado a reformar a fachada da loja de Ana, sem data marcada, Ana precisaria interpelá-lo para constituí-lo em mora (art. 397, parágrafo único)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Obrigação",
-      "Desde quando há mora ou inadimplemento"
-     ],
-     "linhas": [
-      [
-       "Negativa (390)",
-       "Desde o dia em que executou o ato de que devia se abster"
-      ],
-      [
-       "Positiva e líquida, com termo (397, caput)",
-       "De pleno direito, no vencimento"
-      ],
-      [
-       "Sem termo (397, p. único)",
-       "Interpelação judicial ou extrajudicial"
-      ],
-      [
-       "Proveniente de ato ilícito (398)",
-       "Desde que o devedor o praticou"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 390?",
+     "partes": [
+      "**Obrigação negativa** é a de **não fazer** (arts. 250 e 251). O devedor é inadimplente **desde o dia em que praticou o ato** que prometeu não praticar.\n\nExemplo: Carla vendeu sua padaria a Diego e prometeu não abrir outra padaria no mesmo bairro por três anos. Em 10 de maio, Carla abre uma padaria na esquina. Desde 10 de maio ela está inadimplente.\n\nNas obrigações negativas não faz sentido falar em atraso: ou o devedor se abstém, ou descumpre."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, nas obrigações negativas, o devedor só é considerado inadimplente depois de interpelado judicial ou extrajudicialmente pelo credor. Ele é inadimplente desde o dia em que executou o ato de que devia se abster."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Nas obrigações negativas, o devedor é havido por inadimplente:",
+     "alternativas": [
+      "desde a citação.",
+      "desde o dia em que executou o ato de que se devia abster.",
+      "desde a interpelação judicial.",
+      "trinta dias após o ato.",
+      "somente após sentença."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "obrigação de não fazer: inadimplente desde o dia em que fez o que não podia."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -23490,7 +23478,7 @@
     "q-dpueq-023",
     "q-ls-2444"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-391",
@@ -23501,20 +23489,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo diz com o que o devedor responde quando não cumpre: com o patrimônio. A responsabilidade é patrimonial, e não pessoal: o credor busca a satisfação nos bens do devedor, e não na pessoa dele. E respondem todos os bens, não só alguns. Os bens impenhoráveis ficam fora. A garantia dada sobre um bem não muda isso: ela dá ao credor preferência sobre aquele bem, mas não limita a responsabilidade a ele."
+     "texto": "O art. 391 diz com o que o devedor responde."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Sem garantia: Bruno não pagou a Ana uma dívida de R$ 40 mil. Ana pode buscar a satisfação no patrimônio de Bruno, ressalvados os bens impenhoráveis. Com garantia: Bruno tinha dado a Ana um carro em garantia, que vale só R$ 25 mil. Ana tem preferência sobre o carro, mas a responsabilidade não fica limitada a ele: pelos R$ 15 mil restantes, Ana alcança os demais bens de Bruno."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 391?",
+     "partes": [
+      "Pelo inadimplemento respondem **todos os bens do devedor**. É o princípio da **responsabilidade patrimonial**: quem responde é o **patrimônio**, e não o corpo ou a liberdade do devedor. (A única prisão civil por dívida admitida no Brasil é a do devedor de alimentos.)\n\nExemplo: Ana não paga a dívida com Bruno. Bruno pode pedir na Justiça a penhora de bens de Ana (dinheiro em conta, carro, imóveis) para se pagar.\n\n**Todos os bens**, mas com as exceções da lei: há bens **impenhoráveis**, como o bem de família (Lei 8.009/1990) e os do art. 833 do CPC (salário nos limites legais, instrumentos de trabalho, entre outros)."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 389 e 390",
-     "texto": "O art. 389 diz o que o devedor deve quando não cumpre: perdas e danos, mais juros, atualização monetária e honorários de advogado. O art. 390 diz quando há inadimplemento na obrigação negativa: desde o dia em que o devedor executou o ato de que devia se abster. O art. 391 fecha a sequência dizendo com o que ele responde: todos os seus bens."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Pelo inadimplemento das obrigações respondem:",
+     "alternativas": [
+      "apenas os bens imóveis do devedor.",
+      "todos os bens do devedor.",
+      "apenas os bens adquiridos após a dívida.",
+      "a liberdade do devedor, em qualquer dívida.",
+      "apenas os bens indicados no contrato."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, pelo inadimplemento, respondem apenas os bens dados em garantia pelo devedor. Respondem todos os bens do devedor; a garantia dá preferência, não limita a responsabilidade."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "pelo descumprimento responde todo o patrimônio do devedor (salvo bens impenhoráveis)."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -23526,7 +23529,7 @@
     "q-ls-25170",
     "q-ls-25171"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-392",
@@ -23537,40 +23540,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo mede o grau de cuidado exigido de cada parte pelo proveito que ela tira do contrato. No contrato benéfico, uma das partes tira proveito e a outra não. Quem tira proveito tem o dever de cuidado maior: responde por simples culpa, ou seja, por descuido. Quem não é favorecido responde por dolo, ou seja, quando age de propósito; por simples descuido, não responde. No contrato oneroso, as duas partes têm vantagens e encargos, e o tratamento é igual: cada uma responde por culpa. A frase final ressalva as exceções previstas em lei, que afastam essa regra geral nos casos em que a lei disser."
+     "texto": "O art. 392 diz **por qual grau de culpa** cada parte responde, conforme o tipo de contrato."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Contrato benéfico, quem tira proveito: Ana empresta seu carro a Bruno sem nenhuma contraprestação. Bruno, a quem o contrato aproveita, bate o carro por simples descuido e responde pelo dano. Contrato benéfico, quem não é favorecido: o carro que Ana emprestou tinha um defeito no freio, e Bruno se machuca. Se Ana não percebeu o defeito por descuido, ela não responde, porque só responderia por dolo. Se Ana sabia do defeito e o escondeu de propósito, responde. Contrato oneroso: Ana aluga o carro a Bruno. Aqui cada um responde por culpa, salvo as exceções previstas em lei."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Contrato",
-      "Parte",
-      "Responde por"
-     ],
-     "linhas": [
-      [
-       "Benéfico",
-       "A quem aproveita",
-       "Simples culpa"
-      ],
-      [
-       "Benéfico",
-       "A quem não favorece",
-       "Dolo"
-      ],
-      [
-       "Oneroso",
-       "Cada uma das partes",
-       "Culpa, salvo as exceções previstas em lei"
-      ]
+     "tipo": "secao",
+     "titulo": "1. Conceitos",
+     "partes": [
+      "**Contrato benéfico** é aquele em que **só uma parte tem vantagem**: a doação, o comodato (empréstimo de coisa para uso sem pagamento). **Contrato oneroso** é aquele em que **as duas partes têm vantagens e sacrifícios**: a compra e venda, a locação.\n\n**Culpa** é a falta de cuidado; **dolo** é a intenção."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Inverter os papéis: dizer que, no contrato benéfico, responde só por dolo o contratante a quem o contrato aproveite. Quem tira proveito responde por simples culpa; quem não é favorecido, por dolo."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 392?",
+     "partes": [
+      "**Nos contratos benéficos:**\n- quem **se beneficia** responde por **simples culpa** (qualquer descuido);\n- quem **não se beneficia** responde **só por dolo**.\n\nExemplo: Elisa empresta sem cobrar seu carro a Fábio (comodato). Fábio, que se beneficia, responde se o carro for danificado por descuido dele. Elisa, que só está fazendo um favor, só responde se agir com intenção de prejudicar (por exemplo, emprestar sabendo que os freios estão ruins, sem avisar).\n\n**Nos contratos onerosos:** cada parte responde **por culpa**, salvo exceções legais.\n\nA lógica: quem faz um favor não pode ser tratado com o mesmo rigor de quem recebe o favor."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Nos contratos benéficos:",
+     "alternativas": [
+      "ambas as partes respondem por simples culpa.",
+      "responde por simples culpa o contratante a quem o contrato aproveite, e por dolo aquele a quem não favoreça.",
+      "ninguém responde por culpa.",
+      "responde por dolo o contratante a quem o contrato aproveite.",
+      "responde por culpa grave apenas o doador."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "contrato benéfico: quem ganha responde por culpa; quem faz o favor, só por dolo. Contrato oneroso: ambos por culpa."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -23582,7 +23587,7 @@
     "q-ls-25172",
     "q-ls-25173"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-393",
@@ -23593,20 +23598,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O caso fortuito ou de força maior rompe o nexo causal: o prejuízo deixa de ser atribuído ao devedor e passa a ser atribuído ao fato. Por isso, em regra, o devedor não responde. O artigo exige, ao mesmo tempo: (1) um fato necessário; (2) cujos efeitos não era possível evitar ou impedir; (3) que o devedor não tenha se responsabilizado expressamente por esses prejuízos. Se falta o segundo requisito, não há fortuito: um fato imprevisível, mas cujos efeitos podiam ser evitados, não exclui a responsabilidade. A lei define o fortuito pela inevitabilidade dos efeitos, e não pela imprevisibilidade. Se falta o terceiro, o devedor responde porque assumiu expressamente o risco."
+     "texto": "O art. 393 traz a principal **excludente de responsabilidade** do devedor."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: uma enchente destrói o armazém de Bruno e a mercadoria que ele entregaria a Ana. Bruno não responde pelos prejuízos. Se, no contrato, Bruno tivesse se responsabilizado expressamente pelos prejuízos de enchente, responderia. Parágrafo único: a enchente foi anunciada com dias de antecedência, e Bruno podia ter levado a mercadoria para um galpão seguro, mas não levou. Os efeitos eram evitáveis; não há fortuito, e Bruno responde."
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "O devedor **não responde** pelos prejuízos resultantes de **caso fortuito ou força maior**, **salvo se expressamente assumiu** esse risco.\n\nExemplo: Gisele devia entregar a Hugo uma carga de frutas, mas uma enchente histórica destruiu a estrada e a carga. Gisele não responde pelo prejuízo de Hugo. Mas, se o contrato dissesse que ela responderia \"mesmo em caso de força maior\", ela responderia."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 396 e 399",
-     "texto": "O art. 396 diz que, sem fato ou omissão imputável ao devedor, não há mora: o atraso causado por um fato inevitável não coloca o devedor em mora. O art. 399 trata do caso inverso: o devedor que já estava em mora responde pela impossibilidade da prestação, ainda que ela resulte de caso fortuito ou de força maior ocorridos durante o atraso. Ele só se livra se provar isenção de culpa ou que o dano sobreviria mesmo com o cumprimento no tempo certo."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: o conceito",
+     "partes": [
+      "O caso fortuito ou de força maior é o **fato necessário cujos efeitos não era possível evitar ou impedir**.\n\nOs elementos são:\n- **necessário:** não depende da vontade do devedor;\n- **inevitável:** os efeitos não podiam ser evitados ou impedidos.\n\nO Código usa as duas expressões juntas e lhes dá o **mesmo efeito**. A doutrina às vezes as distingue (fato da natureza ou ato humano, imprevisível ou irresistível), mas, para a lei, a consequência é a mesma."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o fortuito se caracteriza pela imprevisibilidade do fato, sendo irrelevante se seus efeitos podiam ser evitados; a lei usa a inevitabilidade dos efeitos. Também cai a versão de que o devedor não responde pelo fortuito mesmo que tenha se responsabilizado expressamente por ele no contrato."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O devedor não responde pelos prejuízos resultantes de caso fortuito ou força maior:",
+     "alternativas": [
+      "em nenhuma hipótese.",
+      "se expressamente não se houver por eles responsabilizado.",
+      "somente se o credor concordar.",
+      "somente nos contratos benéficos.",
+      "somente se pagar multa."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "caso fortuito ou força maior (fato necessário de efeitos inevitáveis) livra o devedor, salvo se ele assumiu o risco expressamente."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -23619,7 +23646,7 @@
     "q-lsc-0176",
     "q-prof-13071"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-394",
@@ -23630,44 +23657,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo define a mora e abre a cadeia de regras sobre ela (arts. 394 a 401). A finalidade é dizer quem responde quando o pagamento não acontece como deveria. Dois pontos caem em prova. Primeiro, a mora não é só atraso: é o pagamento fora do tempo, do lugar ou da forma que a lei ou a convenção estabelecer. Segundo, ela pode ser de qualquer das partes: do devedor que não paga e do credor que não quer receber. Os artigos seguintes dizem o que acontece em cada caso."
+     "texto": "Os arts. 394 a 401 tratam da **mora**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O contrato manda Bruno entregar 100 sacas de milho a Ana, no armazém dela, no dia 10. Mora do devedor: Bruno entrega no dia 20, ou no dia 10 em outro lugar. Ele está em mora e responde pelos prejuízos a que a mora der causa, mais juros, atualização dos valores monetários e honorários de advogado (art. 395). Mora do credor: Bruno chega ao armazém no dia 10, e Ana se recusa a receber. Quem está em mora é Ana. Bruno, isento de dolo, deixa de responder pela conservação do milho; Ana deve ressarcir as despesas de conservação; e, se o preço oscilar até a entrega, Ana recebe pela estimação mais favorável a Bruno (art. 400)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "394",
-       "Mora do devedor e do credor: tempo, lugar e forma"
-      ],
-      [
-       "395",
-       "Efeitos da mora do devedor: prejuízos, juros, atualização e honorários"
-      ],
-      [
-       "396",
-       "Sem fato ou omissão imputável ao devedor, não há mora"
-      ],
-      [
-       "400",
-       "Efeitos da mora do credor"
-      ],
-      [
-       "401",
-       "Purga da mora pelo devedor (I) e pelo credor (II)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que é mora?",
+     "partes": [
+      "**Mora** é o cumprimento **imperfeito** da obrigação: fora do **tempo**, do **lugar** ou da **forma** devidos, mas ainda **útil** ao credor. É diferente do **inadimplemento absoluto**, em que a prestação não pode mais ser cumprida ou deixou de interessar ao credor.\n\nExemplo: entregar o bolo de aniversário um dia depois da festa é inadimplemento absoluto (o bolo não serve mais). Pagar o aluguel com cinco dias de atraso é mora (o dinheiro ainda serve ao locador)."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, pelo Código Civil, só o devedor pode incorrer em mora. O credor que não quiser receber no tempo, lugar e forma devidos também está em mora. Também cai a versão que limita a mora ao tempo do pagamento, esquecendo o lugar e a forma."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 394?",
+     "partes": [
+      "Estão em mora:\n- o **devedor** que **não paga** no tempo, lugar e forma da lei ou do contrato (**mora do devedor**, ou *solvendi*);\n- o **credor** que **não quer receber** no tempo, lugar e forma da lei ou do contrato (**mora do credor**, ou *accipiendi*).\n\nRepare: o credor também pode estar em mora. Exemplo: o locador que se recusa a receber o aluguel para depois alegar atraso."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Considera-se em mora:",
+     "alternativas": [
+      "apenas o devedor que não efetuar o pagamento.",
+      "o devedor que não efetuar o pagamento e o credor que não quiser recebê-lo no tempo, lugar e forma que a lei ou a convenção estabelecer.",
+      "apenas o credor que não quiser receber.",
+      "o devedor que pagar antes do vencimento.",
+      "apenas quem descumprir o prazo, não o lugar ou a forma."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "mora = descumprir tempo, lugar ou forma; pode ser do devedor (não paga) ou do credor (não recebe)."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -23678,7 +23703,7 @@
    "questoes_ids": [
     "q-ls-2445"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-395",
@@ -23689,45 +23714,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O caput, na redação da Lei 14.905/2024, diz pelo que responde o devedor em mora: os prejuízos a que a mora der causa, mais juros, atualização dos valores monetários e honorários de advogado. A mora pressupõe fato ou omissão imputável ao devedor (art. 396). O parágrafo único trata da prestação que perde o sentido por causa do atraso. O credor pode enjeitá-la e exigir as perdas e danos, desde que estejam presentes, ao mesmo tempo: (1) a mora do devedor; (2) a inutilidade da prestação para o credor; (3) a inutilidade causada pela mora. Se a prestação ainda é útil, o parágrafo único não se aplica: o credor recebe a prestação atrasada e cobra os prejuízos do caput."
+     "texto": "O art. 395 diz por que o **devedor em mora** responde."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: Bruno devia entregar a Ana, no dia 5, a máquina da fábrica dela e só entregou no dia 20. A máquina ainda serve. Ana recebe a máquina e cobra de Bruno os prejuízos que o atraso causou, mais juros, atualização e honorários de advogado. Parágrafo único: Ana encomendou a Bruno o bolo da festa de casamento, marcada para sábado. Bruno só entrega na segunda. Como a prestação se tornou inútil por causa da mora, Ana pode recusar o bolo e exigir perdas e danos."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Situação",
-      "O que o devedor paga"
-     ],
-     "linhas": [
-      [
-       "389",
-       "Não cumpriu a obrigação",
-       "Perdas e danos, juros, atualização monetária e honorários de advogado"
-      ],
-      [
-       "395",
-       "Está em mora",
-       "Prejuízos da mora, juros, atualização dos valores monetários e honorários de advogado"
-      ],
-      [
-       "404",
-       "Obrigação de pagar em dinheiro",
-       "Atualização monetária, juros, custas e honorários, sem prejuízo da pena convencional"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "O devedor responde pelos **prejuízos que a mora causar**, mais **juros**, **atualização monetária** e **honorários de advogado**."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 389, 394 e 396",
-     "texto": "O art. 389 traz a lista para o inadimplemento: perdas e danos, juros, atualização monetária e honorários. O art. 395 repete a estrutura para a mora, trocando as perdas e danos pelos prejuízos a que a mora der causa. Quem está em mora diz o art. 394: o devedor que não paga no tempo, lugar e forma que a lei ou a convenção estabelecer. E o art. 396 completa: sem fato ou omissão imputável ao devedor, ele não incorre em mora, e o art. 395 não se aplica."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: a prestação que ficou inútil",
+     "partes": [
+      "Se, por causa da mora, a prestação **se tornar inútil** ao credor, ele pode **enjeitá-la** (recusar) e exigir **perdas e danos**. Aqui a mora se transforma em **inadimplemento absoluto**.\n\nExemplo: Igor contratou um bufê para o casamento no sábado. O bufê chega no domingo. A comida não serve mais. Igor pode recusá-la e exigir perdas e danos."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o credor é obrigado a receber a prestação atrasada mesmo quando ela se tornou inútil para ele por causa da mora. Ou o contrário: dizer que o credor pode enjeitar qualquer prestação atrasada, ainda que continue útil."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se a prestação, devido à mora, se tornar inútil ao credor:",
+     "alternativas": [
+      "este deverá recebê-la mesmo assim.",
+      "este poderá enjeitá-la, e exigir a satisfação das perdas e danos.",
+      "a obrigação se extingue sem indenização.",
+      "o credor só pode exigir juros.",
+      "o devedor pode entregá-la até um ano depois."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "mora do devedor: prejuízos + juros + correção + honorários; prestação que ficou inútil pode ser recusada, com perdas e danos."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -23739,7 +23761,7 @@
     "q-ls-2446",
     "q-lsc-0177"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-396",
@@ -23750,25 +23772,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A mora do devedor tem efeitos pesados: ele responde pelos prejuízos, juros, atualização e honorários (art. 395) e passa a responder pela impossibilidade da prestação causada por fortuito ocorrido durante o atraso, salvo se provar isenção de culpa ou que o dano sobreviria mesmo com o cumprimento no tempo (art. 399). Por isso o art. 396 exige que o atraso possa ser atribuído a ele: sem fato ou omissão imputável ao devedor, não há mora. O simples atraso não basta. Se o atraso vem de um fato que o devedor não podia evitar, não há mora, e os efeitos do art. 395 não incidem."
+     "texto": "O art. 396 traz um requisito da mora do devedor: a **imputabilidade**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Sem imputabilidade: Bruno devia entregar mercadoria a Ana no dia 10, mas uma greve geral fechou as estradas, sem culpa dele. Bruno atrasou, mas não incorre em mora. Com imputabilidade: Bruno simplesmente esqueceu a entrega e só a fez no dia 20. O atraso decorre de omissão dele; há mora, e Bruno responde pelos efeitos do art. 395."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 396?",
+     "partes": [
+      "Se **não há fato ou omissão imputável ao devedor**, ele **não está em mora**. **Imputável** é o que pode ser atribuído a ele, em regra por culpa.\n\nExemplo: Júlia devia pagar o aluguel no banco em 5 de março, mas nesse dia o sistema bancário do país inteiro ficou fora do ar. O atraso não é culpa dela. Ela não está em mora.\n\n**No STJ:** reconhecida a abusividade dos encargos cobrados no período de normalidade do contrato (juros remuneratórios e capitalização), a mora do devedor fica **descaracterizada** (STJ, Jurisprudência em Teses 83.7). Se o próprio credor cobrava a mais, o atraso do devedor não lhe pode ser imputado."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 393 a 395",
-     "texto": "O art. 393 diz que o devedor não responde pelos prejuízos de caso fortuito ou força maior, se expressamente não se houver por eles responsabilizado. O art. 394 define a mora: pagamento fora do tempo, lugar e forma. O art. 395 diz o que o devedor em mora paga. O art. 396 é o filtro entre eles: só há mora, e só incidem os efeitos do art. 395, se houver fato ou omissão imputável ao devedor."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Não havendo fato ou omissão imputável ao devedor:",
+     "alternativas": [
+      "ele incorre em mora de qualquer forma.",
+      "não incorre este em mora.",
+      "ele responde por perdas e danos.",
+      "ele paga apenas juros.",
+      "a obrigação se extingue."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "O reconhecimento da abusividade nos encargos exigidos no período da normalidade contratual (juros remuneratórios e capitalização) descaracteriza a mora (STJ, Jurisprudência em Teses 83.7). A tese se liga à exigência do art. 396: se o credor exigia encargos abusivos, o atraso não se atribui ao devedor, e sem fato ou omissão imputável a ele não há mora."
-    },
-    {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, para o devedor incorrer em mora, basta o atraso no cumprimento, ainda que não haja fato ou omissão imputável a ele. Também cai a versão de que o reconhecimento da abusividade dos juros remuneratórios e da capitalização exigidos no período da normalidade contratual não interfere na mora; para o STJ, ele descaracteriza a mora."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sem fato imputável ao devedor, não há mora."
+      }
+     ]
     }
    ],
    "juris": [
@@ -23788,7 +23820,7 @@
     "q-ls-25175",
     "q-lsc-0155"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-397",
@@ -23799,45 +23831,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo diz a partir de quando o devedor está em mora. A lógica é simples: se a data já está no contrato, o devedor sabe quando pagar e não precisa ser avisado; se não há data, o credor precisa cobrá-lo. O caput exige, ao mesmo tempo: (1) obrigação positiva, de dar ou de fazer; (2) obrigação líquida; (3) obrigação com termo. Presentes os três, o vencimento sem pagamento constitui o devedor em mora de pleno direito, sem aviso. É a mora ex re. Se falta o termo, aplica-se o parágrafo único: a mora depende de interpelação judicial ou extrajudicial. É a mora ex persona. Se a obrigação é negativa, a regra é outra: o devedor é inadimplente desde o dia em que executou o ato de que devia se abster (art. 390). E, se a obrigação vem de ato ilícito, o devedor está em mora desde que o praticou (art. 398)."
+     "texto": "O art. 397 diz **a partir de quando** o devedor está em mora."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: Bruno deve pagar a Ana R$ 3 mil no dia 10 de março. No dia 11, sem pagamento, Bruno já está em mora, sem que Ana precise avisá-lo. Parágrafo único: Carla contratou Diego para consertar o portão da casa dela, sem marcar data para o serviço. Para pôr Diego em mora, Carla precisa interpelá-lo, por exemplo por notificação extrajudicial ou em juízo. Obrigação negativa: Diego se obrigou a não construir um muro e construiu; ele é inadimplente desde o dia em que construiu (art. 390)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Obrigação",
-      "Desde quando há mora ou inadimplemento"
-     ],
-     "linhas": [
-      [
-       "Positiva e líquida, com termo (397, caput)",
-       "De pleno direito, no vencimento"
-      ],
-      [
-       "Sem termo (397, p. único)",
-       "Interpelação judicial ou extrajudicial"
-      ],
-      [
-       "Negativa (390)",
-       "Desde o dia em que executou o ato de que devia se abster"
-      ],
-      [
-       "Proveniente de ato ilícito (398)",
-       "Desde que o devedor o praticou"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput: mora *ex re*",
+     "partes": [
+      "Se a obrigação é **positiva** (de dar ou fazer), **líquida** (de valor certo) e tem **termo** (data de vencimento), o simples **vencimento** já coloca o devedor em mora, **de pleno direito**, sem necessidade de aviso.\n\nÉ a **mora *ex re*** (que decorre da própria coisa, do fato do vencimento). Há um ditado latino para isso: *dies interpellat pro homine* (o dia interpela no lugar do homem).\n\nExemplo: o aluguel vence no dia 5. Se Júlia não paga, está em mora no dia 6, sem que o locador precise avisá-la.\n\n**No STJ:** nos contratos de **alienação fiduciária**, a mora do devedor é *ex re*, decorrendo do simples vencimento do prazo (STJ, Jurisprudência em Teses 14.10)."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "A mora do devedor, nos contratos de alienação fiduciária, constitui-se ex re, decorrendo do simples vencimento do prazo para pagamento (STJ, Jurisprudência em Teses 14.10)."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: mora *ex persona*",
+     "partes": [
+      "Se **não há termo** (data de vencimento), a mora só se constitui por **interpelação** judicial ou extrajudicial: o credor precisa **avisar formalmente** o devedor (por notificação, por exemplo). É a **mora *ex persona*** (que depende de um ato da pessoa).\n\nExemplo: Kléber emprestou R$ 1 mil a Lara sem fixar data. Para Lara estar em mora, Kléber precisa notificá-la para pagar."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, nos contratos de alienação fiduciária, a mora depende de interpelação do devedor e não decorre do simples vencimento; a mora ali é ex re. Também cai a versão que exige interpelação para o devedor de obrigação positiva e líquida com termo."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O inadimplemento da obrigação positiva e líquida, no seu termo:",
+     "alternativas": [
+      "depende de interpelação para constituir o devedor em mora.",
+      "constitui de pleno direito em mora o devedor.",
+      "não gera mora.",
+      "só gera mora após a citação.",
+      "só gera mora após protesto."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "com data, o vencimento já põe em mora (ex re); sem data, precisa de interpelação (ex persona)."
+      }
+     ]
     }
    ],
    "juris": [
@@ -23856,7 +23885,7 @@
     "q-ls-2447",
     "q-lsc-0136"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-398",
@@ -23867,49 +23896,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quando a obrigação nasce de ato ilícito, não há contrato, data de vencimento nem cobrança prévia a esperar. Quem causou o dano sabe, desde o ato, que deve repará-lo. Por isso a lei considera o devedor em mora desde que praticou o ato: não se espera citação nem interpelação. A consequência prática está na Súmula 54 do STJ: na responsabilidade extracontratual, os juros moratórios fluem a partir do evento danoso."
+     "texto": "O art. 398 trata da mora nas obrigações que nascem de **ato ilícito**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno atropelou Ana em 2023. Ana entrou com a ação em 2024, Bruno foi citado no mesmo ano, e a condenação a indenizar veio em 2025. Os juros de mora da indenização correm desde 2023, data do atropelamento, e não desde a citação nem desde a sentença."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Obrigação",
-      "Desde quando há mora ou inadimplemento"
-     ],
-     "linhas": [
-      [
-       "Negativa (390)",
-       "Desde o dia em que executou o ato de que devia se abster"
-      ],
-      [
-       "Positiva e líquida, com termo (397, caput)",
-       "De pleno direito, no vencimento"
-      ],
-      [
-       "Sem termo (397, p. único)",
-       "Interpelação judicial ou extrajudicial"
-      ],
-      [
-       "Proveniente de ato ilícito (398)",
-       "Desde que o devedor o praticou"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 398?",
+     "partes": [
+      "Nas obrigações que vêm de **ato ilícito** (art. 186), o devedor está em mora **desde que praticou o ato**.\n\nExemplo: Mário bate no carro de Nádia em 10 de janeiro. A obrigação de indenizar nasce do ato ilícito, e Mário está em mora desde 10 de janeiro, mesmo que a indenização só seja fixada pelo juiz anos depois.\n\n**No STJ:** os **juros moratórios** fluem a partir do **evento danoso**, em caso de responsabilidade **extracontratual** (Súmula 54 do STJ). **Extracontratual** é a que não decorre de contrato, como o acidente de trânsito entre desconhecidos."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "Os juros moratórios fluem a partir do evento danoso, em caso de responsabilidade extracontratual (Súmula 54 do STJ)."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Nas obrigações provenientes de ato ilícito, considera-se o devedor em mora:",
+     "alternativas": [
+      "desde a citação.",
+      "desde que o praticou.",
+      "desde a sentença.",
+      "desde a interpelação.",
+      "desde o trânsito em julgado."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 405: regra geral, os juros de mora contam-se desde a citação inicial. Art. 398: nas obrigações provenientes de ato ilícito, o devedor está em mora desde que praticou o ato, e os juros fluem do evento danoso (Súmula 54 do STJ). No ato ilícito extracontratual, o marco é o evento danoso, e não a citação."
-    },
-    {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, nas obrigações provenientes de ato ilícito, o devedor está em mora desde a citação, ou que, na responsabilidade extracontratual, os juros moratórios fluem a partir da citação. O marco é a prática do ato, o evento danoso."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "ato ilícito: mora desde o fato (Súmula 54: juros desde o evento danoso, na responsabilidade extracontratual)."
+      }
+     ]
     }
    ],
    "juris": [
@@ -23929,7 +23944,7 @@
     "q-ls-25177",
     "q-lsc-0156"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-399",
@@ -23940,20 +23955,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Em regra, o devedor não responde pelos prejuízos de caso fortuito ou força maior (art. 393). O art. 399 muda isso para quem já está em mora: se o fortuito ocorre durante o atraso, o devedor responde pela impossibilidade da prestação. A razão é que a mora pressupõe fato ou omissão imputável ao devedor (art. 396): se ele tivesse cumprido no tempo, a prestação não estaria exposta ao fortuito. Por isso o risco passa a ele. Há dois requisitos para essa responsabilidade: (1) o devedor está em mora; (2) o fortuito ocorre durante o atraso. E há duas saídas, cada uma suficiente sozinha: (a) provar isenção de culpa; (b) provar que o dano sobreviria ainda que a obrigação fosse cumprida no tempo."
+     "texto": "O art. 399 agrava a responsabilidade do devedor em mora."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno vendeu um carro a Ana e devia entregá-lo no dia 10. Atrasou e, no dia 15, uma enchente destruiu o carro na garagem dele. Regra: Bruno está em mora e o fortuito ocorreu durante o atraso, então responde pela perda. Primeira saída: Bruno prova isenção de culpa; nesse caso não responde. Segunda saída: Bruno prova que a mesma enchente atingiu a casa de Ana, onde o carro estaria se tivesse sido entregue no dia 10; o dano sobreviria de todo modo, e ele não responde. Se a enchente tivesse ocorrido no dia 5, antes do vencimento, Bruno não estaria em mora, e valeria a regra do art. 393."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 399?",
+     "partes": [
+      "O devedor **em mora** responde pela **impossibilidade da prestação**, **mesmo que ela resulte de caso fortuito ou força maior**, se esses ocorrerem **durante o atraso**.\n\nExemplo: Otávio devia devolver o carro alugado no dia 1º e não devolveu. No dia 3, uma enchente destrói o carro. Se ele tivesse devolvido no prazo, o carro não estaria com ele. Otávio responde pela perda, mesmo sendo a enchente um caso fortuito."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 393 e 396",
-     "texto": "Art. 393: o devedor não responde pelos prejuízos de caso fortuito ou força maior, se expressamente não se houver por eles responsabilizado. Art. 396: sem fato ou omissão imputável ao devedor, não há mora. Art. 399: o devedor que já está em mora responde pela impossibilidade, ainda que resulte de fortuito ocorrido durante o atraso, salvo se provar isenção de culpa ou que o dano sobreviria mesmo com o cumprimento oportuno."
+     "tipo": "secao",
+     "titulo": "2. As duas defesas do devedor",
+     "partes": [
+      "Ele se livra se provar:\n- **isenção de culpa** pelo atraso (a mora não foi culpa dele, art. 396); ou\n- que o **dano aconteceria de qualquer jeito**, mesmo se tivesse cumprido no prazo. Exemplo: a enchente também destruiu a garagem da locadora, onde o carro estaria se tivesse sido devolvido."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o devedor em mora responde pela impossibilidade causada por caso fortuito ocorrido durante o atraso sem possibilidade de prova em contrário. Ele se exime provando isenção de culpa ou que o dano sobreviria mesmo com o cumprimento oportuno."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O devedor em mora responde pela impossibilidade da prestação, embora resulte de caso fortuito ou de força maior ocorridos durante o atraso:",
+     "alternativas": [
+      "em qualquer caso, sem defesa.",
+      "salvo se provar isenção de culpa, ou que o dano sobreviria ainda quando a obrigação fosse oportunamente desempenhada.",
+      "somente se o credor provar culpa.",
+      "somente nos contratos benéficos.",
+      "somente se a mora durar mais de 30 dias."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "em mora, o devedor responde até pelo caso fortuito, salvo se provar que não teve culpa ou que o dano viria de qualquer jeito."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -23965,7 +24002,7 @@
     "q-ls-25178",
     "q-ls-25179"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-400",
@@ -23976,49 +24013,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O art. 394 diz que o credor também pode estar em mora: é o que não quer receber no tempo, lugar e forma devidos. O art. 400 diz o que acontece então. A ideia é que quem causou o atraso arque com ele, e não o devedor que estava pronto para cumprir. São três efeitos. (1) O devedor isento de dolo deixa de responder pela conservação da coisa. O requisito \"isento de dolo\" importa: se o devedor estraga a coisa de propósito, continua respondendo. (2) O credor deve ressarcir as despesas empregadas em conservar a coisa. (3) Se o valor da coisa oscilar entre o dia marcado para o pagamento e o dia em que ele de fato ocorre, o credor recebe pela estimação mais favorável ao devedor."
+     "texto": "O art. 400 diz o que acontece quando é o **credor** que está em mora."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno devia entregar 50 cabeças de gado a Ana no dia 10. Ana recusou receber sem motivo. Primeiro efeito: durante o atraso, uma doença mata parte do gado, sem dolo de Bruno; Bruno não responde por essa perda. Se Bruno tivesse deixado os animais sem água de propósito, responderia. Segundo efeito: Bruno gastou com ração e pasto por mais um mês; Ana tem de ressarcir essas despesas. Terceiro efeito: o preço do gado caiu e depois subiu até a entrega; a coisa é estimada pelo valor mais favorável a Bruno."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "394",
-       "Mora do devedor e do credor: tempo, lugar e forma"
-      ],
-      [
-       "396",
-       "Sem fato ou omissão imputável ao devedor, não há mora"
-      ],
-      [
-       "397",
-       "Obrigação positiva e líquida com termo: mora de pleno direito; sem termo: interpelação"
-      ],
-      [
-       "400",
-       "Efeitos da mora do credor"
-      ],
-      [
-       "401",
-       "Purga da mora pelo devedor (I) e pelo credor (II)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 400?",
+     "partes": [
+      "A mora do credor produz três efeitos:\n\n**Libera o devedor (sem dolo) da responsabilidade pela conservação da coisa.** Se a coisa se estragar, o devedor só responde se agiu com intenção.\n\n**Obriga o credor a ressarcir as despesas** que o devedor teve para conservar a coisa.\n\n**Sujeita o credor a receber pela estimação mais favorável ao devedor**, se o valor da coisa oscilar entre a data marcada e a data em que for efetivamente entregue.\n\nExemplo: Paulo vendeu a Rita 100 bois, para entrega em 1º de março. Rita não foi buscar. Paulo gastou com ração e pasto até a entrega, em 1º de maio. Rita deve reembolsar esses gastos. Se um boi morrer de doença nesse tempo, sem dolo de Paulo, o risco é de Rita. E, se o preço do boi variou, vale o mais favorável a Paulo."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com o art. 401, II",
-     "texto": "O credor em mora pode purgá-la: oferece-se a receber o pagamento e se sujeita aos efeitos da mora até a mesma data (art. 401, II). Os efeitos que ele assume são justamente os do art. 400, como o ressarcimento das despesas de conservação até o dia em que se ofereceu a receber."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "A mora do credor:",
+     "alternativas": [
+      "não produz efeitos.",
+      "subtrai o devedor isento de dolo à responsabilidade pela conservação da coisa e obriga o credor a ressarcir as despesas empregadas em conservá-la.",
+      "obriga o devedor a indenizar o credor.",
+      "extingue a obrigação.",
+      "faz o devedor responder por qualquer culpa."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, mesmo com a mora do credor, o devedor isento de dolo continua responsável pela conservação da coisa até a efetiva entrega. A versão inversa também cai: dizer que a mora do credor isenta também o devedor que age com dolo."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "credor em mora: o devedor só responde por dolo, o credor reembolsa a conservação e recebe pela cotação melhor para o devedor."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -24030,7 +24053,7 @@
     "q-ls-25180",
     "q-ls-25181"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-401",
@@ -24041,44 +24064,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Purgar a mora é corrigir o atraso. A parte em mora oferece o que deve e arca com os efeitos do atraso até a data da oferta; dali em diante, os efeitos da mora cessam. Cada inciso tem dois requisitos cumulativos. Inciso I, devedor: (1) oferecer a prestação; (2) oferecer a importância dos prejuízos decorrentes até o dia da oferta. Só a prestação não basta. Os prejuízos são os que a mora causou (art. 395). Inciso II, credor: (1) oferecer-se a receber o pagamento; (2) sujeitar-se aos efeitos da mora até a mesma data. Esses efeitos são os do art. 400, como o ressarcimento das despesas de conservação."
+     "texto": "O art. 401 trata da **purgação** da mora."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: Bruno atrasou o pagamento de R$ 5 mil a Ana, que teve gastos com isso. Para purgar a mora, Bruno oferece os R$ 5 mil mais os prejuízos até o dia da oferta. Inciso II: Ana se recusou, sem motivo, a receber o gado que Bruno entregaria no dia 10, e Bruno gastou com ração. No dia 30, Ana se oferece a receber o gado e a ressarcir as despesas de conservação até essa data. A mora de Ana fica purgada."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "394",
-       "Mora do devedor e do credor: tempo, lugar e forma"
-      ],
-      [
-       "396",
-       "Sem fato ou omissão imputável ao devedor, não há mora"
-      ],
-      [
-       "397",
-       "Obrigação positiva e líquida com termo: mora de pleno direito; sem termo: interpelação"
-      ],
-      [
-       "400",
-       "Efeitos da mora do credor"
-      ],
-      [
-       "401",
-       "Purga da mora pelo devedor (I) e pelo credor (II)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que é purgar a mora?",
+     "partes": [
+      "**Purgar** a mora é **corrigir o atraso**: cumprir a obrigação com as consequências do atraso, fazendo cessar a mora dali em diante."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, para purgar a mora, basta ao devedor oferecer a prestação original, sem os prejuízos."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 401?",
+     "partes": [
+      "**I. Pelo devedor:** oferecendo a **prestação mais os prejuízos** causados até o dia da oferta. Exemplo: Júlia atrasou o aluguel em dez dias e oferece o valor com a multa, os juros e a correção do período. A mora acaba.\n\n**II. Pelo credor:** oferecendo-se para **receber** o pagamento e **arcando com os efeitos da mora** até essa data. Exemplo: Rita, que não foi buscar os bois, aparece para recebê-los e reembolsa os gastos de Paulo."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Purga-se a mora, por parte do devedor:",
+     "alternativas": [
+      "pedindo desculpas ao credor.",
+      "oferecendo este a prestação mais a importância dos prejuízos decorrentes do dia da oferta.",
+      "pagando metade da prestação.",
+      "aguardando a cobrança judicial.",
+      "depositando apenas o valor original."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "purgar a mora: o devedor oferece a prestação com os prejuízos; o credor se oferece a receber, arcando com os efeitos da mora."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -24091,7 +24112,7 @@
     "q-ls-25183",
     "q-ls-25184"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-402",
@@ -24102,25 +24123,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "As perdas e danos que o devedor deve ao não cumprir (art. 389) servem para recompor a situação do credor. Por isso abrangem duas parcelas: o que o credor efetivamente perdeu (dano emergente) e o que ele razoavelmente deixou de lucrar (lucro cessante). A palavra \"razoavelmente\" importa: entra o ganho que se podia razoavelmente esperar, e não qualquer ganho imaginado. As exceções a essa regra são só as expressamente previstas em lei."
+     "texto": "Os arts. 402 a 405 tratam das **perdas e danos**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ana, taxista, teve o carro batido por Bruno e ficou dez dias sem trabalhar. As perdas e danos abrangem o conserto, que é o que ela efetivamente perdeu, e o que ela razoavelmente deixou de ganhar nesses dez dias de corridas, que é o lucro cessante. Não entra, por exemplo, um ganho que Ana apenas imaginava ter."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 402?",
+     "partes": [
+      "As perdas e danos abrangem:\n- **o que o credor efetivamente perdeu:** o **dano emergente** (a diminuição do patrimônio);\n- **o que razoavelmente deixou de lucrar:** o **lucro cessante** (o ganho que deixou de ter).\n\nExemplo: um táxi é batido por culpa de Sérgio. O dano emergente é o conserto do carro (R$ 8 mil). O lucro cessante é o que o taxista deixou de ganhar nos 15 dias em que o carro ficou na oficina.\n\n**Razoavelmente:** o lucro cessante tem de ser **provável**, e não um ganho imaginário. O taxista pode provar quanto ganhava em média por dia; não pode pedir o que ganharia se fosse sorteado numa loteria.\n\n**No STJ:**\n- há **presunção de prejuízo** do comprador quando a construtora atrasa a entrega do imóvel, o que permite a condenação em **lucros cessantes** (STJ, Jurisprudência em Teses 107.4);\n- no descumprimento de promessa de **prêmio em concurso promocional**, a indenização não se limita aos lucros cessantes: inclui o **valor em dinheiro do prêmio** prometido, além dos demais prejuízos (STJ, Informativo 896)."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 389 e 403",
-     "texto": "O art. 389 diz que, não cumprida a obrigação, o devedor responde por perdas e danos, mais juros, atualização monetária e honorários. O art. 402 diz o que as perdas e danos abrangem: o que o credor perdeu e o que razoavelmente deixou de lucrar. O art. 403 diz até onde elas vão: ainda que a inexecução resulte de dolo, só entram os prejuízos efetivos e os lucros cessantes por efeito direto e imediato dela."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Salvo exceções legais, as perdas e danos devidas ao credor abrangem:",
+     "alternativas": [
+      "apenas o que ele efetivamente perdeu.",
+      "além do que ele efetivamente perdeu, o que razoavelmente deixou de lucrar.",
+      "apenas o que deixou de lucrar.",
+      "qualquer lucro imaginável.",
+      "apenas os danos morais."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "Há presunção de prejuízo do promitente comprador, a viabilizar a condenação por lucros cessantes, pelo descumprimento do prazo para entrega de imóvel objeto de compromisso de compra e venda ou de compra e venda (STJ, Jurisprudência em Teses 107.4). No inadimplemento de promessa de recompensa vinculada a concurso promocional, a liquidação das perdas e danos não pode se restringir aos lucros cessantes, excluindo o equivalente pecuniário do prêmio prometido (STJ, Informativo 896)."
-    },
-    {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, salvo disposição contratual, as perdas e danos abrangem apenas o que o credor efetivamente perdeu; elas também abrangem o que ele razoavelmente deixou de lucrar, e as exceções são as expressamente previstas em lei. Também cai a versão de que, no inadimplemento de promessa de recompensa vinculada a concurso promocional, a liquidação se restringe aos lucros cessantes, excluído o equivalente em dinheiro do prêmio."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "perdas e danos = dano emergente (o que perdeu) + lucro cessante (o que razoavelmente deixou de ganhar)."
+      }
+     ]
     }
    ],
    "juris": [
@@ -24147,7 +24178,7 @@
     "q-lsc-0157",
     "q-lsc-0158"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-403",
@@ -24158,20 +24189,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo trata do nexo causal: o devedor só responde pelos danos que a inexecução causou de forma direta e imediata. Danos que têm outra causa, ou que vêm de uma cadeia longa de acontecimentos, ficam fora. O limite vale ainda que a inexecução resulte de dolo do devedor: o dolo não alarga o dano indenizável para danos indiretos ou remotos. A parte final ressalva o disposto na lei processual."
+     "texto": "O art. 403 limita as perdas e danos ao **dano direto e imediato**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno, de propósito, não entregou a Ana a máquina vendida. Por isso Ana perdeu um contrato de fornecimento que dependia da máquina. Meses depois, por outros motivos, a empresa de Ana faliu. Bruno indeniza os danos diretos e imediatos da inexecução, como o contrato perdido. Não indeniza a falência, que teve outras causas, mesmo tendo agido com dolo."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 403?",
+     "partes": [
+      "Mesmo que o descumprimento seja **doloso** (intencional), as perdas e danos só incluem os prejuízos e lucros cessantes que sejam **efeito direto e imediato** do descumprimento.\n\nIsso significa que se exige um **nexo de causalidade** próximo entre o descumprimento e o dano. Danos **remotos**, que dependem de uma cadeia longa de outros acontecimentos, não são indenizados.\n\nExemplo: Tiago não entrega a Úrsula a máquina que ela comprou. Ela deixa de produzir por um mês: esse prejuízo é direto. Mas, se, por estar parada, Úrsula ficou nervosa, brigou com o sócio, a sociedade se desfez e ela perdeu outros negócios, esses danos são remotos e não entram na conta.\n\n**Sem prejuízo da lei processual:** a regra não afasta o que o processo prevê, como a condenação nas custas e honorários."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com o art. 402",
-     "texto": "O art. 402 diz o que entra nas perdas e danos: o que o credor efetivamente perdeu e o que razoavelmente deixou de lucrar. O art. 403 diz até onde vão essas duas parcelas: só os prejuízos efetivos e os lucros cessantes que sejam efeito direto e imediato da inexecução, ainda que haja dolo do devedor."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Ainda que a inexecução resulte de dolo do devedor, as perdas e danos:",
+     "alternativas": [
+      "incluem todos os prejuízos, diretos e indiretos.",
+      "só incluem os prejuízos efetivos e os lucros cessantes por efeito dela direto e imediato.",
+      "são sempre dobradas.",
+      "incluem apenas danos morais.",
+      "dependem de culpa grave."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, se a inexecução resultar de dolo do devedor, as perdas e danos incluem também os danos indiretos e remotos. Ainda que haja dolo, só se indenizam os prejuízos com efeito direto e imediato da inexecução."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "indeniza-se só o dano que é efeito direto e imediato do descumprimento, mesmo com dolo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -24183,7 +24229,7 @@
     "q-ls-25187",
     "q-ls-25188"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-404",
@@ -24194,44 +24240,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O caput, na redação da Lei 14.905/2024, diz como se pagam as perdas e danos quando a obrigação é de pagar dinheiro: com atualização monetária, juros, custas e honorários de advogado. Tudo isso sem prejuízo da pena convencional, que pode ser cobrada junto. O parágrafo único existe porque os juros nem sempre cobrem o prejuízo real do credor. Ele permite ao juiz conceder indenização suplementar, com dois requisitos cumulativos: (1) prova de que os juros da mora não cobrem o prejuízo; (2) ausência de pena convencional. Se há pena convencional, o parágrafo único não se aplica."
+     "texto": "O art. 404 trata das perdas e danos quando a obrigação é de **pagar dinheiro**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: Bruno não pagou a Ana R$ 20 mil na data. Ana o cobra em juízo e recebe os R$ 20 mil com atualização monetária, juros, custas e honorários de advogado. Se o contrato tivesse multa, Ana poderia cobrá-la também. Parágrafo único: sem os R$ 20 mil, Ana pagou multa a um fornecedor, e prova que os juros da mora não cobrem esse prejuízo. Como o contrato não tinha pena convencional, o juiz pode conceder indenização suplementar. Se o contrato tivesse pena convencional, o juiz não poderia concedê-la com base no art. 404."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Situação",
-      "O que o devedor paga"
-     ],
-     "linhas": [
-      [
-       "389",
-       "Não cumpriu a obrigação",
-       "Perdas e danos, juros, atualização monetária e honorários de advogado"
-      ],
-      [
-       "395",
-       "Está em mora",
-       "Prejuízos da mora, juros, atualização dos valores monetários e honorários de advogado"
-      ],
-      [
-       "404",
-       "Obrigação de pagar em dinheiro",
-       "Atualização monetária, juros, custas e honorários, sem prejuízo da pena convencional"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "As perdas e danos, nas obrigações em dinheiro, são pagas com **atualização monetária, juros, custas e honorários de advogado**, sem prejuízo da **pena convencional** (a multa do contrato, art. 408)."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 404, parágrafo único: sem pena convencional, o juiz pode conceder a indenização suplementar ao credor que prova que os juros não cobrem o prejuízo. Art. 416, parágrafo único: havendo cláusula penal, o credor não pode exigir indenização suplementar, salvo se ela foi convencionada; nesse caso, a pena vale como mínimo e o credor prova o excedente."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: indenização suplementar",
+     "partes": [
+      "Se ficar **provado que os juros da mora não cobrem o prejuízo**, e **não houver pena convencional**, o juiz pode conceder ao credor uma **indenização suplementar**.\n\nExemplo: Vera não pagou a Wagner R$ 50 mil no dia combinado. Por isso Wagner perdeu um negócio e teve um prejuízo de R$ 30 mil, muito acima dos juros. Se o contrato não tinha multa, o juiz pode mandar Vera pagar também esse prejuízo extra, que Wagner provou."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o juiz pode conceder a indenização suplementar ainda que haja pena convencional. Também cai a versão que exclui a pena convencional das perdas e danos do caput; elas são pagas sem prejuízo dela."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Nas obrigações de pagamento em dinheiro, provado que os juros da mora não cobrem o prejuízo, e não havendo pena convencional:",
+     "alternativas": [
+      "o credor nada mais pode pedir.",
+      "pode o juiz conceder ao credor indenização suplementar.",
+      "o devedor paga o dobro.",
+      "aplica-se automaticamente multa de 10%.",
+      "o contrato é anulado."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "dívida em dinheiro: correção, juros, custas e honorários; se os juros não cobrem o prejuízo e não há multa, cabe indenização suplementar."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -24245,7 +24289,7 @@
     "q-ls-25191",
     "q-ls-25192"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-405",
@@ -24256,55 +24300,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo responde a uma pergunta só: desde quando se contam os juros de mora. A regra geral do Código é a citação inicial. Há regras especiais. No ato ilícito, o devedor está em mora desde que o praticou (art. 398). Os artigos vizinhos completam o regime: o art. 397 diz quando o devedor está em mora, o art. 406 diz por qual taxa correm os juros, e o art. 407 diz que eles são devidos sem alegação de prejuízo."
+     "texto": "O art. 405 diz **desde quando** contam os juros de mora."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Regra geral: Ana cobra em juízo de Bruno uma indenização por descumprimento de contrato, cujo valor ainda será apurado. Bruno é citado em maio de 2024, e a sentença sai em 2025. Os juros de mora contam-se desde a citação, em maio de 2024, e não desde a sentença nem desde o trânsito em julgado. Regra especial: se Bruno tivesse atropelado Ana, ele estaria em mora desde o atropelamento (art. 398)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Pergunta",
-      "Resposta"
-     ],
-     "linhas": [
-      [
-       "397",
-       "Quando o devedor está em mora?",
-       "Com termo: no vencimento; sem termo: após interpelação"
-      ],
-      [
-       "398",
-       "E no ato ilícito?",
-       "Em mora desde que praticou o ato"
-      ],
-      [
-       "405",
-       "Desde quando contam os juros de mora?",
-       "Regra geral: desde a citação inicial"
-      ],
-      [
-       "406",
-       "Por qual taxa?",
-       "Taxa legal, se não convencionados, sem taxa estipulada ou fixados por lei"
-      ],
-      [
-       "407",
-       "Precisa alegar prejuízo?",
-       "Não; vale para dinheiro e para outra prestação com valor fixado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 405?",
+     "partes": [
+      "Os juros de mora contam-se **desde a citação inicial** (o ato que chama o réu ao processo).\n\nAtenção às **regras especiais**, que prevalecem:\n- na obrigação **líquida e com data** (mora *ex re*, art. 397), os juros correm **desde o vencimento**;\n- no **ato ilícito** (responsabilidade extracontratual), correm **desde o evento danoso** (art. 398).\n\nNa prática, o art. 405 vale sobretudo para as obrigações **ilíquidas** ou **sem data**.\n\n**No STF:** salvo contra a Fazenda Pública, sendo a obrigação **ilíquida**, os juros moratórios contam-se desde a citação inicial para a ação (Súmula 163 do STF)."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STF",
-     "texto": "Salvo contra a Fazenda Pública, sendo a obrigação ilíquida, contam-se os juros moratórios desde a citação inicial para a ação (Súmula 163 do STF)."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Contam-se os juros de mora, nos termos do art. 405 do Código Civil:",
+     "alternativas": [
+      "desde a sentença.",
+      "desde a citação inicial.",
+      "desde o trânsito em julgado.",
+      "desde a propositura da ação.",
+      "desde a celebração do contrato."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, pela regra geral do Código Civil, os juros de mora contam-se desde o trânsito em julgado da sentença condenatória. A regra geral é a citação inicial."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "regra geral: juros de mora desde a citação; dívida líquida com data: desde o vencimento; ato ilícito: desde o fato."
+      }
+     ]
     }
    ],
    "juris": [
@@ -24324,7 +24348,7 @@
     "q-ls-2448",
     "q-lsc-0159"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-406",
@@ -24335,50 +24359,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo foi reescrito pela Lei 14.905/2024 e dá um critério único para os juros quando as partes não fixaram a taxa. O caput manda aplicar a taxa legal em três hipóteses: (1) juros não convencionados; (2) juros convencionados sem taxa estipulada; (3) juros que provêm de determinação da lei. Se as partes estipularam a taxa, o caput não se aplica. O § 1º define a taxa legal: a Selic, deduzido o índice de atualização monetária do art. 389, parágrafo único (o IPCA, apurado pelo IBGE, ou o índice que vier a substituí-lo). Assim, a atualização monetária e os juros não se sobrepõem. O § 2º dá ao Conselho Monetário Nacional a definição da metodologia de cálculo e da forma de aplicação, e ao Banco Central a divulgação. O § 3º manda considerar igual a zero a taxa legal negativa, para o cálculo dos juros no período de referência."
+     "texto": "O art. 406 diz qual é a **taxa legal de juros**. A redação atual veio com a Lei 14.905/2024."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: (1) Bruno atrasou um pagamento a Ana, e o contrato nada diz sobre juros. (2) Carla emprestou dinheiro a Diego com juros, mas sem indicar a taxa. (3) Os juros da mora são devidos por força de lei (art. 407). Nos três casos, aplica-se a taxa legal. § 1º: numa conta simplificada, se num período a Selic foi de 10% e o IPCA de 4%, a taxa legal fica em torno de 6%; a metodologia exata é a definida pelo Conselho Monetário Nacional (§ 2º). § 3º: num mês em que o IPCA supera a Selic, a conta dá resultado negativo. A taxa legal desse mês é considerada zero. Não há juros negativos, e nada é abatido da dívida."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Dispositivo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "Caput",
-       "Não convencionados, sem taxa estipulada ou por determinação da lei: taxa legal"
-      ],
-      [
-       "§ 1º",
-       "Taxa legal = Selic, deduzido o índice do art. 389, p. único"
-      ],
-      [
-       "§ 2º",
-       "Conselho Monetário Nacional define a metodologia; Banco Central divulga"
-      ],
-      [
-       "§ 3º",
-       "Resultado negativo é considerado zero no período"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput: quando se usa a taxa legal",
+     "partes": [
+      "Os juros seguem a **taxa legal** quando:\n- **não foram combinados**;\n- foram combinados **sem dizer a taxa**;\n- vêm de **determinação da lei** (como os juros de mora de uma indenização)."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 405 e 407",
-     "texto": "O art. 406 diz qual taxa se aplica; os vizinhos dizem desde quando e em que casos correm os juros de mora. O art. 405 manda contar os juros de mora desde a citação inicial. O art. 407 diz que os juros da mora são devidos ainda que não se alegue prejuízo, nas dívidas em dinheiro e nas prestações de outra natureza cujo valor pecuniário for fixado por sentença, arbitramento ou acordo."
+     "tipo": "secao",
+     "titulo": "2. Os parágrafos: qual é a taxa legal",
+     "partes": [
+      "**§ 1º.** A taxa legal é a **Selic** (a taxa básica de juros da economia) **menos o IPCA** (o índice de correção do art. 389, parágrafo único). A lógica: a Selic já embute a inflação; como a correção é cobrada à parte pelo IPCA, desconta-se o IPCA da Selic para não cobrar a inflação duas vezes.\n\n**§ 2º.** A metodologia de cálculo é definida pelo **Conselho Monetário Nacional** e divulgada pelo **Banco Central**.\n\n**§ 3º.** Se o resultado for **negativo** (inflação maior que a Selic), considera-se **zero**.\n\nExemplo: num mês em que a Selic acumulada foi de 1% e o IPCA de 0,4%, a taxa legal de juros é 0,6%. Se o IPCA fosse 1,2%, a taxa seria zero, e não negativa."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "O art. 406 do Código Civil, antes da entrada em vigor da Lei 14.905/2024, deve ser interpretado no sentido de que a Selic é a taxa de juros de mora aplicável às dívidas de natureza civil (STJ, Tema 1368 dos repetitivos; STJ, Informativo 867). Como a Selic já compreende juros de mora e atualização monetária, a partir de sua incidência não há cumulação desse índice com juros de mora (STJ, Tema 75 dos repetitivos)."
+     "tipo": "secao",
+     "titulo": "3. A jurisprudência sobre o período anterior",
+     "partes": [
+      "**No STJ:**\n- antes da Lei 14.905/2024, a taxa de juros de mora das dívidas civis já era a **Selic** (STJ, Tema repetitivo 1368, e Informativo 867);\n- como a Selic já contém juros e correção, **não se cumula** com outros juros de mora a partir da sua incidência (STJ, Tema repetitivo 75)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, sem convenção, os juros são de 1% ao mês; essa é a redação antiga. Inverter as competências do § 2º (Banco Central define, Conselho Monetário Nacional divulga). E dizer que o resultado negativo da taxa legal é deduzido do valor da dívida; ele é considerado zero para o cálculo dos juros no período."
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Segundo o art. 406 do Código Civil, a taxa legal de juros corresponde:",
+     "alternativas": [
+      "a 1% ao mês, fixo.",
+      "à taxa Selic, deduzido o índice de atualização monetária do art. 389, parágrafo único.",
+      "ao IPCA.",
+      "ao dobro da Selic.",
+      "à taxa escolhida pelo credor."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "taxa legal = Selic menos IPCA (se negativa, zero); usada quando os juros não foram combinados, não têm taxa ou vêm da lei."
+      }
+     ]
     }
    ],
    "juris": [
@@ -24418,7 +24441,7 @@
     "q-lsc-0162",
     "q-prof-8301"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-407",
@@ -24429,50 +24452,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Os juros de mora são a consequência do atraso em si. Por isso o credor não precisa alegar nem provar prejuízo para recebê-los. O artigo também diz sobre o que eles correm. Nas dívidas em dinheiro, a base já existe. Nas prestações de outra natureza (entregar uma coisa, por exemplo), os juros se contam uma vez que lhes esteja fixado o valor em dinheiro, por uma de três vias: (1) sentença judicial; (2) arbitramento; (3) acordo entre as partes. A lei condiciona a contagem a essa fixação."
+     "texto": "O art. 407 diz que os juros de mora **não dependem de prova de prejuízo**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Dívida em dinheiro: Bruno atrasou o pagamento de R$ 8 mil a Ana, que não alegou prejuízo algum. Mesmo assim, são devidos juros de mora. Prestação de outra natureza: Bruno devia entregar a Ana 50 sacas de soja e atrasou. Por acordo, os dois fixaram o valor da prestação em R$ 6 mil; sobre esse valor contam-se os juros de mora, ainda que Ana não alegue prejuízo. Contraste: enquanto o valor da soja não for fixado por sentença, arbitramento ou acordo, falta a condição que o artigo exige para contar os juros sobre essa prestação."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Pergunta",
-      "Resposta"
-     ],
-     "linhas": [
-      [
-       "397",
-       "Quando o devedor está em mora?",
-       "Com termo: no vencimento; sem termo: após interpelação"
-      ],
-      [
-       "398",
-       "E no ato ilícito?",
-       "Em mora desde que praticou o ato"
-      ],
-      [
-       "405",
-       "Desde quando contam os juros de mora?",
-       "Regra geral: desde a citação inicial"
-      ],
-      [
-       "406",
-       "Por qual taxa?",
-       "Taxa legal, se não convencionados, sem taxa estipulada ou fixados por lei"
-      ],
-      [
-       "407",
-       "Precisa alegar prejuízo?",
-       "Não; vale para dinheiro e para outra prestação com valor fixado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 407?",
+     "partes": [
+      "O devedor deve os **juros da mora** **ainda que o credor não alegue prejuízo**. Eles são uma consequência automática do atraso.\n\nVale tanto para **dívidas em dinheiro** quanto para **prestações de outra natureza**, desde que estas tenham o **valor em dinheiro fixado** por sentença, arbitramento ou acordo.\n\nExemplo: Xavier atrasou o pagamento de R$ 10 mil. Yara não precisa provar que sofreu algum prejuízo para receber juros: eles correm pelo simples atraso. Se a dívida fosse a entrega de um cavalo, os juros correriam sobre o valor do cavalo fixado pelo juiz."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o devedor só é obrigado aos juros da mora se o credor provar o prejuízo sofrido. Os juros da mora são devidos ainda que não se alegue prejuízo."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Os juros da mora:",
+     "alternativas": [
+      "só são devidos se o credor provar prejuízo.",
+      "são devidos ainda que não se alegue prejuízo.",
+      "só são devidos nas dívidas em dinheiro.",
+      "dependem de previsão contratual.",
+      "só são devidos após o trânsito em julgado."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "juros de mora são devidos sem prova de prejuízo, em dinheiro ou em outra prestação com valor fixado."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -24484,7 +24492,7 @@
     "q-ls-25199",
     "q-ls-25200"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-408",
@@ -24495,49 +24503,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Cláusula penal é a pena que as partes fixam no contrato para o descumprimento ou para a mora. Ela serve para reforçar o cumprimento e para dispensar a discussão sobre o prejuízo: o credor não precisa alegá-lo (art. 416). O art. 408 diz quando a pena incide, e exige dois requisitos: (1) o devedor deixou de cumprir a obrigação ou se constituiu em mora; (2) agiu culposamente. Presentes os dois, a pena incide de pleno direito, sem necessidade de outro ato do credor. Se falta a culpa, não há pena. É a mesma lógica dos arts. 393 e 396: o devedor não responde pelo caso fortuito ou força maior, se não se responsabilizou por eles, e não incorre em mora sem fato ou omissão que lhe seja imputável."
+     "texto": "Os arts. 408 a 416 tratam da **cláusula penal**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Com culpa: o contrato de Bruno com Ana previa multa por atraso na entrega de móveis. Bruno atrasou por descuido próprio. Ele incorre na multa de pleno direito, e Ana não precisa provar prejuízo. Sem culpa: no contrato de Carla com Diego, também com multa por atraso, a entrega atrasou porque uma enchente fechou a única estrada até a obra, fato que Diego não tinha como evitar. Diego não deixou de cumprir culposamente, e por isso não incorre na multa."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "408",
-       "Incide de pleno direito, se o devedor, culposamente, não cumpre ou se constitui em mora"
-      ],
-      [
-       "409",
-       "Junto com a obrigação ou em ato posterior; inexecução completa, cláusula especial ou mora"
-      ],
-      [
-       "410 e 411",
-       "Inadimplemento total: pena ou prestação. Mora ou cláusula determinada: pena junto com a prestação"
-      ],
-      [
-       "412 e 413",
-       "Teto: valor da obrigação principal. O juiz deve reduzir se houve cumprimento parcial ou excesso manifesto"
-      ],
-      [
-       "414 a 416",
-       "Indivisível x divisível; pena sem alegar prejuízo; suplemento só se convencionado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que é cláusula penal?",
+     "partes": [
+      "**Cláusula penal** (também chamada **multa contratual** ou **pena convencional**) é a cláusula em que as partes **combinam de antemão** uma pena para o caso de descumprimento ou atraso.\n\nEla tem duas funções:\n- **coercitiva:** pressionar o devedor a cumprir;\n- **indenizatória:** fixar de antemão o valor do prejuízo, sem precisar prová-lo (art. 416)."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "No contrato de adesão entre comprador e construtora ou incorporadora, havendo cláusula penal apenas para o inadimplemento do adquirente, ela deve ser considerada para fixar a indenização pelo inadimplemento do vendedor; as obrigações heterogêneas (de fazer e de dar) são convertidas em dinheiro, por arbitramento judicial (STJ, Tema 971 dos repetitivos). Nas relações paritárias, a cláusula penal admite apenas interpretação restritiva, não podendo ser aplicada a situações não expressamente previstas no contrato (STJ, Informativo 889)."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 408?",
+     "partes": [
+      "O devedor incorre na cláusula penal **de pleno direito** (sem precisar de decisão judicial) quando, **culposamente**, deixa de cumprir a obrigação ou entra em **mora**.\n\n**Culposamente:** se o descumprimento não for culpa dele (caso fortuito, art. 393), a multa não incide.\n\n**No STJ:**\n- no contrato de adesão entre comprador e construtora, se a cláusula penal só previa a multa contra o comprador, ela deve ser considerada para fixar a indenização quando quem descumpre é a **construtora** (STJ, Tema repetitivo 971);\n- nas **relações paritárias** (entre partes de força equivalente), a cláusula penal admite só **interpretação restritiva**: não se aplica a situações que o contrato não previu expressamente (STJ, Informativo 889)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o devedor incorre na cláusula penal mesmo sem culpa, bastando o atraso. Outra versão errada: dizer que, nas relações paritárias, o juiz pode aplicar a cláusula penal a situações não previstas no contrato, por interpretação extensiva baseada na boa-fé."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Incorre de pleno direito o devedor na cláusula penal desde que:",
+     "alternativas": [
+      "o credor prove prejuízo.",
+      "culposamente, deixe de cumprir a obrigação ou se constitua em mora.",
+      "o juiz a declare.",
+      "o descumprimento decorra de caso fortuito.",
+      "haja protesto."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "cláusula penal incide automaticamente quando o devedor, por culpa, descumpre ou atrasa."
+      }
+     ]
     }
    ],
    "juris": [
@@ -24564,7 +24565,7 @@
     "q-lsc-0163",
     "q-lsc-0164"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-409",
@@ -24575,44 +24576,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo dá liberdade às partes em dois pontos. Quanto ao momento, a cláusula penal pode ser estipulada junto com a obrigação ou em ato posterior, como num aditivo. Quanto ao alcance, pode cobrir (1) a inexecução completa da obrigação, (2) o descumprimento de alguma cláusula especial ou (3) simplesmente a mora. A escolha importa porque cada espécie tem efeito diferente: a pena para o inadimplemento total vira alternativa a benefício do credor, que escolhe a pena ou a prestação (art. 410); a pena para a mora ou para cláusula determinada pode ser exigida junto com a obrigação principal (art. 411)."
+     "texto": "O art. 409 diz **quando** a cláusula penal pode ser combinada e **a que** ela pode se referir."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ana contrata Bruno para construir sua casa, em janeiro. Inexecução completa: o contrato fixa multa de R$ 30 mil se Bruno não fizer a obra. Bruno abandona tudo. Ana escolhe: cobra a multa ou exige a obra (art. 410). Cláusula especial: o contrato prevê multa se Bruno usar material de marca diferente da combinada. Ele usa. Ana cobra a multa e continua exigindo a obra (art. 411). Mora: em março, por aditivo, os dois criam multa só para o caso de atraso. A cláusula vale, mesmo feita depois do contrato. Bruno atrasa: Ana cobra a multa e também a conclusão da obra (art. 411)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "410",
-       "Pena para o inadimplemento total: o credor escolhe a pena ou a obrigação"
-      ],
-      [
-       "411",
-       "Pena para a mora ou cláusula determinada: pena junto com a obrigação"
-      ],
-      [
-       "412",
-       "A pena não pode exceder o valor da obrigação principal"
-      ],
-      [
-       "413",
-       "O juiz deve reduzir: cumprimento parcial ou pena manifestamente excessiva"
-      ],
-      [
-       "416",
-       "Pena sem prova de prejuízo; suplemento só se convencionado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 409?",
+     "partes": [
+      "**Momento:** pode ser combinada **junto com a obrigação** ou **em ato posterior** (um aditivo ao contrato, por exemplo).\n\n**Alcance:** pode se referir:\n- à **inexecução completa** da obrigação (é a **cláusula penal compensatória**, art. 410);\n- ao descumprimento de **alguma cláusula especial** (por exemplo, a cláusula de sigilo);\n- à **mora** (é a **cláusula penal moratória**, art. 411).\n\nExemplo: no contrato de construção de uma casa, há uma multa de R$ 50 mil se a obra não for entregue (compensatória) e outra de R$ 500 por dia de atraso (moratória)."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a cláusula penal só pode ser estipulada no momento da constituição da obrigação. Ela pode vir junto com a obrigação ou em ato posterior."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "A cláusula penal estipulada conjuntamente com a obrigação, ou em ato posterior, pode referir-se:",
+     "alternativas": [
+      "apenas à inexecução completa.",
+      "à inexecução completa da obrigação, à de alguma cláusula especial ou simplesmente à mora.",
+      "apenas à mora.",
+      "apenas a cláusulas especiais.",
+      "apenas a obrigações em dinheiro."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a cláusula penal pode vir junto ou depois e cobrir a inexecução total, uma cláusula especial ou a mora."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -24624,7 +24616,7 @@
     "q-ls-25203",
     "q-ls-25204"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-410",
@@ -24635,48 +24627,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quando a pena é fixada para o inadimplemento total, ela ocupa o lugar da prestação que não veio: já prefixa as perdas e danos, tanto que o credor não precisa alegar prejuízo para cobrá-la (art. 416). Somar a pena à prestação seria receber duas vezes pela mesma falta. Por isso o artigo a converte em alternativa a benefício do credor: é ele, e não o devedor, quem escolhe entre exigir a pena ou o cumprimento da obrigação. Não pode somar as duas. Escolhendo a pena, o valor dela tem teto no da obrigação principal (art. 412) e pode ser reduzido pelo juiz nos casos do art. 413. Se o prejuízo for maior que a pena, só cabe indenização suplementar se ela foi convencionada (art. 416, parágrafo único)."
+     "texto": "O art. 410 trata da cláusula penal para o **descumprimento total**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O contrato de Ana com Bruno fixou multa de R$ 20 mil para o caso de inadimplemento total. Bruno não cumpriu nada. Ana pode escolher entre a multa e a execução do contrato, mas não somar as duas. Bruno não pode impor a Ana que aceite a multa no lugar da prestação, porque a escolha é dela. Se Ana fica com a multa e prova prejuízo de R$ 35 mil, só cobra a diferença se o contrato previu indenização suplementar."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "410",
-       "Pena para o inadimplemento total: o credor escolhe a pena ou a obrigação"
-      ],
-      [
-       "411",
-       "Pena para a mora ou cláusula determinada: pena junto com a obrigação"
-      ],
-      [
-       "412",
-       "A pena não pode exceder o valor da obrigação principal"
-      ],
-      [
-       "413",
-       "O juiz deve reduzir: cumprimento parcial ou pena manifestamente excessiva"
-      ],
-      [
-       "416",
-       "Pena sem prova de prejuízo; suplemento só se convencionado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 410?",
+     "partes": [
+      "Quando a cláusula penal é para o caso de **total inadimplemento**, ela se torna uma **alternativa em benefício do credor**. O credor **escolhe**:\n- **exigir a multa**; **ou**\n- **exigir o cumprimento** da obrigação (ou perdas e danos).\n\nNão pode exigir **os dois**, porque a multa compensatória já substitui a prestação.\n\nExemplo: o contrato prevê multa de R$ 50 mil se a casa não for entregue. A construtora não entrega. O dono pode cobrar os R$ 50 mil **ou** exigir a entrega da casa, mas não as duas coisas."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Na pena para o inadimplemento total (art. 410), o credor escolhe uma das duas: a pena ou a prestação. Na pena para a mora ou para cláusula determinada (art. 411), pode exigir a pena junto com a obrigação."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Quando se estipular a cláusula penal para o caso de total inadimplemento da obrigação:",
+     "alternativas": [
+      "o credor pode exigir a pena e o cumprimento da obrigação, cumulativamente.",
+      "esta converter-se-á em alternativa a benefício do credor.",
+      "a escolha é do devedor.",
+      "a pena é nula.",
+      "o credor só pode exigir o cumprimento."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a alternativa é a benefício do devedor. É a benefício do credor."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "multa compensatória: o credor escolhe a multa ou o cumprimento, não os dois."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -24688,7 +24667,7 @@
     "q-ls-25205",
     "q-ls-25206"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-411",
@@ -24699,48 +24678,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A pena do art. 411 pune o atraso ou o descumprimento de uma cláusula determinada. Ela não substitui a prestação principal, que continua devida. Por isso o credor pode exigir as duas coisas juntas: a pena e o cumprimento da obrigação principal. O artigo cobre duas hipóteses: (1) cláusula penal estipulada para o caso de mora; (2) cláusula penal estipulada em segurança especial de outra cláusula determinada. A escolha é do credor (\"terá o credor o arbítrio\"): ele pode exigir as duas, mas não é obrigado."
+     "texto": "O art. 411 trata da cláusula penal para a **mora** ou para garantir **uma cláusula específica**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Mora: o contrato prevê multa por atraso na entrega de uma obra. Bruno, o empreiteiro, atrasa. Ana, dona da obra, pode exigir a multa e também a conclusão da obra. Cláusula determinada: o contrato de Carla com Diego prevê multa se Diego usar a marca de Carla fora do estado combinado. Diego descumpre essa cláusula. Carla pode exigir a multa e continuar exigindo o restante do contrato."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "410",
-       "Pena para o inadimplemento total: o credor escolhe a pena ou a obrigação"
-      ],
-      [
-       "411",
-       "Pena para a mora ou cláusula determinada: pena junto com a obrigação"
-      ],
-      [
-       "412",
-       "A pena não pode exceder o valor da obrigação principal"
-      ],
-      [
-       "413",
-       "O juiz deve reduzir: cumprimento parcial ou pena manifestamente excessiva"
-      ],
-      [
-       "416",
-       "Pena sem prova de prejuízo; suplemento só se convencionado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 411?",
+     "partes": [
+      "Nesses casos, o credor pode exigir **a multa junto com o cumprimento** da obrigação principal. Elas se **somam**.\n\nExemplo: o contrato prevê multa de R$ 500 por dia de atraso na entrega da casa. A construtora entrega com 10 dias de atraso. O dono recebe a casa **e** cobra R$ 5 mil de multa.\n\nA diferença para o art. 410: a multa moratória pune o **atraso**, e não substitui a prestação. Por isso as duas convivem."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Pena para o inadimplemento total (art. 410): converte-se em alternativa a benefício do credor, que escolhe entre a pena e o cumprimento; não soma as duas. Pena para a mora ou para cláusula determinada (art. 411): o credor pode exigir a pena juntamente com a obrigação principal."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Quando se estipular a cláusula penal para o caso de mora, o credor:",
+     "alternativas": [
+      "deve escolher entre a pena e o cumprimento da obrigação.",
+      "terá o arbítrio de exigir a satisfação da pena cominada, juntamente com o desempenho da obrigação principal.",
+      "perde o direito ao cumprimento.",
+      "só pode exigir a pena se houver prejuízo.",
+      "só pode exigir metade da pena."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, estipulada a cláusula penal para o caso de mora, o credor deve escolher entre a pena e o cumprimento da obrigação principal. A alternativa é da pena compensatória (art. 410)."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "multa moratória soma-se ao cumprimento."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -24752,7 +24718,7 @@
     "q-ls-25207",
     "q-ls-25208"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-412",
@@ -24763,49 +24729,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo fixa o teto da cláusula penal: o valor da obrigação principal. A pena serve para reforçar o cumprimento e prefixar as perdas e danos, e não para dar ao credor mais do que o próprio negócio vale. O limite não pode ser afastado pelas partes: a lei diz que a pena não pode exceder o da obrigação principal, sem ressalva para estipulação expressa. O art. 413 completa a regra. Mesmo abaixo do teto, o juiz deve reduzir a pena se a obrigação foi cumprida em parte ou se o montante for manifestamente excessivo, tendo em vista a natureza e a finalidade do negócio."
+     "texto": "O art. 412 fixa um **teto** para a cláusula penal."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ana contrata com Bruno um serviço de R$ 50 mil e fixa multa de R$ 80 mil. A multa excede o valor da obrigação principal, e Ana não pode cobrar além dos R$ 50 mil. Agora, a multa é de R$ 50 mil, dentro do teto, mas Bruno já fez 80% do serviço antes de parar. O art. 412 está respeitado, e ainda assim o juiz deve reduzir a pena de forma equitativa (art. 413)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "410",
-       "Pena para o inadimplemento total: o credor escolhe a pena ou a obrigação"
-      ],
-      [
-       "411",
-       "Pena para a mora ou cláusula determinada: pena junto com a obrigação"
-      ],
-      [
-       "412",
-       "A pena não pode exceder o valor da obrigação principal"
-      ],
-      [
-       "413",
-       "O juiz deve reduzir: cumprimento parcial ou pena manifestamente excessiva"
-      ],
-      [
-       "416",
-       "Pena sem prova de prejuízo; suplemento só se convencionado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 412?",
+     "partes": [
+      "O valor da multa **não pode exceder o da obrigação principal**.\n\nExemplo: num contrato de R$ 100 mil, a multa não pode passar de R$ 100 mil. Se as partes combinarem R$ 150 mil, o excesso não vale.\n\nLeis especiais podem fixar limites menores. No **Código de Defesa do Consumidor**, por exemplo, a multa de mora nos contratos de crédito ao consumidor não pode passar de 2% (art. 52, § 1º, do CDC).\n\n**No STJ:** a cobrança de **sobre-estadia de contêineres** com valor fixo no contrato tem natureza de cláusula penal e deve ser **limitada ao valor do próprio contêiner**, salvo prova de danos adicionais (STJ, Informativo 862)."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "A cobrança de sobre-estadia pelas companhias de navegação, prevista em cláusula contratual com valor preestabelecido e caracterizada como cláusula penal, deve ser limitada ao equivalente ao valor do próprio contêiner, salvo comprovação de danos materiais adicionais (STJ, Informativo 862)."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O valor da cominação imposta na cláusula penal:",
+     "alternativas": [
+      "pode ser livremente fixado pelas partes.",
+      "não pode exceder o da obrigação principal.",
+      "não pode exceder 10% da obrigação principal.",
+      "deve ser o dobro da obrigação principal.",
+      "só pode ser fixado pelo juiz."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a cláusula penal pode exceder a obrigação principal se as partes o estipularem expressamente. O teto não cede à vontade das partes."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a multa contratual não pode passar do valor da obrigação principal."
+      }
+     ]
     }
    ],
    "juris": [
@@ -24824,7 +24776,7 @@
     "q-ls-2112",
     "q-lsc-0165"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-413",
@@ -24835,49 +24787,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo usa o verbo dever: o juiz deve reduzir a penalidade. A redução não depende de previsão no contrato. A regra é de ordem pública e vale também em contrato paritário. Há duas hipóteses, e basta uma: (1) a obrigação principal foi cumprida em parte; (2) o montante da penalidade é manifestamente excessivo. Nas duas, o critério da redução é o mesmo: a natureza e a finalidade do negócio. A redução é equitativa, ou seja, proporcional ao caso, e não a eliminação da pena."
+     "texto": "O art. 413 manda o juiz **reduzir** a cláusula penal em duas situações."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Cumprimento parcial: Bruno se obrigou a entregar 100 sacas de café a Ana e entregou 80 antes de inadimplir. A multa prevista para o inadimplemento deve ser reduzida de forma equitativa, porque Ana recebeu parte da prestação. Pena manifestamente excessiva: Carla contratou Diego para um serviço de R$ 10 mil, com multa de R$ 10 mil por qualquer atraso. Diego atrasa um dia, sem outro prejuízo para Carla. A multa está dentro do teto do art. 412, mas, se o juiz a considerar manifestamente excessiva diante da natureza e da finalidade do negócio, deve reduzi-la."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "410",
-       "Pena para o inadimplemento total: o credor escolhe a pena ou a obrigação"
-      ],
-      [
-       "411",
-       "Pena para a mora ou cláusula determinada: pena junto com a obrigação"
-      ],
-      [
-       "412",
-       "A pena não pode exceder o valor da obrigação principal"
-      ],
-      [
-       "413",
-       "O juiz deve reduzir: cumprimento parcial ou pena manifestamente excessiva"
-      ],
-      [
-       "416",
-       "Pena sem prova de prejuízo; suplemento só se convencionado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 413?",
+     "partes": [
+      "A multa **deve ser reduzida equitativamente** pelo juiz:\n\n**Se a obrigação principal foi cumprida em parte.** Exemplo: a construtora entregou 80% da obra. Não é justo cobrar a multa inteira prevista para a não entrega.\n\n**Se o valor da multa for manifestamente excessivo**, considerando a **natureza e a finalidade do negócio**. Exemplo: uma multa de 90% do valor num contrato simples de prestação de serviço pode ser excessiva.\n\n**Equitativamente** quer dizer de forma justa, proporcional ao caso.\n\nO verbo é **deve**: não é uma faculdade do juiz. Por isso a doutrina entende que as partes não podem afastar essa redução no contrato."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com o art. 412",
-     "texto": "Os dois artigos limitam a cláusula penal de formas diferentes. O art. 412 traz um teto objetivo: o valor da pena não pode exceder o da obrigação principal. O art. 413 atua mesmo abaixo desse teto: a pena pode respeitar o limite do art. 412 e ainda assim ser reduzida, se a obrigação foi cumprida em parte ou se o montante é manifestamente excessivo, tendo em vista a natureza e a finalidade do negócio."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "A penalidade deve ser reduzida equitativamente pelo juiz:",
+     "alternativas": [
+      "somente se o devedor provar caso fortuito.",
+      "se a obrigação principal tiver sido cumprida em parte, ou se o montante da penalidade for manifestamente excessivo.",
+      "somente se o credor concordar.",
+      "nunca, pois a cláusula penal é imutável.",
+      "somente nos contratos de consumo."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, cumprida em parte a obrigação principal, a redução da cláusula penal depende de previsão expressa no contrato. Ou que, em contrato civil paritário, a pena não pode ser reduzida porque as partes negociaram em igualdade. A regra é de ordem pública e vale também em contrato paritário."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o juiz deve reduzir a multa se houve cumprimento parcial ou se ela for manifestamente excessiva."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -24890,7 +24828,7 @@
     "q-sim-0260",
     "q-sim-0284"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-414",
@@ -24901,15 +24839,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na obrigação indivisível, a falta de um devedor faz todos incorrerem na pena. Mas a cobrança é diferente. Do culpado, o credor pode exigir a pena inteira. De cada um dos outros, só a quota. O parágrafo único reserva aos não culpados ação regressiva contra quem deu causa à pena."
+     "texto": "O art. 414 trata da multa quando há **vários devedores** de obrigação **indivisível**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Três devedores de obrigação indivisível; só um descumpriu, por culpa. A pena pode ser cobrada inteira do culpado, e de cada um dos outros apenas a sua quota. Quem pagou a quota cobra depois do culpado."
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "Se **um** dos devedores descumpre:\n- **todos** incorrem na pena;\n- mas ela só pode ser cobrada **por inteiro do culpado**;\n- cada um dos outros responde **só pela sua quota**.\n\nExemplo: Ana, Bruno e Carla deviam entregar juntos um cavalo, com multa de R$ 9 mil. Por culpa de Ana, o cavalo não foi entregue. O credor pode cobrar os R$ 9 mil de Ana, ou R$ 3 mil de Bruno e R$ 3 mil de Carla."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a pena pode ser exigida integralmente de qualquer dos devedores."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único",
+     "partes": [
+      "Os **não culpados** que pagarem têm **ação regressiva** contra o culpado. Bruno e Carla podem cobrar de Ana o que pagaram."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sendo indivisível a obrigação, caindo em falta um dos devedores:",
+     "alternativas": [
+      "só o culpado incorre na pena.",
+      "todos incorrem na pena, mas ela só se pode demandar integralmente do culpado, respondendo cada um dos outros somente pela sua quota.",
+      "todos respondem pela pena integral, solidariamente.",
+      "a pena se extingue.",
+      "o credor só pode cobrar dos não culpados."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "obrigação indivisível: todos incorrem na multa; o culpado paga o todo, os outros só a sua quota (e cobram dele depois)."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -24923,7 +24888,7 @@
     "q-ls-25211",
     "q-ls-25285"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-415",
@@ -24934,32 +24899,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na obrigação divisível, cada devedor pode cumprir a sua parte separadamente. Por isso a pena acompanha a parte de quem falhou: só incorre nela o devedor, ou o herdeiro do devedor, que infringiu a obrigação, e na proporção da sua parte. Quem cumpriu não paga nada. A regra é diferente da obrigação indivisível (art. 414), em que a falta de um faz todos incorrerem na pena, embora ela só possa ser exigida integralmente do culpado e os outros respondam pela quota, com ação regressiva contra ele."
+     "texto": "O art. 415 trata da multa na obrigação **divisível**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Pedro devia a Ana 100 sacas de café, com multa de R$ 10 mil pelo descumprimento. Pedro morre, e os filhos Lucas e Marina, herdeiros em partes iguais, passam a dever 50 sacas cada. Marina entrega as suas 50. Lucas não entrega nada. Só Lucas incorre na pena, e na proporção da sua parte: R$ 5 mil. Marina não paga nada."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Obrigação",
-      "Quem incorre na pena"
-     ],
-     "linhas": [
-      [
-       "Indivisível (art. 414)",
-       "Todos; integral só do culpado, os outros pela quota, com regresso contra o culpado"
-      ],
-      [
-       "Divisível (art. 415)",
-       "Só o infrator, na proporção da sua parte"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 415?",
+     "partes": [
+      "Na obrigação **divisível**, só incorre na pena **o devedor ou herdeiro que a infringir**, e **proporcionalmente à sua parte**.\n\nExemplo: Ana, Bruno e Carla devem R$ 30 mil, divisível, R$ 10 mil cada, com multa de 10%. Só Ana atrasa. Só Ana paga multa, e só sobre a parte dela: R$ 1 mil.\n\nCompare com o art. 414: na indivisível, todos incorrem na pena (pelo menos na sua quota); na divisível, só o culpado."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Aplicar à obrigação divisível a regra da indivisível, dizendo que todos os devedores incorrem na pena se um deles a infringir."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Quando a obrigação for divisível:",
+     "alternativas": [
+      "todos os devedores incorrem na pena integral.",
+      "só incorre na pena o devedor ou o herdeiro do devedor que a infringir, e proporcionalmente à sua parte na obrigação.",
+      "ninguém incorre na pena.",
+      "o culpado paga a pena integral pela obrigação toda.",
+      "a pena é dividida entre todos, igualmente."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "obrigação divisível: só o culpado paga a multa, e só sobre a parte dele."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -24971,7 +24939,7 @@
     "q-ls-25212",
     "q-ls-25213"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-416",
@@ -24982,48 +24950,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A cláusula penal fixa de antemão o valor das perdas e danos. Por isso o caput dispensa o credor de alegar prejuízo: o devedor incorre na pena de pleno direito, desde que, culposamente, deixe de cumprir a obrigação ou se constitua em mora (art. 408). O parágrafo único trata do prejuízo maior que a pena. A regra é que o credor fica com a pena e não pode exigir indenização suplementar. A exceção exige convenção: se as partes previram a indenização suplementar, a pena vale como mínimo da indenização, e cabe ao credor provar o prejuízo que excede a pena."
+     "texto": "O art. 416 mostra a grande vantagem da cláusula penal: **dispensar a prova do prejuízo**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: o contrato fixa multa de R$ 10 mil se Bruno não entregar a obra. Bruno não entrega, por culpa dele. Ana cobra os R$ 10 mil sem precisar alegar prejuízo. Parágrafo único: o prejuízo de Ana foi de R$ 30 mil. Se o contrato não previu indenização suplementar, Ana fica só com os R$ 10 mil. Se previu, os R$ 10 mil são o mínimo, e Ana pode cobrar a diferença, provando os R$ 20 mil de prejuízo excedente."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "410",
-       "Pena para o inadimplemento total: o credor escolhe a pena ou a obrigação"
-      ],
-      [
-       "411",
-       "Pena para a mora ou cláusula determinada: pena junto com a obrigação"
-      ],
-      [
-       "412",
-       "A pena não pode exceder o valor da obrigação principal"
-      ],
-      [
-       "413",
-       "O juiz deve reduzir: cumprimento parcial ou pena manifestamente excessiva"
-      ],
-      [
-       "416",
-       "Pena sem prova de prejuízo; suplemento só se convencionado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "Para exigir a multa, o credor **não precisa alegar prejuízo**. Basta o descumprimento culposo (art. 408)."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Indenização além do valor prefixado, em três artigos. Cláusula penal (art. 416, parágrafo único): só se convencionada; a pena vale como mínimo e o credor prova o excedente. Obrigação em dinheiro sem pena convencional (art. 404, parágrafo único): o juiz pode conceder indenização suplementar se provado que os juros da mora não cobrem o prejuízo. Arras confirmatórias (art. 419): a parte inocente pode pedir indenização suplementar se provar maior prejuízo, sem exigência de convenção; as arras valem como taxa mínima."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: e se o prejuízo for maior?",
+     "partes": [
+      "**Regra:** mesmo que o prejuízo seja maior que a multa, o credor **não pode** pedir indenização suplementar, **se isso não foi combinado**. A multa funciona como **teto** da indenização.\n\n**Exceção:** se o contrato **previu** a indenização suplementar, a multa vale como **mínimo**, e o credor pode pedir o restante, **provando** o prejuízo excedente.\n\nExemplo: o contrato prevê multa de R$ 10 mil, e o credor tem prejuízo de R$ 25 mil. Sem cláusula de indenização suplementar, recebe só R$ 10 mil. Com essa cláusula, recebe os R$ 10 mil e pode cobrar os outros R$ 15 mil, se provar."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, se o prejuízo exceder a cláusula penal, o credor pode exigir indenização suplementar provando o excedente, ainda que nada tenha sido convencionado a respeito. Sem convenção, não pode."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Ainda que o prejuízo exceda ao previsto na cláusula penal:",
+     "alternativas": [
+      "o credor pode sempre exigir indenização suplementar.",
+      "não pode o credor exigir indenização suplementar se assim não foi convencionado.",
+      "a multa é anulada.",
+      "o juiz deve dobrar a multa.",
+      "o credor deve escolher entre a multa e a indenização."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a multa dispensa provar prejuízo; prejuízo maior só se cobra se o contrato previu, e aí a multa é o mínimo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -25035,7 +24997,7 @@
     "q-ls-2113",
     "q-lsc-0178"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-417",
@@ -25046,54 +25008,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Arras, ou sinal, são o que uma parte dá à outra na conclusão do contrato. O artigo diz o que acontece com elas quando o contrato é cumprido. Os requisitos são: (1) entrega na conclusão do contrato; (2) a título de arras; (3) de dinheiro ou outro bem móvel. Não precisam ser dinheiro. Executado o contrato, o destino das arras depende do gênero: (a) se são do mesmo gênero da prestação principal, são computadas nela, ou seja, abatidas; (b) se não são, são restituídas a quem as deu. Os arts. 418 e 419 tratam da inexecução, e o art. 420 do contrato com direito de arrependimento."
+     "texto": "Os arts. 417 a 420 tratam das **arras** (ou **sinal**)."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Mesmo gênero: na compra de um carro por R$ 50 mil, Bruno deu R$ 5 mil de sinal a Ana. Cumprido o contrato, os R$ 5 mil são computados no preço, e Bruno paga os R$ 45 mil restantes. Gênero diferente: Carla comprou de Diego uma moto paga em dinheiro e deu como sinal um relógio. Cumprido o contrato, Carla paga o preço inteiro, e o relógio lhe é restituído."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Situação",
-      "Efeito"
-     ],
-     "linhas": [
-      [
-       "417",
-       "Contrato executado",
-       "Arras restituídas, ou computadas na prestação se do mesmo gênero da principal"
-      ],
-      [
-       "418, I",
-       "Não cumpre quem deu as arras",
-       "A outra parte desfaz o contrato e retém as arras"
-      ],
-      [
-       "418, II",
-       "Não cumpre quem recebeu as arras",
-       "Quem as deu desfaz o contrato e exige a devolução mais o equivalente, com atualização monetária, juros e honorários"
-      ],
-      [
-       "419",
-       "Parte inocente, com maior prejuízo",
-       "Indenização suplementar ou execução do contrato com perdas e danos; arras como mínimo"
-      ],
-      [
-       "420",
-       "Direito de arrependimento",
-       "Quem deu perde; quem recebeu devolve mais o equivalente; sem indenização suplementar"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que são arras?",
+     "partes": [
+      "**Arras** são o **dinheiro ou bem móvel** que uma parte entrega à outra **no momento em que o contrato é fechado**. O nome popular é **sinal**.\n\nElas podem ser:\n- **confirmatórias:** confirmam que o negócio foi fechado e servem como início de pagamento (arts. 417 a 419);\n- **penitenciais:** quando o contrato prevê o **direito de arrependimento**, servem como o preço para desistir (art. 420)."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Arras confirmatórias (arts. 417 a 419): confirmam o negócio. Se uma parte não cumpre, a outra pode reter as arras ou exigi-las com o equivalente (art. 418), e a parte inocente pode pedir indenização suplementar se provar maior prejuízo ou exigir a execução do contrato (art. 419). Arras penitenciais (art. 420): o contrato prevê direito de arrependimento; as arras têm função unicamente indenizatória e não há indenização suplementar."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 417?",
+     "partes": [
+      "Se o contrato for **cumprido**, as arras devem ser:\n- **restituídas** a quem as deu; ou\n- **computadas na prestação** devida (abatidas do preço), se forem **do mesmo gênero** da principal.\n\nExemplo: Daniel compra um carro de Elisa por R$ 50 mil e dá R$ 5 mil de sinal. Na entrega do carro, paga os R$ 45 mil restantes: o sinal foi computado no preço."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que as arras dadas na conclusão do contrato podem consistir somente em dinheiro. Podem ser dinheiro ou outro bem móvel."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "As arras, em caso de execução do contrato:",
+     "alternativas": [
+      "ficam sempre com quem as recebeu, além do preço.",
+      "deverão ser restituídas ou computadas na prestação devida, se do mesmo gênero da principal.",
+      "são devolvidas em dobro.",
+      "são perdidas por quem as deu.",
+      "são entregues ao Estado."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "arras (sinal) confirmam o negócio; cumprido o contrato, voltam a quem deu ou abatem o preço."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -25105,7 +25055,7 @@
     "q-ls-25214",
     "q-ls-25215"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-418",
@@ -25116,55 +25066,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo, com a redação em incisos dada pela Lei 14.905/2024, diz o que acontece com as arras quando o contrato não é cumprido. A posição de cada parte decide o efeito. Inciso I: se quem deu as arras não cumpre, a outra parte pode ter o contrato por desfeito e ficar com elas. Inciso II: se quem recebeu as arras não cumpre, quem as deu pode haver o contrato por desfeito e exigir a devolução mais o equivalente, com atualização monetária, juros e honorários de advogado. Assim, nos dois lados, o inadimplente perde o valor das arras. O verbo é \"poderá\": desfazer o contrato é uma opção da parte inocente, que pode preferir o que prevê o art. 419."
+     "texto": "O art. 418 diz o que acontece com as arras quando o contrato **não é cumprido**. A redação atual veio com a Lei 14.905/2024."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: Ana deu R$ 10 mil de sinal a Bruno pela compra de um terreno e depois desistiu do negócio sem justa causa. Bruno pode ter o contrato por desfeito e ficar com os R$ 10 mil. Inciso II: foi Bruno, que recebeu o sinal, quem desistiu sem justa causa. Ana pode ter o contrato por desfeito e exigir os R$ 10 mil mais o equivalente, R$ 20 mil no total, com atualização monetária, juros e honorários de advogado."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Situação",
-      "Efeito"
-     ],
-     "linhas": [
-      [
-       "417",
-       "Contrato executado",
-       "Arras restituídas, ou computadas na prestação se do mesmo gênero da principal"
-      ],
-      [
-       "418, I",
-       "Não cumpre quem deu as arras",
-       "A outra parte desfaz o contrato e retém as arras"
-      ],
-      [
-       "418, II",
-       "Não cumpre quem recebeu as arras",
-       "Quem as deu desfaz o contrato e exige a devolução mais o equivalente, com atualização monetária, juros e honorários"
-      ],
-      [
-       "419",
-       "Parte inocente, com maior prejuízo",
-       "Indenização suplementar ou execução do contrato com perdas e danos; arras como mínimo"
-      ],
-      [
-       "420",
-       "Direito de arrependimento",
-       "Quem deu perde; quem recebeu devolve mais o equivalente; sem indenização suplementar"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 418?",
+     "partes": [
+      "**I. Quem deu as arras descumpre:** a outra parte pode ter o contrato **por desfeito** e **ficar com as arras**.\n\nExemplo: Daniel deu R$ 5 mil de sinal e desistiu sem motivo. Elisa desfaz o negócio e fica com os R$ 5 mil.\n\n**II. Quem recebeu as arras descumpre:** quem as deu pode ter o contrato por desfeito e exigir a **devolução das arras mais o equivalente**, com **atualização monetária, juros e honorários de advogado**.\n\nExemplo: Elisa recebeu o sinal de R$ 5 mil e vendeu o carro a outro. Daniel pode desfazer o negócio e exigir R$ 10 mil (os R$ 5 mil devolvidos mais R$ 5 mil de equivalente), corrigidos, com juros e honorários."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 419 e 420",
-     "texto": "O art. 419 abre outras saídas à parte inocente: pedir indenização suplementar, se provar maior prejuízo, ou exigir a execução do contrato com perdas e danos, valendo as arras como mínimo. O art. 420 trata do contrato com direito de arrependimento: quem deu as arras as perde, e quem as recebeu as devolve mais o equivalente, sem indenização suplementar. Note a diferença de texto: o art. 418, II, acrescenta atualização monetária, juros e honorários de advogado; o art. 420 fala só em devolver as arras mais o equivalente."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Na inexecução do contrato por parte de quem recebeu as arras:",
+     "alternativas": [
+      "quem as deu perde as arras.",
+      "quem as deu poderá haver o contrato por desfeito e exigir a sua devolução mais o equivalente, com atualização monetária, juros e honorários de advogado.",
+      "quem as deu só pode exigir a devolução simples.",
+      "o contrato continua obrigatório.",
+      "as arras são divididas entre as partes."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Inverter as posições: dizer que, se quem deu as arras não cumpre, a outra parte pode desfazer o contrato e deve devolvê-las em dobro. Ou dizer que, se quem recebeu as arras não cumpre, quem as deu só pode exigir a devolução simples, sem acréscimos."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "quem deu o sinal e desiste, perde-o; quem recebeu e desiste, devolve em dobro (com correção, juros e honorários)."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -25178,7 +25108,7 @@
     "q-ls-25218",
     "q-ls-25219"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-419",
@@ -25189,54 +25119,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O art. 418 garante à parte inocente, no mínimo, o valor das arras. O art. 419 mostra que esse valor é piso, e não teto. A 1ª parte permite pedir indenização suplementar, com dois requisitos: (1) ser a parte inocente; (2) provar prejuízo maior que as arras. As arras valem como taxa mínima, e a lei não exige que essa indenização tenha sido convencionada. Sem prova de maior prejuízo, a parte inocente fica com o que lhe dá o art. 418. A 2ª parte permite exigir a execução do contrato, com as perdas e danos, e também aí as arras valem como o mínimo da indenização. Essas regras são das arras confirmatórias; com direito de arrependimento, aplica-se o art. 420."
+     "texto": "O art. 419 completa o art. 418 a favor da **parte inocente**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "1ª parte: Ana deu R$ 10 mil de sinal a Bruno pela compra de uma loja, e Bruno desistiu sem justa causa. Ana prova que, por isso, perdeu R$ 30 mil. Ela pode pedir indenização suplementar, e os R$ 10 mil das arras valem como taxa mínima. 2ª parte: em vez de desfazer o negócio, Ana quer a loja. Ela pode exigir a execução do contrato, com perdas e danos, e os R$ 10 mil valem como o mínimo da indenização."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Situação",
-      "Efeito"
-     ],
-     "linhas": [
-      [
-       "417",
-       "Contrato executado",
-       "Arras restituídas, ou computadas na prestação se do mesmo gênero da principal"
-      ],
-      [
-       "418, I",
-       "Não cumpre quem deu as arras",
-       "A outra parte desfaz o contrato e retém as arras"
-      ],
-      [
-       "418, II",
-       "Não cumpre quem recebeu as arras",
-       "Quem as deu desfaz o contrato e exige a devolução mais o equivalente, com atualização monetária, juros e honorários"
-      ],
-      [
-       "419",
-       "Parte inocente, com maior prejuízo",
-       "Indenização suplementar ou execução do contrato com perdas e danos; arras como mínimo"
-      ],
-      [
-       "420",
-       "Direito de arrependimento",
-       "Quem deu perde; quem recebeu devolve mais o equivalente; sem indenização suplementar"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 419?",
+     "partes": [
+      "A parte inocente pode:\n\n**Pedir indenização suplementar**, se **provar prejuízo maior**. As arras valem como **taxa mínima** (o piso) da indenização.\n\n**Exigir a execução do contrato** (o cumprimento), **com perdas e danos**, valendo as arras como **mínimo** da indenização.\n\nExemplo: Elisa desistiu de vender o carro a Daniel, que tinha dado R$ 5 mil de sinal. Daniel teve de comprar outro carro igual por R$ 8 mil a mais. Ele pode cobrar esse prejuízo maior, provando-o. Ou pode exigir que Elisa cumpra o contrato e entregue o carro, com perdas e danos.\n\nIsso só vale para as arras **confirmatórias**. Nas **penitenciais** (art. 420), não cabe indenização suplementar."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Nas arras confirmatórias (arts. 418 e 419), cabe indenização suplementar se a parte inocente provar maior prejuízo. Nas arras penitenciais, com direito de arrependimento (art. 420), não cabe indenização suplementar em nenhum dos lados. Na cláusula penal (art. 416, parágrafo único), a indenização suplementar depende de convenção."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Nas arras confirmatórias, a parte inocente:",
+     "alternativas": [
+      "só pode reter as arras, sem mais nada pedir.",
+      "pode pedir indenização suplementar, se provar maior prejuízo, valendo as arras como taxa mínima.",
+      "não pode exigir a execução do contrato.",
+      "perde as arras.",
+      "só pode pedir a metade das arras."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, havendo arras confirmatórias, a parte inocente pode reter o sinal, mas não pode exigir a execução do contrato. Ela pode exigir a execução, com perdas e danos, valendo as arras como mínimo."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "arras confirmatórias: a parte inocente pode pedir prejuízo maior ou o cumprimento, com as arras como mínimo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -25248,7 +25159,7 @@
     "q-ls-25220",
     "q-ls-25221"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-420",
@@ -25259,59 +25170,65 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quando o contrato prevê direito de arrependimento, desistir deixa de ser inadimplemento: é um direito da parte. As arras passam a ser o preço desse arrependimento, e por isso a lei diz que têm função unicamente indenizatória. Os requisitos são: (1) arras dadas na conclusão do contrato (art. 417); (2) cláusula que estipule o direito de arrependimento para qualquer das partes. Os efeitos: quem deu as arras e se arrepende as perde em benefício da outra parte; quem as recebeu e se arrepende as devolve mais o equivalente. Em ambos os casos, não há indenização suplementar. Sem a cláusula de arrependimento, as arras seguem os arts. 417 a 419, e a parte inocente pode pedir indenização suplementar, se provar maior prejuízo, ou exigir a execução do contrato (art. 419)."
+     "texto": "O art. 420 trata das **arras penitenciais**: as que acompanham o **direito de arrependimento**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O contrato de compra de um apartamento previa direito de arrependimento, e Ana deu R$ 10 mil de sinal a Bruno. Se Ana se arrepender, perde os R$ 10 mil. Se Bruno se arrepender, devolve R$ 20 mil. Nenhum dos dois pode pedir indenização além disso, ainda que prove prejuízo maior. Sem a cláusula de arrependimento, a desistência de Bruno seria inexecução: Ana poderia desfazer o contrato e exigir a devolução mais o equivalente, com atualização monetária, juros e honorários (art. 418, II), e, se provar maior prejuízo, pedir indenização suplementar, valendo as arras como taxa mínima (art. 419); ou exigir a execução do contrato, com perdas e danos (art. 419)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Situação",
-      "Efeito"
-     ],
-     "linhas": [
-      [
-       "417",
-       "Contrato executado",
-       "Arras restituídas, ou computadas na prestação se do mesmo gênero da principal"
-      ],
-      [
-       "418, I",
-       "Não cumpre quem deu as arras",
-       "A outra parte desfaz o contrato e retém as arras"
-      ],
-      [
-       "418, II",
-       "Não cumpre quem recebeu as arras",
-       "Quem as deu desfaz o contrato e exige a devolução mais o equivalente, com atualização monetária, juros e honorários"
-      ],
-      [
-       "419",
-       "Parte inocente, com maior prejuízo",
-       "Indenização suplementar ou execução do contrato com perdas e danos; arras como mínimo"
-      ],
-      [
-       "420",
-       "Direito de arrependimento",
-       "Quem deu perde; quem recebeu devolve mais o equivalente; sem indenização suplementar"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 420?",
+     "partes": [
+      "Se o contrato prevê **direito de arrependimento** para qualquer das partes, as arras têm função **unicamente indenizatória**: são o **preço da desistência**.\n- **quem deu** as arras e desiste **perde-as** para a outra parte;\n- **quem recebeu** e desiste **devolve-as mais o equivalente**.\n\n**Não há indenização suplementar**, em nenhum dos casos.\n\nExemplo: o contrato de compra de um apartamento permite que qualquer parte desista, e Fábio deu R$ 20 mil de sinal. Se Fábio desistir, perde os R$ 20 mil. Se a vendedora desistir, devolve R$ 40 mil. E ninguém pode pedir mais nada.\n\n**No STF:** no compromisso de compra e venda com **cláusula de arrependimento**, a devolução do sinal por quem o deu, ou a restituição em dobro por quem o recebeu, **exclui indenização maior** a título de perdas e danos, salvo os juros moratórios e os encargos do processo (Súmula 412 do STF)."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STF",
-     "texto": "No compromisso de compra e venda com cláusula de arrependimento, a devolução do sinal por quem o deu, ou a sua restituição em dobro por quem o recebeu, exclui indenização maior a título de perdas e danos, salvo os juros moratórios e os encargos do processo (Súmula 412 do STF)."
+     "tipo": "secao",
+     "titulo": "2. Leitura com os vizinhos",
+     "partes": [
+      {
+       "colunas": [
+        "Ponto",
+        "Arras confirmatórias (arts. 417 a 419)",
+        "Arras penitenciais (art. 420)"
+       ],
+       "linhas": [
+        [
+         "Arrependimento",
+         "Não previsto",
+         "Previsto no contrato"
+        ],
+        [
+         "Desistência",
+         "É descumprimento",
+         "É exercício de um direito"
+        ],
+        [
+         "Indenização suplementar",
+         "Cabe, provando-se o prejuízo",
+         "Não cabe"
+        ]
+       ]
+      }
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Arras confirmatórias (arts. 417 a 419): confirmam o negócio, e não há direito de desistir. Se uma parte não cumpre, a outra retém as arras ou as exige com o equivalente (art. 418), e a parte inocente pode pedir indenização suplementar, provando maior prejuízo, ou exigir a execução do contrato (art. 419). Arras penitenciais (art. 420): o contrato prevê direito de arrependimento; as arras são a única indenização, e não há indenização suplementar."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se no contrato for estipulado o direito de arrependimento para qualquer das partes, as arras:",
+     "alternativas": [
+      "terão função confirmatória e admitem indenização suplementar.",
+      "terão função unicamente indenizatória, não havendo direito a indenização suplementar.",
+      "serão sempre devolvidas sem acréscimo.",
+      "perdem qualquer efeito.",
+      "deverão ser depositadas em juízo."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Admitir indenização suplementar nas arras penitenciais, para quem prova prejuízo maior que o sinal, ou dizer que, no compromisso com cláusula de arrependimento, a devolução do sinal não exclui indenização maior a título de perdas e danos. Ela exclui, salvo os juros moratórios e os encargos do processo."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "com direito de arrependimento, o sinal é o preço da desistência: quem deu perde, quem recebeu devolve em dobro, e nada mais."
+      }
+     ]
     }
    ],
    "juris": [
@@ -25331,7 +25248,7 @@
     "q-ls-25223",
     "q-lsc-0166"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-421",
