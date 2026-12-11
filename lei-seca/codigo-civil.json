@@ -37125,36 +37125,56 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O caput admite duas modalidades: o empreiteiro entra só com o trabalho (empreitada de lavor) ou com trabalho e materiais (empreitada mista). A escolha não é neutra: os riscos da obra seguem regras diferentes em cada uma (arts. 611 a 613). Por isso o § 1º diz que a obrigação de fornecer materiais não se presume: resulta da lei ou da vontade das partes. No silêncio do contrato, e sem lei que a imponha, o dono não pode exigir que o empreiteiro forneça os materiais. O § 2º separa projeto e execução: quem é contratado para elaborar o projeto não fica obrigado a executá-lo nem a fiscalizar a execução."
+     "texto": "Os arts. 610 a 626 tratam da **empreitada**: o contrato em que alguém se obriga a fazer uma **obra** pronta, mediante preço."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: Sérgio contrata o pedreiro Ivan para construir um muro. Se Sérgio compra os tijolos e Ivan entra só com o trabalho, a empreitada é de lavor; se Ivan fornece trabalho e tijolos, é mista. § 1º: o contrato nada diz sobre materiais, e nenhuma lei impõe esse fornecimento; Sérgio não pode exigir que Ivan compre os tijolos. § 2º: Sérgio contrata a arquiteta Laura só para elaborar o projeto de uma casa. Ela não fica obrigada a executar a obra nem a fiscalizá-la."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Modalidade",
-      "Riscos da obra"
-     ],
-     "linhas": [
-      [
-       "Empreiteiro fornece materiais (611)",
-       "Correm por conta dele até a entrega a contento; se o dono está em mora de receber, por conta do dono"
-      ],
-      [
-       "Empreiteiro só forneceu mão de obra (612)",
-       "Os riscos em que ele não tiver culpa correm por conta do dono"
-      ],
-      [
-       "Unicamente de lavor, coisa perece antes da entrega (613)",
-       "Sem mora do dono nem culpa do empreiteiro, este perde a retribuição, salvo se provar que a perda resultou de defeito dos materiais e que reclamou em tempo contra a quantidade ou qualidade deles"
-      ]
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Empreiteiro:** quem faz a obra.\n- **Dono da obra** (ou comitente): quem encomenda e paga.\n- **Empreitada** x **prestação de serviço**: na prestação de serviço, paga-se a **atividade** (as horas, os dias de trabalho); na empreitada, paga-se o **resultado** (a obra pronta)."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o empreiteiro deve sempre fornecer os materiais, além do trabalho; que a obrigação de fornecer materiais se presume no silêncio do contrato; ou que o contrato para elaborar um projeto não obriga a executá-lo, mas implica, ao menos, a obrigação de fiscalizar a execução."
+     "tipo": "secao",
+     "titulo": "2. O caput: duas espécies",
+     "partes": [
+      "O empreiteiro pode contribuir:\n\n- **só com o trabalho**: é a **empreitada de lavor** (ou de mão de obra). O dono fornece os materiais.\n- **com o trabalho e os materiais**: é a **empreitada mista** (ou de materiais).\n\nExemplo: Marcelo contrata Ademir para construir um muro. Se Marcelo compra tijolos e cimento e Ademir só trabalha, é empreitada de lavor. Se Ademir compra tudo e entrega o muro pronto, é empreitada mista."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O § 1º: fornecer materiais não se presume",
+     "partes": [
+      "A obrigação de fornecer os materiais **não se presume**: ela tem de vir da **lei** ou da **vontade das partes**. Na dúvida, a empreitada é **só de lavor**."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "4. O § 2º: fazer o projeto não obriga a executá-lo",
+     "partes": [
+      "O contrato para **elaborar um projeto** (por exemplo, a planta de uma casa) **não obriga** o autor a **executar** a obra nem a **fiscalizá-la**.\n\nExemplo: a arquiteta Bianca fez o projeto da casa de Marcelo. Ela não tem de construir a casa nem acompanhar a obra, a menos que isso também tenha sido contratado."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "5. Questão para fixação",
+     "enunciado": "Na empreitada, a obrigação de fornecer os materiais:",
+     "alternativas": [
+      "presume-se sempre do empreiteiro.",
+      "não se presume; resulta da lei ou da vontade das partes.",
+      "é sempre do dono da obra, sem exceção.",
+      "é dividida entre as partes.",
+      "presume-se do empreiteiro se a obra for de grande porte."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "empreitada de lavor (só trabalho) ou mista (trabalho e materiais); materiais só por lei ou acordo; quem faz o projeto não fica obrigado a construir."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37170,7 +37190,7 @@
     "q-ls-18123",
     "q-ls-19132"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-611",
@@ -37181,15 +37201,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na empreitada mista, o empreiteiro fornece os materiais e suporta os riscos até a entrega da obra a contento de quem a encomendou. A exceção é a mora do dono em receber: se ele se atrasa em receber a obra, os riscos passam para ele."
+     "texto": "O art. 611 diz quem sofre a perda da obra na **empreitada mista**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Na empreitada com materiais, a obra desaba num temporal antes da entrega, sem mora do dono. O prejuízo é do empreiteiro. Se o dono estivesse atrasado em receber a obra pronta, o prejuízo seria do dono."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Quando o empreiteiro fornece os materiais, os **riscos** correm por conta **dele** até a **entrega** da obra, **a contento** de quem a encomendou (ou seja, entregue e aceita).\n\n**Exceção:** se o dono estiver **em mora de receber** (atrasado para receber a obra), os riscos passam para **ele**.\n\nExemplo: Ademir está construindo o muro com materiais próprios. Uma enxurrada derruba o muro antes da entrega. O prejuízo é de Ademir: ele terá de refazer sem receber a mais.\n\nMas se o muro ficou pronto em 1º de maio, Ademir chamou Marcelo para receber, e Marcelo, sem motivo, não apareceu; se a enxurrada vem em 10 de maio, o prejuízo é de Marcelo."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que os riscos continuam com o empreiteiro mesmo que o dono esteja em mora de receber."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque, na empreitada mista, o empreiteiro é dono dos materiais até a entrega. A obra, antes de entregue, é um conjunto de coisas dele."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Quando o empreiteiro fornece os materiais, os riscos correm por sua conta:",
+     "alternativas": [
+      "apenas até o início da obra.",
+      "até o momento da entrega da obra a contento de quem a encomendou, se este não estiver em mora de receber.",
+      "em nenhum momento.",
+      "até o pagamento integral do preço.",
+      "até cinco anos após a entrega."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "empreitada mista: o risco é do empreiteiro até a entrega, salvo se o dono atrasou para receber."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37201,7 +37248,7 @@
     "q-ls-18124",
     "q-ls-18125"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-612",
@@ -37212,15 +37259,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na empreitada de lavor, os materiais são do dono, e por isso os riscos sem culpa do empreiteiro são do dono. Se houver culpa do empreiteiro, ele responde. O art. 613 completa a regra, tratando da retribuição do empreiteiro quando a coisa perece."
+     "texto": "O art. 612 trata dos riscos na **empreitada de lavor**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Na empreitada só de mão de obra, o material do dono é destruído por uma enchente, sem culpa do empreiteiro. O prejuízo dos materiais é do dono."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se o empreiteiro **só forneceu mão de obra**, **todos os riscos em que ele não tiver culpa** correm por conta do **dono**.\n\nExemplo: Marcelo comprou os tijolos e o cimento, e Ademir só trabalhou. A enxurrada derruba o muro antes da entrega. Os materiais perdidos são de Marcelo, que suporta essa perda."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, na empreitada de lavor, os riscos sem culpa do empreiteiro correm por conta dele até a entrega."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque os materiais pertenciam ao dono. Pela regra geral, a coisa se perde para o dono. Se Ademir tivesse culpa (fez a base malfeita e por isso o muro caiu), aí responderia."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. E o pagamento do empreiteiro?",
+     "partes": [
+      "Ver o art. 613, que resolve se Ademir recebe pelo trabalho perdido."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Na empreitada unicamente de lavor, os riscos em que o empreiteiro não tiver culpa correm por conta:",
+     "alternativas": [
+      "do empreiteiro.",
+      "do dono da obra.",
+      "de ambos, em partes iguais.",
+      "do fornecedor dos materiais.",
+      "de quem estiver na posse da obra."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "empreitada de lavor: sem culpa do empreiteiro, a perda dos materiais é do dono."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37232,7 +37313,7 @@
     "q-ls-18126",
     "q-ls-18127"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-613",
@@ -37243,15 +37324,64 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O dono perde os materiais (art. 612), e o empreiteiro perde a retribuição pelo trabalho: cada um suporta o que é seu. O empreiteiro só conserva a retribuição se provar duas coisas: que a perda resultou de defeito dos materiais e que reclamou a tempo contra a quantidade ou qualidade deles. Os requisitos são cumulativos."
+     "texto": "O art. 613 completa o art. 612."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Na empreitada de lavor, um muro desaba antes da entrega, sem culpa de ninguém. O empreiteiro perde a retribuição. Se provar que o cimento fornecido pelo dono era ruim e que reclamou disso por escrito antes, conserva o direito de receber."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Na empreitada **só de lavor**, se a coisa **perecer** (se perder) **antes da entrega**, **sem mora do dono** e **sem culpa do empreiteiro**, o empreiteiro **perde a retribuição** (o pagamento pelo trabalho).\n\n**Exceção:** ele recebe se **provar** que:\n\n- a perda resultou de **defeito dos materiais**; **e**\n- ele **reclamou a tempo** contra a quantidade ou a qualidade desses materiais."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o empreiteiro conserva a retribuição bastando provar o defeito dos materiais."
+     "tipo": "secao",
+     "titulo": "2. Exemplos",
+     "partes": [
+      "- A enxurrada derrubou o muro: Marcelo perde os materiais (art. 612) e Ademir perde o pagamento pelo trabalho (art. 613). Cada um perde o que colocou.\n- O muro caiu porque o cimento que Marcelo comprou era de péssima qualidade, e Ademir tinha avisado por escrito: Ademir recebe pelo trabalho."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. A lógica",
+     "partes": [
+      {
+       "colunas": [
+        "Quem perde o quê, sem culpa de ninguém",
+        "Na empreitada de lavor"
+       ],
+       "linhas": [
+        [
+         "Os materiais",
+         "O dono (art. 612)"
+        ],
+        [
+         "O trabalho",
+         "O empreiteiro (art. 613), salvo defeito dos materiais que ele apontou a tempo"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Na empreitada de lavor, perecendo a coisa antes de entregue, sem mora do dono nem culpa do empreiteiro, este:",
+     "alternativas": [
+      "receberá a retribuição integral.",
+      "perderá a retribuição, salvo se provar que a perda resultou de defeito dos materiais e que em tempo reclamara contra sua quantidade ou qualidade.",
+      "receberá metade da retribuição.",
+      "deverá indenizar o dono pelos materiais.",
+      "terá direito a refazer a obra às custas do dono."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "obra de lavor perdida sem culpa: o dono perde o material e o empreiteiro perde o trabalho, salvo material defeituoso que ele denunciou a tempo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37263,7 +37393,7 @@
     "q-ls-18128",
     "q-ls-18129"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-614",
@@ -37274,20 +37404,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O caput permite ao empreiteiro não esperar o fim da obra para receber. Basta uma das duas condições: (1) a obra consta de partes distintas; ou (2) é das que se determinam por medida. Nesses casos, ele pode exigir a verificação por partes ou por medida e o pagamento na proporção do que executou. Os parágrafos criam duas presunções de verificação. § 1º: tudo o que se pagou presume-se verificado. § 2º: o que se mediu presume-se verificado se, em trinta dias a contar da medição, o dono da obra ou quem a fiscaliza não denunciar vícios ou defeitos."
+     "texto": "O art. 614 trata de obras que podem ser **medidas** ou divididas em **etapas**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: Carlos contrata a empreiteira de Nádia para construir três galpões distintos. Concluído o primeiro, Nádia pode exigir que ele seja verificado e pago. § 1º: Carlos paga o primeiro galpão; presume-se que o verificou. § 2º: o segundo galpão é medido, e nem Carlos nem o engenheiro que fiscaliza a obra denunciam vícios em trinta dias da medição; presume-se verificado."
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "Se a obra tem **partes distintas** ou é das que se determinam **por medida**, o empreiteiro tem direito a que ela seja **verificada** (conferida) **por partes** ou **por medida**, e pode exigir o **pagamento proporcional** ao que já executou.\n\nExemplo: Ademir foi contratado para asfaltar 10 km de uma estrada rural, a R$ 100 mil por km. Concluídos 3 km, ele pode pedir a medição e o pagamento de R$ 300 mil."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com o art. 615",
-     "texto": "Os arts. 614 e 615 tratam de momentos diferentes. O art. 614 cuida da verificação e do pagamento por etapas. O art. 615 cuida do fim: concluída a obra de acordo com o ajuste ou o costume do lugar, o dono é obrigado a recebê-la; pode rejeitá-la se o empreiteiro se afastou das instruções recebidas e dos planos dados, ou das regras técnicas. Nesse caso, pelo art. 616, pode, em vez de enjeitá-la, recebê-la com abatimento no preço."
+     "tipo": "secao",
+     "titulo": "2. O § 1º: pagou, presume-se verificado",
+     "partes": [
+      "**Tudo o que se pagou presume-se verificado.** Se o dono pagou os 3 km, entende-se que conferiu e aprovou essa parte."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o que se mediu presume-se verificado se, em noventa dias a contar da medição, não forem denunciados vícios. Ou dizer que, na empreitada por medida, nada se presume verificado antes da entrega final da obra, ainda que pago."
+     "tipo": "secao",
+     "titulo": "3. O § 2º: mediu e ficou calado por 30 dias",
+     "partes": [
+      "O que se **mediu** também se presume verificado se, em **30 dias** da medição, o dono (ou o fiscal da obra) **não apontar** vícios ou defeitos.\n\nExemplo: os 3 km foram medidos em 1º de junho. Se até 1º de julho o dono não reclamar de defeitos, presume-se que aprovou.\n\nEssas presunções são **relativas**: cabem prova em contrário, e a garantia de solidez do art. 618 continua valendo."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Na empreitada por medida, o que se mediu presume-se verificado se não forem denunciados os vícios ou defeitos no prazo de:",
+     "alternativas": [
+      "10 dias da medição.",
+      "30 dias da medição.",
+      "90 dias da medição.",
+      "180 dias da medição.",
+      "5 anos da medição."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "obra por partes ou por medida: paga-se o que foi feito; pagou ou mediu e ficou 30 dias sem reclamar, presume-se aprovado."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37302,7 +37461,7 @@
     "q-ls-18133",
     "q-ls-19133"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-615",
@@ -37313,15 +37472,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Receber a obra é obrigação do dono, se ela foi feita conforme o ajuste ou o costume do lugar. A recusa não é livre: só cabe se o empreiteiro se afastou das instruções, dos planos ou das regras técnicas. Nesse caso, o dono pode, em vez de rejeitar, receber com abatimento no preço (art. 616)."
+     "texto": "O art. 615 diz quando o dono deve receber a obra e quando pode recusá-la."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O empreiteiro constrói a casa com planta diferente da aprovada. O dono pode rejeitar a obra ou recebê-la com abatimento."
+     "tipo": "secao",
+     "titulo": "1. A primeira parte: obrigação de receber",
+     "partes": [
+      "Concluída a obra **de acordo com o combinado** ou com o **costume do lugar**, o dono **é obrigado a recebê-la**."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o dono pode recusar livremente a obra concluída de acordo com o ajuste."
+     "tipo": "secao",
+     "titulo": "2. A segunda parte: quando pode rejeitar",
+     "partes": [
+      "O dono pode **rejeitar** a obra se o empreiteiro se afastou:\n\n- das **instruções recebidas** e dos **planos** dados; ou\n- das **regras técnicas** daquele tipo de trabalho.\n\nExemplo: Marcelo pediu um muro de 2 metros de altura com tijolo aparente. Ademir fez um muro de 1,5 metro, rebocado. Marcelo pode rejeitar. Ou: o muro foi feito sem as colunas de concreto que a técnica exige. Marcelo também pode rejeitar."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O dono da obra poderá rejeitá-la se:",
+     "alternativas": [
+      "mudar de ideia após a conclusão.",
+      "o empreiteiro se afastou das instruções recebidas e dos planos dados, ou das regras técnicas.",
+      "o preço tiver aumentado.",
+      "a obra tiver sido concluída antes do prazo.",
+      "não gostar da aparência, ainda que conforme o combinado."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "obra conforme o combinado tem de ser recebida; fora das instruções ou das regras técnicas, pode ser rejeitada."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37333,7 +37519,7 @@
     "q-ls-18134",
     "q-ls-18135"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-616",
@@ -37344,15 +37530,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo completa o anterior. Diante de obra feita fora das instruções, dos planos ou das regras técnicas, o dono tem duas escolhas: rejeitá-la (art. 615) ou ficar com ela pagando menos."
+     "texto": "O art. 616 dá uma alternativa à rejeição."
     },
     {
-     "tipo": "exemplo",
-     "texto": "A obra saiu fora das regras técnicas num detalhe de acabamento, mas o dono prefere ficar com ela. Recebe-a com abatimento no preço."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Nos casos em que poderia rejeitar a obra (segunda parte do art. 615), o dono pode, **em vez de rejeitar**, **recebê-la com abatimento no preço**.\n\nExemplo: o muro saiu com 1,9 metro em vez de 2. Marcelo acha que serve, mas não quer pagar o preço cheio. Ele aceita o muro e paga menos."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, diante do desvio dos planos, o dono só pode rejeitar a obra, sendo vedado recebê-la com abatimento."
+     "tipo": "secao",
+     "titulo": "2. A lógica",
+     "partes": [
+      "É a mesma escolha que existe nos vícios redibitórios (art. 442): devolver a coisa ou ficar com ela pagando menos."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se o empreiteiro se afastou das instruções recebidas, o dono da obra pode:",
+     "alternativas": [
+      "apenas rejeitar a obra.",
+      "em vez de enjeitá-la, recebê-la com abatimento no preço.",
+      "apenas exigir perdas e danos.",
+      "exigir o dobro do preço pago.",
+      "somente aceitar a obra pelo preço integral."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "obra fora do combinado: o dono rejeita ou fica com ela pagando menos."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37364,7 +37577,7 @@
     "q-ls-18136",
     "q-ls-18137"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-617",
@@ -37375,15 +37588,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na empreitada de lavor, o empreiteiro trabalha com materiais do dono. Se os inutilizar por imperícia ou negligência, paga por eles. Sem culpa, aplica-se o art. 612, e o risco é do dono."
+     "texto": "O art. 617 trata dos materiais que o dono entregou ao empreiteiro."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O empreiteiro recebe azulejos do dono e os quebra por descuido. Deve pagá-los."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O empreiteiro deve **pagar os materiais** que recebeu, se os **inutilizar** por **imperícia** ou **negligência**.\n\n- **Imperícia:** falta de conhecimento técnico para fazer o serviço.\n- **Negligência:** descuido, falta de atenção.\n\nExemplo: Marcelo entregou 50 sacos de cimento a Ademir. Ademir deixou os sacos na chuva, e o cimento endureceu. Ademir paga os 50 sacos."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o empreiteiro paga os materiais que inutilizar ainda que sem culpa."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O empreiteiro é obrigado a pagar os materiais que recebeu:",
+     "alternativas": [
+      "em qualquer caso de perda.",
+      "se por imperícia ou negligência os inutilizar.",
+      "apenas se agir com dolo.",
+      "em nenhuma hipótese.",
+      "apenas se os materiais forem importados."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "empreiteiro que estraga por imperícia ou descuido os materiais do dono paga por eles."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37395,7 +37628,7 @@
     "q-ls-18138",
     "q-ls-18139"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-618",
@@ -37406,65 +37639,68 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo dá ao dono de uma construção de vulto uma garantia especial: por cinco anos, o empreiteiro responde pela solidez e segurança do trabalho, seja o problema dos materiais, seja do solo. O prazo é irredutível, ou seja, o contrato não pode encurtá-lo. A garantia exige três requisitos ao mesmo tempo: (1) empreitada de edifício ou de outra construção considerável; (2) empreiteiro de materiais e execução, isto é, que forneceu os materiais e executou a obra (o art. 610 distingue esse empreiteiro do que contribui só com o trabalho); (3) defeito de solidez e segurança do trabalho. Faltando um deles, a garantia do art. 618 não se aplica. Assim, o empreiteiro que só entrou com a mão de obra fica fora dela, e um defeito de acabamento que não afeta a solidez nem a segurança também. O parágrafo único traz um segundo prazo, de decadência: aparecido o vício ou defeito, o dono tem cento e oitenta dias para propor a ação contra o empreiteiro, sob pena de perder o direito."
+     "texto": "O art. 618 é o artigo mais importante da empreitada."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: a construtora de Rodrigo forneceu os materiais e construiu o prédio de Helena. No quarto ano após a entrega, aparecem rachaduras estruturais por falha do solo. Rodrigo responde pela solidez e segurança, e uma cláusula que reduzisse a garantia para dois anos não valeria. Se Rodrigo tivesse entrado só com a mão de obra, com materiais comprados por Helena, a garantia do art. 618 não o alcançaria. Parágrafo único: as rachaduras aparecem em 10 de março. Helena tem cento e oitenta dias, contados desse aparecimento, para propor a ação; se deixar passar o prazo, decai do direito."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Prazo",
-      "Duração",
-      "Detalhe"
-     ],
-     "linhas": [
-      [
-       "Garantia de solidez e segurança (caput)",
-       "Cinco anos",
-       "Irredutível pelo contrato"
-      ],
-      [
-       "Decadência da ação (parágrafo único)",
-       "Cento e oitenta dias",
-       "Conta do aparecimento do vício ou defeito"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput: a garantia de 5 anos",
+     "partes": [
+      "Nas empreitadas de **edifícios** ou outras **construções consideráveis**, o empreiteiro **de materiais e execução** (empreitada mista) responde, durante o prazo **irredutível de 5 anos**, pela **solidez e segurança** do trabalho, tanto por causa dos **materiais** quanto do **solo**.\n\nOs termos:\n\n- **Irredutível:** o contrato não pode diminuir esse prazo.\n- **Solidez e segurança:** a obra tem de ficar de pé e não pôr ninguém em risco (rachaduras estruturais, infiltrações graves, risco de desabamento).\n- **Do solo:** o empreiteiro responde até por problemas do terreno, porque cabe a ele, como técnico, avaliar se o solo aguenta a obra.\n\nExemplo: a construtora entregou o prédio de Luíza em 2023. Em 2026, aparecem rachaduras nas vigas. A construtora responde, porque está dentro dos 5 anos."
      ]
     },
     {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "618",
-       "Empreiteiro de materiais e execução: 5 anos irredutíveis de solidez e segurança; ação em 180 dias do aparecimento do vício"
-      ],
-      [
-       "619",
-       "Mudança no projeto só gera acréscimo com instrução escrita do dono, salvo o caso do parágrafo único"
-      ],
-      [
-       "621",
-       "Dono não modifica o projeto aprovado sem anuência do autor, salvo as exceções do caput e do parágrafo único"
-      ],
-      [
-       "622",
-       "Autor do projeto que não dirige nem fiscaliza: responde só pelos defeitos do art. 618"
-      ]
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: 180 dias para agir",
+     "partes": [
+      "O dono da obra **decai** do direito se **não propuser a ação** contra o empreiteiro em **180 dias** do **aparecimento do vício** ou defeito."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com o art. 622",
-     "texto": "Quando a execução da obra é confiada a terceiros e o autor do projeto não assume a direção nem a fiscalização dela, a responsabilidade dele fica limitada aos danos resultantes dos defeitos previstos no art. 618 e no seu parágrafo único (art. 622). Ou seja, o art. 618 também serve de medida para a responsabilidade de quem só projetou."
+     "tipo": "secao",
+     "titulo": "3. Os dois prazos, lado a lado",
+     "partes": [
+      {
+       "colunas": [
+        "Prazo",
+        "O que mede",
+        "Duração"
+       ],
+       "linhas": [
+        [
+         "Caput",
+         "O período em que o defeito tem de **aparecer** (garantia)",
+         "5 anos da entrega"
+        ],
+        [
+         "Parágrafo único",
+         "O prazo para **entrar com a ação** depois que o defeito aparece",
+         "180 dias do aparecimento (decadência)"
+        ]
+       ]
+      },
+      "Exemplo: a rachadura apareceu em março de 2026 (dentro dos 5 anos). Luíza tem até setembro de 2026 para entrar com a ação com base no art. 618."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o prazo de cinco anos pode ser reduzido por contrato, ou que a ação deve ser proposta em um ano contado da entrega da obra. O prazo da ação é de cento e oitenta dias e conta do aparecimento do vício ou defeito."
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Nos contratos de empreitada de edifícios, o empreiteiro de materiais e execução responde pela solidez e segurança do trabalho durante o prazo de:",
+     "alternativas": [
+      "1 ano, redutível por contrato.",
+      "5 anos, irredutível, devendo o dono propor a ação em 180 dias do aparecimento do vício.",
+      "5 anos, redutível por contrato.",
+      "10 anos, devendo o dono propor a ação em 1 ano.",
+      "2 anos, devendo o dono propor a ação em 30 dias."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "construção considerável: 5 anos de garantia de solidez e segurança (o contrato não reduz); aparecido o defeito, 180 dias para entrar com a ação."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37478,7 +37714,7 @@
     "q-ls-18142",
     "q-ls-18143"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-619",
@@ -37489,44 +37725,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo dá estabilidade ao preço do plano que o dono aceitou. Quem se incumbe de executar a obra segundo esse plano não pode, por regra, cobrar a mais por mudanças no projeto. Há uma ressalva inicial: \"salvo estipulação em contrário\", o contrato pode dispor de outro modo. A exceção do caput é a mudança que resulta de instruções escritas do dono; a instrução verbal não basta. O parágrafo único traz uma segunda exceção, baseada no comportamento do dono. Ela exige três requisitos ao mesmo tempo: (1) o dono estava sempre presente à obra, por continuadas visitas; (2) por isso, não podia ignorar o que se estava passando; (3) nunca protestou. Presentes os três, ele paga os aumentos e acréscimos, segundo o que for arbitrado, mesmo sem autorização escrita. Faltando um deles (o dono quase não ia à obra, ou protestou contra a mudança), volta a regra do caput: sem instrução escrita, não há acréscimo."
+     "texto": "O art. 619 trata das alterações feitas durante a obra."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: Márcio contratou a empreiteira de Sandra para construir sua casa segundo um plano aceito, por preço fechado. Ele pede por escrito a troca do piso previsto por um mais caro; Sandra pode exigir o acréscimo. Se o pedido tivesse sido só verbal, ela não poderia exigi-lo com base no caput. Parágrafo único: Sandra amplia a varanda sem autorização escrita. Márcio visitava a obra toda semana, viu a ampliação e nunca protestou; deve pagar o acréscimo arbitrado. Se Márcio tivesse protestado ao ver a obra, não pagaria."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "618",
-       "Empreiteiro de materiais e execução: 5 anos irredutíveis de solidez e segurança; ação em 180 dias do aparecimento do vício"
-      ],
-      [
-       "619",
-       "Mudança no projeto só gera acréscimo com instrução escrita do dono, salvo o caso do parágrafo único"
-      ],
-      [
-       "621",
-       "Dono não modifica o projeto aprovado sem anuência do autor, salvo as exceções do caput e do parágrafo único"
-      ],
-      [
-       "622",
-       "Autor do projeto que não dirige nem fiscaliza: responde só pelos defeitos do art. 618"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput: sem ordem escrita, sem acréscimo",
+     "partes": [
+      "Salvo acordo diferente, o empreiteiro que executa a obra segundo um **plano aceito** pelo dono **não pode exigir aumento de preço**, mesmo que haja **modificações no projeto**, **a não ser** que elas resultem de **instruções escritas** do dono.\n\nExemplo: Ademir combinou construir uma casa por R$ 300 mil, seguindo a planta. Por conta própria, fez um quarto maior. Não pode cobrar a mais. Se Marcelo tivesse pedido por escrito para aumentar o quarto, aí sim."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "O art. 619 trata do preço: quando a mudança no projeto dá ao empreiteiro direito a acréscimo. O art. 625, III, trata da suspensão: se as modificações exigidas pelo dono, por seu vulto e natureza, forem desproporcionais ao projeto aprovado, o empreiteiro pode suspender a obra, ainda que o dono se disponha a pagar o acréscimo. Pagar não obriga o empreiteiro a aceitar uma mudança desproporcional."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: o dono que via tudo e ficou calado",
+     "partes": [
+      "Mesmo **sem autorização escrita**, o dono tem de pagar os aumentos (pelo valor arbitrado) se:\n\n- estava **sempre presente** à obra, com **visitas continuadas**;\n- **não podia ignorar** o que estava acontecendo; e\n- **nunca protestou**.\n\nExemplo: Marcelo visitava a obra toda semana, viu o quarto crescer e nunca reclamou. Agora tem de pagar pelo acréscimo.\n\nA ideia é a **boa-fé**: quem vê e se cala aceita."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que bastam instruções verbais do dono para gerar o acréscimo, ou que, sem autorização escrita, o empreiteiro não tem direito ao acréscimo em nenhum caso, ainda que o dono acompanhasse a obra por visitas continuadas e nunca protestasse."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O empreiteiro que executa obra segundo plano aceito pelo dono:",
+     "alternativas": [
+      "pode exigir acréscimo no preço por qualquer modificação no projeto.",
+      "não pode exigir acréscimo, salvo se as modificações resultarem de instruções escritas do dono ou se este, sempre presente à obra, não podia ignorá-las e nunca protestou.",
+      "nunca pode exigir acréscimo.",
+      "pode exigir acréscimo apenas se houver aumento dos materiais.",
+      "pode exigir acréscimo de até 10%."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "mudança no projeto só aumenta o preço com ordem escrita do dono, ou se ele acompanhava a obra, via tudo e nunca reclamou."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37540,7 +37774,7 @@
     "q-ls-18146",
     "q-ls-19134"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-620",
@@ -37551,15 +37785,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo protege o dono da obra contra o ganho excessivo do empreiteiro. Se o custo do material ou da mão de obra cair mais de um décimo do preço global, o dono pode pedir a revisão para ficar com a diferença. A iniciativa é do dono, e o patamar é de um décimo."
+     "texto": "O art. 620 protege o dono da obra."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Numa empreitada de R$ 1.000.000, o custo do material cai R$ 150.000. A queda passa de um décimo (R$ 100.000), e o dono pode pedir a revisão do preço."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se o preço do **material** ou da **mão de obra** **diminuir** em mais de **um décimo (10%)** do **preço global** combinado, o dono pode pedir a **revisão** do preço, para ficar com a **diferença**.\n\nExemplo: a obra foi contratada por R$ 1 milhão. Durante a construção, o preço do aço cai tanto que o custo da obra diminui R$ 150 mil (15% do preço global). Marcelo pode pedir a redução do preço.\n\nSe a queda fosse de R$ 50 mil (5%), não caberia revisão."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a revisão exige diminuição superior a um quinto do preço global."
+     "tipo": "secao",
+     "titulo": "2. E se o custo subir?",
+     "partes": [
+      "O artigo só fala de **queda**. Para aumento, o empreiteiro tem de recorrer a outras regras, como a **onerosidade excessiva** (art. 478) ou o art. 625, II."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Na empreitada, se ocorrer diminuição no preço do material ou da mão de obra superior a um décimo do preço global, o preço:",
+     "alternativas": [
+      "permanece inalterado.",
+      "poderá ser revisto, a pedido do dono da obra.",
+      "será automaticamente reduzido pela metade.",
+      "poderá ser revisto, a pedido do empreiteiro.",
+      "será revisto somente com perícia obrigatória."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "custo da obra caiu mais de 10% do preço total: o dono pode pedir revisão do preço."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37571,7 +37832,7 @@
     "q-ls-18147",
     "q-ls-18148"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-621",
@@ -37582,49 +37843,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo protege o autor do projeto. Aprovado o projeto, o dono não pode alterá-lo sem a anuência do autor, mesmo que outra pessoa vá executá-lo. Há duas válvulas. A primeira está no fim do caput: a modificação sem anuência é permitida se ficar comprovada a inconveniência ou a excessiva onerosidade de executar o projeto na forma original, por motivos supervenientes ou por razões de ordem técnica. A prova é exigida: não basta o dono alegar. A segunda está no parágrafo único: as alterações de pouca monta são livres, desde que preservem a unidade estética da obra."
+     "texto": "O art. 621 protege o **autor do projeto** (arquiteto, engenheiro)."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Regra do caput: o arquiteto Fábio projetou a casa de Cláudia, que aprovou o projeto e contratou outra empresa para executá-lo. Cláudia quer mudar a fachada, sem a anuência de Fábio e sem razão técnica. Não pode, ainda que a execução seja de terceiros. Exceção do caput: depois da aprovação, uma sondagem mostra que o terreno não suporta a fundação prevista, e mantê-la tornaria a obra excessivamente onerosa. Comprovado isso, Cláudia pode modificar o projeto sem a anuência de Fábio. Parágrafo único: trocar a cor de uma porta interna, sem afetar a unidade estética, é permitido sem consultar Fábio."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "618",
-       "Empreiteiro de materiais e execução: 5 anos irredutíveis de solidez e segurança; ação em 180 dias do aparecimento do vício"
-      ],
-      [
-       "619",
-       "Mudança no projeto só gera acréscimo com instrução escrita do dono, salvo o caso do parágrafo único"
-      ],
-      [
-       "621",
-       "Dono não modifica o projeto aprovado sem anuência do autor, salvo as exceções do caput e do parágrafo único"
-      ],
-      [
-       "622",
-       "Autor do projeto que não dirige nem fiscaliza: responde só pelos defeitos do art. 618"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput: a regra e a exceção",
+     "partes": [
+      "Sem **anuência** (concordância) do autor, o dono **não pode modificar o projeto** que ele aprovou, **mesmo que a execução fique com terceiros**.\n\n**Exceção:** pode modificar se ficar comprovada, por **motivos supervenientes** (que surgiram depois) ou **razões técnicas**, a **inconveniência** ou a **excessiva onerosidade** de executar o projeto como foi feito.\n\nExemplo: a arquiteta Bianca projetou uma casa com uma grande fachada de vidro. Marcelo não pode, por conta própria, trocar a fachada por paredes de alvenaria. Mas se, depois do projeto, o preço do vidro triplicar, tornando a obra excessivamente cara, a mudança é possível."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 619 e 622",
-     "texto": "O art. 621 cuida da relação entre o dono e o autor do projeto: quem pode mudar o projeto. O art. 619 cuida da relação entre o dono e o empreiteiro: quando a mudança no projeto gera acréscimo no preço (só com instrução escrita do dono, salvo o caso do parágrafo único). O art. 622 trata da responsabilidade do autor do projeto quando a execução é confiada a terceiros: se ele não dirige nem fiscaliza a obra, responde só pelos defeitos do art. 618."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: pequenas mudanças",
+     "partes": [
+      "A proibição **não alcança** alterações **de pouca monta** (pequenas), desde que respeitada a **unidade estética** da obra (a harmonia do conjunto).\n\nExemplo: trocar a cor de uma porta interna pode; trocar todo o estilo da fachada, não."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Anuência do autor do projeto (art. 621) não é o mesmo que instrução escrita do dono (art. 619). A primeira autoriza mudar o projeto; a segunda dá ao empreiteiro direito a cobrar a mais pela mudança."
+     "tipo": "secao",
+     "titulo": "3. Por quê?",
+     "partes": [
+      "O projeto é uma **criação intelectual** do autor, protegida pelo direito autoral. Mudá-lo sem ele pode desfigurar a obra que leva o nome dele."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a proibição não vale quando a execução é confiada a terceiros, ou que as alterações de pouca monta são livres mesmo que comprometam a unidade estética da obra."
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sem anuência de seu autor, o proprietário da obra:",
+     "alternativas": [
+      "pode introduzir livremente modificações no projeto.",
+      "não pode introduzir modificações no projeto, salvo por motivos supervenientes ou razões técnicas que comprovem inconveniência ou excessiva onerosidade, e salvo alterações de pouca monta que respeitem a unidade estética.",
+      "nunca pode modificar o projeto, em nenhuma hipótese.",
+      "pode modificar o projeto se a execução for confiada a terceiros.",
+      "pode modificar o projeto se pagar multa ao autor."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "projeto aprovado não se muda sem o autor, salvo motivo novo ou técnico que o torne inconveniente ou caro demais, ou mudança pequena que respeite a estética."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37638,7 +37899,7 @@
     "q-ls-18151",
     "q-ls-19135"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-622",
@@ -37649,15 +37910,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quem só projetou, sem dirigir nem fiscalizar a execução, não responde por todos os vícios da obra. Sua responsabilidade fica limitada aos defeitos de solidez e segurança do art. 618, nos prazos daquele artigo. Se assumir a direção ou a fiscalização, a limitação deixa de valer."
+     "texto": "O art. 622 limita a responsabilidade de quem só fez o projeto."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O autor do projeto não dirigiu nem fiscalizou a obra, executada por uma construtora. Ele não responde por um acabamento mal feito, mas responde pelos danos resultantes de defeito de solidez e segurança previsto no art. 618, nos prazos daquele artigo."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se a execução da obra for confiada a **terceiros** e o autor do projeto **não assumir a direção ou a fiscalização**, a responsabilidade dele fica **limitada** aos danos de **defeitos do art. 618** (solidez e segurança) e seu parágrafo único.\n\nExemplo: Bianca fez o projeto, mas a construção ficou com a construtora de Ademir, sem Bianca acompanhar. Se o prédio racha porque o **cálculo do projeto** estava errado, Bianca responde (dentro do prazo do art. 618). Se rachar porque Ademir usou material ruim, Bianca não responde."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o autor do projeto, mesmo sem fiscalizar a obra, responde integralmente por todos os vícios da execução."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Confiada a execução da obra a terceiros, o autor do projeto que não assuma a direção ou fiscalização responde:",
+     "alternativas": [
+      "por todos os defeitos da obra.",
+      "apenas pelos danos resultantes de defeitos previstos no art. 618 e seu parágrafo único.",
+      "por nenhum defeito.",
+      "solidariamente com o empreiteiro, por qualquer dano.",
+      "apenas por defeitos estéticos."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "quem só fez o projeto, sem dirigir a obra, responde só pela solidez e segurança (art. 618)."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37669,7 +37950,7 @@
     "q-ls-18152",
     "q-ls-18153"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-623",
@@ -37680,15 +37961,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O dono pode desistir da obra no meio do caminho, mas paga por isso. São três parcelas: as despesas dos serviços já feitos, os lucros desses serviços e uma indenização razoável pelo que o empreiteiro deixará de ganhar com a obra que não será concluída."
+     "texto": "O art. 623 permite ao dono desistir da obra no meio."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Iniciada a construção, o dono decide parar a obra. Paga as despesas e os lucros do que já foi feito e mais uma indenização razoável calculada sobre o que o empreiteiro ganharia com a obra pronta."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Mesmo depois de iniciada a construção, o dono pode **suspendê-la**, desde que pague ao empreiteiro:\n\n- as **despesas** e **lucros** relativos aos serviços **já feitos**; **e**\n- uma **indenização razoável**, calculada em função do que o empreiteiro **teria ganho** se a obra fosse concluída.\n\nExemplo: Marcelo contratou a construção de uma casa e, no meio, perdeu o emprego. Ele pode parar a obra, pagando o que Ademir já fez (com o lucro dessa parte) e uma indenização pelo lucro que Ademir deixará de ter."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o dono suspende a obra pagando só as despesas dos serviços feitos, sem indenização adicional."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Ninguém é obrigado a continuar uma obra que não quer ou não pode mais pagar. Mas o empreiteiro, que se organizou para fazê-la, não pode sair no prejuízo."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Mesmo após iniciada a construção, o dono da obra pode suspendê-la, desde que pague ao empreiteiro:",
+     "alternativas": [
+      "nada, pois tem direito de arrependimento.",
+      "apenas os materiais utilizados.",
+      "as despesas e lucros relativos aos serviços já feitos, mais indenização razoável, calculada em função do que ele teria ganho se concluída a obra.",
+      "o preço total da obra.",
+      "o dobro das despesas feitas."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o dono pode parar a obra, pagando o que foi feito (com lucro) e uma indenização razoável pelo lucro que o empreiteiro perde."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37700,7 +38008,7 @@
     "q-ls-18154",
     "q-ls-18155"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-624",
@@ -37711,15 +38019,61 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O empreiteiro que abandona ou paralisa a obra sem justa causa responde por perdas e danos. O art. 625 lista hipóteses em que ele pode suspender a obra."
+     "texto": "O art. 624 é o lado oposto do art. 623."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O empreiteiro abandona a obra sem motivo no meio da execução, e o dono tem de contratar outro, mais caro. O primeiro responde pela diferença e pelos demais prejuízos."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se o **empreiteiro** suspender a obra **sem justa causa**, responde por **perdas e danos**.\n\nExemplo: Ademir para a obra de Marcelo para pegar outra mais lucrativa. Marcelo contrata outro construtor, que cobra mais caro, e ainda paga aluguel por mais tempo. Ademir indeniza esses prejuízos."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o empreiteiro que suspende a obra sem justa causa só perde a retribuição, sem responder por perdas e danos."
+     "tipo": "secao",
+     "titulo": "2. Compare",
+     "partes": [
+      {
+       "colunas": [
+        "Quem para a obra",
+        "Consequência"
+       ],
+       "linhas": [
+        [
+         "Dono (art. 623)",
+         "Pode parar, pagando o feito e indenização razoável"
+        ],
+        [
+         "Empreiteiro sem justa causa (art. 624)",
+         "Responde por perdas e danos"
+        ],
+        [
+         "Empreiteiro com justa causa (art. 625)",
+         "Pode parar, nos casos listados"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Suspensa a execução da empreitada pelo empreiteiro, sem justa causa:",
+     "alternativas": [
+      "ele terá direito ao pagamento integral.",
+      "ele responderá por perdas e danos.",
+      "o contrato se extingue sem consequências.",
+      "o dono deverá indenizá-lo.",
+      "ele perderá apenas o sinal recebido."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "empreiteiro que abandona a obra sem justa causa paga perdas e danos."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37731,7 +38085,7 @@
     "q-ls-18156",
     "q-ls-18157"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-625",
@@ -37742,40 +38096,72 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Pelo art. 624, o empreiteiro que suspende a execução sem justa causa responde por perdas e danos. O art. 625 diz em que casos ele pode suspender a obra; nesses casos, a suspensão tem justa causa e o art. 624 não se aplica. Inciso I: culpa do dono ou força maior; basta uma das duas. Inciso II: exige quatro requisitos ao mesmo tempo: (1) dificuldades imprevisíveis de execução, surgidas no decorrer dos serviços; (2) resultantes de causas geológicas, hídricas ou outras semelhantes; (3) que tornem a empreitada excessivamente onerosa; (4) oposição do dono ao reajuste do preço inerente ao projeto por ele elaborado, observados os preços. Faltando um deles (a dificuldade era previsível, a onerosidade não é excessiva ou o dono aceita o reajuste), a suspensão não se apoia no inciso II; sem outra justa causa, o empreiteiro que para a obra cai no art. 624 e responde por perdas e danos. Inciso III: modificações exigidas pelo dono que, por seu vulto e natureza, sejam desproporcionais ao projeto aprovado. Aqui, a oferta do dono de pagar o acréscimo não impede a suspensão."
+     "texto": "O art. 625 lista as **justas causas** para o empreiteiro suspender a obra."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: Gustavo contratou a empreiteira de Elaine e deixou de pagar as parcelas, além de impedir o acesso ao terreno. Elaine pode suspender a obra. Inciso II: durante a obra, surge um lençol de água imprevisível que torna a empreitada excessivamente onerosa, e Gustavo, autor do projeto, recusa o reajuste. Elaine pode suspender. Se o lençol de água fosse previsível, ou se Gustavo aceitasse o reajuste, ela não poderia parar com base no inciso II e, parando, responderia por perdas e danos (art. 624). Inciso III: Gustavo exige transformar a casa térrea do projeto aprovado num sobrado de três andares e se oferece a pagar a diferença. Mesmo assim, Elaine pode suspender a obra."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Situação",
-      "Consequência"
-     ],
-     "linhas": [
-      [
-       "Suspensão com uma das hipóteses do art. 625",
-       "Suspensão legítima"
-      ],
-      [
-       "Suspensão sem justa causa (art. 624)",
-       "Empreiteiro responde por perdas e danos"
-      ],
-      [
-       "Dono suspende a obra iniciada (art. 623)",
-       "Paga despesas e lucros dos serviços feitos, mais indenização razoável"
-      ]
+     "tipo": "secao",
+     "titulo": "1. Os incisos",
+     "partes": [
+      {
+       "colunas": [
+        "Inciso",
+        "Pode suspender quando...",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "I",
+         "há **culpa do dono** ou **força maior**",
+         "Marcelo não paga as parcelas; ou uma enchente impede o trabalho"
+        ],
+        [
+         "II",
+         "surgem **dificuldades imprevisíveis** (causas **geológicas**, **hídricas** ou semelhantes) que tornam a obra **excessivamente onerosa**, e o dono **se recusa a reajustar** o preço",
+         "Ao cavar a fundação, descobre-se uma rocha enorme ou um lençol de água que ninguém previa"
+        ],
+        [
+         "III",
+         "o dono exige **modificações desproporcionais** ao projeto aprovado, **mesmo que aceite pagar** a mais",
+         "Marcelo, no meio da obra de uma casa térrea, quer transformá-la num sobrado de três andares"
+        ]
+       ]
+      }
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 625, III, e art. 619: o art. 619 trata de quando a mudança no projeto dá direito a acréscimo no preço; o art. 625, III, permite ao empreiteiro suspender a obra diante de modificações desproporcionais, mesmo que o dono pague o acréscimo."
+     "tipo": "secao",
+     "titulo": "2. Os termos",
+     "partes": [
+      "- **Causas geológicas:** ligadas ao solo e às rochas.\n- **Causas hídricas:** ligadas à água (lençol freático, nascentes).\n- **Excessivamente onerosa:** muito mais cara do que o previsto, a ponto de desequilibrar o contrato."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que as dificuldades do inciso II podem ser previsíveis; que a força maior não autoriza a suspensão (\"por culpa do dono, salvo por força maior\"); ou que, no inciso III, a suspensão depende de o dono se recusar a pagar o acréscimo."
+     "tipo": "secao",
+     "titulo": "3. Destaque para o inciso III",
+     "partes": [
+      "Repare: mesmo que o dono **pague**, o empreiteiro pode recusar mudanças desproporcionais. É que ele foi contratado para **outra obra**, e pode não ter estrutura, equipe ou interesse em fazer algo muito diferente."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "O empreiteiro poderá suspender a obra:",
+     "alternativas": [
+      "sempre que desejar, sem consequências.",
+      "se as modificações exigidas pelo dono forem desproporcionais ao projeto aprovado, ainda que o dono se disponha a arcar com o acréscimo de preço.",
+      "apenas por culpa do dono.",
+      "somente se houver autorização judicial.",
+      "apenas se o dono atrasar o pagamento por mais de um ano."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o empreiteiro para a obra com justa causa: culpa do dono ou força maior; dificuldade imprevisível do solo ou da água sem reajuste; ou mudança desproporcional, mesmo paga."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37791,7 +38177,7 @@
     "q-ls-18162",
     "q-ls-19136"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-626",
@@ -37802,15 +38188,58 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na empreitada, a morte de uma das partes não extingue o contrato, que segue com os herdeiros. A exceção é a empreitada personalíssima, contratada pelas qualidades pessoais do empreiteiro. É o contrário da prestação de serviço, que acaba com a morte de qualquer das partes (art. 607)."
+     "texto": "O art. 626 diz se a empreitada acaba com a morte."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O dono da obra morre durante a construção. A empreitada continua com os herdeiros. Se o contrato fosse com um escultor escolhido pelo seu talento, a morte dele extinguiria o contrato."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "A empreitada **não se extingue** pela morte de qualquer das partes, **salvo** se foi contratada em **consideração às qualidades pessoais** do empreiteiro.\n\nExemplo 1: Marcelo contratou uma construtora para fazer sua casa e morreu. Os herdeiros dele continuam o contrato (e pagam). Se o dono da construtora morre, a empresa segue a obra.\n\nExemplo 2: Marcelo contratou o famoso escultor Jair para fazer uma escultura no jardim, justamente pelo talento de Jair. Se Jair morrer, o contrato acaba, porque ninguém pode substituí-lo."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a empreitada, como a prestação de serviço, se extingue pela morte de qualquer das partes."
+     "tipo": "secao",
+     "titulo": "2. Compare com a prestação de serviço",
+     "partes": [
+      {
+       "colunas": [
+        "Contrato",
+        "Morte de uma parte"
+       ],
+       "linhas": [
+        [
+         "Prestação de serviço (art. 607)",
+         "Extingue o contrato"
+        ],
+        [
+         "Empreitada (art. 626)",
+         "Não extingue, salvo se feita pelas qualidades pessoais do empreiteiro"
+        ]
+       ]
+      },
+      "A diferença vem do que se contrata: na prestação de serviço, a atividade da **pessoa**; na empreitada, o **resultado**, que em regra outro pode entregar."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O contrato de empreitada:",
+     "alternativas": [
+      "extingue-se sempre com a morte de qualquer das partes.",
+      "não se extingue pela morte de qualquer das partes, salvo se ajustado em consideração às qualidades pessoais do empreiteiro.",
+      "extingue-se apenas com a morte do dono da obra.",
+      "extingue-se apenas com a morte do empreiteiro, em qualquer caso.",
+      "só continua com autorização judicial."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a empreitada sobrevive à morte das partes, salvo se o empreiteiro foi escolhido por suas qualidades pessoais."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37822,7 +38251,7 @@
     "q-ls-18163",
     "q-ls-18164"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-627",
@@ -37833,15 +38262,65 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O depósito é contrato de guarda. O depositário recebe a coisa para guardar, e não para usar, e deve devolvê-la quando o depositante pedir. O objeto do depósito regulado pelo Código Civil é coisa móvel."
+     "texto": "Os arts. 627 a 652 tratam do **depósito**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ao viajar, Ana entrega suas joias a uma amiga para guardá-las até que as peça de volta. É contrato de depósito."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Pelo contrato de depósito, o **depositário** recebe um **objeto móvel** para **guardar**, até que o **depositante** o reclame.\n\n- **Depositante:** quem entrega a coisa para ser guardada.\n- **Depositário:** quem guarda.\n\nExemplo: Kléber vai passar 6 meses fora do país e deixa sua moto guardada na garagem do amigo Jaime. Jaime guarda a moto até Kléber pedir de volta."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depósito regulado pelo Código Civil tem por objeto coisa móvel ou imóvel."
+     "tipo": "secao",
+     "titulo": "2. A finalidade é guardar",
+     "partes": [
+      "No depósito, a finalidade principal é a **guarda**. Isso o diferencia do comodato e da locação, em que a finalidade é o **uso**.",
+      {
+       "colunas": [
+        "Contrato",
+        "Para que serve"
+       ],
+       "linhas": [
+        [
+         "Depósito",
+         "Guardar a coisa do outro"
+        ],
+        [
+         "Comodato / locação",
+         "Usar a coisa do outro"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. É contrato real",
+     "partes": [
+      "Como o comodato, o depósito só se forma com a **entrega** da coisa (\"recebe o depositário\")."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Pelo contrato de depósito, o depositário recebe:",
+     "alternativas": [
+      "um objeto móvel, para usar, até que o depositante o reclame.",
+      "um objeto móvel, para guardar, até que o depositante o reclame.",
+      "um objeto imóvel, para administrar.",
+      "um objeto móvel, para vender.",
+      "dinheiro, para aplicar."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depósito = receber coisa móvel para guardar até o dono pedir de volta."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37853,7 +38332,7 @@
     "q-ls-18165",
     "q-ls-18166"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-628",
@@ -37864,40 +38343,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O depósito voluntário, em regra, não é remunerado. Ele passa a ser oneroso em três casos, que são alternativos (basta um): (1) convenção das partes; (2) depósito resultante de atividade negocial; (3) depositário que pratica o depósito por profissão. O parágrafo único resolve o valor quando o depósito é oneroso e ninguém fixou a retribuição. A ordem é: lei, ajuste, usos do lugar e, por último, arbitramento. O arbitramento só entra na falta dos usos do lugar. O depósito necessário segue regra diferente: não se presume sem retribuição (art. 651)."
+     "texto": "O art. 628 diz se o depositário recebe pagamento."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: o estacionamento de Wagner guarda os carros dos clientes. O depósito é remunerado, porque Wagner exerce a guarda por profissão; não precisa haver também convenção. Já Lúcia, que guarda por um mês a bicicleta do vizinho, sem nada combinar, faz depósito sem retribuição. Parágrafo único: Rafael deixa seus móveis no galpão de guarda de Wagner, que trabalha com isso, sem combinar o preço, e nenhuma lei o fixa. A retribuição será a que se pratica no lugar pela guarda de móveis. Se não houver uso do lugar para esse serviço, o valor será fixado por arbitramento."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Ordem",
-      "Fonte da retribuição"
-     ],
-     "linhas": [
-      [
-       "1º",
-       "Lei"
-      ],
-      [
-       "2º",
-       "Ajuste das partes"
-      ],
-      [
-       "3º",
-       "Usos do lugar"
-      ],
-      [
-       "4º",
-       "Arbitramento, na falta dos usos"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput: a regra e as exceções",
+     "partes": [
+      "Em regra, o depósito é feito **sem remuneração**. **Exceções**: o depositário tem direito a pagamento se:\n\n- houver **convenção** (acordo) nesse sentido;\n- o depósito resultar de **atividade negocial** (de um negócio);\n- o depositário fizer isso **por profissão**.\n\nExemplo: Jaime guardou a moto do amigo Kléber por amizade: sem remuneração. Já o estacionamento onde Kléber deixa o carro diariamente cobra, porque guardar carros é a profissão dele."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depósito é sempre oneroso, por envolver a obrigação de guarda, ou inverter a ordem do parágrafo único, pondo o arbitramento antes dos usos do lugar."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: valor não combinado",
+     "partes": [
+      "Se o depósito for **remunerado** e o valor **não constar de lei** nem de acordo, ele é fixado:\n\n- pelos **usos do lugar** (o que se costuma cobrar ali);\n- na falta destes, por **arbitramento** (decisão de terceiro, em regra o juiz)."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O contrato de depósito é, em regra, sem remuneração, exceto:",
+     "alternativas": [
+      "se o depositário for parente do depositante.",
+      "se houver convenção em contrário, se resultante de atividade negocial ou se o depositário o praticar por profissão.",
+      "se o depósito durar mais de um ano.",
+      "se a coisa for de grande valor.",
+      "em nenhuma hipótese."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depósito em regra não é pago; é pago se combinado, se vier de negócio ou se o depositário for profissional; sem valor fixado, usos do lugar ou arbitramento."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37911,7 +38392,7 @@
     "q-ls-18169",
     "q-ls-18170"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-629",
@@ -37922,15 +38403,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O padrão de cuidado é o que o depositário tem com as próprias coisas. A restituição inclui todos os frutos e acrescidos e é devida quando o depositante a exigir; o art. 633 trata das exceções."
+     "texto": "O art. 629 diz os deveres principais do depositário."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O depositário de uma vaca deve devolvê-la, quando pedida, com o bezerro que nasceu durante o depósito."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O depositário deve:\n\n- **guardar e conservar** a coisa com o **cuidado e a diligência** que costuma ter com **o que é seu**;\n- **devolvê-la**, com **todos os frutos e acrescidos**, quando o depositante exigir.\n\n**Frutos e acrescidos:** o que a coisa produziu ou ganhou durante o depósito (o filhote de um animal, os juros de um título).\n\nExemplo: Kléber deixou uma égua prenha no sítio de Jaime. Ela teve um potro. Jaime deve devolver a égua **e** o potro."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depositário deve ter cuidado inferior ao que dispensa aos próprios bens, ou que pode ficar com os frutos da coisa."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O depositário é obrigado a restituir a coisa depositada:",
+     "alternativas": [
+      "sem os frutos, que lhe pertencem como remuneração.",
+      "com todos os frutos e acrescidos, quando o exija o depositante.",
+      "apenas ao fim do prazo, mesmo que o depositante a exija antes.",
+      "somente se receber remuneração.",
+      "no estado em que estiver, sem responsabilidade pela conservação."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depositário cuida da coisa como cuida das suas e a devolve, com frutos e acréscimos, quando pedida."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37942,7 +38443,7 @@
     "q-ls-18171",
     "q-ls-18172"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-630",
@@ -37953,15 +38454,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O depositário guarda, mas não tem direito de conhecer o conteúdo de um depósito fechado. Se a coisa foi entregue fechada, colada, selada ou lacrada, ele deve mantê-la assim. Abrir para conferir e refazer o lacre também viola a regra."
+     "texto": "O art. 630 trata da coisa entregue fechada."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ana entrega a Bruno, em depósito, uma caixa lacrada. Bruno deve mantê-la lacrada até devolvê-la."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se a coisa foi entregue **fechada, colada, selada ou lacrada**, assim deve **permanecer**.\n\nExemplo: Kléber deixa com Jaime uma caixa lacrada com documentos. Jaime não pode abri-la, nem por curiosidade."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depositário pode abrir o depósito lacrado para conferir o conteúdo, desde que refaça o lacre."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque o depositante quis manter o conteúdo **em sigilo**. O depositário guarda a caixa, e não o que está dentro dela, e o lacre protege a privacidade e serve de prova de que nada foi mexido."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se o depósito se entregou fechado, colado, selado ou lacrado:",
+     "alternativas": [
+      "o depositário pode abri-lo para conferir o conteúdo.",
+      "nesse mesmo estado se manterá.",
+      "o depositário deve abri-lo e fazer inventário.",
+      "o depósito é nulo.",
+      "o depositário pode abri-lo com autorização de duas testemunhas."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "entregou lacrado, guarda-se lacrado."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -37973,7 +38501,7 @@
     "q-ls-18173",
     "q-ls-18174"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-631",
@@ -37984,15 +38512,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Duas regras supletivas. O lugar da devolução é o da guarda, e não o domicílio do depositante. E as despesas da restituição ficam com o depositante. As partes podem dispor de outro modo."
+     "texto": "O art. 631 trata do lugar e das despesas da restituição."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ana deixa móveis guardados num galpão de Bruno, em outra cidade. Salvo ajuste diferente, Ana vai buscá-los no galpão e paga o frete."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Salvo combinação diferente:\n\n- a coisa é devolvida **no lugar em que tinha de ser guardada**;\n- as **despesas de restituição** são do **depositante**.\n\nExemplo: a moto de Kléber ficou na garagem de Jaime, em Caruaru. Kléber, de volta, deve buscá-la em Caruaru. Se pedir que Jaime a leve até Recife, o frete é de Kléber."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que as despesas de restituição correm por conta do depositário, ou que a devolução se faz no domicílio do depositante."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "O depositário já fez um favor (ou um serviço) guardando. Não seria justo ainda ter de gastar para devolver."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Salvo disposição em contrário, as despesas de restituição da coisa depositada correm por conta:",
+     "alternativas": [
+      "do depositário.",
+      "do depositante.",
+      "de ambos, em partes iguais.",
+      "de quem tiver dado causa ao depósito.",
+      "do transportador."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "devolve-se a coisa onde ela estava guardada, e quem paga a devolução é o depositante."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38005,7 +38560,7 @@
     "q-ls-18176",
     "q-ls-18177"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-632",
@@ -38016,15 +38571,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quando o depósito é feito no interesse de um terceiro, e o depositário sabe disso porque o depositante o avisou, a devolução ao depositante já não basta para liberá-lo. Ele precisa do consentimento do terceiro. O requisito da ciência é essencial: sem ela, o depositário que devolve ao depositante se exonera normalmente."
+     "texto": "O art. 632 trata do depósito feito para proteger outra pessoa."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ana deposita um quadro com Bruno no interesse de Carla e avisa Bruno disso. Bruno não se libera devolvendo o quadro a Ana sem o consentimento de Carla."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se a coisa foi depositada **no interesse de um terceiro**, e o depositante **avisou** o depositário disso, o depositário **não pode** devolver a coisa ao depositante **sem o consentimento do terceiro**.\n\nExemplo: Kléber vendeu um quadro a Mariana, mas ela ainda não terminou de pagar. Combinam deixar o quadro com Jaime até o pagamento final, e Kléber avisa Jaime de que o quadro está guardado também no interesse de Mariana. Jaime não pode devolver o quadro a Kléber sem Mariana concordar."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a regra se aplica ainda que o depositário não tenha sido cientificado do interesse do terceiro."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque o depósito existe para proteger o terceiro. Se o depositante pudesse retirá-lo sozinho, a proteção não serviria para nada."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se a coisa houver sido depositada no interesse de terceiro, e o depositário tiver sido cientificado deste fato:",
+     "alternativas": [
+      "o depositário pode restituí-la livremente ao depositante.",
+      "o depositário não poderá exonerar-se restituindo a coisa ao depositante sem consentimento do terceiro.",
+      "o terceiro passa a ser o proprietário da coisa.",
+      "o depósito é nulo.",
+      "o depositário deve entregar a coisa ao terceiro imediatamente."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depósito no interesse de terceiro avisado ao depositário: só se devolve ao depositante com o sim do terceiro."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38036,7 +38618,7 @@
     "q-ls-18178",
     "q-ls-18179"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-633",
@@ -38047,41 +38629,65 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "No depósito, o prazo favorece o depositante. Mesmo com prazo fixado, o depositário entrega a coisa assim que pedida. As exceções são quatro: retenção por retribuição, despesas ou prejuízos (art. 644); embargo judicial do objeto; execução pendente notificada ao depositário; e suspeita razoável de que a coisa foi obtida dolosamente. Neste último caso, o art. 634 manda requerer o recolhimento ao Depósito Público."
+     "texto": "O art. 633 mostra que o depósito existe em favor do depositante."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O contrato previa devolução em um ano, mas o depositante pede a coisa no terceiro mês. O depositário deve entregá-la."
-    },
-    {
-     "tipo": "tabela",
-     "titulo": "Quando o depositário pode não entregar de imediato",
-     "colunas": [
-      "Hipótese",
-      "Onde"
-     ],
-     "linhas": [
-      [
-       "Direito de retenção",
-       "Art. 644"
-      ],
-      [
-       "Objeto judicialmente embargado",
-       "Art. 633"
-      ],
-      [
-       "Execução pendente notificada ao depositário",
-       "Art. 633"
-      ],
-      [
-       "Suspeita razoável de obtenção dolosa",
-       "Arts. 633 e 634"
-      ]
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "**Mesmo que o contrato fixe prazo**, o depositário deve devolver a coisa **assim que for exigida**.\n\nExemplo: Jaime aceitou guardar a moto de Kléber por 6 meses. Kléber volta no 2º mês e pede a moto. Jaime tem de devolver.\n\nO prazo serve para proteger o **depositante**, que pode encerrar o depósito quando quiser."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, fixado prazo, o depositário só é obrigado a entregar a coisa ao fim do prazo."
+     "tipo": "secao",
+     "titulo": "2. As exceções: quando o depositário pode não devolver",
+     "partes": [
+      {
+       "colunas": [
+        "Exceção",
+        "Explicação"
+       ],
+       "linhas": [
+        [
+         "**Direito de retenção** (art. 644)",
+         "O depositário ainda não recebeu a remuneração ou o reembolso das despesas"
+        ],
+        [
+         "Coisa **judicialmente embargada**",
+         "Um juiz determinou que a coisa fique retida"
+        ],
+        [
+         "**Execução** pendente sobre a coisa, notificada ao depositário",
+         "A coisa está sendo usada para pagar uma dívida em processo"
+        ],
+        [
+         "**Suspeita razoável** de que a coisa foi **obtida com dolo**",
+         "Há indícios de que a coisa é fruto de furto ou golpe"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Ainda que o contrato fixe prazo à restituição, o depositário entregará o depósito logo que lhe seja exigido, salvo:",
+     "alternativas": [
+      "se o prazo ainda não tiver vencido.",
+      "se tiver direito de retenção, se o objeto for judicialmente embargado, se pender execução notificada ou se houver motivo razoável para suspeitar que a coisa foi dolosamente obtida.",
+      "se o depositário estiver usando a coisa.",
+      "se o depositante não tiver pago o preço da coisa a terceiro.",
+      "em nenhuma hipótese."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "pediu, devolve, mesmo antes do prazo; salvo retenção, embargo judicial, execução notificada ou suspeita de que a coisa veio de dolo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38094,7 +38700,7 @@
     "q-ls-18181",
     "q-ls-18182"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-634",
@@ -38105,15 +38711,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O depositário não decide sozinho o destino da coisa suspeita. Ele não a vende nem a entrega a quem acha ser o dono. Expõe o fundamento da suspeita e requer o recolhimento do objeto ao Depósito Público."
+     "texto": "O art. 634 completa a última exceção do art. 633."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Desconfiando que o relógio depositado é produto de golpe, o depositário expõe os motivos e requer o recolhimento ao Depósito Público."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se o depositário suspeita que a coisa foi **obtida com dolo** (por exemplo, roubada), ele deve **expor o fundamento** da suspeita e **requerer** que a coisa seja recolhida ao **Depósito Público** (um local oficial de guarda, sob controle judicial).\n\nExemplo: Jaime vê no noticiário que uma moto igual à de Kléber, com a mesma placa, foi roubada. Em vez de simplesmente se negar a devolver, ele pede ao juiz que a moto seja levada ao depósito público, explicando por quê."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, havendo suspeita, o depositário pode vender a coisa e depositar o valor em juízo."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "O depositário não pode decidir sozinho que a coisa é roubada e ficar com ela. Ele transfere a guarda para o poder público, e a questão se resolve em juízo."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Havendo motivo razoável para suspeitar que a coisa depositada foi dolosamente obtida, o depositário:",
+     "alternativas": [
+      "pode ficar com a coisa para si.",
+      "deve expor o fundamento da suspeita e requerer que se recolha o objeto ao Depósito Público.",
+      "deve destruir a coisa.",
+      "deve devolvê-la imediatamente ao depositante.",
+      "pode vendê-la e depositar o preço."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "suspeita de que a coisa é fruto de dolo: o depositário explica o motivo e pede que ela vá para o Depósito Público."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38125,7 +38758,7 @@
     "q-ls-18183",
     "q-ls-18184"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-635",
@@ -38136,15 +38769,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O depositário não fica preso indefinidamente à guarda. Se, por motivo plausível, não puder continuar guardando a coisa, e o depositante se recusar a recebê-la, ele requer o depósito judicial. Os dois requisitos são cumulativos. Abandonar a coisa não o exonera."
+     "texto": "O art. 635 dá uma saída ao depositário que não pode mais guardar."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O depositário vai se mudar para o exterior e não pode mais guardar a coisa, e o depositante se recusa a recebê-la. O depositário requer o depósito judicial."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O depositário pode **requerer o depósito judicial** da coisa quando:\n\n- por **motivo plausível** (razoável), **não puder** mais guardá-la; **e**\n- o depositante **não quiser recebê-la**.\n\nExemplo: Jaime vai se mudar para um apartamento sem garagem e não tem mais onde guardar a moto. Avisa Kléber, que se recusa a buscá-la. Jaime pede ao juiz que a moto vá para o depósito judicial."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, nessa situação, o depositário pode abandonar a coisa e se exonerar."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O depositário que, por motivo plausível, não puder guardar a coisa, recusando-se o depositante a recebê-la, poderá:",
+     "alternativas": [
+      "abandoná-la em via pública.",
+      "requerer depósito judicial da coisa.",
+      "vendê-la e ficar com o preço.",
+      "usá-la como se fosse sua.",
+      "doá-la a instituição de caridade."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depositário que não pode mais guardar e o dono não quer buscar: pede depósito judicial."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38156,7 +38809,7 @@
     "q-ls-18185",
     "q-ls-18186"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-636",
@@ -38167,15 +38820,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A força maior exonera o depositário de indenizar a perda (art. 642), mas não lhe permite lucrar com ela. Se recebeu outra coisa no lugar da perdida, como uma indenização de seguro em espécie, deve entregá-la ao depositante. Também deve ceder-lhe as ações contra o terceiro responsável."
+     "texto": "O art. 636 trata da coisa perdida por força maior que é substituída por outra."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O depositário perde o carro depositado num acidente causado por terceiro e recebe outro carro da seguradora. Entrega o segundo carro ao depositante e lhe cede as ações contra o terceiro."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se o depositário, por **força maior** (fato que ninguém pode evitar), **perdeu** a coisa e **recebeu outra em seu lugar**, ele deve:\n\n- **entregar a segunda** ao depositante; e\n- **ceder** ao depositante as **ações** (o direito de processar) que tiver contra o **terceiro responsável** pela perda.\n\nExemplo: a moto de Kléber estava na garagem de Jaime quando um caminhão, desgovernado, a destruiu. A empresa do caminhão deu a Jaime outra moto igual. Jaime deve entregá-la a Kléber. Se a empresa ainda devesse alguma diferença, Jaime transfere a Kléber o direito de cobrá-la."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depositário pode ficar com a coisa recebida em substituição, porque a força maior o exonera."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque o depositário não pode lucrar com a perda de uma coisa que não era dele. O que veio no lugar da coisa pertence ao dono dela. Isso se chama **sub-rogação real**: uma coisa toma o lugar da outra."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O depositário que, por força maior, perdeu a coisa depositada e recebeu outra em seu lugar:",
+     "alternativas": [
+      "pode ficar com a segunda coisa.",
+      "é obrigado a entregar a segunda ao depositante e ceder-lhe as ações contra o terceiro responsável.",
+      "deve indenizar o depositante pelo valor da primeira.",
+      "nada deve ao depositante, pois houve força maior.",
+      "deve dividir a segunda coisa com o depositante."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "perdeu a coisa por força maior e recebeu outra no lugar: entrega a nova ao depositante e lhe passa o direito contra o culpado."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38187,7 +38867,7 @@
     "q-ls-18187",
     "q-ls-18188"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-637",
@@ -38198,15 +38878,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O herdeiro pode não saber que a coisa estava em depósito e vendê-la como se fosse da herança. Agindo de boa-fé, ele tem dois deveres: ajudar o depositante a reivindicar a coisa do comprador e devolver ao comprador o preço que recebeu. Não responde por perdas e danos como depositário infiel."
+     "texto": "O art. 637 trata de um erro comum após a morte do depositário."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O filho do depositário, sem saber do depósito, vende a moto que o pai guardava. Ele deve ajudar o depositante a recuperar a moto e devolver o preço ao comprador."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se o **herdeiro do depositário**, de **boa-fé** (sem saber que a coisa era de outro), **vende** a coisa depositada, ele deve:\n\n- **ajudar** o depositante na **reivindicação** (a ação para recuperar a coisa de quem a comprou); e\n- **devolver ao comprador o preço** que recebeu.\n\nExemplo: Jaime morre. Seu filho Ícaro, achando que a moto na garagem era do pai, a vende a Patrícia. Kléber, o verdadeiro dono, vai reivindicar a moto de Patrícia. Ícaro deve ajudar Kléber nessa ação (por exemplo, confirmando que a moto estava em depósito) e devolver a Patrícia o dinheiro que ela pagou."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o herdeiro de boa-fé responde por perdas e danos como depositário infiel."
+     "tipo": "secao",
+     "titulo": "2. Por que o herdeiro de boa-fé não paga perdas e danos?",
+     "partes": [
+      "Porque não agiu de má-fé. Ele só devolve o que recebeu e colabora para que o dono recupere a coisa. Se tivesse agido sabendo que a moto não era do pai, responderia também pelos prejuízos."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O herdeiro do depositário que, de boa-fé, vendeu a coisa depositada:",
+     "alternativas": [
+      "não tem nenhuma obrigação.",
+      "é obrigado a assistir o depositante na reivindicação e a restituir ao comprador o preço recebido.",
+      "responde por perdas e danos em dobro.",
+      "torna-se proprietário da coisa.",
+      "deve pagar ao depositante o dobro do valor da coisa."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "herdeiro do depositário que vendeu de boa-fé: ajuda o dono a recuperar a coisa e devolve o preço ao comprador."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38218,7 +38925,7 @@
     "q-ls-18189",
     "q-ls-18190"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-638",
@@ -38229,15 +38936,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O depositário deve devolver a coisa a quem a depositou. Ele não pode recusar a devolução alegando que a coisa não é do depositante, nem compensando com um crédito que tenha contra ele. A compensação só é admitida se o crédito também vier de outro depósito. As exceções ficam por conta dos arts. 633 e 634, como a suspeita de obtenção dolosa."
+     "texto": "O art. 638 fecha as portas para o depositário que não quer devolver."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O depositante deve dinheiro ao depositário por um empréstimo. O depositário não pode reter a coisa depositada para compensar essa dívida."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Fora os casos dos arts. 633 e 634, o depositário **não pode se recusar** a devolver alegando:\n\n- que a coisa **não pertence ao depositante**; ou\n- **compensação** (que o depositante lhe deve alguma coisa), **exceto** se essa dívida também vier de **outro depósito**.\n\nExemplo 1: Jaime não pode dizer \"não devolvo a moto porque descobri que ela é do irmão de Kléber\". Quem confiou a moto a Jaime foi Kléber, e é a ele que se devolve.\n\nExemplo 2: Kléber deve R$ 5 mil a Jaime de um empréstimo. Jaime não pode segurar a moto para se pagar. Mas se Jaime também tinha deixado dinheiro depositado com Kléber, e Kléber não o devolveu, a compensação entre os dois depósitos é possível."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depositário pode recusar a restituição provando que a coisa não pertence ao depositante, ou que pode opor qualquer compensação."
+     "tipo": "secao",
+     "titulo": "2. Ligação com o art. 373",
+     "partes": [
+      "O art. 373, II, já diz que não há compensação quando uma das dívidas vem de **depósito**. O art. 638 repete a regra e abre a exceção de depósito contra depósito."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Salvo os casos previstos em lei, o depositário não poderá furtar-se à restituição do depósito alegando:",
+     "alternativas": [
+      "que o depositante não pagou a remuneração devida.",
+      "não pertencer a coisa ao depositante, ou opondo compensação, exceto se noutro depósito se fundar.",
+      "que a coisa foi judicialmente embargada.",
+      "que há suspeita de obtenção dolosa.",
+      "que há execução pendente sobre a coisa."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o depositário não segura a coisa dizendo que ela é de outro nem para compensar dívida, salvo dívida de outro depósito."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38249,7 +38983,7 @@
     "q-ls-18191",
     "q-ls-18192"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-639",
@@ -38260,15 +38994,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Se a coisa depositada por várias pessoas pode ser dividida, cada uma recebe a sua parte. A ressalva é a solidariedade entre os depositantes: havendo, qualquer deles pode exigir o todo (art. 267)."
+     "texto": "O art. 639 trata do depósito feito por várias pessoas."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Três irmãos depositam juntos trinta sacas de café, sem solidariedade entre eles. O depositário entrega a cada um as suas dez sacas."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se há **dois ou mais depositantes** e a coisa é **divisível**, o depositário entrega **a cada um só a sua parte**, **salvo** se houver **solidariedade** entre eles.\n\nExemplo: três irmãos depositam juntos 30 sacas de café com um armazém, 10 de cada um. Se um irmão aparece, o armazém lhe entrega só 10 sacas, e não as 30."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que cada depositante recebe só a sua parte ainda que haja solidariedade entre eles."
+     "tipo": "secao",
+     "titulo": "2. E se houver solidariedade?",
+     "partes": [
+      "**Solidariedade ativa** (art. 267) significa que **qualquer** dos credores pode exigir **tudo**. Se os irmãos combinaram que eram credores solidários, qualquer um pode retirar as 30 sacas."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sendo dois ou mais depositantes e divisível a coisa, o depositário:",
+     "alternativas": [
+      "entregará tudo ao primeiro que reclamar.",
+      "a cada um só entregará a respectiva parte, salvo se houver entre eles solidariedade.",
+      "só entregará a coisa a todos juntos.",
+      "deverá depositar a coisa em juízo.",
+      "escolherá a quem entregar."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "vários depositantes e coisa divisível: cada um leva a sua parte, salvo solidariedade."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38280,7 +39041,7 @@
     "q-ls-18193",
     "q-ls-18194"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-640",
@@ -38291,36 +39052,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O depositário guarda; não usa. O caput proíbe duas condutas sem licença expressa do depositante: (1) servir-se da coisa; (2) dá-la em depósito a outra pessoa. A licença tem de ser expressa; a tácita não basta. Quem pratica qualquer delas sem licença responde por perdas e danos. O parágrafo único trata do subdepósito autorizado: se o depositário, devidamente autorizado, confia a coisa a terceiro, só responde se agiu com culpa na escolha dele. Não há responsabilidade objetiva pelo terceiro. O contraste é o centro do artigo: subdepósito sem licença expressa gera perdas e danos pelo caput; subdepósito autorizado só gera responsabilidade se houve culpa na escolha."
+     "texto": "O art. 640 proíbe o depositário de usar a coisa ou entregá-la a outra pessoa."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: Paulo deixa o carro com Tiago, em depósito, durante uma viagem. Sem licença expressa, Tiago passa a usar o carro para trabalhar, ou o entrega para outra pessoa guardar. Nos dois casos, responde por perdas e danos. Parágrafo único: Paulo autoriza por escrito que Tiago confie o carro a um terceiro. Tiago escolhe uma pessoa conhecida por furtos, que desvia o carro; Tiago responde, por culpa na escolha. Se tivesse escolhido uma garagem idônea e, ainda assim, houvesse dano, ele não responderia com base no parágrafo único."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Situação",
-      "Responsabilidade do depositário"
-     ],
-     "linhas": [
-      [
-       "Usa a coisa sem licença expressa",
-       "Perdas e danos (caput)"
-      ],
-      [
-       "Subdeposita sem licença expressa",
-       "Perdas e danos (caput)"
-      ],
-      [
-       "Subdeposita com autorização",
-       "Só se agiu com culpa na escolha do terceiro (parágrafo único)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "Sem **licença expressa** do depositante, o depositário **não pode**:\n\n- **usar** a coisa depositada; nem\n- **dá-la em depósito** a outra pessoa.\n\nSe o fizer, responde por **perdas e danos**.\n\nExemplo: Jaime não pode sair passeando com a moto de Kléber. Nem pode, para liberar sua garagem, deixá-la na garagem do cunhado."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que basta licença tácita para o uso da coisa, ou que o depositário, devidamente autorizado a confiar a coisa a terceiro, responde objetivamente por qualquer dano causado por este."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: subdepósito autorizado",
+     "partes": [
+      "Se Kléber **autorizou** que Jaime passasse a moto a outra pessoa, e algo acontecer com ela lá, Jaime só responde se agiu com **culpa na escolha** dessa pessoa (escolheu alguém claramente descuidado ou sem condições de guardar)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Por quê?",
+     "partes": [
+      "O depósito é baseado na **confiança** na pessoa do depositário. Kléber confiou em Jaime, e não em qualquer pessoa."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sem licença expressa do depositante, o depositário:",
+     "alternativas": [
+      "pode servir-se da coisa, desde que a conserve.",
+      "não poderá servir-se da coisa depositada, nem a dar em depósito a outrem, sob pena de responder por perdas e danos.",
+      "pode dar a coisa em depósito a terceiro de sua confiança.",
+      "pode usar a coisa, se o depósito for remunerado.",
+      "pode alugar a coisa, repassando o aluguel ao depositante."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depositário não usa a coisa nem a repassa a outro sem licença expressa; se autorizado a repassar, responde só por culpa na escolha."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38334,7 +39108,7 @@
     "q-ls-18197",
     "q-ls-18198"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-641",
@@ -38345,15 +39119,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O depósito depende da confiança no depositário. Se ele se torna incapaz, quem administra seus bens, como o curador, deve providenciar logo a devolução. Se o depositante não puder ou não quiser receber, há duas saídas: o Depósito Público ou a nomeação de outro depositário. Vender a coisa não está entre elas."
+     "texto": "O art. 641 trata do depositário que perde a capacidade."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O depositário é interditado. Seu curador deve devolver de imediato a coisa depositada ou, se o depositante não puder recebê-la, recolhê-la ao Depósito Público."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Se o depositário **se tornar incapaz** (por exemplo, por uma doença que o impede de expressar sua vontade, art. 4º, III), quem assumir a **administração** dos bens dele (normalmente o **curador**) deve **imediatamente**:\n\n- **devolver** a coisa ao depositante; ou\n- se o depositante **não quiser ou não puder** recebê-la, **recolhê-la ao Depósito Público** ou providenciar a **nomeação de outro depositário**.\n\nExemplo: Jaime sofre um derrame e passa a ter curador, sua filha Paula. Paula deve devolver a moto a Kléber logo. Se Kléber estiver fora do país e não puder buscar, Paula leva a moto ao depósito público ou pede a nomeação de outro depositário."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o administrador dos bens do incapaz pode vender a coisa e reter o preço."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Porque o depositante confiou em Jaime, e não no curador. Com Jaime incapaz, a base do contrato desaparece."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se o depositário se tornar incapaz, a pessoa que lhe assumir a administração dos bens:",
+     "alternativas": [
+      "continuará o depósito normalmente.",
+      "diligenciará imediatamente restituir a coisa e, não podendo o depositante recebê-la, recolhê-la-á ao Depósito Público ou promoverá a nomeação de outro depositário.",
+      "poderá vender a coisa.",
+      "poderá usar a coisa em benefício do incapaz.",
+      "deverá aguardar o fim do prazo do depósito."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depositário ficou incapaz: quem administra os bens dele devolve a coisa logo ou a leva ao Depósito Público."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38365,7 +39166,7 @@
     "q-ls-18199",
     "q-ls-18200"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-642",
@@ -38376,15 +39177,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A força maior exonera o depositário, como prevê a regra geral do art. 393. O ponto específico do artigo é o ônus da prova: cabe ao depositário provar a força maior. Não é o depositante quem deve provar a culpa do depositário."
+     "texto": "O art. 642 trata da perda da coisa por força maior."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um raio destrói o galpão onde estava a coisa depositada. O depositário não responde, desde que prove o raio."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O depositário **não responde** pelos casos de **força maior**, mas, para se livrar, **tem de prová-los**.\n\nExemplo: a moto de Kléber foi destruída quando um temporal derrubou o telhado da garagem de Jaime. Jaime não responde, desde que prove o temporal (com notícias, laudo da Defesa Civil, fotos)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que cabe ao depositante provar a culpa do depositário para obter indenização."
+     "tipo": "secao",
+     "titulo": "2. Por que o ônus da prova é do depositário?",
+     "partes": [
+      "Porque a coisa estava com ele. Só ele sabe o que aconteceu. Se não conseguir provar a força maior, presume-se que a perda foi por culpa dele."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O depositário:",
+     "alternativas": [
+      "responde pelos casos de força maior.",
+      "não responde pelos casos de força maior, mas, para que lhe valha a escusa, terá de prová-los.",
+      "não responde pelos casos de força maior, cabendo ao depositante provar a culpa.",
+      "responde pela metade do dano em caso de força maior.",
+      "responde por força maior apenas se o depósito for remunerado."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depositário não responde por força maior, mas é ele quem tem de prová-la."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38396,7 +39224,7 @@
     "q-ls-18201",
     "q-ls-18202"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-643",
@@ -38407,15 +39235,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Mesmo no depósito não remunerado, o depositário não pode sair no prejuízo. O depositante reembolsa as despesas feitas com a coisa e paga os prejuízos que o depósito causar. O art. 644 dá ao depositário o direito de reter a coisa até ser pago, provando de imediato as despesas ou os prejuízos."
+     "texto": "O art. 643 protege o depositário."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O depositário de um cavalo gasta com ração e veterinário. O depositante deve reembolsar essas despesas."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O depositante deve pagar ao depositário:\n\n- as **despesas** feitas com a coisa; e\n- os **prejuízos** que o depósito lhe causar.\n\nExemplo: Kléber deixou um cavalo no sítio de Jaime. Jaime gastou R$ 2.000 com ração e veterinário. E o cavalo, nervoso, quebrou a cerca de Jaime. Kléber paga a ração, o veterinário e o conserto da cerca."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depositante paga as despesas, mas não responde pelos prejuízos que do depósito provierem."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "O depositário, muitas vezes, guarda sem cobrar nada. Não seria justo que ainda tivesse gastos ou prejuízos por causa disso."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O depositante é obrigado a pagar ao depositário:",
+     "alternativas": [
+      "apenas a remuneração ajustada.",
+      "as despesas feitas com a coisa e os prejuízos que do depósito provierem.",
+      "nada, se o depósito for sem remuneração.",
+      "apenas as despesas autorizadas por escrito.",
+      "o dobro das despesas."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o depositante reembolsa as despesas com a coisa e os prejuízos que o depósito causou ao depositário."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38427,7 +39282,7 @@
     "q-ls-18203",
     "q-ls-18204"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-644",
@@ -38438,20 +39293,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A retenção é a garantia do depositário. O caput permite reter a coisa até receber a retribuição devida, o valor líquido das despesas ou dos prejuízos do art. 643, com um requisito: provar imediatamente essas despesas ou prejuízos. O parágrafo único trata do caso em que a prova é insuficiente ou o valor é ilíquido. Aí a retenção simples não cabe, e há uma sequência: (1) o depositário pode exigir caução idônea do depositante; (2) na falta dela, pode exigir a remoção da coisa para o Depósito Público; (3) a coisa fica lá até que as dívidas, despesas ou prejuízos se liquidem. Vender a coisa para se pagar não está entre as saídas."
+     "texto": "O art. 644 dá ao depositário uma garantia para receber o que lhe é devido."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: Sérgio guarda, por profissão, o cavalo de Renata. Renata não paga a retribuição combinada nem a ração, cujas notas Sérgio apresenta logo. Ele pode reter o cavalo até ser pago. Parágrafo único: o cavalo adoece e o tratamento ainda está em curso, de modo que o valor das despesas veterinárias não está fechado. A despesa é ilíquida. Sérgio pode exigir de Renata caução idônea; se ela não a prestar, pode exigir a remoção do cavalo para o Depósito Público, onde ficará até a liquidação das despesas."
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "O depositário pode **reter** a coisa (não devolvê-la) até receber:\n\n- a **retribuição** devida;\n- o valor **líquido** (certo, já calculado) das **despesas**; ou\n- dos **prejuízos** do art. 643;\n\ndesde que **prove imediatamente** essas despesas ou prejuízos.\n\nExemplo: Kléber vem buscar o cavalo, mas não quer pagar os R$ 2.000 de ração e veterinário, que Jaime comprova com notas fiscais. Jaime pode segurar o cavalo até ser pago."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 633 e 643",
-     "texto": "O art. 643 diz de onde vêm os créditos: o depositante paga as despesas feitas com a coisa e os prejuízos que do depósito provierem. O art. 644 dá a garantia desses créditos e da retribuição. O art. 633 manda o depositário entregar a coisa logo que lhe for exigida, ainda que o contrato fixe prazo, e uma das exceções é justamente ter o direito de retenção do art. 644."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: dívidas não provadas ou ilíquidas",
+     "partes": [
+      "Se as dívidas **não forem provadas** suficientemente ou forem **ilíquidas** (de valor ainda incerto), o depositário pode:\n\n- exigir **caução idônea** (uma garantia segura) do depositante; ou\n- na falta dela, pedir a **remoção da coisa para o Depósito Público** até que os valores sejam definidos.\n\nExemplo: o valor do conserto da cerca ainda está sendo orçado. Jaime pode exigir que Kléber dê uma garantia; se Kléber não der, o cavalo vai para o depósito público até se acertar o valor."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depositário pode reter o depósito pelas despesas que alega, independentemente de prova, ou que, sendo as despesas ilíquidas e não prestada a caução, ele pode vender a coisa para se pagar."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O depositário poderá reter o depósito:",
+     "alternativas": [
+      "em nenhuma hipótese.",
+      "até que se lhe pague a retribuição devida, o líquido valor das despesas ou dos prejuízos, provando-os imediatamente.",
+      "por quanto tempo quiser.",
+      "apenas se o depósito for remunerado.",
+      "até que o depositante lhe pague o dobro das despesas."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depositário segura a coisa até receber remuneração, despesas e prejuízos provados; se não provados ou incertos, exige garantia ou manda a coisa ao Depósito Público."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38465,7 +39342,7 @@
     "q-ls-18207",
     "q-ls-18208"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-645",
@@ -38476,15 +39353,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "É o chamado depósito irregular. Quando a coisa depositada é fungível e o depositário pode devolver outra do mesmo gênero, qualidade e quantidade, e não a mesma, o contrato se aproxima do mútuo, e as regras do mútuo se aplicam (arts. 586 a 592). Não são as regras do comodato, que trata de coisas não fungíveis."
+     "texto": "O art. 645 trata do depósito de coisas **fungíveis**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um produtor deposita grãos num armazém, que se obriga a devolver a mesma quantidade e qualidade, e não os mesmos grãos. Esse depósito segue as regras do mútuo."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O depósito de **coisas fungíveis**, em que o depositário se obriga a devolver **coisas do mesmo gênero, qualidade e quantidade** (e não as mesmas), segue as regras do **mútuo** (arts. 586 a 592). É o chamado **depósito irregular**.\n\nExemplo: um produtor deixa 1.000 sacas de soja num armazém, que as mistura com a soja de outros produtores. Na devolução, o produtor recebe 1.000 sacas de soja da mesma qualidade, mas não as mesmas."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depósito de coisas fungíveis com restituição do mesmo gênero segue as regras do comodato."
+     "tipo": "secao",
+     "titulo": "2. Consequência",
+     "partes": [
+      "Aplicando as regras do mútuo, a **propriedade** passa ao depositário, e os **riscos** correm por conta dele (art. 587). Se o armazém pegar fogo, ele continua devendo as 1.000 sacas.\n\nO exemplo mais comum de depósito irregular é o **depósito bancário**: o banco não devolve as mesmas notas, mas a mesma quantia."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O depósito de coisas fungíveis, em que o depositário se obriga a restituir objetos do mesmo gênero, qualidade e quantidade, regula-se pelas regras:",
+     "alternativas": [
+      "da locação.",
+      "do comodato.",
+      "do mútuo.",
+      "da compra e venda.",
+      "da doação."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depósito de coisa fungível devolvida por outra igual (depósito irregular) segue as regras do mútuo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38496,7 +39400,7 @@
     "q-ls-18209",
     "q-ls-18210"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-646",
@@ -38507,15 +39411,64 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A prova do depósito voluntário é por escrito. O contraste é com o depósito necessário por calamidade, que pode ser provado por qualquer meio (art. 648, parágrafo único)."
+     "texto": "O art. 646 diz como se prova o depósito comum."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Para provar que entregou um cofre em depósito voluntário a um amigo, o depositante precisa de prova escrita."
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Depósito voluntário:** o que as partes fazem por escolha livre (Kléber escolheu deixar a moto com Jaime).\n- **Depósito necessário:** o que se faz por obrigação legal ou por calamidade (art. 647)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depósito voluntário pode ser provado por qualquer meio, inclusive só testemunhas."
+     "tipo": "secao",
+     "titulo": "2. O que diz o artigo?",
+     "partes": [
+      "O depósito voluntário **prova-se por escrito**.\n\nExemplo: para provar que deixou a moto com Jaime, Kléber deve ter algum documento escrito, como um recibo assinado por Jaime ou uma troca de mensagens."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Compare",
+     "partes": [
+      {
+       "colunas": [
+        "Depósito",
+        "Como se prova"
+       ],
+       "linhas": [
+        [
+         "Voluntário (art. 646)",
+         "Por escrito"
+        ],
+        [
+         "Necessário por calamidade (art. 648, parágrafo único)",
+         "Por qualquer meio de prova"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "O depósito voluntário provar-se-á:",
+     "alternativas": [
+      "por qualquer meio de prova.",
+      "por escrito.",
+      "apenas por escritura pública.",
+      "apenas por testemunhas.",
+      "por registro em cartório."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depósito voluntário se prova por escrito."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38527,7 +39480,7 @@
     "q-ls-18211",
     "q-ls-18212"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-647",
@@ -38538,44 +39491,60 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "No depósito voluntário, o depositante escolhe a quem confiar a coisa. No depósito necessário, essa escolha não é livre: ou a lei impõe o depósito, ou a calamidade obriga a entregar a coisa a quem estiver à mão. O artigo traz duas espécies. Inciso I: o depósito legal, feito em desempenho de obrigação legal. Inciso II: o depósito feito por ocasião de alguma calamidade. A lista de calamidades do inciso II é exemplificativa, como indica a palavra \"como\"."
+     "texto": "O art. 647 lista os casos de **depósito necessário**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: Ricardo acha na rua uma carteira com documentos e não consegue encontrar o dono. Pelo art. 1.233, parágrafo único, ele deve entregar a coisa achada à autoridade competente. A entrega é feita para cumprir obrigação imposta pela lei, e não por escolha livre de Ricardo. Inciso II: durante uma enchente, Débora entrega seus documentos e joias a um vizinho cuja casa está a salvo. É depósito necessário."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "647",
-       "Depósito necessário: o legal (I) e o feito por ocasião de calamidade (II)"
-      ],
-      [
-       "648",
-       "Lei própria primeiro; no silêncio ou deficiência dela, regras do depósito voluntário; o do inciso II se prova por qualquer meio"
-      ],
-      [
-       "649",
-       "Bagagem de viajantes ou hóspedes nas hospedarias é equiparada a esses depósitos"
-      ],
-      [
-       "651",
-       "O depósito necessário não se presume sem remuneração; no art. 649, ela está no preço da hospedagem"
-      ]
+     "tipo": "secao",
+     "titulo": "1. Os incisos",
+     "partes": [
+      {
+       "colunas": [
+        "Inciso",
+        "Espécie",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "I",
+         "Depósito **legal**: feito em cumprimento de **obrigação legal**",
+         "Quem acha uma coisa perdida e não sabe de quem é deve entregá-la à autoridade (art. 1.233, parágrafo único)"
+        ],
+        [
+         "II",
+         "Depósito **miserável**: feito por ocasião de **calamidade**, como **incêndio**, **inundação**, **naufrágio** ou **saque**",
+         "Na enchente, Norma deixa às pressas seus móveis na casa do vizinho, no alto do morro"
+        ]
+       ]
+      }
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Depósito voluntário e depósito necessário: o voluntário se prova por escrito (art. 646) e, em regra, não é remunerado (art. 628); o necessário não se presume sem remuneração (art. 651), e o feito por ocasião de calamidade pode ser provado por qualquer meio (art. 648, parágrafo único)."
+     "tipo": "secao",
+     "titulo": "2. Por que \"necessário\"?",
+     "partes": [
+      "Porque o depositante **não escolhe livremente**: ou a lei manda, ou a emergência obriga a deixar a coisa com quem estiver por perto."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depósito feito por ocasião de calamidade, como o naufrágio, é voluntário por depender da escolha do depositante, ou que o depósito feito em desempenho de obrigação legal é voluntário."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "É depósito necessário o que se efetua:",
+     "alternativas": [
+      "por escolha livre das partes.",
+      "por ocasião de alguma calamidade, como incêndio, inundação, naufrágio ou saque.",
+      "em estacionamento particular.",
+      "em instituição bancária.",
+      "mediante remuneração."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depósito necessário = o que a lei impõe (legal) ou o feito às pressas numa calamidade (miserável)."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38589,7 +39558,7 @@
     "q-ls-18215",
     "q-ls-19137"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-648",
@@ -38600,44 +39569,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O caput fixa uma ordem para o depósito legal (art. 647, I): (1) primeiro, a lei que impôs o depósito; (2) no silêncio ou na deficiência dela, as regras do depósito voluntário (arts. 627 a 646). Havendo regra na lei própria, ela prevalece; as regras do voluntário entram para completar, e não para substituí-la. O parágrafo único estende esse regime ao depósito por calamidade (art. 647, II) e acrescenta uma regra própria de prova: esse depósito pode ser certificado por qualquer meio, inclusive por testemunhas, ao contrário do voluntário, que se prova por escrito (art. 646)."
+     "texto": "O art. 648 diz que regras se aplicam ao depósito necessário."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Caput: uma lei obriga certa pessoa a depositar um bem e regula como e por quanto tempo ele deve ser guardado, mas nada diz sobre as despesas de conservação. Na parte regulada, vale a lei própria. Na parte em que ela é omissa, aplicam-se as regras do depósito voluntário, como a do art. 643, pela qual o depositante paga as despesas feitas com a coisa. Parágrafo único: durante um incêndio, Joana entrega às pressas suas joias a Marcelo, sem nenhum papel. Ela pode provar o depósito por testemunhas que viram a entrega."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "647",
-       "Depósito necessário: o legal (I) e o feito por ocasião de calamidade (II)"
-      ],
-      [
-       "648",
-       "Lei própria primeiro; no silêncio ou deficiência dela, regras do depósito voluntário; o do inciso II se prova por qualquer meio"
-      ],
-      [
-       "649",
-       "Bagagem de viajantes ou hóspedes nas hospedarias é equiparada a esses depósitos"
-      ],
-      [
-       "651",
-       "O depósito necessário não se presume sem remuneração; no art. 649, ela está no preço da hospedagem"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput: o depósito legal",
+     "partes": [
+      "O depósito **legal** (art. 647, I) segue a **lei que o impõe**. Se essa lei for omissa ou incompleta, aplicam-se as regras do **depósito voluntário**."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "A liberdade de prova do parágrafo único é dada aos depósitos do inciso II do art. 647, os feitos por ocasião de calamidade. O texto do art. 648 não a estende ao depósito legal do inciso I. E as regras supletivas do depósito legal são as do depósito voluntário, e não as do mútuo (que regem o depósito de coisas fungíveis em que o depositário se obriga a restituir objetos do mesmo gênero, qualidade e quantidade, art. 645)."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: o depósito por calamidade",
+     "partes": [
+      "As mesmas regras valem para o depósito **por calamidade** (art. 647, II), com uma diferença importante: ele pode ser **provado por qualquer meio** (testemunhas, fotos, mensagens).\n\nExemplo: na enchente, Norma não teve tempo de pedir recibo ao vizinho. Ela pode provar o depósito com o testemunho de outros vizinhos ou com fotos dos móveis sendo carregados."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, no silêncio da lei, o depósito legal segue as regras do mútuo, ou que o depósito feito por ocasião de calamidade, como o incêndio, só se prova por escrito."
+     "tipo": "secao",
+     "titulo": "3. Por quê?",
+     "partes": [
+      "Porque, numa emergência, ninguém para para fazer contrato escrito. Exigir prova escrita (como no art. 646) seria injusto."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "O depósito efetuado por ocasião de calamidade:",
+     "alternativas": [
+      "só pode ser provado por escrito.",
+      "pode ser provado por qualquer meio de prova.",
+      "só pode ser provado por escritura pública.",
+      "não admite prova testemunhal.",
+      "depende de registro para valer."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depósito legal segue sua lei (e, no silêncio, o voluntário); depósito em calamidade se prova por qualquer meio."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38651,7 +39625,7 @@
     "q-ls-18218",
     "q-ls-19138"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-649",
@@ -38662,15 +39636,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A lei equipara o depósito das bagagens nas hospedarias ao depósito necessário. O hospedeiro responde como depositário, e o parágrafo único deixa claro que a responsabilidade alcança os furtos e roubos praticados por empregados e por pessoas admitidas no estabelecimento. A responsabilidade só cessa nos termos do art. 650, e a remuneração está incluída na diária (art. 651)."
+     "texto": "O art. 649 trata da responsabilidade de hotéis e pousadas."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um funcionário do hotel furta o notebook de um hóspede no quarto. O hotel responde como depositário."
+     "tipo": "secao",
+     "titulo": "1. O caput: a bagagem é depósito necessário",
+     "partes": [
+      "O depósito das **bagagens** dos viajantes ou hóspedes nas **hospedarias** (hotéis, pousadas) onde estão é **equiparado** ao depósito necessário.\n\nOu seja, mesmo sem contrato específico de guarda, a bagagem que o hóspede leva para o quarto está, por lei, sob a guarda do hotel."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depósito das bagagens é voluntário, ou que o hospedeiro não responde pelos furtos praticados por seus empregados."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: o hotel responde até por furtos de empregados",
+     "partes": [
+      "Os **hospedeiros** (donos do hotel) respondem como **depositários**, e também pelos **furtos e roubos** praticados por **empregados** ou por **pessoas admitidas** no estabelecimento.\n\nExemplo: Caetano se hospeda numa pousada em Porto de Galinhas. Durante o dia, alguém entra no quarto e leva seu notebook. Se foi um funcionário, ou alguém que a pousada deixou entrar, a pousada responde."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Os hospedeiros respondem como depositários pelas bagagens dos hóspedes:",
+     "alternativas": [
+      "apenas se houver contrato escrito de depósito.",
+      "inclusive pelos furtos e roubos praticados por pessoas empregadas ou admitidas no estabelecimento.",
+      "apenas pelos objetos entregues na recepção.",
+      "em nenhuma hipótese.",
+      "apenas se o hóspede pagar taxa extra."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a bagagem do hóspede é depósito necessário; o hotel responde até por furto ou roubo de empregados e de quem ele deixou entrar."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38684,7 +39685,7 @@
     "q-ls-18221",
     "q-ls-19139"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-650",
@@ -38695,15 +39696,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O hospedeiro pode se livrar da responsabilidade, mas o ônus é dele: precisa provar que o fato não podia ter sido evitado. Não cabe ao hóspede provar a culpa do hotel."
+     "texto": "O art. 650 traz a saída para o hospedeiro."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um hotel prova que o roubo das bagagens, por grupo armado que rendeu os seguranças, não podia ter sido evitado. Cessa a sua responsabilidade."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "A responsabilidade do hospedeiro **cessa** se ele **provar** que os fatos prejudiciais ao hóspede **não podiam ter sido evitados**.\n\nExemplo: um grupo armado invade a pousada, rende a segurança e leva os pertences de todos os hóspedes. Se a pousada provar que tinha a segurança adequada e não havia como impedir aquele ataque, não responde."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a responsabilidade do hospedeiro cessa se o hóspede não provar a culpa do hotel."
+     "tipo": "secao",
+     "titulo": "2. Atenção: o ônus é do hotel",
+     "partes": [
+      "Repare que é o **hotel** que tem de **provar** que o fato era inevitável. Se não conseguir, responde."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Cessa a responsabilidade dos hospedeiros pelas bagagens se:",
+     "alternativas": [
+      "o hóspede não tiver declarado os objetos na recepção.",
+      "provarem que os fatos prejudiciais aos hóspedes não podiam ter sido evitados.",
+      "o furto tiver ocorrido à noite.",
+      "houver aviso afixado no quarto excluindo a responsabilidade.",
+      "o valor dos objetos for elevado."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o hotel só se livra se provar que o dano era inevitável."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38715,7 +39743,7 @@
     "q-ls-18222",
     "q-ls-18223"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-651",
@@ -38726,15 +39754,61 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A regra é a oposta à do depósito voluntário, que em regra não é remunerado (art. 628). O depósito necessário não se presume sem retribuição. No caso das bagagens, a lei diz onde está a remuneração: no preço da hospedagem. Por isso o hotel não precisa cobrar à parte pela guarda das malas."
+     "texto": "O art. 651 trata do pagamento no depósito necessário."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O hotel não cobra à parte pela guarda das malas. A remuneração desse depósito está incluída na diária."
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "O depósito necessário **não se presume sem remuneração**: o depositário tem direito, em regra, a ser pago.\n\nNo caso da bagagem dos hóspedes (art. 649), a remuneração pela guarda **já está incluída no preço da hospedagem**.\n\nExemplo: Caetano não paga uma taxa separada pela guarda da bagagem. O valor da diária já cobre isso."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depósito necessário, assim como o voluntário, se presume não remunerado."
+     "tipo": "secao",
+     "titulo": "2. Compare",
+     "partes": [
+      {
+       "colunas": [
+        "Depósito",
+        "Remuneração"
+       ],
+       "linhas": [
+        [
+         "Voluntário (art. 628)",
+         "Em regra, não há; só se combinado, negocial ou profissional"
+        ],
+        [
+         "Necessário (art. 651)",
+         "Não se presume sem remuneração"
+        ],
+        [
+         "Bagagem de hóspede",
+         "Incluída na diária"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "No depósito de bagagens dos hóspedes, a remuneração pelo depósito:",
+     "alternativas": [
+      "deve ser cobrada à parte.",
+      "está incluída no preço da hospedagem.",
+      "não existe, pois o depósito é sem remuneração.",
+      "é fixada por arbitramento judicial.",
+      "é paga pelo Estado."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depósito necessário não se presume sem pagamento; para a bagagem do hóspede, o pagamento já está na diária."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -38746,7 +39820,7 @@
     "q-ls-18224",
     "q-ls-18225"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-652",
@@ -38757,20 +39831,69 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O texto do artigo continua prevendo a prisão de até um ano do depositário infiel, mas ele não se aplica nesse ponto. O STF fixou, em súmula vinculante e em repercussão geral, que é ilícita a prisão civil do depositário infiel, qualquer que seja a modalidade do depósito. O STJ, no mesmo sentido, sumulou que descabe a prisão civil do depositário judicial infiel. Continua valendo a outra consequência prevista no artigo: o dever de ressarcir os prejuízos."
+     "texto": "O art. 652 é um dos artigos mais cobrados do depósito, justamente porque **não se aplica mais** como está escrito."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ana deixa um carro em depósito com Bruno, que se recusa a devolvê-lo. Bruno não pode ser preso por isso, mas responde pelos prejuízos que causou a Ana."
+     "tipo": "secao",
+     "titulo": "1. O que diz o texto?",
+     "partes": [
+      "Seja o depósito voluntário ou necessário, o depositário que **não devolver** a coisa quando exigida seria **compelido** (obrigado) a fazê-lo mediante **prisão não superior a 1 ano**, além de **ressarcir os prejuízos**.\n\n**Depositário infiel** é o depositário que não devolve a coisa."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STF e do STJ",
-     "texto": "É ilícita a prisão civil de depositário infiel, qualquer que seja a modalidade de depósito (Súmula Vinculante 25 do STF e STF, Tema 60 de repercussão geral). Descabe a prisão civil do depositário judicial infiel (Súmula 419 do STJ)."
+     "tipo": "secao",
+     "titulo": "2. A prisão civil não pode mais ser decretada",
+     "partes": [
+      "A Constituição (art. 5º, LXVII) diz que não haverá prisão civil por dívida, **salvo** a do devedor de **pensão alimentícia** e a do **depositário infiel**. Mas o Brasil aderiu ao **Pacto de São José da Costa Rica** (Convenção Americana de Direitos Humanos), que só admite a prisão por dívida de **alimentos**.\n\nO STF decidiu que esse tratado tem força **acima das leis comuns** e, por isso, impede que a lei aplique a prisão do depositário infiel. Daí:",
+      {
+       "colunas": [
+        "Fonte",
+        "Conteúdo"
+       ],
+       "linhas": [
+        [
+         "**Súmula Vinculante 25** do STF",
+         "É ilícita a prisão civil de depositário infiel, **qualquer que seja a modalidade de depósito**"
+        ],
+        [
+         "STF, **Tema 60** de repercussão geral",
+         "Mesma tese"
+        ],
+        [
+         "**Súmula 419** do STJ",
+         "Descabe a prisão civil do **depositário judicial** infiel"
+        ]
+       ]
+      }
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depositário infiel pode ser preso por até um ano, como diz o texto do artigo; ou que a vedação da prisão vale só para o depósito judicial ou só para o voluntário."
+     "tipo": "secao",
+     "titulo": "3. O que sobra do artigo?",
+     "partes": [
+      "Continua valendo a parte que obriga o depositário a **ressarcir os prejuízos**. O depositante pode cobrar a devolução da coisa ou o seu valor, com perdas e danos, mas **sem prisão**.\n\nExemplo: Jaime se recusa a devolver a moto de Kléber. Kléber pode ir à Justiça pedir a entrega da moto ou o seu valor, mais os prejuízos. Jaime não pode ser preso por isso."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre o depositário infiel, segundo o entendimento atual do STF:",
+     "alternativas": [
+      "pode ser preso por até um ano, se o depósito for voluntário.",
+      "pode ser preso apenas se o depósito for judicial.",
+      "é ilícita a sua prisão civil, qualquer que seja a modalidade de depósito.",
+      "pode ser preso por até 60 dias.",
+      "pode ser preso se não pagar os prejuízos."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o texto fala em prisão, mas ela é ilícita para qualquer depositário infiel (SV 25); sobra o dever de devolver e indenizar."
+      }
+     ]
     }
    ],
    "juris": [
@@ -38803,7 +39926,7 @@
     "q-dh-0015",
     "q-lsc-0089"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-653",
