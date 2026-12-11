@@ -3,7 +3,7 @@
 Versão 2, 10/12/2026 (pedidos do Jonatan: pegar a cauda longa das buscas por normas federais recém-publicadas; texto integral na página; endereço sem "nova"). Esta é a regra em vigor: mudou a regra, muda este arquivo no PR.
 
 ## 1. O que é
-Duas páginas por norma federal nova que mexe em matéria de prova, como a lei seca (Jonatan, 10/12/2026, 0.64.0): a **página da norma** `/lei-seca/<slug>/` (ex.: `/lei-seca/lei-15438-2026/`), com a ficha e o **texto integral** aberto, e a **página comentada** `/lei-seca/<slug>/comentada/`, com o que mudou explicado para quem está começando, desde quando vale, uma questão de fixação e as leis alteradas. Uma linka a outra; os cards da vitrine abrem a comentada. Título da norma: "Lei 15.438/2026: texto integral"; da comentada: "Lei 15.438/2026 comentada: <assunto>" (montados do `titulo`). As duas vêm do mesmo JSON. Na vitrine `/lei-seca/`, as dos últimos 12 meses ficam em "Legislação recente" (mesmo card das leis) e as mais antigas em "Outras normas comentadas"; a busca da vitrine acha pelo número. O endereço nunca diz "nova", porque a norma envelhece. `/leis-novas/...` (0.61.0) redireciona.
+Duas páginas por norma federal nova que mexe em matéria de prova, como a lei seca (Jonatan, 10/12/2026, 0.64.0): a **página da norma** `/lei-seca/<slug>/` (ex.: `/lei-seca/lei-15438-2026/`), com a ficha e o **texto integral** aberto, e a **página comentada** `/lei-seca/<slug>/comentada/`, com o que mudou explicado para quem está começando, desde quando vale, uma questão de fixação e as leis alteradas. Uma linka a outra; os cards da vitrine abrem a comentada. Título da norma: "Lei 15.438/2026: texto integral"; da comentada: "Lei 15.438/2026 comentada: <assunto>" (montados do `titulo`). As duas vêm do mesmo JSON. **Só a comentada vai ao Google** (auditoria de 11/12/2026, 0.71.0): ela está no sitemap e o texto integral fica com noindex,follow, no ar e linkado, porque é cópia do texto oficial e disputaria a mesma busca. Na questão de fixação, as alternativas continuam começando por "A)" no JSON (o confere usa a letra); a tela tira o prefixo. Na vitrine `/lei-seca/`, as dos últimos 12 meses ficam em "Legislação recente" (mesmo card das leis) e as mais antigas em "Outras normas comentadas"; a busca da vitrine acha pelo número. O endereço nunca diz "nova", porque a norma envelhece. `/leis-novas/...` (0.61.0) redireciona.
 
 ## 2. Texto integral com comentário, nunca só o texto
 Decisão do Jonatan (10/12/2026), igual à lei seca: a página copia a norma inteira, **copiada por script** (`ferramentas/leis-novas/texto.py`, da publicação do Senado), nunca transcrita pelo modelo (tokens). Página só com o texto seria duplicata do Planalto (o Google escolhe a oficial; política de conteúdo em escala), por isso o comentário é obrigatório e vem antes: sem comentário, não há página.
@@ -37,6 +37,8 @@ Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex
 | `alteradas` | `[{lei, site, rotulos, mudanca}]`: `site` é o slug da lei em `lei-seca/` (vazio se não tem página); `rotulos` vira link para o artigo na lei seca |
 | `texto` | gerado por `texto.py` (nunca à mão): `[{t, cit}]`, `cit` = trecho entre aspas (dispositivo alterado). Norma com mais de 6 mil caracteres aparece recolhida |
 | `blocos` | o comentário, nos mesmos blocos da lei seca (`lei-seca/LEIA-ME.md`, seção Blocos, formato novo) |
+| `disciplina` | nome exato da disciplina no app ("Direito Penal", "Direito Constitucional"...): 1º nível do baralho dos flashcards, para o Estudo inteligente |
+| `flashcards` | `[{frente, verso}]`, de 4 a 12 (regra 8 da seção 5); aparecem na comentada com "Adicionar ao app" e "Baixar para o Anki" |
 | `revisado_em` | AAAA-MM-DD da conferência com o texto oficial |
 | `indexar` | `false` tira do Google sem tirar do ar (raro) |
 
@@ -47,6 +49,7 @@ Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex
 4. Mínimo de 350 palavras de conteúdo próprio (o `confere.py` barra). Sem teto.
 5. No comentário, citar só o trecho necessário; o texto inteiro vai no campo `texto`.
 6. MP: dizer o prazo (60 dias prorrogáveis por mais 60) e atualizar a `situacao` quando for convertida ou perder a eficácia (a rotina confere as MPs publicadas uma vez por semana).
+8. **Flashcards** (Jonatan, 10/12/2026, como nos informativos): de 4 a 12 por norma, um por mudança cobrável (o que entrou, o que saiu, prazo, quem pode, desde quando, o que fica de fora). Frente = pergunta curta que se responde sem ver a página; verso = resposta direta com o dispositivo. Nada que não esteja no comentário. Nunca mudar a frente de um cartão publicado: o id no app sai dela (mudar a frente cria um cartão novo para quem já importou).
 7. Vocabulário público: "questões"; nunca "grátis".
 
 ## 6. Pacote completo (Jonatan, 10/12/2026)

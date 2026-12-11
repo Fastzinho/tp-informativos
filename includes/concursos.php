@@ -431,30 +431,22 @@ function tpcon_guia( $c, $plano, $total ) {
 	$pr    = (int) ( $plano['pronto'] ?? 3 );
 	$discs = $plano['disciplinas'] ?? array();
 	// Disciplinas alternativas ("Língua Estrangeira · Inglês" e "· Espanhol": o candidato escolhe uma) contam uma vez.
-	$ws = array();
-	foreach ( $discs as $d ) {
-		if ( (float) $d['peso'] <= 0 ) {
-			continue;
-		}
-		$base = trim( explode( ' · ', $d['nome'] )[0] );
-		if ( ! isset( $ws[ $base ] ) ) {
-			$ws[ $base ] = array_merge( $d, array( 'nome' => $base ) );
-		}
-	}
-	$ws = array_values( $ws );
+	$ws = tpcon_disc_objetiva( $discs );
 	$nome  = $c['sigla'] . ' ' . $c['cargo'];
 	// Tempo
 	if ( ! empty( $c['prova_data'] ) && tpcon_dias_ate( $c['prova_data'] ) > 0 ) {
 		$sem   = (int) floor( tpcon_dias_ate( $c['prova_data'] ) / 7 );
-		$est   = max( $sem - 4, 1 );
-		$tempo = 'Faltam <b>' . $sem . ' semanas</b> até a prova (' . esc_html( tpi_data_br( $c['prova_data'] ) ) . '). Para ver os ' . $total . ' tópicos uma vez e guardar as 4 últimas semanas só para revisão, a conta dá <b>' . (int) ceil( $total / $est ) . ' tópicos por semana</b>.'
-			. ( shortcode_exists( 'tp_cronograma' ) && ! empty( $c['slug'] ) ? ' <a href="' . esc_url( home_url( '/como-estudar/cronograma-de-estudos-para-concurso/?edital=' . rawurlencode( $c['slug'] ) . '#gerador' ) ) . '">Gerar o cronograma de estudos deste edital, semana a semana</a>.' : '' );
+		// 0.70.0: reta final pela mesma regra do cronograma (1 a 4 semanas, como o gerador), para os números baterem.
+		$reta  = $sem >= 20 ? 4 : ( $sem >= 10 ? 3 : ( $sem >= 5 ? 2 : 1 ) );
+		$est   = max( $sem - $reta, 1 );
+		$tempo = 'Faltam <b>' . $sem . ' semanas</b> até a prova (' . esc_html( tpi_data_br( $c['prova_data'] ) ) . '). Para ver os ' . $total . ' tópicos uma vez e guardar ' . ( 1 === $reta ? 'a última semana' : 'as ' . $reta . ' últimas semanas' ) . ' só para revisão, a conta dá <b>' . (int) ceil( $total / $est ) . ' tópicos por semana</b>.'
+			. ( $sem >= 1 ? ' O <a href="#cronograma">cronograma pronto logo abaixo</a> mostra as horas de cada disciplina.' : '' );
 	} elseif ( tpcon_referencia( $c ) ) {
-		$tempo = 'Ainda não há edital nem data de prova. Estudar pela base provável (' . esc_html( tpcon_referencia( $c ) ) . ') adianta o trabalho: quando o edital sair, você compara com esta lista e ajusta só o que mudou.';
+		$tempo = 'Ainda não há edital nem data de prova. Estudar pela base provável (' . esc_html( tpcon_referencia( $c ) ) . ') adianta o trabalho: quando o edital sair, você compara com esta lista e ajusta só o que mudou. O <a href="#cronograma">cronograma modelo logo abaixo</a> mostra as horas de cada disciplina.';
 	} elseif ( ! empty( $c['edital_anterior'] ) ) {
-		$tempo = 'Ainda não há data de prova. Estudar pelo edital de ' . esc_html( $c['edital_anterior'] ) . ' adianta o trabalho: quando o novo sair, você compara com esta lista e ajusta só o que mudou.';
+		$tempo = 'Ainda não há data de prova. Estudar pelo edital de ' . esc_html( $c['edital_anterior'] ) . ' adianta o trabalho: quando o novo sair, você compara com esta lista e ajusta só o que mudou. O <a href="#cronograma">cronograma modelo logo abaixo</a> mostra as horas de cada disciplina.';
 	} else {
-		$tempo = 'Divida os ' . $total . ' tópicos pelas semanas que você tem até a prova e guarde o último mês só para revisão.';
+		$tempo = 'Divida os ' . $total . ' tópicos pelas semanas que você tem até a prova e guarde o último mês só para revisão. O <a href="#cronograma">cronograma modelo logo abaixo</a> mostra as horas de cada disciplina.';
 	}
 	// Ordem
 	$ordem = '';
@@ -535,6 +527,178 @@ function tpcon_guia( $c, $plano, $total ) {
 	return $h . '</section>';
 }
 
+/* ---------------------------------------------------------------------------
+ * 0.70.0: cronograma pronto (pedido do Jonatan em 11/12/2026). No ChatGPT, ~43% das menções do site são de
+ * cronograma e plano de estudo, e a porta nº 1 vinda de lá é /concursos/pc-pe-agente/. A seção responde
+ * "cronograma de X semanas para <cargo>" no HTML do servidor (robôs de IA não rodam o gerador em JS).
+ * A conta é a MESMA do gerador (assets/tpcrono.js, calcular()), com a semana-padrão dele (2 h de segunda a
+ * sexta, 4 h no sábado) e dificuldade igual para todas: mudou a regra lá, mude aqui e no texto do guia.
+ * Sem data de prova, modelo de 16 a 52 semanas (o menor prazo com 1 h por tópico). Prova a menos de 1 semana: a seção sai.
+ * ------------------------------------------------------------------------- */
+const TPCON_CRONO_DIAS = array( 2, 2, 2, 2, 2, 4, 0 );
+
+/* Reparte n unidades inteiras pelos pesos (maior resto), igual ao repartir() do tpcrono.js. */
+function tpcon_repartir( $pesos, $n ) {
+	$soma = array_sum( $pesos ) ?: 1;
+	$base = array_map( function ( $p ) use ( $soma, $n ) {
+		return (int) floor( $p / $soma * $n );
+	}, $pesos );
+	$resto = array();
+	foreach ( $pesos as $i => $p ) {
+		$resto[] = array( $i, $p / $soma * $n - $base[ $i ] );
+	}
+	usort( $resto, function ( $a, $b ) {
+		return $b[1] <=> $a[1];
+	} );
+	$falta = $n - array_sum( $base );
+	for ( $k = 0; $k < $falta; $k++ ) {
+		$base[ $resto[ $k % count( $resto ) ][0] ]++;
+	}
+	foreach ( $pesos as $i => $p ) {
+		if ( $p > 0 && 0 === $base[ $i ] && $n >= count( $pesos ) ) {
+			$mx = array_keys( $base, max( $base ) )[0];
+			$base[ $mx ]--;
+			$base[ $i ]++;
+		}
+	}
+	return $base;
+}
+
+function tpcon_horas( $h ) {
+	$t  = round( $h * 2 ) / 2;
+	$hh = (int) floor( $t );
+	if ( ! $hh ) {
+		return '30 min';
+	}
+	return $hh . 'h' . ( $t - $hh ? '30' : '' );
+}
+
+/* Disciplinas da objetiva, contando uma vez as alternativas ("Língua Estrangeira · Inglês" / "· Espanhol"). */
+function tpcon_disc_objetiva( $discs ) {
+	$ws = array();
+	foreach ( $discs as $d ) {
+		if ( (float) $d['peso'] <= 0 ) {
+			continue;
+		}
+		$base = trim( explode( ' · ', $d['nome'] )[0] );
+		if ( ! isset( $ws[ $base ] ) ) {
+			$ws[ $base ] = array_merge( $d, array( 'nome' => $base ) );
+		}
+	}
+	return array_values( $ws );
+}
+
+/* Conta do cronograma: semanas (W), de matéria nova (B), reta final (R) e horas por disciplina. */
+function tpcon_crono_conta( $c, $plano ) {
+	$ms = tpcon_disc_objetiva( $plano['disciplinas'] ?? array() );
+	if ( ! $ms ) {
+		return null;
+	}
+	$com_data = false;
+	if ( ! empty( $c['prova_data'] ) && tpcon_dias_ate( $c['prova_data'] ) > 0 ) {
+		$W = (int) floor( tpcon_dias_ate( $c['prova_data'] ) / 7 );
+		if ( $W < 1 ) {
+			return null;
+		}
+		$com_data = true;
+	} else {
+		// Sem data: o menor prazo, entre 16 semanas (padrão do gerador) e 52, que dá 1 hora a cada tópico novo.
+		$tops = array_sum( array_map( function ( $m ) {
+			return max( 1, count( $m['topicos'] ) );
+		}, $ms ) );
+		$est  = array_sum( TPCON_CRONO_DIAS ) - array_sum( array_map( function ( $h ) {
+			return $h >= 1 ? max( 0.5, round( $h * 0.2 * 2 ) / 2 ) : 0;
+		}, TPCON_CRONO_DIAS ) );
+		for ( $W = 16; $W < 52; $W++ ) {
+			$reta = $W >= 20 ? 4 : 3;
+			if ( $tops / ( $W - $reta ) <= $est ) {
+				break;
+			}
+		}
+	}
+	$R    = $W >= 20 ? 4 : ( $W >= 10 ? 3 : ( $W >= 5 ? 2 : 1 ) );
+	$B    = max( 1, $W - $R );
+	$dias = TPCON_CRONO_DIAS;
+	$rev  = array_map( function ( $h ) {
+		return $h >= 1 ? max( 0.5, round( $h * 0.2 * 2 ) / 2 ) : 0;
+	}, $dias );
+	$S    = array_sum( $dias ) - array_sum( $rev );
+	$sP   = array_sum( array_map( function ( $m ) {
+		return (float) $m['peso'];
+	}, $ms ) );
+	$sT   = array_sum( array_map( function ( $m ) {
+		return max( 1, count( $m['topicos'] ) );
+	}, $ms ) );
+	$pontos = array_map( function ( $m ) use ( $sP, $sT ) {
+		return 0.5 * (float) $m['peso'] / $sP + 0.5 * max( 1, count( $m['topicos'] ) ) / $sT;
+	}, $ms );
+	$unid = tpcon_repartir( $pontos, (int) round( $S * 2 ) );
+	$rows = array();
+	foreach ( $ms as $i => $m ) {
+		$n      = max( 1, count( $m['topicos'] ) );
+		$rows[] = array(
+			'nome'    => $m['nome'],
+			'parte'   => (float) $m['peso'] / $sP,
+			'h'       => $unid[ $i ] / 2,
+			'topicos' => $n,
+			'semana'  => $n / $B,
+		);
+	}
+	return array(
+		'W'        => $W,
+		'B'        => $B,
+		'R'        => $R,
+		'com_data' => $com_data,
+		'total_h'  => array_sum( $dias ),
+		'rev_h'    => array_sum( $rev ),
+		'rows'     => $rows,
+	);
+}
+
+function tpcon_cronograma( $c, $plano ) {
+	$r = tpcon_crono_conta( $c, $plano );
+	if ( ! $r ) {
+		return '';
+	}
+	$nome = $c['sigla'] . ' ' . $c['cargo'];
+	$num  = function ( $x ) {
+		return number_format_i18n( $x, fmod( round( $x, 1 ), 1 ) ? 1 : 0 );
+	};
+	$h  = '<section class="tpcon-crono" id="cronograma">';
+	$h .= '<h2>Cronograma de estudos ' . esc_html( $nome ) . ': ' . ( $r['com_data'] ? $r['W'] . ' semanas até a prova' : 'modelo de ' . $r['W'] . ' semanas' ) . '</h2>';
+	$h .= '<p class="tpcon-sub">' . ( $r['com_data']
+		? 'Contando de hoje (' . esc_html( date_i18n( 'd/m/Y' ) ) . ') até a prova (' . esc_html( tpi_data_br( $c['prova_data'] ) ) . '), faltam <b>' . $r['W'] . ' semanas</b>: '
+		: 'Ainda não há data de prova, então este é um modelo de <b>' . $r['W'] . ' semanas</b>' . ( $r['W'] > 16 ? ' (o prazo que dá cerca de 1 hora a cada tópico novo)' : '' ) . ': ' )
+		. $r['B'] . ' de matéria nova e ' . ( 1 === $r['R'] ? 'a última' : 'as ' . $r['R'] . ' últimas' ) . ' de reta final, só com revisão, questões e simulados. '
+		. 'A conta vale para quem estuda <b>' . $r['total_h'] . ' horas por semana</b> (2 h de segunda a sexta e 4 h no sábado, domingo de folga). '
+		. 'Em cada dia, cerca de 20% do tempo vai para revisão; o resto se divide entre as disciplinas, metade pelo peso na prova e metade pelo número de tópicos.</p>';
+	$h .= '<div class="tpcon-crono-rolar"><table class="tpcon-crono-t"><caption>Horas por semana em cada disciplina (' . $r['B'] . ' semanas de matéria nova)</caption>'
+		. '<thead><tr><th scope="col">Disciplina</th><th scope="col">Peso na prova</th><th scope="col">Horas por semana</th><th scope="col">Tópicos por semana</th></tr></thead><tbody>';
+	foreach ( $r['rows'] as $m ) {
+		$h .= '<tr><th scope="row">' . esc_html( $m['nome'] ) . '</th><td>' . round( $m['parte'] * 100 ) . '%</td><td>' . esc_html( tpcon_horas( $m['h'] ) ) . '</td><td>' . esc_html( $num( $m['semana'] ) ) . ' <span class="tpcon-crono-de">de ' . (int) $m['topicos'] . '</span></td></tr>';
+	}
+	$h .= '<tr class="tpcon-crono-rev"><th scope="row">Revisão e questões do que já estudou</th><td>-</td><td>' . esc_html( tpcon_horas( $r['rev_h'] ) ) . '</td><td>-</td></tr>';
+	$h .= '</tbody><tfoot><tr><th scope="row">Total</th><td>100%</td><td>' . (int) $r['total_h'] . 'h</td><td></td></tr></tfoot></table></div>';
+	// O gerador avisa quando sobra menos de 1 h por tópico. Aqui, um aviso só: quantas horas o prazo pede para dar
+	// pelo menos 1 hora de matéria nova a cada tópico (mantida a proporção de revisão).
+	$top_sem = array_sum( array_column( $r['rows'], 'semana' ) );
+	$estudo  = $r['total_h'] - $r['rev_h'];
+	$precisa = (int) ceil( $top_sem * $r['total_h'] / max( $estudo, 1 ) );
+	if ( $precisa > $r['total_h'] ) {
+		$h .= '<p class="tpcon-crono-alerta">Com ' . $r['total_h'] . ' horas por semana, sobra menos de 1 hora para cada tópico novo. Para ver todos com calma ' . ( $r['com_data'] ? 'até a prova' : 'em ' . $r['W'] . ' semanas' ) . ', a conta pede cerca de <b>' . $precisa . ' horas por semana</b>. Sem esse tempo, comece pelos tópicos que mais caem.</p>';
+	}
+	if ( ! empty( $c['pesos_nota'] ) ) {
+		$h .= '<p class="tpcon-pesos-nota">Os pesos por disciplina são estimados, porque o edital só dá o peso por bloco.</p>';
+	}
+	$h .= '<p class="tpcon-crono-reta"><b>Reta final (' . ( 1 === $r['R'] ? 'última semana' : 'últimas ' . $r['R'] . ' semanas' ) . '):</b> sem tópico novo. Um simulado completo por semana, revisão dos erros dele e das disciplinas de maior peso, e questões dos tópicos em que você mais erra. Na semana da prova, só revisão leve.</p>';
+	$gerador = shortcode_exists( 'tp_cronograma' ) && ! empty( $c['slug'] )
+		? '<a class="tpcon-btn" href="' . esc_url( home_url( '/como-estudar/cronograma-de-estudos-para-concurso/?edital=' . rawurlencode( $c['slug'] ) . '#gerador' ) ) . '">Ajustar às suas horas no gerador</a>'
+		: '';
+	$h .= '<p class="tpcon-ctas"><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="cronograma" href="' . esc_url( tpcon_link_app( $c, 'cronograma' ) ) . '">Seguir este cronograma no app</a>' . $gerador . '</p>';
+	$h .= '<p class="tpcon-crono-obs">Estuda mais ou menos horas? As proporções continuam valendo: com 28 horas por semana, dobre cada linha. O gerador monta a semana dia a dia e a lista de tópicos de cada semana com as suas horas. No app, o Estudo inteligente refaz a conta sozinho quando você perde um dia.</p>';
+	return $h . '</section>';
+}
+
 /* Soma dos pesos contando uma vez as disciplinas alternativas ("Língua Estrangeira · Inglês" / "· Espanhol"). */
 function tpcon_soma_pesos( $discs ) {
 	$por = array();
@@ -592,7 +756,7 @@ function tpcon_pagina( $id ) {
 	$h .= '<section class="tpcon-topo"><div class="tpcon-intro">';
 	$h .= '<p class="tpcon-eyebrow">Guia de estudos · ' . esc_html( $c['banca'] ) . '</p>';
 	$h .= '<h1 class="tpcon-h1">' . str_replace( esc_html( $c['sigla'] ), '<span class="tpcon-nw">' . esc_html( $c['sigla'] ) . '</span>', esc_html( tpcon_titulo( $c ) ) ) . '<small>' . esc_html( $c['orgao'] ) . '</small></h1>';
-	$h .= '<p class="tpcon-lede">Por onde começar, quanto estudar por semana até a prova e os <b>' . (int) $total . '</b> tópicos do edital em checklist, para marcar o que você já estudou, praticou e revisou. Cada tópico mostra quantas questões o app tem e qual caderno explica o assunto. A lista também sai em PDF e em planilha.</p>';
+	$h .= '<p class="tpcon-lede">Por onde começar, um cronograma pronto com as horas de cada disciplina por semana até a prova e os <b>' . (int) $total . '</b> tópicos do edital em checklist, para marcar o que você já estudou, praticou e revisou. Cada tópico mostra quantas questões o app tem e qual caderno explica o assunto. A lista também sai em PDF e em planilha.</p>';
 	$h .= tpi_byline( array( array( 'conferido no edital em', $conf ) ) );
 	$h .= '<p class="tpcon-ctas"><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="topo" href="' . esc_url( $app ) . '">Estudar por este edital</a><a class="tpcon-btn" href="#como-estudar">Como estudar</a><a class="tpcon-btn" href="#baixar">Baixar PDF ou planilha</a></p>';
 	// 0.38.1: a situação do próximo concurso fica na coluna da esquerda, embaixo dos botões. Na ficha, ela
@@ -645,6 +809,7 @@ function tpcon_pagina( $id ) {
 
 	// Guia
 	$h .= tpcon_guia( $c, $plano, $total );
+	$h .= tpcon_cronograma( $c, $plano );
 
 	// Edital verticalizado
 	$h .= '<section class="tpcon-corpo" id="edital"><nav class="tpcon-sum" aria-label="Disciplinas"><h2>Disciplinas</h2><ol>';
@@ -809,7 +974,7 @@ add_shortcode( 'tp_concursos', function ( $atts ) {
 	$h .= '<h2 class="tpv-secao" id="o-que-tem">O que tem em cada guia</h2><ul class="tpcon-traz">'
 		. '<li><strong>Ficha conferida no edital.</strong> Banca, vagas, inscrições e data da prova, com a data em que conferimos e o link oficial.</li>'
 		. '<li><strong>Peso de cada disciplina.</strong> Quanto cada matéria vale na prova, para dividir as horas de estudo.</li>'
-		. '<li><strong>Roteiro de estudo.</strong> Por onde começar e quanto estudar por semana até a prova, com o gerador de cronograma já carregado com o edital.</li>'
+		. '<li><strong>Roteiro de estudo.</strong> Por onde começar e um cronograma pronto com as horas de cada disciplina por semana até a prova, mais o gerador já carregado com o edital para ajustar às suas horas.</li>'
 		. '<li><strong>Edital verticalizado em checklist.</strong> O conteúdo programático tópico por tópico, na redação do próprio edital, com as marcas de teoria, questões e revisão salvas no seu navegador.</li>'
 		. '<li><strong>Questões e caderno por tópico.</strong> Quantas questões o app já tem sobre cada tópico e o link para o tema no caderno, quando existe.</li>'
 		. '</ul>';

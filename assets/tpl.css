@@ -342,3 +342,21 @@ button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px cu
 /* 0.68.3: legislação comentada no formato das edições dos informativos, até 3 colunas (Leis | EC e LC | MP) */
 @media (min-width: 1000px) { .tpn-edicoes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .tpn-edicoes .tpi-edicoes__lista--grade { grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr)); }
+
+/* Lido do artigo na página da lei (pedido do Jonatan em 11/12/2026): o card não lido fica neutro (sem a faixa
+   verde do .tpl-lei, que parecia "lido"); só o lido ganha a faixa verde e o fundo leve, no mesmo desenho do app
+   (.law-article.is-read) e dos cards de informativo (.tpi-card.is-lido). A faixa é box-shadow para não mexer no
+   layout ao marcar. O botão lido fica cheio (verde com ✓✓ branco) para a diferença ser clara também no botão. */
+.tpl-art .tpl-lei--card { border-left: 1px solid var(--tpi-linha); transition: box-shadow .15s, background-color .15s; }
+.tpl-art.is-lido .tpl-lei--card { border-color: #c5d8cb; border-left-color: var(--tpi-verde); box-shadow: inset 4px 0 0 var(--tpi-verde); background: linear-gradient(90deg, #eff5f0, #fff 45%); }
+.tpl-art header .tpl-lido[aria-pressed="true"], .tpl-art header .tpl-lido[aria-pressed="true"]:hover { border-color: var(--tpi-verde); background: var(--tpi-verde); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .tpl-art .tpl-lei--card { transition: none; } }
+
+/* 0.71.0 (auditoria 11/12/2026): ícones dos cards da lei por CSS, não um SVG por artigo no HTML (a página do CC passava de 2 MB). */
+.tpl-chips .tpl-chip-jj::before, .tpl-chips .tpl-chip-jjs::before, .tpl-chips .tpl-chip-com::before, .tpl-art header .tpl-praticar::before { content: ""; flex: none; width: 14px; height: 14px; background: currentColor; -webkit-mask: var(--tpl-ico) center / contain no-repeat; mask: var(--tpl-ico) center / contain no-repeat; }
+.tpl-chips .tpl-chip-jjs { display: inline-flex; align-items: center; gap: .3rem; }
+.tpl-chips .tpl-chip-jj, .tpl-chips .tpl-chip-jjs { --tpl-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8'/%3E%3Cpath d='m16 16 6-6'/%3E%3Cpath d='m8 8 6-6'/%3E%3Cpath d='m9 7 8 8'/%3E%3Cpath d='m21 11-8-8'/%3E%3C/svg%3E"); }
+.tpl-chips .tpl-chip-com { --tpl-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v14'/%3E%3Cpath d='M16 12h2'/%3E%3Cpath d='M16 8h2'/%3E%3Cpath d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/%3E%3Cpath d='M6 12h2'/%3E%3Cpath d='M6 8h2'/%3E%3C/svg%3E"); }
+.tpl-art header .tpl-praticar { --tpl-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E"); }
+.tpl-art header .tpl-praticar::before { width: 15px; height: 15px; }
+.tpl-art header .tpl-praticar:not([href]) { cursor: default; }

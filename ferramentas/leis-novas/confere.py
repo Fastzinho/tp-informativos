@@ -80,6 +80,17 @@ def confere(arq):
     ls = d.get("lei_seca")
     if ls and not os.path.exists(os.path.join(RAIZ, "lei-seca", ls + ".json")):
         erros.append(f"lei_seca: lei-seca/{ls}.json não existe (lei autônoma só ganha o campo quando a lei seca dela entra)")
+    # 0.70.0 (Jonatan, 10/12/2026): flashcards na comentada, como nos informativos.
+    cards = d.get("flashcards") or []
+    if not (4 <= len(cards) <= 12):
+        erros.append(f"flashcards: {len(cards)} (de 4 a 12, um por mudança cobrável; leis-novas/LEIA-ME.md, seção 5, regra 8)")
+    frentes = [str(c.get("frente", "")).strip() for c in cards]
+    if any(not f or not str(c.get("verso", "")).strip() for f, c in zip(frentes, cards)):
+        erros.append("flashcards: cartão sem frente ou sem verso")
+    if len(set(frentes)) != len(frentes):
+        erros.append("flashcards: frente repetida (o id do cartão no app sai da frente)")
+    if cards and not str(d.get("disciplina", "")).startswith("Direito "):
+        erros.append('flashcards: falta "disciplina" com o nome da disciplina do app (ex.: "Direito Penal"), 1º nível do baralho')
     for b in blocos:
         if b.get("tipo") == "fixacao" and b.get("gabarito") not in [a[:1] for a in b.get("alternativas", [])]:
             erros.append("fixação: gabarito não bate com nenhuma alternativa")

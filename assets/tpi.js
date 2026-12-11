@@ -1556,7 +1556,7 @@
     dlg.querySelector('.tpc-gaveta__corpo').innerHTML = '<p class="tpc-gaveta__carregando">Carregando…</p>';
     dlg.querySelector('.tpc-gaveta__ver').href = url;
     var pr = dlg.querySelector('.tpc-gaveta__praticar');
-    var link = a.getAttribute('data-tpl-praticar') || '';
+    var prat = art && art.querySelector('a.tpl-praticar[href]'); var link = prat ? prat.href : ''; /* 0.71.0 */
     pr.hidden = !link; if (link) pr.href = link;
     if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('tpc-sem-rolagem'); }
     if (typeof window.gtag === 'function') window.gtag('event', 'lei_comentario_modal', { url: url, origem: location.pathname });
@@ -1659,4 +1659,25 @@
   var io = new IntersectionObserver(calcula, { rootMargin: '0px 0px -70% 0px' });
   alvos.forEach(function (el) { if (el) io.observe(el); });
   calcula();
+})();
+
+/* 0.71.0 (auditoria 11/12/2026): o botão Praticar dos cards da lei sai do servidor sem endereço e sem ícone, para a
+   página do Código Civil caber nos 2 MB que o Googlebot lê. Aqui ele ganha o endereço do app (data-tpl-pratica da
+   página, com __ART__ no lugar do artigo) e o rótulo completo para leitor de tela. */
+(function () {
+  function monta() {
+    var pg = document.querySelector('[data-tpl-pratica]');
+    if (!pg) return;
+    var base = pg.getAttribute('data-tpl-pratica') || '';
+    if (base.indexOf('__ART__') < 0) return;
+    pg.querySelectorAll('a.tpl-praticar:not([href])').forEach(function (a) {
+      var art = a.closest('[data-tpl-unit]');
+      if (!art) return;
+      var n = parseInt(a.getAttribute('data-n'), 10) || 0;
+      a.href = base.replace('__ART__', encodeURIComponent(art.getAttribute('data-tpl-unit')));
+      a.rel = 'nofollow';
+      a.setAttribute('aria-label', n === 1 ? 'Praticar a questão deste artigo no app' : 'Praticar as ' + n + ' questões deste artigo no app');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
 })();
