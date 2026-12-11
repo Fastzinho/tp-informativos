@@ -54980,10 +54980,95 @@
    "unit": "n10406-2002-art-927",
    "slug": "art-927-comentado",
    "rotulo": "Art. 927",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
-   "juris": [],
+   "tema": "Obrigação de indenizar",
+   "resumo": "Quem, por ato ilícito (arts. 186 e 187), causa dano a outrem deve repará-lo; há obrigação de reparar independentemente de culpa nos casos previstos em lei ou quando a atividade normalmente desenvolvida pelo autor do dano implicar, por sua natureza, risco para os direitos de outrem.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os arts. 927 a 954 tratam da **responsabilidade civil**: o dever de **reparar o dano** causado a outra pessoa. O art. 927 é a regra-mãe."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Responsabilidade civil:** a obrigação de indenizar um dano.\n- **Ato ilícito:** a conduta contrária ao direito. O art. 186 define o ilícito culposo (ação ou omissão voluntária, negligência ou imprudência que causa dano) e o art. 187, o **abuso de direito** (exercer um direito além dos limites da boa-fé, dos bons costumes ou da sua finalidade).\n- **Culpa:** em sentido amplo, inclui o **dolo** (intenção) e a culpa em sentido estrito (negligência, imprudência, imperícia).\n- **Nexo causal:** a ligação entre a conduta e o dano."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O caput: responsabilidade subjetiva (com culpa)",
+     "partes": [
+      "Quem causa dano por **ato ilícito** deve **repará-lo**. É a **responsabilidade subjetiva**: a vítima precisa provar quatro elementos.",
+      {
+       "colunas": [
+        "Elemento",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "Conduta",
+         "Gil dirige mexendo no celular"
+        ],
+        [
+         "Culpa",
+         "Isso é imprudência"
+        ],
+        [
+         "Dano",
+         "Ele bate no carro de Hana, que fica amassado"
+        ],
+        [
+         "Nexo causal",
+         "O amassado veio da batida"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O parágrafo único: responsabilidade objetiva (sem culpa)",
+     "partes": [
+      "Há dever de indenizar **independentemente de culpa** em dois casos:\n\n- nos **casos previstos em lei** (ex.: o fornecedor no CDC, o transportador, art. 734);\n- quando a **atividade normalmente desenvolvida** pelo autor do dano implicar, **por sua natureza**, **risco** para os direitos de outros. É a chamada **teoria do risco da atividade**.\n\nExemplo: uma empresa transporta explosivos. Um caminhão explode e danifica casas vizinhas. A empresa indeniza mesmo sem culpa, porque a atividade é, por natureza, arriscada."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "4. Cheque falso pago pelo banco (Súmula 28 do STF)",
+     "partes": [
+      "Um exemplo antigo da responsabilidade do banco: pela **Súmula 28 do STF**, o banco responde pelo pagamento de **cheque falso**, ressalvada a culpa **exclusiva ou concorrente** do correntista."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "5. Questão para fixação",
+     "enunciado": "Sobre a obrigação de indenizar, é correto afirmar:",
+     "alternativas": [
+      "só há dever de indenizar se houver culpa do autor do dano.",
+      "haverá obrigação de reparar o dano, independentemente de culpa, nos casos especificados em lei, ou quando a atividade normalmente desenvolvida pelo autor do dano implicar, por sua natureza, risco para os direitos de outrem.",
+      "o abuso de direito não gera dever de indenizar.",
+      "a responsabilidade objetiva dispensa a prova do dano.",
+      "a responsabilidade objetiva dispensa o nexo causal."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "regra: indeniza quem causa dano por ilícito, com culpa; sem culpa, nos casos da lei e nas atividades de risco."
+      }
+     ]
+    }
+   ],
+   "juris": [
+    {
+     "k": "stf-sum-28",
+     "quem": "Súmula 28 do STF",
+     "texto": "O estabelecimento bancário é responsável pelo pagamento de cheque falso, ressalvadas as hipóteses de culpa exclusiva ou concorrente do correntista.",
+     "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&sumula=3070"
+    }
+   ],
    "revisao": "21bfa44be515",
    "rubrica": "",
    "texto": "Art. 927. Aquele que, por ato ilícito (arts. 186 e 187), causar dano a outrem, fica obrigado a repará-lo. (Vide ADIs nºs 6.792 e 7.055)\n\nParágrafo único. Haverá obrigação de reparar o dano, independentemente de culpa, nos casos especificados em lei, ou quando a atividade normalmente desenvolvida pelo autor do dano implicar, por sua natureza, risco para os direitos de outrem.",
@@ -54994,15 +55079,56 @@
     "q-ls-36879",
     "q-prof-0028",
     "q-prof-0034"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-928",
    "slug": "art-928-comentado",
    "rotulo": "Art. 928",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Responsabilidade do incapaz",
+   "resumo": "O incapaz responde pelos prejuízos que causar se os seus responsáveis não tiverem obrigação de fazê-lo ou não dispuserem de meios suficientes; a indenização será equitativa e não terá lugar se privar do necessário o incapaz ou seus dependentes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 928 trata do dano causado por **incapaz** (criança, adolescente, pessoa sob curatela)."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra: responsabilidade subsidiária",
+     "partes": [
+      "O incapaz **responde com o próprio patrimônio** só se:\n\n- os responsáveis por ele (pais, tutor, curador) **não tiverem a obrigação** de pagar; ou\n- os responsáveis **não tiverem meios** suficientes.\n\n**Subsidiária** quer dizer: primeiro respondem os responsáveis; o incapaz só em segundo lugar."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: indenização equitativa",
+     "partes": [
+      "A indenização deve ser **equitativa** (justa, proporcional) e **não pode** privar do **necessário** o incapaz ou quem depende dele.\n\nExemplo: Ivo, de 15 anos, herdou dinheiro do avô. Ele quebra a vitrine de uma loja. Os pais, pobres, não têm como pagar. Ivo responde com a herança, mas o juiz não pode tirar dele o que é necessário para viver e estudar."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sobre a responsabilidade do incapaz, é correto afirmar:",
+     "alternativas": [
+      "o incapaz nunca responde pelos prejuízos que causar.",
+      "o incapaz responde pelos prejuízos que causar, se as pessoas por ele responsáveis não tiverem obrigação de fazê-lo ou não dispuserem de meios suficientes, e a indenização, equitativa, não terá lugar se privá-lo do necessário.",
+      "o incapaz responde sempre em primeiro lugar, antes dos responsáveis.",
+      "a indenização devida pelo incapaz é sempre integral.",
+      "o incapaz responde solidariamente com os pais, em qualquer caso."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "incapaz paga só se os responsáveis não puderem ou não deverem; e de forma equitativa, sem tirar o necessário."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "2f298066b6f1",
    "rubrica": "",
@@ -55012,15 +55138,56 @@
     "q-ls-36880",
     "q-ls-36881",
     "q-prof-0029"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-929",
    "slug": "art-929-comentado",
    "rotulo": "Art. 929",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Estado de necessidade: direito da vítima inocente",
+   "resumo": "No estado de necessidade (art. 188, II), se a pessoa lesada ou o dono da coisa não forem culpados do perigo, têm direito à indenização do prejuízo sofrido.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 929 trata do dano causado em **estado de necessidade**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Estado de necessidade** (art. 188, II) é destruir ou danificar coisa alheia, ou lesar alguém, para **remover um perigo iminente**. O ato **não é ilícito**."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "Mesmo sem ilicitude, se a vítima (ou o dono da coisa) **não foi culpada** pelo perigo, tem **direito à indenização**.\n\nExemplo: para não atropelar uma criança que atravessou correndo, Gil desvia e bate no muro de Hana. O ato de Gil é lícito, mas Hana, que não criou o perigo, deve ser indenizada por Gil."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "No estado de necessidade, se a pessoa lesada ou o dono da coisa não forem culpados do perigo:",
+     "alternativas": [
+      "não têm direito a indenização, pois o ato é lícito.",
+      "assistir-lhes-á direito à indenização do prejuízo que sofreram.",
+      "só podem cobrar de quem criou o perigo.",
+      "só são indenizados pela metade.",
+      "devem ingressar com ação penal."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "estado de necessidade é lícito, mas a vítima inocente é indenizada."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "673867a32894",
    "rubrica": "",
@@ -55028,15 +55195,56 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-1298"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-930",
    "slug": "art-930-comentado",
    "rotulo": "Art. 930",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Regresso contra o causador do perigo",
+   "resumo": "No estado de necessidade, se o perigo ocorrer por culpa de terceiro, o autor do dano tem ação regressiva contra ele pelo que ressarcir; a mesma ação cabe contra aquele em defesa de quem se causou o dano.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 930 completa o 929: quem pagou **cobra de quem causou o perigo**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "Se o perigo foi causado por **culpa de terceiro**, o autor do dano, depois de indenizar a vítima, tem **ação regressiva** contra esse terceiro.\n\nExemplo: a criança atravessou porque o pai dela a soltou da mão no meio da rua. Gil indeniza Hana e depois cobra do pai."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único",
+     "partes": [
+      "A mesma ação cabe contra **aquele em defesa de quem** o dano foi causado (art. 188, I).\n\nExemplo: Gil danificou a porta de Hana para salvar o cachorro de João, preso no incêndio. Gil indeniza Hana e cobra de João, em benefício de quem agiu."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "No estado de necessidade, se o perigo ocorrer por culpa de terceiro:",
+     "alternativas": [
+      "o autor do dano fica isento de indenizar o lesado.",
+      "contra o terceiro terá o autor do dano ação regressiva para haver a importância que tiver ressarcido ao lesado.",
+      "o lesado só pode cobrar do terceiro.",
+      "o autor do dano não tem ação contra ninguém.",
+      "o terceiro e o lesado dividem o prejuízo."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "paga a vítima inocente e depois cobra de quem causou o perigo ou de quem foi defendido."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "e093e1c8dce9",
    "rubrica": "",
@@ -55046,15 +55254,56 @@
     "q-ls-4342",
     "q-ls-4343",
     "q-ls-4344"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-931",
    "slug": "art-931-comentado",
    "rotulo": "Art. 931",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Responsabilidade pelos produtos postos em circulação",
+   "resumo": "Ressalvados outros casos de lei especial, os empresários individuais e as empresas respondem independentemente de culpa pelos danos causados pelos produtos postos em circulação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 931 traz uma **responsabilidade objetiva** das empresas."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Os **empresários individuais** e as **empresas** respondem **sem culpa** pelos danos causados pelos **produtos** que colocam em circulação, ressalvados outros casos de lei especial."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Relação com o CDC",
+     "partes": [
+      "O Código de Defesa do Consumidor já prevê a responsabilidade objetiva do fornecedor perante o **consumidor**. O art. 931 alcança também quem **não é consumidor** (por exemplo, outra empresa ou um terceiro atingido).\n\nExemplo: uma fábrica vende uma máquina com defeito a uma padaria, que a usa no seu negócio. A máquina explode e fere uma pessoa que passava. A fábrica responde, sem precisar provar culpa."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Ressalvados outros casos previstos em lei especial, os empresários individuais e as empresas:",
+     "alternativas": [
+      "só respondem pelos danos causados pelos produtos se houver culpa.",
+      "respondem independentemente de culpa pelos danos causados pelos produtos postos em circulação.",
+      "não respondem por produtos vendidos a outras empresas.",
+      "respondem apenas perante consumidores.",
+      "respondem só pelos produtos importados."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "empresa responde sem culpa pelo dano do produto que pôs no mercado."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "ba6b101237e9",
    "rubrica": "",
@@ -55062,15 +55311,95 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-0030"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-932",
    "slug": "art-932-comentado",
    "rotulo": "Art. 932",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Responsabilidade por fato de outrem",
+   "resumo": "Respondem pela reparação civil os pais pelos filhos menores sob sua autoridade e companhia; tutor e curador pelos pupilos e curatelados; o empregador pelos empregados no exercício do trabalho; os donos de hotéis e estabelecimentos semelhantes pelos hóspedes e educandos; e quem participou, sem pagar, do produto do crime, até a quantia recebida.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 932 lista quem responde por **danos causados por outra pessoa**. É dos artigos mais cobrados da responsabilidade civil."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O rol",
+     "partes": [
+      {
+       "colunas": [
+        "Inciso",
+        "Quem responde",
+        "Por quem",
+        "Requisito"
+       ],
+       "linhas": [
+        [
+         "I",
+         "**Pais**",
+         "Filhos menores",
+         "Sob sua **autoridade** e em sua **companhia**"
+        ],
+        [
+         "II",
+         "**Tutor e curador**",
+         "Pupilos e curatelados",
+         "Nas mesmas condições"
+        ],
+        [
+         "III",
+         "**Empregador** ou comitente",
+         "Empregados e prepostos",
+         "**No exercício** do trabalho ou **em razão dele**"
+        ],
+        [
+         "IV",
+         "Donos de **hotéis**, hospedarias, escolas que alojam",
+         "Hóspedes, moradores, educandos",
+         "Alojamento **por dinheiro**"
+        ],
+        [
+         "V",
+         "Quem **participou sem pagar** do produto do crime",
+         "O autor do crime",
+         "Até o **valor que recebeu**"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Exemplos",
+     "partes": [
+      "- O filho de 16 anos de Lara, que mora com ela, quebra o celular de um colega. Lara responde.\n- O motorista da empresa de entregas, em serviço, atropela um pedestre. A empresa responde.\n- Mauro furta R$ 5.000 e dá R$ 1.000 de presente à namorada. Ela responde perante a vítima até R$ 1.000."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "São também responsáveis pela reparação civil:",
+     "alternativas": [
+      "os pais, pelos filhos maiores que residam em sua companhia.",
+      "o empregador, por seus empregados, no exercício do trabalho que lhes competir, ou em razão dele.",
+      "o empregador, pelos atos dos empregados praticados fora do trabalho e sem relação com ele.",
+      "os que participaram do produto do crime sem pagar, sem limite de valor.",
+      "os donos de hotéis apenas pelos atos dos próprios funcionários."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "respondem por outros: pais, tutor e curador, empregador, hotel e escola com alojamento, e quem ganhou parte do crime (até o que recebeu)."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "e4a74e15c9db",
    "rubrica": "",
@@ -55084,15 +55413,56 @@
     "q-ls-4349",
     "q-ls-4350",
     "q-ls-4351"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-933",
    "slug": "art-933-comentado",
    "rotulo": "Art. 933",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Responsabilidade objetiva por fato de outrem",
+   "resumo": "As pessoas indicadas nos incisos I a V do art. 932 respondem pelos atos dos terceiros ali referidos ainda que não haja culpa de sua parte.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 933 diz **como** respondem as pessoas do art. 932."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Elas respondem **ainda que não tenham culpa**. É **responsabilidade objetiva**."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O que mudou",
+     "partes": [
+      "No Código de 1916, discutia-se a **culpa presumida** dos pais e do empregador (culpa na vigilância ou na escolha). O Código atual eliminou essa discussão: não importa se os pais vigiaram bem ou se o empregador escolheu bem. Basta provar a culpa do **filho** ou do **empregado** (o causador direto).\n\nExemplo: Lara prova que educou bem o filho e que ele nunca deu problema. Ainda assim, responde pelo celular quebrado."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "As pessoas indicadas no art. 932 (pais, tutores, empregadores etc.):",
+     "alternativas": [
+      "só respondem se provada a sua culpa na vigilância ou na escolha.",
+      "responderão pelos atos dos terceiros ali referidos, ainda que não haja culpa de sua parte.",
+      "respondem com culpa presumida, podendo provar que vigiaram bem.",
+      "não respondem se o causador direto for maior de 16 anos.",
+      "só respondem por dolo do terceiro."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "pais, empregador e os demais do art. 932 respondem sem culpa própria."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "88ee3c8dcb65",
    "rubrica": "",
@@ -55100,15 +55470,56 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-0031"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-934",
    "slug": "art-934-comentado",
    "rotulo": "Art. 934",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Regresso contra o causador do dano",
+   "resumo": "Quem ressarcir o dano causado por outrem pode reaver o que pagou daquele por quem pagou, salvo se o causador for descendente seu, absoluta ou relativamente incapaz.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 934 trata do **regresso** de quem pagou por outro."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Quem pagou o dano causado por outra pessoa pode **cobrar dela** o que pagou (**ação regressiva**).\n\nExemplo: a empresa de entregas indenizou o pedestre atropelado pelo motorista. Ela pode cobrar o valor do motorista."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A exceção",
+     "partes": [
+      "**Não** cabe regresso se o causador do dano for **descendente** de quem pagou e for **incapaz** (absoluta ou relativamente).\n\nExemplo: Lara pagou o celular quebrado pelo filho de 16 anos. Ela não pode cobrar do filho."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Aquele que ressarcir o dano causado por outrem:",
+     "alternativas": [
+      "nunca pode reaver o que pagou.",
+      "pode reaver o que houver pago daquele por quem pagou, salvo se o causador do dano for descendente seu, absoluta ou relativamente incapaz.",
+      "pode cobrar do filho menor o que pagou.",
+      "só pode reaver a metade do que pagou.",
+      "pode cobrar do descendente incapaz, se ele tiver bens."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "quem paga por outro cobra dele depois, menos do filho ou neto incapaz."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "e1bc5128ca66",
    "rubrica": "",
@@ -55117,15 +55528,77 @@
    "questoes_ids": [
     "q-ls-4352",
     "q-ls-4353"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-935",
    "slug": "art-935-comentado",
    "rotulo": "Art. 935",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Independência entre responsabilidade civil e criminal",
+   "resumo": "A responsabilidade civil é independente da criminal, mas não se pode mais questionar a existência do fato ou sua autoria quando essas questões estiverem decididas no juízo criminal.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 935 trata da relação entre o **processo civil** (indenização) e o **processo criminal** (pena)."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra: independência",
+     "partes": [
+      "A responsabilidade civil **independe** da criminal. Alguém pode ser absolvido no crime e ainda assim ter de indenizar."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A exceção: fato e autoria decididos no crime",
+     "partes": [
+      "**Não** se pode mais discutir no cível:\n\n- a **existência do fato**; e\n- **quem é o autor**,\n\nquando essas questões já foram **decididas no juízo criminal**.",
+      {
+       "colunas": [
+        "Sentença criminal",
+        "Efeito no cível"
+       ],
+       "linhas": [
+        [
+         "Condena o réu",
+         "Fato e autoria não se discutem mais; discute-se só o valor"
+        ],
+        [
+         "Absolve porque o fato não existiu ou o réu não é o autor",
+         "Não cabe mais indenização por esse fato contra ele"
+        ],
+        [
+         "Absolve por falta de provas",
+         "O cível pode discutir tudo de novo"
+        ]
+       ]
+      },
+      "Exemplo: Gil é condenado por lesão corporal contra Hana. No processo de indenização, Gil não pode alegar que não foi ele: discute-se só quanto ele deve pagar."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sobre a relação entre a responsabilidade civil e a criminal, é correto afirmar:",
+     "alternativas": [
+      "a absolvição criminal por qualquer motivo impede a ação de indenização.",
+      "a responsabilidade civil é independente da criminal, não se podendo questionar mais sobre a existência do fato, ou sobre quem seja o seu autor, quando estas questões se acharem decididas no juízo criminal.",
+      "a condenação criminal não produz efeito algum no cível.",
+      "o juiz cível pode rediscutir a autoria reconhecida na sentença criminal.",
+      "a ação civil depende sempre do resultado da ação penal."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "cível e crime são independentes, mas fato e autoria decididos no crime não se rediscutem."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "fb037897a6da",
    "rubrica": "",
@@ -55134,15 +55607,56 @@
    "questoes_ids": [
     "q-ls-4354",
     "q-ls-4355"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-936",
    "slug": "art-936-comentado",
    "rotulo": "Art. 936",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Dano causado por animal",
+   "resumo": "O dono ou detentor do animal ressarcirá o dano por ele causado, se não provar culpa da vítima ou força maior.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 936 trata do **dano causado por animal**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Detentor:** quem está com o animal sem ser dono (o passeador de cães, o veterinário).\n- **Excludentes:** fatos que afastam o dever de indenizar."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "O **dono ou detentor** responde pelo dano causado pelo animal. Só se livra se provar:\n\n- **culpa da vítima**; ou\n- **força maior**.\n\nÉ responsabilidade **objetiva**: o dono não se livra provando que cuidou bem do animal.\n\nExemplo: o cachorro de Nina escapa e morde um carteiro. Nina indeniza. Se o carteiro tivesse pulado o muro e entrado no quintal fechado, haveria culpa da vítima."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O dono, ou detentor, do animal:",
+     "alternativas": [
+      "só responde se provada a sua culpa na guarda.",
+      "ressarcirá o dano por este causado, se não provar culpa da vítima ou força maior.",
+      "nunca responde se o animal estava preso.",
+      "só responde pelos danos causados a outros animais.",
+      "responde mesmo provada a culpa exclusiva da vítima."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "dano de animal: paga o dono ou detentor, salvo culpa da vítima ou força maior."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "4ba8f4ce41ac",
    "rubrica": "",
@@ -55150,15 +55664,49 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-0032"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-937",
    "slug": "art-937-comentado",
    "rotulo": "Art. 937",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Ruína de edifício",
+   "resumo": "O dono de edifício ou construção responde pelos danos resultantes de sua ruína, se esta provier de falta de reparos cuja necessidade fosse manifesta.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 937 trata da **ruína** (desabamento) de prédios."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "O **dono** do edifício ou construção responde pelos danos causados pela sua **ruína** (queda total ou parcial), se ela vier da **falta de reparos** cuja necessidade era **manifesta** (evidente).\n\nExemplo: a marquise de um prédio velho, cheia de rachaduras visíveis há anos, cai sobre um carro estacionado. O dono do prédio indeniza.\n\nOs §§ 1º e 2º foram vetados e não têm conteúdo."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O dono de edifício ou construção responde pelos danos que resultarem de sua ruína:",
+     "alternativas": [
+      "em qualquer caso.",
+      "se esta provier de falta de reparos, cuja necessidade fosse manifesta.",
+      "apenas se houver dolo.",
+      "somente se o edifício tiver mais de dez anos.",
+      "apenas perante os moradores."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "prédio que cai por falta de reparo evidente: o dono indeniza."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "865a1ca35019",
    "rubrica": "",
@@ -55167,15 +55715,56 @@
    "questoes_ids": [
     "q-ls-4356",
     "q-ls-4357"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-938",
    "slug": "art-938-comentado",
    "rotulo": "Art. 938",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Coisas caídas ou lançadas de prédio",
+   "resumo": "Quem habitar prédio, ou parte dele, responde pelo dano proveniente das coisas que dele caírem ou forem lançadas em lugar indevido.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 938 trata do objeto que **cai ou é jogado** de um prédio."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Quem **habita** o prédio (ou parte dele) responde pelo dano das coisas que dele **caírem** ou forem **lançadas** em lugar indevido.\n\nNote que responde quem **habita** (morador, inquilino), e não necessariamente o dono.\n\nExemplo: um vaso cai da varanda do apartamento alugado por Otto e fere um pedestre. Otto, o morador, indeniza, mesmo sem ter empurrado o vaso."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. E se não se souber de qual apartamento caiu?",
+     "partes": [
+      "A doutrina e a jurisprudência admitem responsabilizar o **condomínio** quando não é possível identificar a unidade, ressalvado o direito de excluir os apartamentos de onde o objeto não poderia ter caído."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Responde pelo dano proveniente das coisas que caírem de prédio ou forem lançadas em lugar indevido:",
+     "alternativas": [
+      "sempre o proprietário do imóvel.",
+      "aquele que habitar o prédio, ou parte dele.",
+      "apenas quem lançou a coisa, provada a culpa.",
+      "o Município.",
+      "o síndico, pessoalmente."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "caiu ou foi jogado do prédio: paga quem mora lá."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "3e96bf8a35a1",
    "rubrica": "",
@@ -55183,15 +55772,49 @@
    "questoes": 1,
    "questoes_ids": [
     "q-prof-0033"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-939",
    "slug": "art-939-comentado",
    "rotulo": "Art. 939",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Cobrança antes do vencimento",
+   "resumo": "O credor que demandar o devedor antes do vencimento, fora dos casos permitidos em lei, deve esperar o tempo que faltava, descontar os juros correspondentes, embora estipulados, e pagar as custas em dobro.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 939 pune o credor **apressado**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "O credor que **processa** o devedor **antes do vencimento**, fora dos casos em que a lei permite (como o vencimento antecipado do art. 333), fica obrigado a:\n\n- **esperar** o tempo que faltava;\n- **descontar os juros** desse período, **mesmo que estipulados**;\n- pagar as **custas em dobro**.\n\nExemplo: Pedro deve R$ 10.000 a Raul, com vencimento em dezembro. Raul processa Pedro em junho, sem motivo legal. Raul terá de esperar até dezembro, perderá os juros de junho a dezembro e pagará as custas em dobro."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O credor que demandar o devedor antes de vencida a dívida, fora dos casos em que a lei o permita:",
+     "alternativas": [
+      "recebe a dívida de imediato, com juros.",
+      "ficará obrigado a esperar o tempo que faltava para o vencimento, a descontar os juros correspondentes, embora estipulados, e a pagar as custas em dobro.",
+      "perde o direito ao crédito.",
+      "paga o dobro da dívida ao devedor.",
+      "só paga as custas simples."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "cobrou antes da hora: espera, perde os juros do período e paga custas em dobro."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "9ad534bfb4c2",
    "rubrica": "",
@@ -55200,15 +55823,79 @@
    "questoes_ids": [
     "q-ls-4358",
     "q-ls-4359"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-940",
    "slug": "art-940-comentado",
    "rotulo": "Art. 940",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Cobrança de dívida já paga ou em excesso",
+   "resumo": "Quem demandar por dívida já paga, sem ressalvar o que recebeu, deve pagar ao devedor o dobro do que cobrou; quem pedir mais do que o devido deve pagar o equivalente ao que exigiu, salvo prescrição.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 940 pune quem **cobra o que já recebeu** ou **cobra a mais**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. As duas hipóteses",
+     "partes": [
+      {
+       "colunas": [
+        "Situação",
+        "Sanção"
+       ],
+       "linhas": [
+        [
+         "Cobrar dívida **já paga** (toda ou em parte), sem ressalvar o recebido",
+         "Pagar ao devedor o **dobro** do que cobrou"
+        ],
+        [
+         "Pedir **mais do que é devido**",
+         "Pagar ao devedor o **equivalente** ao que exigiu a mais"
+        ]
+       ]
+      },
+      "Ficam ressalvados os casos de **prescrição**."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A exigência de má-fé",
+     "partes": [
+      "A doutrina e a jurisprudência entendem que essa pena exige **má-fé** do credor. Um engano justificável não leva à condenação em dobro.\n\nExemplo: Pedro já pagou os R$ 10.000 a Raul, com recibo. Raul, de má-fé, processa Pedro cobrando os R$ 10.000 de novo. Raul terá de pagar R$ 20.000 a Pedro."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Comparação com o CDC",
+     "partes": [
+      "No CDC (art. 42, parágrafo único), o consumidor cobrado **e que pagou** indevidamente recebe de volta o **dobro do que pagou**. No art. 940 do Código Civil, basta a **cobrança judicial** da dívida já paga."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Aquele que demandar por dívida já paga, no todo ou em parte, sem ressalvar as quantias recebidas:",
+     "alternativas": [
+      "paga ao devedor o equivalente ao que cobrou.",
+      "ficará obrigado a pagar ao devedor o dobro do que houver cobrado, salvo se houver prescrição.",
+      "não sofre sanção alguma.",
+      "paga ao devedor o triplo do valor cobrado.",
+      "perde apenas as custas do processo."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "cobrou o que já recebeu: paga o dobro; cobrou a mais: paga o equivalente ao excesso."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "aeda42f4c343",
    "rubrica": "",
@@ -55217,15 +55904,56 @@
    "questoes_ids": [
     "q-ls-4360",
     "q-ls-4361"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-941",
    "slug": "art-941-comentado",
    "rotulo": "Art. 941",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Desistência antes da contestação",
+   "resumo": "As penas dos arts. 939 e 940 não se aplicam se o autor desistir da ação antes da contestação, ressalvado ao réu o direito de ser indenizado por prejuízo que prove ter sofrido.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 941 dá ao credor uma **chance de se corrigir**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "As penas dos arts. 939 e 940 **não se aplicam** se o autor **desistir** da ação **antes da contestação** (antes de o réu apresentar a defesa)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A ressalva",
+     "partes": [
+      "O réu ainda pode pedir **indenização** por algum prejuízo que **prove** ter sofrido.\n\nExemplo: Raul percebe o erro e desiste da ação contra Pedro antes da defesa. Não paga o dobro. Mas, se Pedro gastou com advogado e provar o gasto, pode ser indenizado."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "As penas previstas para quem cobra dívida antes do vencimento ou já paga:",
+     "alternativas": [
+      "aplicam-se mesmo que o autor desista da ação antes da contestação.",
+      "não se aplicarão quando o autor desistir da ação antes de contestada a lide, salvo ao réu o direito de haver indenização por algum prejuízo que prove ter sofrido.",
+      "não se aplicam se o autor desistir a qualquer tempo, inclusive após a sentença.",
+      "são substituídas por multa de 10%.",
+      "impedem o réu de pedir qualquer indenização após a desistência."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "desistiu antes da contestação: escapa das penas, mas responde pelo prejuízo provado."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "611220d0eeee",
    "rubrica": "",
@@ -55234,15 +55962,56 @@
    "questoes_ids": [
     "q-ls-4362",
     "q-ls-4363"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-942",
    "slug": "art-942-comentado",
    "rotulo": "Art. 942",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Bens do responsável e solidariedade",
+   "resumo": "Os bens do responsável pela ofensa ficam sujeitos à reparação do dano; se a ofensa tiver mais de um autor, todos respondem solidariamente; são solidários com os autores os coautores e as pessoas do art. 932.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 942 diz **com o quê** e **com quem** se responde."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput: bens e solidariedade entre autores",
+     "partes": [
+      "- Os **bens** do responsável ficam sujeitos à reparação.\n- Se o dano tiver **mais de um autor**, todos respondem **solidariamente**: a vítima pode cobrar o valor inteiro de qualquer um."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: solidariedade com o art. 932",
+     "partes": [
+      "São **solidariamente** responsáveis com os autores:\n\n- os **coautores**;\n- as pessoas do **art. 932** (pais, empregador etc.).\n\nExemplo: o motorista da empresa atropela Hana. Hana pode cobrar o valor inteiro do motorista ou da empresa, à escolha dela."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se a ofensa tiver mais de um autor:",
+     "alternativas": [
+      "cada um responde apenas pela sua parte.",
+      "todos responderão solidariamente pela reparação, e são solidariamente responsáveis com os autores os coautores e as pessoas designadas no art. 932.",
+      "responde apenas o autor principal.",
+      "a vítima deve dividir a cobrança entre eles.",
+      "o empregador responde apenas subsidiariamente ao empregado."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "vários autores do dano e os responsáveis do art. 932: todos solidários."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "5983d05fdc27",
    "rubrica": "",
@@ -55253,15 +56022,49 @@
     "q-ls-4365",
     "q-ls-4366",
     "q-ls-4367"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-943",
    "slug": "art-943-comentado",
    "rotulo": "Art. 943",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Transmissão aos herdeiros",
+   "resumo": "O direito de exigir reparação e a obrigação de prestá-la transmitem-se com a herança.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 943 trata da **morte** da vítima ou do responsável."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Transmitem-se **com a herança**:\n\n- o **direito** de exigir a reparação (do lado da vítima);\n- a **obrigação** de prestá-la (do lado do responsável).\n\nDo lado do responsável, os herdeiros respondem **até as forças da herança** (art. 1.792).\n\nExemplo: Gil bateu no carro de Hana e morreu antes de pagar. Os herdeiros de Gil pagam a indenização, com os bens que ele deixou. Se Hana morresse antes de receber, os herdeiros dela poderiam cobrar."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O direito de exigir reparação e a obrigação de prestá-la:",
+     "alternativas": [
+      "extinguem-se com a morte das partes.",
+      "transmitem-se com a herança.",
+      "transmitem-se apenas do lado da vítima.",
+      "transmitem-se apenas do lado do responsável.",
+      "só se transmitem se já houver sentença."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "direito e dever de indenizar passam aos herdeiros."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "18e59b0964ef",
    "rubrica": "",
@@ -55270,15 +56073,86 @@
    "questoes_ids": [
     "q-ls-4368",
     "q-ls-4369"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-944",
    "slug": "art-944-comentado",
    "rotulo": "Art. 944",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Medida da indenização",
+   "resumo": "A indenização mede-se pela extensão do dano; havendo excessiva desproporção entre a gravidade da culpa e o dano, o juiz pode reduzir a indenização equitativamente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 944 diz **quanto** se indeniza."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput: o tamanho do dano",
+     "partes": [
+      "A indenização se mede pela **extensão do dano**: deve recompor **tudo** o que a vítima perdeu (é o princípio da **reparação integral**)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: redução por culpa leve",
+     "partes": [
+      "Se houver **excessiva desproporção** entre a **gravidade da culpa** (pequena) e o **dano** (enorme), o juiz **pode reduzir** a indenização de forma equitativa.\n\nExemplo: Gil, num descuido mínimo, deixa cair uma ponta de cigarro que provoca um incêndio de proporções enormes numa fábrica. O juiz pode reduzir a indenização, porque a culpa foi levíssima e o dano, gigantesco."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Os tipos de dano",
+     "partes": [
+      {
+       "colunas": [
+        "Dano",
+        "O que é"
+       ],
+       "linhas": [
+        [
+         "**Dano emergente**",
+         "O que a vítima efetivamente perdeu (o conserto do carro)"
+        ],
+        [
+         "**Lucro cessante**",
+         "O que deixou de ganhar (os dias sem trabalhar)"
+        ],
+        [
+         "**Dano moral**",
+         "A ofensa à personalidade (dor, humilhação)"
+        ],
+        [
+         "**Dano estético**",
+         "A alteração permanente na aparência (uma cicatriz)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre a indenização, é correto afirmar:",
+     "alternativas": [
+      "mede-se pela gravidade da culpa do ofensor.",
+      "mede-se pela extensão do dano, podendo o juiz reduzi-la equitativamente se houver excessiva desproporção entre a gravidade da culpa e o dano.",
+      "o juiz pode aumentar a indenização quando a culpa for grave.",
+      "a indenização nunca pode ser reduzida.",
+      "mede-se pela capacidade econômica da vítima."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "indeniza-se o dano inteiro; culpa levíssima com dano enorme permite reduzir."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "6c512d47ff83",
    "rubrica": "",
@@ -55288,15 +56162,77 @@
     "q-ls-2450",
     "q-ls-2451",
     "q-prof-15065"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-945",
    "slug": "art-945-comentado",
    "rotulo": "Art. 945",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Culpa concorrente da vítima",
+   "resumo": "Se a vítima concorreu culposamente para o evento danoso, a indenização é fixada considerando a gravidade da culpa dela em confronto com a do autor do dano.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 945 trata da **culpa concorrente**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Culpa concorrente** é quando **a vítima também contribuiu** para o próprio dano."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "A indenização é fixada **comparando** a gravidade da culpa da **vítima** com a do **autor** do dano. Quanto maior a culpa da vítima, menor a indenização.",
+      {
+       "colunas": [
+        "Culpa",
+        "Efeito"
+       ],
+       "linhas": [
+        [
+         "Só do autor",
+         "Indenização integral"
+        ],
+        [
+         "Concorrente",
+         "Indenização reduzida proporcionalmente"
+        ],
+        [
+         "Exclusiva da vítima",
+         "Não há indenização (rompe o nexo causal)"
+        ]
+       ]
+      },
+      "Exemplo: Gil avança o sinal e bate na moto de Hana, que estava sem capacete. Hana sofre ferimentos na cabeça. O juiz pode reduzir a indenização, porque a falta do capacete contribuiu para a gravidade do dano."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se a vítima tiver concorrido culposamente para o evento danoso:",
+     "alternativas": [
+      "perde o direito a qualquer indenização.",
+      "a sua indenização será fixada tendo-se em conta a gravidade de sua culpa em confronto com a do autor do dano.",
+      "a indenização é sempre reduzida à metade.",
+      "a indenização é integral, pois a culpa da vítima é irrelevante.",
+      "o autor do dano fica isento."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "vítima também culpada: indenização proporcional às culpas."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "b37c6097fd75",
    "rubrica": "",
@@ -55306,15 +56242,49 @@
     "q-ls-2455",
     "q-prof-0103",
     "q-prof-13068"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-946",
    "slug": "art-946-comentado",
    "rotulo": "Art. 946",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Obrigação indeterminada",
+   "resumo": "Se a obrigação for indeterminada e não houver na lei ou no contrato disposição fixando a indenização, o valor das perdas e danos será apurado na forma da lei processual.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 946 trata da indenização **sem valor definido**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Se a obrigação for **indeterminada** e nem a lei nem o contrato fixarem a indenização, o valor das **perdas e danos** é apurado na forma da **lei processual** (a chamada **liquidação** da sentença, no CPC).\n\nExemplo: o juiz reconhece que a fábrica deve indenizar os vizinhos pela poluição, mas ainda não se sabe quanto. O valor será calculado em liquidação, com perícia."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Se a obrigação for indeterminada, e não houver na lei ou no contrato disposição fixando a indenização:",
+     "alternativas": [
+      "a indenização é fixada livremente pelo credor.",
+      "apurar-se-á o valor das perdas e danos na forma que a lei processual determinar.",
+      "não há indenização.",
+      "a indenização é fixada em um salário mínimo.",
+      "o devedor escolhe o valor."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sem valor na lei ou no contrato, apura-se pelo processo (liquidação)."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "397bab6ad580",
    "rubrica": "",
@@ -55322,15 +56292,49 @@
    "questoes": 1,
    "questoes_ids": [
     "q-ls-2453"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-947",
    "slug": "art-947-comentado",
    "rotulo": "Art. 947",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Substituição da prestação pelo valor",
+   "resumo": "Se o devedor não puder cumprir a prestação na espécie ajustada, ela será substituída pelo seu valor, em moeda corrente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 947 trata da prestação **impossível de cumprir como combinado**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Se o devedor **não puder** cumprir a prestação **na espécie** combinada, ela é **substituída pelo seu valor em dinheiro** (moeda corrente).\n\nExemplo: Pedro deveria entregar a Raul um quadro específico, que foi destruído. Pedro paga a Raul o valor do quadro em reais."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Se o devedor não puder cumprir a prestação na espécie ajustada:",
+     "alternativas": [
+      "a obrigação se extingue sem indenização.",
+      "substituir-se-á pelo seu valor, em moeda corrente.",
+      "o credor deve aceitar qualquer outra coisa.",
+      "o devedor fica preso até cumprir.",
+      "o valor será pago em moeda estrangeira."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "não dá para entregar a coisa combinada: paga-se o valor em dinheiro."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "f52910525018",
    "rubrica": "",
@@ -55339,15 +56343,72 @@
    "questoes_ids": [
     "q-ls-25355",
     "q-ls-25356"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-948",
    "slug": "art-948-comentado",
    "rotulo": "Art. 948",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Indenização no homicídio",
+   "resumo": "No homicídio, a indenização consiste, sem excluir outras reparações, nas despesas com tratamento da vítima, funeral e luto da família, e na prestação de alimentos a quem o morto os devia, levando em conta a duração provável da vida da vítima.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 948 diz o que se indeniza quando a vítima **morre**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O rol (sem excluir outras reparações)",
+     "partes": [
+      {
+       "colunas": [
+        "Inciso",
+        "O que se paga"
+       ],
+       "linhas": [
+        [
+         "I",
+         "Despesas com **tratamento** da vítima, **funeral** e **luto** da família"
+        ],
+        [
+         "II",
+         "**Alimentos** (pensão) às pessoas a quem o morto **devia** alimentos, considerando a **duração provável** da vida da vítima"
+        ]
+       ]
+      },
+      "\"Sem excluir outras reparações\" quer dizer que cabe também o **dano moral** dos familiares."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Exemplo",
+     "partes": [
+      "Sérgio, pai de dois filhos pequenos, morre atropelado por um motorista imprudente. O motorista paga: o hospital, o enterro, as despesas do luto, uma pensão aos filhos (calculada pela renda de Sérgio e pelo tempo que ele provavelmente viveria) e o dano moral da família."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "No caso de homicídio, a indenização consiste, sem excluir outras reparações:",
+     "alternativas": [
+      "apenas nas despesas com o funeral.",
+      "no pagamento das despesas com o tratamento da vítima, seu funeral e o luto da família, e na prestação de alimentos às pessoas a quem o morto os devia, levando-se em conta a duração provável da vida da vítima.",
+      "somente na pensão aos dependentes, excluído o dano moral.",
+      "em pensão vitalícia a qualquer parente.",
+      "em valor fixo previsto em tabela legal."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "morte: tratamento, funeral, luto, pensão aos dependentes (pela vida provável) e dano moral."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "d0ffbc9d1db3",
    "rubrica": "",
@@ -55358,15 +56419,56 @@
     "q-ls-25358",
     "q-ls-25359",
     "q-ls-25360"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-949",
    "slug": "art-949-comentado",
    "rotulo": "Art. 949",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Lesão à saúde",
+   "resumo": "Na lesão ou outra ofensa à saúde, o ofensor indeniza as despesas do tratamento e os lucros cessantes até o fim da convalescença, além de outro prejuízo que o ofendido prove.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 949 trata da **lesão** que não mata e não incapacita de forma permanente."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Lucros cessantes:** o que a vítima deixou de ganhar.\n- **Convalescença:** o período de recuperação."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "O ofensor indeniza:\n\n- as **despesas do tratamento**;\n- os **lucros cessantes** até o **fim da convalescença**;\n- outros prejuízos que a vítima **provar** (o dano moral, por exemplo).\n\nExemplo: Hana quebra a perna no acidente causado por Gil e fica dois meses sem trabalhar. Gil paga o hospital, a fisioterapia e os dois meses de salário que Hana perdeu."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "No caso de lesão ou outra ofensa à saúde, o ofensor indenizará o ofendido:",
+     "alternativas": [
+      "apenas das despesas do tratamento.",
+      "das despesas do tratamento e dos lucros cessantes até ao fim da convalescença, além de algum outro prejuízo que o ofendido prove haver sofrido.",
+      "dos lucros cessantes por toda a vida do ofendido.",
+      "somente se a lesão for grave.",
+      "em valor fixo, independentemente do tempo de recuperação."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "lesão: tratamento + o que deixou de ganhar até se recuperar + outros danos provados."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "60340cf65cf0",
    "rubrica": "",
@@ -55375,15 +56477,56 @@
    "questoes_ids": [
     "q-ls-25361",
     "q-ls-25362"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-950",
    "slug": "art-950-comentado",
    "rotulo": "Art. 950",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Incapacidade para o trabalho",
+   "resumo": "Se a ofensa deixar defeito que impeça o ofendido de exercer o ofício ou diminua sua capacidade de trabalho, a indenização inclui, além do tratamento e dos lucros cessantes até a convalescença, pensão correspondente à inabilitação ou à depreciação; o prejudicado pode preferir o pagamento de uma só vez.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 950 trata da lesão que deixa **sequela** no trabalho."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "Se a lesão deixar **defeito** que:\n\n- **impeça** a vítima de exercer o seu ofício; ou\n- **diminua** a sua capacidade de trabalho,\n\na indenização inclui, além do tratamento e dos lucros cessantes até a convalescença, uma **pensão** correspondente ao trabalho perdido ou à **depreciação** (perda parcial) sofrida."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: pagamento único",
+     "partes": [
+      "A vítima pode **preferir** que a indenização seja **arbitrada e paga de uma só vez**.\n\nExemplo: Tito, pianista profissional, perde dois dedos no acidente. Ele recebe o tratamento, os meses parados e uma pensão pelo resto da vida pela perda da profissão. Se preferir, pode pedir tudo de uma vez."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se da ofensa resultar defeito pelo qual o ofendido não possa exercer o seu ofício:",
+     "alternativas": [
+      "a indenização se limita às despesas do tratamento.",
+      "a indenização incluirá pensão correspondente à importância do trabalho para que se inabilitou, e o prejudicado, se preferir, poderá exigir que seja arbitrada e paga de uma só vez.",
+      "o pagamento de uma só vez depende da concordância do ofensor.",
+      "a pensão só é devida se o ofendido não tiver outra renda.",
+      "a pensão é sempre de um salário mínimo."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sequela no trabalho: pensão pela perda; a vítima pode pedir tudo de uma vez."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "9f775a1d25b6",
    "rubrica": "",
@@ -55393,15 +56536,63 @@
     "q-ls-2452",
     "q-ls-2454",
     "q-prof-15066"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-951",
    "slug": "art-951-comentado",
    "rotulo": "Art. 951",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Responsabilidade de profissionais",
+   "resumo": "As regras dos arts. 948, 949 e 950 aplicam-se também à indenização devida por quem, no exercício de atividade profissional, por negligência, imprudência ou imperícia, causar a morte do paciente, agravar-lhe o mal, causar-lhe lesão ou inabilitá-lo para o trabalho.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 951 trata do **erro profissional**, especialmente o **médico**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Negligência:** deixar de fazer o que devia (não pedir um exame necessário).\n- **Imprudência:** agir com pressa ou risco desnecessário.\n- **Imperícia:** falta de conhecimento técnico (fazer cirurgia sem saber)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "As regras de indenização por **morte** (948), **lesão** (949) e **incapacidade** (950) valem também para o profissional que, por **negligência, imprudência ou imperícia**, causar a morte do paciente, agravar o mal, causar lesão ou inabilitá-lo para o trabalho."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Responsabilidade subjetiva",
+     "partes": [
+      "O artigo exige **culpa** (negligência, imprudência ou imperícia). O profissional liberal responde mediante culpa, como prevê também o CDC (art. 14, § 4º). Já o **hospital**, como empresa, responde de forma objetiva pelos seus serviços.\n\nExemplo: um cirurgião esquece uma pinça no abdômen de Úrsula, que precisa de nova cirurgia e fica três meses afastada. O médico indeniza o tratamento e os meses parados (art. 949), porque agiu com negligência."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "O profissional que, no exercício da atividade, causar lesão ao paciente:",
+     "alternativas": [
+      "responde independentemente de culpa.",
+      "responde, quando agir com negligência, imprudência ou imperícia, aplicando-se as regras de indenização por morte, lesão e incapacidade.",
+      "nunca responde, pois a medicina é atividade de meio.",
+      "só responde por dolo.",
+      "responde apenas pelo valor dos honorários recebidos."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "erro profissional com culpa: indeniza como na morte, na lesão e na incapacidade."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "f6b9be064a31",
    "rubrica": "",
@@ -55410,15 +56601,63 @@
    "questoes_ids": [
     "q-ls-25363",
     "q-ls-25364"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-952",
    "slug": "art-952-comentado",
    "rotulo": "Art. 952",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Usurpação ou esbulho",
+   "resumo": "Havendo usurpação ou esbulho, além da restituição da coisa, indenizam-se as deteriorações e os lucros cessantes; faltando a coisa, reembolsa-se o equivalente, estimado pelo preço ordinário e pelo de afeição, desde que este não supere aquele.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 952 trata de quem **toma a coisa alheia**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Usurpação:** apossar-se de coisa alheia.\n- **Esbulho:** tirar a posse de alguém à força ou às escondidas.\n- **Preço ordinário:** o valor de mercado.\n- **Preço de afeição:** o valor sentimental."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O caput",
+     "partes": [
+      "O ofensor deve:\n\n- **restituir a coisa**;\n- pagar as **deteriorações** (estragos);\n- pagar os **lucros cessantes** (o que o dono deixou de ganhar).\n\nSe a coisa **não existir mais**, paga o **equivalente**."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O parágrafo único: o valor de afeição",
+     "partes": [
+      "O equivalente é estimado pelo **preço ordinário** e pelo **de afeição**, **desde que este não supere aquele**.\n\nExemplo: Vítor toma à força o relógio do avô de Wanda, que vale R$ 2.000 no mercado, e o perde. A indenização pode somar o valor de mercado e o valor sentimental, mas o sentimental não pode passar de R$ 2.000. O máximo é R$ 4.000."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Havendo usurpação ou esbulho do alheio e não existindo mais a coisa:",
+     "alternativas": [
+      "a indenização se limita ao preço ordinário.",
+      "estima-se a coisa pelo seu preço ordinário e pelo de afeição, contanto que este não se avantaje àquele.",
+      "o preço de afeição pode superar livremente o ordinário.",
+      "não cabe indenização se a coisa não existir.",
+      "indeniza-se apenas o preço de afeição."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "tomou coisa alheia: devolve, paga estragos e lucros cessantes; sumiu a coisa: valor de mercado + afeição (que não passa do de mercado)."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "1d65a771bf77",
    "rubrica": "",
@@ -55429,15 +56668,63 @@
     "q-ls-25366",
     "q-ls-25367",
     "q-ls-25368"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-953",
    "slug": "art-953-comentado",
    "rotulo": "Art. 953",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Ofensa à honra",
+   "resumo": "A indenização por injúria, difamação ou calúnia consiste na reparação do dano que delas resulte ao ofendido; se ele não puder provar prejuízo material, o juiz fixa equitativamente o valor, conforme as circunstâncias.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 953 trata dos **crimes contra a honra** no plano civil."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Calúnia:** atribuir falsamente a alguém um **crime**.\n- **Difamação:** atribuir a alguém um **fato ofensivo** à reputação.\n- **Injúria:** ofender a **dignidade** de alguém (xingamento)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O caput",
+     "partes": [
+      "A indenização consiste na **reparação do dano** que a ofensa causar."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O parágrafo único",
+     "partes": [
+      "Se a vítima **não puder provar prejuízo material**, o juiz fixa o valor de forma **equitativa**, conforme as circunstâncias. Na prática, é a indenização por **dano moral**.\n\nExemplo: Xavier diz numa rede social que a vizinha Yara furtou dinheiro do condomínio, o que é falso. Yara não perdeu dinheiro, mas foi humilhada. O juiz fixa uma indenização equitativa."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Se o ofendido por injúria, difamação ou calúnia não puder provar prejuízo material:",
+     "alternativas": [
+      "não terá direito a indenização.",
+      "caberá ao juiz fixar, equitativamente, o valor da indenização, na conformidade das circunstâncias do caso.",
+      "a indenização será de um salário mínimo.",
+      "deverá aguardar a condenação criminal.",
+      "receberá apenas as custas do processo."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "ofensa à honra sem prejuízo material provado: o juiz fixa o valor de forma equitativa."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "317c2ed07815",
    "rubrica": "",
@@ -55448,15 +56735,76 @@
     "q-ls-25370",
     "q-ls-25371",
     "q-ls-25408"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-954",
    "slug": "art-954-comentado",
    "rotulo": "Art. 954",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Ofensa à liberdade pessoal",
+   "resumo": "A indenização por ofensa à liberdade pessoal consiste nas perdas e danos sofridos e, sem prova de prejuízo, o juiz a fixa equitativamente; são ofensivos da liberdade o cárcere privado, a prisão por queixa ou denúncia falsa e de má-fé e a prisão ilegal.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 954 trata de quem tem a **liberdade** violada."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "A indenização consiste nas **perdas e danos** sofridos. Se a vítima **não puder provar prejuízo**, aplica-se o parágrafo único do art. 953: o juiz fixa o valor **equitativamente**."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: o rol",
+     "partes": [
+      {
+       "colunas": [
+        "Inciso",
+        "Ofensa à liberdade"
+       ],
+       "linhas": [
+        [
+         "I",
+         "**Cárcere privado** (manter alguém preso por conta própria)"
+        ],
+        [
+         "II",
+         "**Prisão por queixa ou denúncia falsa e de má-fé**"
+        ],
+        [
+         "III",
+         "**Prisão ilegal**"
+        ]
+       ]
+      },
+      "Exemplo: Zélia acusa falsamente e de má-fé o ex-sócio de um crime, e ele é preso por uma semana. Ela deve indenizá-lo pelos dias de prisão e pelo sofrimento.\n\nAtenção ao inciso II: a denúncia precisa ser **falsa e de má-fé**. Quem comunica um fato à polícia de boa-fé, mesmo que depois se prove que o suspeito era inocente, não responde."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Consideram-se ofensivos da liberdade pessoal, para fins de indenização:",
+     "alternativas": [
+      "apenas a prisão ilegal.",
+      "o cárcere privado, a prisão por queixa ou denúncia falsa e de má-fé, e a prisão ilegal.",
+      "qualquer prisão decorrente de denúncia que se revele infundada, ainda que de boa-fé.",
+      "somente o cárcere privado.",
+      "a prisão em flagrante regular."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "ofensa à liberdade: cárcere privado, prisão por denúncia falsa e de má-fé, prisão ilegal; sem prova de prejuízo, o juiz fixa por equidade."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "7428fa41a8c8",
    "rubrica": "",
@@ -55470,7 +56818,8 @@
     "q-ls-25376",
     "q-ls-25377",
     "q-ls-25405"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-981",
