@@ -763,9 +763,9 @@ function tpcon_pagina( $id ) {
 	// deixava a coluna da direita muito mais alta e abria um buraco branco ao lado do título (PC-MG, 01/12).
 	$prox = '';
 	if ( ! empty( $c['proximo']['itens'] ) && is_array( $c['proximo']['itens'] ) ) {
-		$pr = $c['proximo'];
-		$prox .= '<div class="tpcon-proximo tpcon-proximo--intro"><p class="tpcon-proximo-t"><strong>Situação do próximo concurso</strong> <span>atualizada em ' . esc_html( tpi_data_br( (string) ( $pr['atualizado_em'] ?? '' ) ) ) . '</span></p><ul>';
-		foreach ( $pr['itens'] as $it ) {
+		$px = $c['proximo']; // 11/12/2026: era $pr, que apagava o mínimo de questões e zerava os selos dos tópicos
+		$prox .= '<div class="tpcon-proximo tpcon-proximo--intro"><p class="tpcon-proximo-t"><strong>Situação do próximo concurso</strong> <span>atualizada em ' . esc_html( tpi_data_br( (string) ( $px['atualizado_em'] ?? '' ) ) ) . '</span></p><ul>';
+		foreach ( $px['itens'] as $it ) {
 			$prox .= '<li><b>' . esc_html( $it[0] ?? '' ) . ':</b> ' . wp_kses_post( $it[1] ?? '' ) . '</li>';
 		}
 		$prox .= '</ul></div>';
