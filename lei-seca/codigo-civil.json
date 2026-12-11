@@ -47468,24 +47468,80 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A fiança é garantia pessoal: o fiador compromete seu patrimônio para assegurar a obrigação de outra pessoa. O contrato é celebrado entre fiador e credor, e não entre fiador e devedor, tanto que pode ser estipulado sem o consentimento do devedor (art. 820). É acessório da obrigação principal e subsidiário: em regra, o fiador só paga se o devedor não pagar, e tem o benefício de ordem (art. 827)."
+     "texto": "Os arts. 818 a 839 tratam da **fiança**, a garantia em que uma pessoa se compromete a pagar a dívida de outra se esta não pagar."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Pedro se compromete com o banco a pagar o empréstimo do irmão, se o irmão não pagar. Isso é fiança, firmada entre Pedro e o banco."
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Fiador:** quem garante a dívida alheia.\n- **Afiançado:** o devedor principal, cuja dívida é garantida.\n- **Credor:** quem recebe a garantia.\n- **Garantia fidejussória** (ou pessoal): a que se apoia numa **pessoa** (o patrimônio do fiador), e não num bem específico, como a hipoteca."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "O fiador não tem legitimidade ativa para revisar, em nome próprio, cláusulas do contrato principal, dada a natureza acessória da fiança, sendo irrelevante que tenha se qualificado como principal pagador ou devedor solidário ou renunciado ao benefício de ordem (STJ, Informativo 898)."
+     "tipo": "secao",
+     "titulo": "2. O que diz o artigo?",
+     "partes": [
+      "Pela fiança, uma pessoa **garante satisfazer ao credor** uma obrigação do devedor, **caso este não a cumpra**.\n\nExemplo: Lia aluga um apartamento de Rui. O pai de Lia, Sérgio, assina como fiador. Se Lia não pagar o aluguel, Rui pode cobrar de Sérgio."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Fiança: garantia pessoal, contrato entre fiador e credor. Garantia real, como a hipoteca: recai sobre um bem determinado."
+     "tipo": "secao",
+     "titulo": "3. Características",
+     "partes": [
+      {
+       "colunas": [
+        "Característica",
+        "O que significa"
+       ],
+       "linhas": [
+        [
+         "Contrato entre fiador e credor",
+         "O devedor não precisa participar (art. 820)"
+        ],
+        [
+         "Acessório",
+         "Depende da dívida principal; extinta esta, extingue-se a fiança"
+        ],
+        [
+         "Subsidiário",
+         "Em regra, o fiador só paga se o devedor não pagar (benefício de ordem, art. 827)"
+        ],
+        [
+         "Unilateral",
+         "Só o fiador assume obrigação"
+        ]
+       ]
+      },
+      "Atenção: se o fiador for **casado**, precisa da autorização do cônjuge, salvo no regime da separação absoluta de bens (art. 1.647, III)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a fiança é contrato entre fiador e devedor, ou que o fiador, por ser garante, pode revisar as cláusulas do contrato principal."
+     "tipo": "secao",
+     "titulo": "4. O fiador não revisa o contrato principal (STJ, Informativo 898)",
+     "partes": [
+      "Por ser a fiança **acessória**, o STJ entende que o fiador **não tem legitimidade** para pedir, em nome próprio, a revisão das cláusulas do contrato principal. Isso vale mesmo que ele tenha se obrigado como principal pagador ou devedor solidário, ou tenha renunciado ao benefício de ordem."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "5. Questão para fixação",
+     "enunciado": "Sobre a fiança, é correto afirmar:",
+     "alternativas": [
+      "é garantia real, que recai sobre bem determinado do fiador.",
+      "pelo contrato de fiança, uma pessoa garante satisfazer ao credor uma obrigação assumida pelo devedor, caso este não a cumpra.",
+      "o fiador pode pedir em nome próprio a revisão das cláusulas do contrato principal.",
+      "a fiança é contrato principal, independente da dívida garantida.",
+      "o fiador casado nunca precisa de autorização do cônjuge."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiança = alguém garante pagar a dívida de outro se ele não pagar; é acessória, por isso o fiador não revisa o contrato principal."
+      }
+     ]
     }
    ],
    "juris": [
@@ -47505,7 +47561,7 @@
     "q-ls-18519",
     "q-ls-18520"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-819",
@@ -47516,24 +47572,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A lei cerca a fiança de cautelas. A primeira é a forma escrita: não há fiança verbal. A segunda é a interpretação restritiva: o fiador responde só pelo que garantiu expressamente, e não por obrigações que o credor e o devedor acrescentem depois sem a sua concordância."
+     "texto": "O art. 819 traz duas regras sobre a **forma** e a **leitura** da fiança."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O fiador garantiu os aluguéis. Depois, locador e locatário fizeram um aditivo aumentando o valor, sem a assinatura do fiador. Ele não responde pela diferença."
+     "tipo": "secao",
+     "titulo": "1. Por escrito",
+     "partes": [
+      "A fiança **deve ser escrita**. Não existe fiança verbal. O escrito pode ser no próprio contrato principal ou num documento separado."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "O fiador na locação não responde por obrigações resultantes de aditamento ao qual não anuiu (Súmula 214 do STJ). O contrato de fiança deve ser interpretado restritivamente, e a responsabilidade dos fiadores se resume aos termos do ajuste original com o qual consentiram (STJ, Jurisprudência em Teses 101.1)."
+     "tipo": "secao",
+     "titulo": "2. Sem interpretação extensiva",
+     "partes": [
+      "A fiança **não admite interpretação extensiva**: o fiador responde **só pelo que assinou**, nem um centavo a mais. Como ele assume a dívida de outro sem receber nada em troca, a lei o protege."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Fiança: forma escrita (art. 819). Constituição de renda: escritura pública (art. 807)."
+     "tipo": "secao",
+     "titulo": "3. A jurisprudência",
+     "partes": [
+      "- **Súmula 214 do STJ:** o fiador na locação **não responde** por obrigações de **aditamento** (alteração do contrato) **a que não anuiu** (concordou).\n- **Jurisprudência em Teses 101.1:** a responsabilidade do fiador se resume aos termos do **ajuste original**, com o qual consentiu.\n\nExemplo: Lia e Rui fazem um aditivo aumentando o aluguel de R$ 2.000 para R$ 3.000, sem a assinatura de Sérgio. Sérgio continua garantindo até R$ 2.000, e não a diferença."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a fiança pode ser verbal, ou que se estende às obrigações acrescidas em aditamento sem anuência do fiador."
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre a fiança, é correto afirmar:",
+     "alternativas": [
+      "pode ser verbal, se houver testemunhas.",
+      "dar-se-á por escrito e não admite interpretação extensiva, de modo que o fiador na locação não responde por obrigações resultantes de aditamento ao qual não anuiu.",
+      "o fiador responde por aditamento do contrato principal, ainda que não tenha anuído.",
+      "admite interpretação extensiva em favor do credor.",
+      "só vale se feita por escritura pública."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiança: por escrito e lida restritivamente; aditivo sem a assinatura do fiador não o obriga (Súmula 214 do STJ)."
+      }
+     ]
     }
    ],
    "juris": [
@@ -47561,7 +47642,7 @@
     "q-lsc-0100",
     "q-lsc-0101"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-820",
@@ -47572,19 +47653,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo confirma que a fiança é contrato entre fiador e credor. O devedor não é parte, e por isso sua concordância não é necessária. A fiança pode ser dada até contra a vontade dele. Se o fiador pagar integralmente a dívida, sub-roga-se nos direitos do credor (art. 831) e pode cobrar do devedor o que pagou."
+     "texto": "O art. 820 diz que o **devedor não precisa concordar** com a fiança."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um amigo afiança a dívida de João perante o banco, embora João não queira dever favor a ninguém. A fiança é válida."
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "A fiança pode ser estipulada **sem o consentimento** do devedor, ou **até contra a vontade dele**."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Consentimento do devedor: dispensável (art. 820). Forma escrita: indispensável (art. 819)."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "O contrato de fiança é celebrado entre o **fiador e o credor**. O devedor não é parte dele. E a fiança não prejudica o devedor: ao contrário, só reforça a chance de o credor receber.\n\nExemplo: Rui exige garantia de Lia. Lia não quer que o pai se envolva, mas Sérgio, por conta própria, assina a fiança com Rui. A fiança é válida."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a fiança depende da anuência do devedor, por ser ele o afiançado."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "A fiança pode ser estipulada:",
+     "alternativas": [
+      "somente com o consentimento expresso do devedor.",
+      "ainda que sem consentimento do devedor ou contra a sua vontade.",
+      "somente se o devedor indicar o fiador.",
+      "apenas com autorização judicial, se o devedor discordar.",
+      "desde que o devedor não se oponha por escrito."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiança é contrato entre fiador e credor; o devedor nem precisa concordar."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -47596,7 +47700,7 @@
     "q-ls-18524",
     "q-ls-18525"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-821",
@@ -47607,19 +47711,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A fiança pode garantir dívida que ainda não existe, como as compras que um cliente fará a um fornecedor. A lei, porém, protege o fiador: ele não pode ser cobrado enquanto a obrigação do devedor principal não for certa e líquida, isto é, enquanto não se souber que ela existe e qual o seu valor. A fiança é válida desde logo; o que fica adiado é a exigibilidade contra o fiador."
+     "texto": "O art. 821 permite afiançar uma dívida que **ainda não existe**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Pedro afiança as compras futuras de uma loja junto a um fornecedor. Só pode ser cobrado depois que a dívida da loja se tornar certa e líquida."
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Dívida futura:** a que ainda vai nascer (ex.: compras que um cliente fará).\n- **Certa e líquida:** dívida certa é a que existe sem dúvida; líquida é a que tem valor definido."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Fiança de dívida futura: válida, com cobrança do fiador só após a dívida se tornar certa e líquida (art. 821). Fiança de obrigação nula: em regra, inválida (art. 824)."
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "Dívidas futuras **podem** ser afiançadas. Mas o fiador **só pode ser cobrado** depois que a obrigação do devedor principal se tornar **certa e líquida**.\n\nExemplo: Sérgio afiança as compras que a loja de Lia fará, nos próximos 12 meses, com um fornecedor. O fornecedor só pode cobrar de Sérgio depois que houver compras feitas, com valor definido e não pago."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que dívidas futuras não admitem fiança, ou que o fiador pode ser cobrado antes de a obrigação principal se tornar certa e líquida."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "As dívidas futuras:",
+     "alternativas": [
+      "não podem ser objeto de fiança.",
+      "podem ser objeto de fiança, mas o fiador não será demandado senão depois que se fizer certa e líquida a obrigação do principal devedor.",
+      "podem ser afiançadas, e o fiador pode ser cobrado desde a assinatura.",
+      "só podem ser afiançadas por escritura pública.",
+      "só podem ser afiançadas se tiverem valor máximo fixado em lei."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "dívida futura se afiança, mas o fiador só é cobrado quando ela ficar certa e líquida."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -47631,7 +47758,7 @@
     "q-ls-18526",
     "q-ls-18527"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-822",
@@ -47642,19 +47769,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Se o contrato não limita a fiança, ela cobre a dívida principal e todos os seus acessórios, como juros e multa. Cobre também as despesas judiciais, mas com um marco temporal: só as posteriores à citação do fiador. Antes disso, ele não tinha como evitar o processo, e por isso não responde pelas despesas anteriores. As partes podem limitar a fiança, inclusive a um valor inferior ao da dívida (art. 823)."
+     "texto": "O art. 822 diz **até onde vai** a fiança sem limite."
     },
     {
-     "tipo": "exemplo",
-     "texto": "A fiança não tinha limite. O credor cobra a dívida, os juros e a multa, além das custas do processo a partir da citação do fiador."
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Fiança limitada:** o fiador fixa um teto (ex.: \"garanto até R$ 10.000\").\n- **Fiança ilimitada:** não há teto; o fiador garante a dívida tal como ela for.\n- **Acessórios da dívida:** juros, multa, correção monetária.\n- **Citação:** o ato pelo qual alguém é chamado ao processo."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Fiança ilimitada: abrange acessórios e despesas judiciais desde a citação do fiador (art. 822). Fiança limitada: vale até o limite ajustado (art. 823)."
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "Se a fiança **não for limitada**, ela abrange **todos os acessórios** da dívida principal, inclusive as **despesas judiciais**, mas estas só **a partir da citação do fiador**.\n\nExemplo: Lia deve R$ 6.000 de aluguéis. Com juros e multa, a dívida chega a R$ 7.500. Sérgio, fiador sem limite, responde pelos R$ 7.500. As custas do processo só entram na conta de Sérgio a partir do momento em que ele foi citado."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a fiança ilimitada abrange as despesas judiciais desde o ajuizamento da ação contra o devedor, ou que não abrange os acessórios."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Não sendo limitada, a fiança compreenderá:",
+     "alternativas": [
+      "apenas o valor principal da dívida.",
+      "todos os acessórios da dívida principal, inclusive as despesas judiciais, desde a citação do fiador.",
+      "as despesas judiciais desde a propositura da ação contra o devedor.",
+      "os acessórios, mas nunca as despesas judiciais.",
+      "somente os juros, excluída a multa."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiança sem limite = dívida + acessórios + despesas judiciais desde a citação do fiador."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -47667,7 +47817,7 @@
     "q-ls-18529",
     "q-ls-18530"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-823",
@@ -47678,19 +47828,58 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A fiança é acessória, e o acessório não pode ser maior que o principal. Por isso, a fiança pode ser menor ou mais branda que a dívida, mas nunca maior ou mais gravosa. Se for estipulada acima da dívida, não é nula: é reduzida ao limite da obrigação afiançada. A lei aproveita a fiança na parte válida."
+     "texto": "O art. 823 trata do **tamanho** da fiança em relação à dívida."
     },
     {
-     "tipo": "exemplo",
-     "texto": "A dívida é de R$ 50 mil, e a fiança foi prestada por R$ 80 mil. A fiança vale só até R$ 50 mil."
+     "tipo": "secao",
+     "titulo": "1. As duas regras",
+     "partes": [
+      {
+       "colunas": [
+        "Situação",
+        "O que vale"
+       ],
+       "linhas": [
+        [
+         "Fiança **menor** ou em condições **menos onerosas** que a dívida",
+         "Válida, como foi contratada"
+        ],
+        [
+         "Fiança **maior** ou **mais onerosa** que a dívida",
+         "Vale só **até o limite** da dívida afiançada"
+        ]
+       ]
+      },
+      "Exemplo: Lia deve R$ 50.000. Sérgio pode afiançar só R$ 20.000: vale. Se Sérgio assinar uma fiança de R$ 80.000, ela vale só até R$ 50.000, porque o fiador não pode dever mais que o próprio devedor."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Fiança menor que a dívida: válida como ajustada. Fiança maior que a dívida: válida só até o limite da obrigação."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "A fiança é **acessória**: ela segue a dívida principal e não pode ser mais pesada que ela. O excesso não anula a fiança inteira; apenas é **reduzido** ao limite."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a fiança superior à dívida é nula por inteiro, ou que a fiança não pode ser inferior à obrigação principal."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "A fiança contraída por valor superior ao da obrigação principal:",
+     "alternativas": [
+      "é nula por inteiro.",
+      "vale pelo valor total contratado.",
+      "não valerá senão até o limite da obrigação afiançada.",
+      "converte-se em doação na parte excedente.",
+      "obriga o devedor a pagar o excesso ao fiador."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiança pode ser menor que a dívida; se maior, reduz-se ao valor da dívida."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -47703,7 +47892,7 @@
     "q-ls-18532",
     "q-ls-18533"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-824",
@@ -47714,19 +47903,62 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Como acessória, a fiança segue a sorte da obrigação principal: se esta é nula, a fiança também cai. A exceção é a nulidade que decorre só da incapacidade pessoal do devedor. Nesse caso, a fiança vale, porque o fiador garante justamente o risco de o devedor não poder se obrigar. O parágrafo único retira dessa exceção o mútuo feito a menor: em regra, o empréstimo feito a menor sem autorização do responsável não pode ser reavido nem dos fiadores (art. 588), ressalvados os casos do art. 589."
+     "texto": "O art. 824 trata da fiança de uma **dívida nula**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um adolescente toma dinheiro emprestado sem autorização do responsável, e um amigo da família presta fiança. Fora dos casos do art. 589, a fiança não obriga o fiador, porque a exceção da incapacidade pessoal não alcança o mútuo a menor."
+     "tipo": "secao",
+     "titulo": "1. O caput: regra e exceção",
+     "partes": [
+      "- **Regra:** obrigações **nulas** **não podem** ser afiançadas. Como a fiança é acessória, se a dívida principal é nula, a fiança cai junto.\n- **Exceção:** se a nulidade resultar **apenas da incapacidade pessoal** do devedor, a fiança vale.\n\nExemplo da exceção: uma pessoa absolutamente incapaz assume uma dívida, que é nula por isso. Quem afiançou sabendo do risco garante a dívida, porque a fiança existe justamente para proteger o credor contra a pessoa do devedor."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Obrigação nula em geral: não admite fiança. Nulidade só por incapacidade pessoal do devedor: admite fiança. Mútuo a menor: não admite, mesmo sendo caso de incapacidade."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: o mútuo feito a menor",
+     "partes": [
+      "A exceção **não alcança** o **mútuo** (empréstimo de dinheiro) feito a **menor**. A lei protege o menor que pega dinheiro emprestado sem autorização do responsável (art. 588), e o fiador também não responde.",
+      {
+       "colunas": [
+        "Situação",
+        "A fiança vale?"
+       ],
+       "linhas": [
+        [
+         "Obrigação nula por qualquer causa",
+         "Não"
+        ],
+        [
+         "Nula só por incapacidade pessoal do devedor",
+         "Sim"
+        ],
+        [
+         "Mútuo feito a menor",
+         "Não"
+        ]
+       ]
+      }
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a exceção da incapacidade pessoal alcança o mútuo feito a menor, ou que nenhuma obrigação nula admite fiança."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sobre a fiança de obrigações nulas, é correto afirmar:",
+     "alternativas": [
+      "as obrigações nulas são sempre suscetíveis de fiança.",
+      "as obrigações nulas não são suscetíveis de fiança, exceto se a nulidade resultar apenas de incapacidade pessoal do devedor, exceção que não abrange o mútuo feito a menor.",
+      "a exceção da incapacidade pessoal abrange o mútuo feito a menor.",
+      "a fiança de obrigação nula vale sempre que o fiador tiver bens.",
+      "a nulidade da obrigação principal nunca afeta a fiança."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "dívida nula não se afiança, salvo nulidade só pela incapacidade do devedor; mas o mútuo a menor fica fora da exceção."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -47740,7 +47972,7 @@
     "q-ls-18536",
     "q-ls-18537"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-825",
@@ -47751,19 +47983,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quando alguém tem de apresentar fiador, como o locatário, o credor pode recusar o indicado que não preencha três requisitos cumulativos: idoneidade, domicílio no município onde a fiança deve ser prestada e bens suficientes para cumprir a obrigação. Faltando qualquer deles, a recusa é legítima. O domicílio no município facilita a cobrança, e os bens garantem que a fiança tenha valor prático."
+     "texto": "O art. 825 diz quando o credor **pode recusar** o fiador oferecido."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O locatário indica como fiador uma pessoa idônea e com bens, mas domiciliada em outro estado. O locador não é obrigado a aceitá-la."
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Quando alguém tiver de oferecer fiador, o credor **não é obrigado a aceitá-lo** se ele:\n\n- **não for idôneo** (pessoa de confiança, sem histórico de calote);\n- **não morar no município** onde a fiança será prestada;\n- **não tiver bens suficientes** para cumprir a obrigação.\n\nExemplo: Lia indica como fiador um amigo que mora em outro estado e não tem imóvel. Rui pode recusar."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 825: requisitos para o credor aceitar o fiador no início. Art. 826: substituição do fiador que se torna insolvente ou incapaz depois."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O credor não pode ser obrigado a aceitar o fiador que:",
+     "alternativas": [
+      "tenha mais de sessenta anos.",
+      "não for pessoa idônea, não for domiciliado no município onde tenha de prestar a fiança ou não possua bens suficientes para cumprir a obrigação.",
+      "seja parente do devedor.",
+      "seja casado.",
+      "tenha renda inferior à do devedor."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que basta a idoneidade e os bens, dispensado o domicílio no município, ou que o credor é obrigado a aceitar qualquer fiador indicado."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiador aceitável = idôneo, do município e com bens suficientes."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -47775,7 +48023,7 @@
     "q-ls-18538",
     "q-ls-18539"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-826",
@@ -47786,19 +48034,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A fiança só tem valor se o fiador puder pagar. Se ele se torna insolvente ou incapaz no curso do contrato, a garantia perde sua utilidade, e o credor pode exigir que o devedor apresente outro fiador. O artigo complementa o art. 825: aquele trata dos requisitos no momento da escolha; este, da perda dessas condições depois."
+     "texto": "O art. 826 trata do fiador que **deixa de ser uma boa garantia**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Durante a locação, o fiador vai à insolvência. O locador pode exigir que o locatário apresente outro fiador."
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Insolvente:** quem tem dívidas maiores que o patrimônio.\n- **Incapaz:** quem perdeu a capacidade de praticar atos da vida civil."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Insolvência ou incapacidade do fiador: o credor pode exigir substituição (art. 826). Exoneração do fiador na fiança sem prazo: iniciativa do próprio fiador (art. 835)."
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "Se o fiador se tornar **insolvente** ou **incapaz**, o credor **pode exigir** que ele seja **substituído**.\n\nExemplo: Sérgio perde todos os bens num negócio que deu errado. Rui pode exigir que Lia apresente outro fiador. Se ela não apresentar, a falta de garantia pode levar ao desfazimento do contrato, conforme o que nele estiver previsto ou na lei especial."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a insolvência do fiador extingue automaticamente a fiança, ou que o credor nada pode fazer até o vencimento."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se o fiador se tornar insolvente ou incapaz:",
+     "alternativas": [
+      "a fiança se extingue automaticamente, sem consequências.",
+      "poderá o credor exigir que seja substituído.",
+      "o devedor fica dispensado de qualquer garantia.",
+      "os herdeiros do fiador assumem a fiança.",
+      "o credor deve aceitar a situação até o fim do contrato."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiador insolvente ou incapaz: o credor pode exigir outro."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -47810,7 +48081,7 @@
     "q-ls-18540",
     "q-ls-18541"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-827",
@@ -47821,19 +48092,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O benefício de ordem, também chamado de excussão, expressa o caráter subsidiário da fiança: em regra, o fiador paga se o devedor não pagar, salvo as hipóteses do art. 828. Cobrado, ele pode exigir que o credor execute primeiro os bens do devedor. Há um prazo, a contestação da lide; depois dela, o benefício não pode mais ser invocado. E há um ônus: o fiador deve indicar bens do devedor que estejam no mesmo município, livres de ônus e em quantidade suficiente para quitar o débito. Sem essa indicação, o benefício não produz efeito."
+     "texto": "O art. 827 traz a principal **proteção do fiador**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Cobrado sozinho pelo banco, o fiador alega na contestação o benefício de ordem e indica um imóvel do devedor, na mesma cidade, livre e com valor bastante para pagar a dívida. O credor deve executar primeiro esse imóvel."
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Benefício de ordem** (ou de excussão) é o direito do fiador de exigir que o credor **cobre primeiro do devedor**, tomando os bens dele, antes de atingir os bens do fiador."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Benefício de ordem: o fiador exige que se executem primeiro os bens do devedor (art. 827). Benefício de divisão: entre vários fiadores, cada um responde só pela sua parte (art. 829, parágrafo único)."
+     "tipo": "secao",
+     "titulo": "2. O caput: até quando alegar",
+     "partes": [
+      "O fiador cobrado pode exigir, **até a contestação** (a defesa no processo), que sejam **primeiro executados os bens do devedor**. Depois da contestação, se não alegou, perde o direito."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o benefício pode ser invocado a qualquer tempo, que basta indicar bens em qualquer lugar, ou que os bens podem estar onerados."
+     "tipo": "secao",
+     "titulo": "3. O parágrafo único: indicar os bens",
+     "partes": [
+      "O fiador que alega o benefício deve **nomear bens do devedor**:\n\n- situados **no mesmo município**;\n- **livres e desembargados** (sem penhora, hipoteca ou outro ônus);\n- **suficientes** para pagar a dívida.\n\nExemplo: Rui cobra Sérgio. Sérgio, na contestação, alega o benefício de ordem e indica um carro de Lia, quitado, na mesma cidade, que vale mais que a dívida. Rui terá de executar primeiro o carro de Lia."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "O fiador demandado pelo pagamento da dívida:",
+     "alternativas": [
+      "pode exigir a qualquer tempo, mesmo depois da sentença, que sejam executados primeiro os bens do devedor.",
+      "tem direito a exigir, até a contestação da lide, que sejam primeiro executados os bens do devedor, devendo nomear bens deste, no mesmo município, livres e desembargados, quantos bastem para solver o débito.",
+      "não precisa indicar bens do devedor.",
+      "pode indicar bens do devedor localizados em qualquer lugar do país.",
+      "pode indicar bens do devedor já penhorados."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "benefício de ordem: alegar até a contestação e indicar bens do devedor, livres, no mesmo município e suficientes."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -47847,7 +48148,7 @@
     "q-ls-18544",
     "q-ls-18545"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-828",
@@ -47858,23 +48159,65 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo lista três situações em que o fiador perde o benefício do art. 827. Na primeira, ele mesmo renunciou, e a renúncia tem de ser expressa. Na segunda, assumiu a posição de principal pagador ou devedor solidário, de modo que sua responsabilidade deixa de ser subsidiária. Na terceira, o devedor é insolvente ou falido: não há bens a excutir primeiro, e o benefício perderia sentido."
+     "texto": "O art. 828 diz quando o fiador **não pode** usar o benefício de ordem. É dos artigos mais cobrados da fiança."
     },
     {
-     "tipo": "exemplo",
-     "texto": "No contrato de locação, o fiador assinou cláusula em que se obriga como principal pagador. Cobrado, não pode exigir que o locador execute primeiro os bens do locatário."
+     "tipo": "secao",
+     "titulo": "1. As três hipóteses",
+     "partes": [
+      {
+       "colunas": [
+        "Inciso",
+        "O fiador perde o benefício se",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "I",
+         "**Renunciou** a ele expressamente",
+         "Cláusula \"o fiador renuncia ao benefício de ordem\""
+        ],
+        [
+         "II",
+         "Obrigou-se como **principal pagador** ou **devedor solidário**",
+         "Cláusula \"o fiador é devedor solidário\""
+        ],
+        [
+         "III",
+         "O devedor é **insolvente ou falido**",
+         "Lia não tem bens para pagar"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O efeito prático",
+     "partes": [
+      "Nos três casos, o credor pode cobrar **direto do fiador**, sem antes tentar o devedor. Nos contratos de aluguel, é muito comum a cláusula dos incisos I e II.\n\nExemplo: o contrato de Lia diz que Sérgio é \"principal pagador\". Rui pode cobrar de Sérgio no primeiro mês de atraso, sem cobrar antes de Lia."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Não aproveita o benefício de ordem ao fiador:",
+     "alternativas": [
+      "que se obrigou como fiador simples, sem renúncia.",
+      "que o renunciou expressamente, que se obrigou como principal pagador ou devedor solidário, ou quando o devedor for insolvente ou falido.",
+      "que reside no mesmo município do devedor.",
+      "cujo devedor tenha bens suficientes e livres.",
+      "que é parente do devedor."
+     ],
+     "gabarito": "B"
     },
     {
      "tipo": "memorizar",
      "itens": [
       {
-       "texto": "Perdem o benefício de ordem: quem o renuncia expressamente, quem se torna principal pagador ou solidário e quem garante devedor insolvente ou falido."
+       "texto": "perde o benefício de ordem: renúncia, principal pagador ou solidário, devedor insolvente ou falido."
       }
      ]
-    },
-    {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a renúncia ao benefício pode ser tácita, ou que o fiador solidário mantém o benefício de ordem."
     }
    ],
    "juris": [],
@@ -47890,7 +48233,7 @@
     "q-ls-18550",
     "q-ls-19158"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-829",
@@ -47901,19 +48244,66 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quando duas ou mais pessoas afiançam juntas a mesma dívida, a regra é a solidariedade entre os fiadores: o credor pode cobrar de qualquer deles o valor inteiro. A exceção é o benefício de divisão, que tem de ser declarado. Com ele, cada fiador responde apenas pela parte que lhe couber, em proporção. Note que a solidariedade aqui é entre os cofiadores, e não entre fiador e devedor, que é tema do art. 828, II."
+     "texto": "O art. 829 trata da dívida com **mais de um fiador**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Dois amigos afiançaram juntos um aluguel de R$ 4 mil, sem reservar benefício de divisão. O locador pode cobrar os R$ 4 mil de qualquer um deles. Se tivessem reservado o benefício, cada um responderia por R$ 2 mil."
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Cofiadores:** os vários fiadores da mesma dívida.\n- **Benefício de divisão:** o direito de cada fiador responder só pela **sua parte**."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Solidariedade entre cofiadores: regra na fiança conjunta (art. 829). Solidariedade entre fiador e devedor: depende de o fiador se obrigar como devedor solidário (art. 828, II)."
+     "tipo": "secao",
+     "titulo": "2. O caput: a regra é a solidariedade",
+     "partes": [
+      "Se várias pessoas afiançam **juntas** a mesma dívida, elas são **solidárias** entre si: o credor pode cobrar **tudo de qualquer uma**. A exceção é se elas **declararem** que se reservam o **benefício de divisão**."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, na fiança conjunta, cada fiador responde em regra só pela sua parte, ou que o benefício de divisão se presume."
+     "tipo": "secao",
+     "titulo": "3. O parágrafo único: com o benefício de divisão",
+     "partes": [
+      "Se estipulado o benefício de divisão, cada fiador responde **só pela parte** que proporcionalmente lhe couber.",
+      {
+       "colunas": [
+        "Situação",
+        "O credor cobra de cada fiador"
+       ],
+       "linhas": [
+        [
+         "Silêncio do contrato",
+         "A dívida inteira (solidariedade)"
+        ],
+        [
+         "Benefício de divisão declarado",
+         "Só a parte proporcional"
+        ]
+       ]
+      },
+      "Exemplo: Sérgio e Tânia são fiadores de uma dívida de R$ 10.000. Sem benefício de divisão, Rui pode cobrar os R$ 10.000 só de Tânia. Com o benefício, cobra R$ 5.000 de cada."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "A fiança conjuntamente prestada a um só débito por mais de uma pessoa:",
+     "alternativas": [
+      "importa sempre a divisão da dívida entre os fiadores.",
+      "importa o compromisso de solidariedade entre elas, se declaradamente não se reservarem o benefício de divisão.",
+      "só obriga o primeiro fiador.",
+      "é nula.",
+      "presume o benefício de divisão."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "vários fiadores = solidários, salvo benefício de divisão declarado."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -47927,7 +48317,7 @@
     "q-ls-18553",
     "q-ls-19159"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-830",
@@ -47938,19 +48328,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Além do benefício de divisão (art. 829), há outra forma de limitar a responsabilidade: cada fiador pode fixar, no contrato, a parcela da dívida que garante. Fixada a parte, ele não responde por mais, ainda que os demais fiadores não paguem. A regra é coerente com a interpretação restritiva da fiança (art. 819) e com a possibilidade de fiança inferior à dívida (art. 823)."
+     "texto": "O art. 830 permite a cada fiador **fixar o seu teto**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "A dívida é de R$ 30 mil. Um dos fiadores fixou no contrato que garante só R$ 10 mil. Cobrado, não responde por mais que esse valor."
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Cada fiador pode fixar, no contrato, a **parte da dívida** que assume. Nesse caso, **não responde por mais** que isso.\n\nExemplo: dívida de R$ 10.000. Sérgio declara que garante só R$ 3.000; Tânia, R$ 7.000. Rui não pode cobrar de Sérgio mais que R$ 3.000."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 830: o fiador fixa um valor ou parte certa da dívida. Art. 829, parágrafo único: o benefício de divisão reparte a dívida em proporção entre os fiadores."
+     "tipo": "secao",
+     "titulo": "2. Diferença para o art. 829",
+     "partes": [
+      "No benefício de divisão (829), a parte de cada um é **proporcional** (em regra, igual). No art. 830, o próprio fiador **escolhe** a sua parte, que pode ser desigual."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a limitação da parte de cada fiador só vale se todos os fiadores a ajustarem, ou que ele responde pelo restante se os outros não pagarem."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O fiador que fixa no contrato a parte da dívida que toma sob sua responsabilidade:",
+     "alternativas": [
+      "responde, ainda assim, pela dívida inteira.",
+      "não será por mais obrigado.",
+      "responde pela sua parte e, solidariamente, pela dos demais.",
+      "só pode fixar parte igual à dos outros fiadores.",
+      "precisa de autorização judicial para limitar sua parte."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiador que limitou a sua parte não responde além dela."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -47962,7 +48375,7 @@
     "q-ls-18554",
     "q-ls-18555"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-831",
@@ -47973,19 +48386,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quem paga a dívida inteira assume o lugar do credor, com seus direitos e garantias, e pode cobrar do devedor. Contra os cofiadores, porém, a cobrança é limitada: cada um responde só pela sua quota, e não pelo todo, embora fossem solidários perante o credor. Se algum cofiador for insolvente, sua parte é rateada entre os demais, inclusive o que pagou. Assim, o prejuízo da insolvência é dividido."
+     "texto": "O art. 831 diz o que acontece quando o fiador **paga a dívida**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Três fiadores solidários; um paga toda a dívida de R$ 90 mil. Ele se sub-roga no crédito contra o devedor e pode cobrar R$ 30 mil de cada cofiador. Se um deles for insolvente, os R$ 30 mil dele são divididos entre os outros dois, e o que pagou cobra R$ 45 mil do cofiador solvente."
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Sub-rogação** é a substituição do credor: quem pagou passa a ocupar o lugar do credor, com os mesmos direitos e garantias."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Perante o devedor: o fiador que pagou se sub-roga nos direitos do credor. Perante os cofiadores: cobra só a quota de cada um."
+     "tipo": "secao",
+     "titulo": "2. O caput: cobrar do devedor e dos cofiadores",
+     "partes": [
+      "O fiador que paga **integralmente** a dívida fica **sub-rogado** nos direitos do credor. Assim:\n\n- pode cobrar do **devedor** o total;\n- mas dos **outros fiadores** só pode cobrar a **quota** (parte) de cada um."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o fiador que pagou pode cobrar a dívida inteira de qualquer cofiador, ou que a parte do insolvente fica só com quem pagou."
+     "tipo": "secao",
+     "titulo": "3. O parágrafo único: fiador insolvente",
+     "partes": [
+      "Se um dos cofiadores for **insolvente**, a parte dele é **dividida entre os demais**.\n\nExemplo: três fiadores (Sérgio, Tânia e Ulisses) de uma dívida de R$ 9.000. Sérgio paga tudo. Ele pode cobrar R$ 9.000 de Lia. Dos cofiadores, pode cobrar R$ 3.000 de cada. Se Ulisses for insolvente, a parte dele (R$ 3.000) se divide entre Sérgio e Tânia: Sérgio cobra de Tânia R$ 4.500."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "O fiador que pagar integralmente a dívida:",
+     "alternativas": [
+      "pode cobrar o total de qualquer dos outros fiadores.",
+      "fica sub-rogado nos direitos do credor, mas só poderá demandar a cada um dos outros fiadores pela respectiva quota, e a parte do fiador insolvente distribui-se pelos outros.",
+      "não tem direito de regresso contra o devedor.",
+      "arca sozinho com a parte do cofiador insolvente.",
+      "perde o direito de cobrar os outros fiadores."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiador que paga: cobra tudo do devedor e só a quota de cada cofiador; parte do insolvente se reparte."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -47999,7 +48442,7 @@
     "q-ls-18558",
     "q-ls-19160"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-832",
@@ -48010,19 +48453,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O fiador não deve sair no prejuízo por ter garantido a dívida alheia. Por isso, o devedor responde perante ele por duas categorias de dano. A primeira são as perdas e danos que o fiador pagou ao credor no lugar do devedor. A segunda são os prejuízos que o próprio fiador sofreu por causa da fiança, como a perda de um bem leiloado. O direito se soma ao reembolso por sub-rogação (art. 831) e aos juros do desembolso (art. 833)."
+     "texto": "O art. 832 protege o fiador contra **prejuízos** causados pela fiança."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O fiador pagou a dívida e ainda teve um imóvel leiloado na execução. O devedor responde perante ele pelo que pagou e pelos prejuízos que sofreu com o leilão."
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "O devedor responde perante o fiador por:\n\n- todas as **perdas e danos que o fiador pagar** ao credor; e\n- as perdas e danos que o fiador **sofrer em razão da fiança**.\n\nExemplo: Sérgio teve o salário penhorado e pagou multa contratual de Lia, além de ter gasto com advogado. Lia deve reembolsar Sérgio de tudo isso."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 831: o fiador se sub-roga no crédito. Art. 832: o devedor indeniza as perdas e danos do fiador. Art. 833: o fiador recebe juros do desembolso."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O devedor responde perante o fiador:",
+     "alternativas": [
+      "apenas pelo valor principal que o fiador pagou.",
+      "por todas as perdas e danos que este pagar, e pelos que sofrer em razão da fiança.",
+      "só pelos juros, nunca pelas perdas e danos.",
+      "apenas se houver cláusula expressa.",
+      "por nada, pois a fiança é contrato entre fiador e credor."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o fiador só recupera o valor da dívida que pagou, sem direito a perdas e danos."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o devedor reembolsa o fiador de tudo: o que ele pagou e o prejuízo que sofreu."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48034,7 +48493,7 @@
     "q-ls-18559",
     "q-ls-18560"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-833",
@@ -48045,19 +48504,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Ao pagar a dívida, o fiador tira dinheiro do próprio bolso, e o devedor deve remunerá-lo por isso. A taxa dos juros do desembolso é a mesma da obrigação principal. Se a obrigação principal não tinha taxa convencionada, aplicam-se os juros legais da mora. Os juros correm a partir do desembolso, isto é, do pagamento feito pelo fiador."
+     "texto": "O art. 833 trata dos **juros** que o fiador recebe."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O fiador pagou um empréstimo que tinha juros de 1% ao mês. Ao cobrar o devedor, tem direito a juros de 1% ao mês sobre o que desembolsou."
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Desembolso** é o dinheiro que o fiador tirou do bolso para pagar a dívida."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Com taxa na obrigação principal: essa taxa. Sem taxa convencionada: juros legais da mora."
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "O fiador tem direito a juros sobre o desembolso:\n\n- pela **taxa da obrigação principal**, se houver;\n- se não houver taxa combinada, pelos **juros legais da mora** (art. 406).\n\nExemplo: o contrato de Lia previa juros de 1% ao mês. Sérgio pagou R$ 6.000. Ele cobra de Lia os R$ 6.000 com juros de 1% ao mês desde o pagamento."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o fiador recebe sempre os juros legais, mesmo havendo taxa estipulada na obrigação principal, ou que não tem direito a juros."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O fiador tem direito aos juros do desembolso:",
+     "alternativas": [
+      "sempre pelos juros legais, qualquer que seja a taxa da obrigação principal.",
+      "pela taxa estipulada na obrigação principal, e, não havendo taxa convencionada, aos juros legais da mora.",
+      "apenas se houver cláusula expressa no contrato de fiança.",
+      "somente após a sentença.",
+      "pela taxa que o fiador escolher."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "juros do fiador: taxa da dívida principal; sem taxa, juros legais."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48069,7 +48551,7 @@
     "q-ls-18561",
     "q-ls-18562"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-834",
@@ -48080,19 +48562,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O fiador tem interesse em que o devedor pague logo, enquanto tem bens. Se o credor inicia a execução contra o devedor e a deixa parada sem justa causa, o patrimônio do devedor pode se perder, e a conta acabaria com o fiador. O artigo permite que o próprio fiador promova o andamento da execução. Dois requisitos: a execução já ter sido iniciada e a demora não ter justa causa."
+     "texto": "O art. 834 permite ao fiador **acelerar** a cobrança contra o devedor."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O credor ajuizou execução contra o devedor e a deixou parada por meses, sem motivo. O fiador pode requerer o prosseguimento do processo."
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Se o credor, **sem justa causa**, **demorar** a execução já iniciada contra o devedor, o **fiador** pode **promover o andamento** dela."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 834: o fiador impulsiona a execução parada. Art. 839: o fiador que invocou o benefício de excussão se exonera se a demora levar o devedor à insolvência e ele provar que os bens indicados bastavam ao tempo da penhora."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "O fiador tem interesse em que o devedor pague logo: enquanto a execução está parada, o devedor pode perder os bens e ficar insolvente, e a conta acaba no fiador.\n\nExemplo: Rui executa Lia, mas deixa o processo parado há um ano. Sérgio pode pedir ao juiz que dê andamento à execução."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o fiador pode iniciar a execução contra o devedor em nome do credor, ou que o direito existe mesmo havendo justa causa para a demora."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Quando o credor, sem justa causa, demorar a execução iniciada contra o devedor:",
+     "alternativas": [
+      "o fiador fica exonerado automaticamente.",
+      "poderá o fiador promover-lhe o andamento.",
+      "o fiador nada pode fazer.",
+      "a execução se extingue.",
+      "o fiador deve pagar imediatamente a dívida."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "credor parado na execução: o fiador pode movimentá-la."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48104,7 +48609,7 @@
     "q-ls-18563",
     "q-ls-18564"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-835",
@@ -48115,24 +48620,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Ninguém fica preso para sempre a uma fiança sem prazo. O fiador pode se exonerar a qualquer tempo, sem precisar justificar, bastando notificar o credor. A exoneração, porém, não é imediata: durante sessenta dias após a notificação, ele continua respondendo por todos os efeitos da fiança, o que dá ao credor tempo para buscar outra garantia. A regra vale para a fiança sem limitação de tempo; a fiança com prazo vai até o fim do prazo. Na locação de imóvel urbano, a lei especial fixa prazo próprio, de cento e vinte dias."
+     "texto": "O art. 835 permite ao fiador **sair** da fiança que não tem prazo."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O fiador garantiu, sem prazo, as dívidas de uma empresa com um fornecedor. Notifica o credor de que se exonera. Responde ainda pelos efeitos da fiança nos sessenta dias seguintes à notificação."
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Exonerar-se** é liberar-se da obrigação."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "É válida a cláusula de prorrogação automática da fiança na renovação do contrato principal, e a exoneração do fiador depende da notificação prevista no art. 835 (Súmula 656 do STJ). Também é válida essa cláusula nos contratos bancários (STJ, Jurisprudência em Teses 104.11). A retirada dos sócios-fiadores da sociedade não exonera automaticamente a fiança: além de comunicar a alteração, é preciso pedir a exoneração por notificação ou ação própria (STJ, Jurisprudência em Teses 101.10)."
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "Se a fiança foi assinada **sem limitação de tempo**, o fiador pode exonerar-se **quando quiser**, bastando **notificar** o credor. Mas continua obrigado por todos os efeitos da fiança durante **60 dias após a notificação**.\n\nExemplo: Sérgio é fiador de um contrato sem prazo e notifica o banco credor em 1º de março. Ele continua respondendo pelas dívidas que surgirem até o fim de abril (60 dias). Depois disso, está livre para o futuro.\n\nNa locação de imóvel urbano, a Lei do Inquilinato tem regra própria: o fiador fica obrigado por **120 dias** após a notificação."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Exoneração da fiança sem prazo: notificação e sessenta dias de responsabilidade (art. 835). Desobrigação do fiador por fato do credor: imediata, nos casos do art. 838."
+     "tipo": "secao",
+     "titulo": "3. A jurisprudência",
+     "partes": [
+      "- **Súmula 656 do STJ:** é **válida** a cláusula de **prorrogação automática** da fiança quando o contrato principal é renovado. Para se liberar, o fiador precisa fazer a **notificação** do art. 835.\n- **Jurisprudência em Teses 104.11:** a mesma validade vale para o **contrato bancário**.\n- **Jurisprudência em Teses 101.10:** o sócio que sai da empresa **não** fica exonerado automaticamente da fiança que deu a ela. Ele precisa pedir a exoneração por **notificação extrajudicial** ou **ação judicial**."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Trocar os sessenta dias por trinta ou noventa, dizer que a exoneração é imediata, ou que a saída do sócio-fiador da sociedade basta para exonerá-lo."
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre a exoneração do fiador, é correto afirmar:",
+     "alternativas": [
+      "o fiador de fiança sem prazo nunca pode se exonerar.",
+      "o fiador pode exonerar-se da fiança assinada sem limitação de tempo, sempre que lhe convier, ficando obrigado por todos os efeitos da fiança durante sessenta dias após a notificação do credor.",
+      "a exoneração produz efeitos imediatos, na data da notificação.",
+      "é nula a cláusula de prorrogação automática da fiança na renovação do contrato principal.",
+      "a retirada do sócio-fiador da sociedade gera exoneração automática da fiança."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiança sem prazo: o fiador sai quando quiser, por notificação, e responde ainda por 60 dias; prorrogação automática é válida, e só a notificação libera."
+      }
+     ]
     }
    ],
    "juris": [
@@ -48167,7 +48697,7 @@
     "q-lsc-0103",
     "q-lsc-0104"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-836",
@@ -48178,19 +48708,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A obrigação do fiador não desaparece com sua morte: passa aos herdeiros. Há, porém, dois limites. O primeiro é temporal: os herdeiros respondem só pelas obrigações afiançadas até a data da morte, e não pelas que vencerem depois. O segundo é patrimonial: a responsabilidade não ultrapassa as forças da herança, de modo que os herdeiros não pagam com o próprio patrimônio."
+     "texto": "O art. 836 trata do que acontece com a fiança quando o fiador **morre**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O fiador de uma locação morreu em março. Os herdeiros respondem pelos aluguéis afiançados até março, nos limites do que herdaram. Os aluguéis de abril em diante não estão cobertos pela fiança."
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "**Forças da herança** são o valor dos bens deixados pelo falecido. Os herdeiros não respondem com o próprio patrimônio pelas dívidas dele (art. 1.792)."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Obrigações afiançadas até a morte do fiador: passam aos herdeiros, nas forças da herança. Obrigações posteriores à morte: ficam fora da fiança."
+     "tipo": "secao",
+     "titulo": "2. As três regras",
+     "partes": [
+      "- A obrigação do fiador **passa aos herdeiros**.\n- Mas só pelas dívidas surgidas **até a morte** do fiador. As dívidas posteriores não são garantidas.\n- E **até o limite da herança**.\n\nExemplo: Sérgio morre em junho, deixando R$ 30.000. Lia devia R$ 4.000 de aluguéis até junho. Os herdeiros de Sérgio respondem por esses R$ 4.000, com os bens da herança. Os aluguéis de julho em diante não são cobráveis deles."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a obrigação do fiador se extingue com a morte sem passar aos herdeiros, ou que os herdeiros respondem pelas obrigações posteriores à morte."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Com a morte do fiador:",
+     "alternativas": [
+      "a fiança se extingue, sem nenhuma responsabilidade dos herdeiros.",
+      "a obrigação passa aos herdeiros, mas a responsabilidade se limita ao tempo decorrido até a morte do fiador e não pode ultrapassar as forças da herança.",
+      "os herdeiros respondem por todas as dívidas futuras do afiançado.",
+      "os herdeiros respondem com o próprio patrimônio, além da herança.",
+      "os herdeiros tornam-se fiadores para todos os efeitos."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiador morreu: herdeiros pagam só o que venceu até a morte e só até o valor da herança."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48203,7 +48756,7 @@
     "q-ls-18569",
     "q-ls-18570"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-837",
@@ -48214,19 +48767,64 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Cobrado, o fiador tem duas linhas de defesa. A primeira são as exceções pessoais, próprias dele, como a nulidade da sua fiança. A segunda são as exceções extintivas da obrigação que o devedor poderia alegar, como pagamento, compensação ou prescrição, porque a fiança é acessória e cai com a obrigação principal. Ficam de fora as exceções que decorrem apenas da incapacidade pessoal do devedor, risco que o fiador assumiu (art. 824). A ressalva final volta ao mútuo feito a menor, em que essa defesa é admitida."
+     "texto": "O art. 837 diz quais **defesas** o fiador pode usar contra o credor."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Cobrado, o fiador prova que o devedor já pagou a dívida. A exceção de pagamento, que é extintiva da obrigação, aproveita ao fiador."
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Exceção**, aqui, quer dizer **defesa**: um argumento para não pagar."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Exceção extintiva da obrigação: o fiador pode opor. Exceção baseada só na incapacidade pessoal do devedor: não pode, salvo no mútuo feito a menor."
+     "tipo": "secao",
+     "titulo": "2. O que o fiador pode alegar",
+     "partes": [
+      {
+       "colunas": [
+        "Defesa",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "**Pessoais** do fiador",
+         "A fiança dele é nula por falta da autorização do cônjuge"
+        ],
+        [
+         "**Extintivas** da obrigação do devedor",
+         "A dívida já foi paga, prescreveu ou foi perdoada"
+        ]
+       ]
+      }
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o fiador só pode opor exceções pessoais, ou que pode sempre alegar a incapacidade pessoal do devedor."
+     "tipo": "secao",
+     "titulo": "3. O que ele não pode alegar",
+     "partes": [
+      "O fiador **não pode** usar a **incapacidade pessoal** do devedor, porque a fiança serve justamente para garantir o credor contra a pessoa do devedor (art. 824). **Salvo** no **mútuo feito a menor**, em que pode."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "O fiador pode opor ao credor:",
+     "alternativas": [
+      "apenas as exceções que lhe forem pessoais.",
+      "as exceções que lhe forem pessoais, e as extintivas da obrigação que competem ao devedor principal, se não provierem simplesmente de incapacidade pessoal, salvo o caso do mútuo feito a pessoa menor.",
+      "a incapacidade pessoal do devedor, em qualquer caso.",
+      "nenhuma exceção, pois a fiança é autônoma.",
+      "só as exceções que o devedor autorizar."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiador alega as defesas dele e as que extinguem a dívida; incapacidade do devedor, não, salvo mútuo a menor."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48238,7 +48836,7 @@
     "q-ls-18571",
     "q-ls-18572"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-838",
@@ -48249,40 +48847,72 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo protege o fiador contra condutas do credor que pioram sua situação. A moratória sem consentimento estende o risco do fiador por um prazo que ele não aceitou. A impossibilidade de sub-rogação por fato do credor, como a liberação de uma hipoteca, tira do fiador a garantia que teria ao pagar. A dação em pagamento extingue a obrigação, e a evicção posterior do bem não faz reviver a fiança. A expressão \"ainda que solidário\" é decisiva: nem a renúncia à subsidiariedade afasta essas causas."
+     "texto": "O art. 838 diz quando o fiador fica **livre** por algo que o **credor** fez. Vale **mesmo para o fiador solidário**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O banco deu ao devedor mais seis meses para pagar, sem consultar o fiador, que havia se obrigado como devedor solidário. O fiador fica desobrigado."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Inciso",
-      "Fato do credor",
-      "Efeito"
-     ],
-     "linhas": [
-      [
-       "I",
-       "Moratória sem consentimento do fiador",
-       "Desobriga"
-      ],
-      [
-       "II",
-       "Impossibilidade de sub-rogação por fato do credor",
-       "Desobriga"
-      ],
-      [
-       "III",
-       "Dação em pagamento, ainda que com evicção posterior",
-       "Desobriga"
-      ]
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Moratória:** mais prazo dado ao devedor para pagar.\n- **Dação em pagamento:** o credor aceita outra coisa no lugar da prestação devida (art. 356).\n- **Evicção:** a perda da coisa por decisão que a atribui a outra pessoa (o verdadeiro dono)."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o fiador solidário não se beneficia do art. 838, ou que a evicção do bem dado em pagamento restaura a fiança."
+     "tipo": "secao",
+     "titulo": "2. As três hipóteses",
+     "partes": [
+      {
+       "colunas": [
+        "Inciso",
+        "O fiador fica desobrigado se",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "I",
+         "O credor dá **moratória** ao devedor **sem o consentimento** do fiador",
+         "Rui dá a Lia mais 6 meses para pagar, sem avisar Sérgio"
+        ],
+        [
+         "II",
+         "Por fato do credor, fica **impossível a sub-rogação** do fiador",
+         "Rui abre mão de uma hipoteca que garantia a dívida"
+        ],
+        [
+         "III",
+         "O credor aceita do devedor **objeto diverso** (dação em pagamento)",
+         "Rui aceita o carro de Lia no lugar do dinheiro"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O detalhe do inciso III",
+     "partes": [
+      "Mesmo que o credor depois **perca** o objeto recebido por **evicção**, a fiança **não volta**. O credor correu o risco ao aceitar outra coisa."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "O fiador, ainda que solidário, ficará desobrigado se:",
+     "alternativas": [
+      "o credor conceder moratória ao devedor com o consentimento do fiador.",
+      "o credor aceitar amigavelmente do devedor objeto diverso do que este era obrigado a lhe dar, ainda que depois venha a perdê-lo por evicção.",
+      "o devedor pagar com atraso.",
+      "o credor cobrar primeiro o fiador.",
+      "o fiador mudar de município."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fiador fica livre se o credor: dá prazo sem ele concordar, impede a sub-rogação ou aceita outra coisa (mesmo que depois a perca)."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48298,7 +48928,7 @@
     "q-ls-18577",
     "q-ls-19161"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-839",
@@ -48309,19 +48939,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo pune a demora do credor depois que o fiador fez sua parte. O fiador invocou o benefício de ordem e indicou bens do devedor (art. 827). O credor retardou a execução, e o devedor caiu em insolvência. Nessa situação, o fiador se exonera, desde que prove que os bens indicados bastavam para pagar a dívida ao tempo da penhora. O ônus da prova é do fiador."
+     "texto": "O art. 839 protege o fiador que **usou o benefício de ordem** e o credor demorou."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O fiador indicou um imóvel do devedor suficiente para pagar a dívida. O credor demorou a executar, e o devedor ficou insolvente. Provando a suficiência do imóvel ao tempo da penhora, o fiador se exonera."
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Benefício da excussão** é outro nome do **benefício de ordem** (art. 827)."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 839: exoneração do fiador que invocou a excussão. Art. 834: o fiador pode promover o andamento da execução parada."
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "O fiador fica **exonerado** se:\n\n- invocou o benefício de ordem;\n- a execução contra o devedor **demorou**;\n- nesse meio-tempo o devedor ficou **insolvente**; e\n- o fiador **provar** que os bens que indicou eram, **ao tempo da penhora**, **suficientes** para pagar a dívida.\n\nExemplo: Sérgio indicou o carro de Lia, que valia mais que a dívida. Rui deixou a execução parada por dois anos, o carro sumiu e Lia ficou sem nada. Sérgio prova que o carro bastava quando foi penhorado e fica livre."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a exoneração dispensa a prova da suficiência dos bens, ou que vale mesmo sem o fiador ter invocado o benefício."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Invocado o benefício da excussão, se o devedor, retardando-se a execução, cair em insolvência:",
+     "alternativas": [
+      "o fiador responde integralmente pela dívida.",
+      "ficará exonerado o fiador que o invocou, se provar que os bens por ele indicados eram, ao tempo da penhora, suficientes para a solução da dívida afiançada.",
+      "o fiador fica exonerado automaticamente, sem precisar provar nada.",
+      "o fiador responde pela metade da dívida.",
+      "a fiança se converte em solidária."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "credor demorou e o devedor quebrou: fiador livre se provar que os bens que indicou bastavam na penhora."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48333,7 +48986,7 @@
     "q-ls-18578",
     "q-ls-18579"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-840",
@@ -48344,19 +48997,65 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A transação é o acordo pelo qual as partes, cedendo cada uma um pouco, evitam ou encerram um litígio. Dois traços a definem. O primeiro é a finalidade: prevenir um litígio que ainda não existe em juízo ou terminar um já instaurado. O segundo são as concessões mútuas: se só uma parte abre mão, não há transação, mas renúncia ou reconhecimento do pedido."
+     "texto": "Os arts. 840 a 850 tratam da **transação**, o acordo para evitar ou encerrar uma briga."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Antes de qualquer ação, dois vizinhos em disputa sobre um muro fazem acordo: um paga metade da obra, e o outro desiste de demolir a parte construída. É transação preventiva."
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Transação:** acordo em que as partes **previnem** (evitam) ou **terminam** um litígio fazendo **concessões mútuas**.\n- **Litígio:** a disputa, o conflito de interesses (dentro ou fora do processo).\n- **Concessões mútuas:** cada parte abre mão de algo.\n- **Transigentes** (ou transatores): as partes da transação."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Transação: concessões recíprocas. Renúncia: só uma parte abre mão do direito."
+     "tipo": "secao",
+     "titulo": "2. Os dois requisitos",
+     "partes": [
+      {
+       "colunas": [
+        "Requisito",
+        "Sem ele"
+       ],
+       "linhas": [
+        [
+         "Dúvida ou litígio sobre um direito",
+         "Não há o que transacionar"
+        ],
+        [
+         "Concessões **dos dois lados**",
+         "Se só um cede, é renúncia ou reconhecimento, não transação"
+        ]
+       ]
+      },
+      "Exemplo: Davi cobra de Elisa R$ 10.000 por um serviço; Elisa diz que deve só R$ 6.000. Eles fecham em R$ 8.000. Ambos cederam: é transação. Se Elisa simplesmente reconhecesse que deve os R$ 10.000, não seria transação."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a transação só termina litígios já judicializados, ou que basta a concessão de uma das partes."
+     "tipo": "secao",
+     "titulo": "3. Prevenir ou terminar",
+     "partes": [
+      "A transação pode **prevenir** um processo (feita antes de qualquer ação) ou **terminar** um processo já em curso."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre a transação, é correto afirmar:",
+     "alternativas": [
+      "é lícito aos interessados prevenirem ou terminarem o litígio mediante concessões mútuas.",
+      "só pode ser feita no curso de processo judicial.",
+      "há transação ainda que apenas uma das partes faça concessões.",
+      "transação e renúncia são sinônimos.",
+      "a transação não pode prevenir litígios, apenas terminá-los."
+     ],
+     "gabarito": "A"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "transação = acordo com concessões dos dois lados, para evitar ou encerrar briga."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48368,7 +49067,7 @@
     "q-ls-18580",
     "q-ls-18581"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-841",
@@ -48379,19 +49078,66 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Nem todo direito pode ser objeto de acordo. A transação se limita a direitos patrimoniais e de caráter privado. Ficam de fora os direitos sem conteúdo patrimonial, como o estado de filiação, e os de caráter público."
+     "texto": "O art. 841 diz **o que pode** ser objeto de transação."
     },
     {
-     "tipo": "exemplo",
-     "texto": "As partes podem transigir sobre o valor da indenização por um acidente de trânsito. Não podem transigir sobre quem é o pai de uma criança."
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Só se admite transação sobre **direitos patrimoniais** (que têm valor econômico) **de caráter privado** (disponíveis, que a pessoa pode negociar)."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Transação: direitos patrimoniais de caráter privado (art. 841). Compromisso arbitral: vedado para questões de estado, de direito pessoal de família e outras sem caráter estritamente patrimonial (art. 852)."
+     "tipo": "secao",
+     "titulo": "2. O que pode e o que não pode",
+     "partes": [
+      {
+       "colunas": [
+        "Pode",
+        "Não pode"
+       ],
+       "linhas": [
+        [
+         "Valor de uma dívida",
+         "Estado da pessoa (filiação, casamento)"
+        ],
+        [
+         "Indenização por dano",
+         "Capacidade civil"
+        ],
+        [
+         "Divisão de bens",
+         "Direitos da personalidade em si"
+        ],
+        [
+         "Valor da pensão já vencida",
+         "O próprio direito a alimentos futuros (só o valor)"
+        ]
+       ]
+      },
+      "Exemplo: pai e filho não podem fazer acordo para que o filho \"deixe de ser filho\". Mas podem fazer acordo sobre o valor de uma pensão."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que se pode transigir sobre o estado de filiação, ou sobre qualquer direito, patrimonial ou não."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "A transação só se permite quanto a:",
+     "alternativas": [
+      "direitos de família de caráter pessoal.",
+      "direitos patrimoniais de caráter privado.",
+      "questões de estado da pessoa.",
+      "qualquer direito, desde que haja acordo.",
+      "direitos públicos indisponíveis."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "transação só sobre direito patrimonial e privado."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48403,7 +49149,7 @@
     "q-ls-18582",
     "q-ls-18583"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-842",
@@ -48414,36 +49160,61 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A forma da transação acompanha a da obrigação. Se a lei exige escritura pública para a obrigação, a transação também a exige; se admite instrumento particular, este basta. Quando a transação recai sobre direitos já em discussão num processo, há duas opções: escritura pública ou termo nos autos. O termo precisa de dois requisitos: assinatura dos transigentes e homologação pelo juiz."
+     "texto": "O art. 842 trata da **forma** da transação."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Na ação de cobrança, as partes fazem acordo em audiência. O acordo é reduzido a termo nos autos, assinado por elas e homologado pelo juiz."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Situação",
-      "Forma"
-     ],
-     "linhas": [
-      [
-       "Obrigação que exige escritura pública",
-       "Escritura pública"
-      ],
-      [
-       "Obrigação que admite instrumento particular",
-       "Instrumento particular"
-      ],
-      [
-       "Direitos contestados em juízo",
-       "Escritura pública ou termo nos autos, assinado e homologado"
-      ]
+     "tipo": "secao",
+     "titulo": "1. As regras",
+     "partes": [
+      {
+       "colunas": [
+        "Situação",
+        "Forma"
+       ],
+       "linhas": [
+        [
+         "A lei exige escritura para aquela obrigação",
+         "**Escritura pública**"
+        ],
+        [
+         "A lei admite instrumento particular",
+         "**Instrumento particular** (documento entre as partes)"
+        ],
+        [
+         "Direitos já **discutidos em juízo**",
+         "**Escritura pública** ou **termo nos autos**, assinado pelos transigentes e **homologado pelo juiz**"
+        ]
+       ]
+      }
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a transação sobre direitos em juízo dispensa homologação, ou que exige sempre escritura pública."
+     "tipo": "secao",
+     "titulo": "2. Os termos",
+     "partes": [
+      "- **Termo nos autos:** o acordo escrito dentro do próprio processo.\n- **Homologar:** o juiz confere e aprova o acordo, que passa a valer como sentença.\n\nExemplo: Davi já processa Elisa. Eles fazem o acordo de R$ 8.000 e o juntam ao processo, assinado pelos dois; o juiz homologa. Fora do processo, poderiam fazer um simples documento particular, pois a dívida de serviço não exige escritura."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Recaindo sobre direitos contestados em juízo, a transação será feita:",
+     "alternativas": [
+      "por instrumento particular, sem necessidade de homologação.",
+      "por escritura pública, ou por termo nos autos, assinado pelos transigentes e homologado pelo juiz.",
+      "apenas verbalmente, perante o juiz.",
+      "obrigatoriamente por escritura pública.",
+      "por termo nos autos, dispensada a assinatura das partes."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "transação: segue a forma da obrigação; se já há processo, escritura ou termo nos autos homologado."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48455,7 +49226,7 @@
     "q-ls-18584",
     "q-ls-18585"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-843",
@@ -48466,24 +49237,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo traz duas regras. A primeira é a interpretação restritiva: como cada parte abre mão de algo, presume-se que só renunciou ao que está claramente no acordo. A segunda é a natureza declaratória: a transação não transfere direitos, apenas declara ou reconhece os que as partes já tinham. Se a coisa transferida ou renunciada na transação sofrer evicção, a obrigação extinta não revive (art. 845)."
+     "texto": "O art. 843 traz duas regras sobre a **leitura** e o **efeito** da transação."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O acordo tratou só dos danos materiais de um acidente. A vítima ainda pode pedir os danos morais, porque a transação não se estende ao que não abrangeu."
+     "tipo": "secao",
+     "titulo": "1. Interpretação restritiva",
+     "partes": [
+      "A transação se interpreta **restritivamente**: vale só para o que foi efetivamente acordado. Como cada parte abriu mão de algo, não se presume que tenha aberto mão de mais."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "A quitação dada por instrumento de transação só alcança as parcelas efetivamente quitadas, sem eficácia quanto às verbas que ele não abrangeu; o recibo de quitação passado de forma geral não salda valores que não foram pagos (STJ, Tema 514 dos repetitivos)."
+     "tipo": "secao",
+     "titulo": "2. Natureza declaratória",
+     "partes": [
+      "Pela transação **não se transmitem** direitos: apenas se **declaram ou reconhecem** direitos que já existiam. A transação define quem tem o quê, sem criar uma nova transferência.\n\nExemplo: dois irmãos disputam um terreno herdado e fazem acordo de que ele pertence a Davi. O acordo não \"vende\" o terreno a Davi; apenas reconhece que ele é de Davi."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Transação: declara ou reconhece direitos. Compra e venda e doação: transmitem direitos."
+     "tipo": "secao",
+     "titulo": "3. Quitação restrita (Tema 514 do STJ)",
+     "partes": [
+      "O STJ aplicou a interpretação restritiva à **quitação** dada em transação: ela só alcança as **parcelas efetivamente pagas**, e não as verbas que o acordo não abrangeu. No caso, um recibo de quitação geral não alcançou os **expurgos inflacionários** que não tinham sido pagos."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a transação admite interpretação extensiva, ou que por ela se transmitem direitos."
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre a transação, é correto afirmar:",
+     "alternativas": [
+      "interpreta-se extensivamente, abrangendo todas as verbas da relação.",
+      "interpreta-se restritivamente, e por ela não se transmitem, apenas se declaram ou reconhecem direitos.",
+      "por ela se transmitem direitos, como numa compra e venda.",
+      "a quitação geral em transação alcança verbas não pagas nem mencionadas.",
+      "tem natureza constitutiva de novos direitos."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "transação: leitura restritiva e efeito declaratório; quitação vale só para o que foi pago."
+      }
+     ]
     }
    ],
    "juris": [
@@ -48504,7 +49300,7 @@
     "q-ls-18588",
     "q-lsc-0105"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-844",
@@ -48515,41 +49311,73 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A regra geral é a relatividade: a transação vincula só quem dela participou, mesmo que a coisa seja indivisível. Os parágrafos trazem exceções ligadas a obrigações com várias pessoas. A transação entre credor e devedor desobriga o fiador, porque a garantia é acessória. A transação entre um dos credores solidários e o devedor extingue a obrigação do devedor perante os demais credores. A transação entre um dos devedores solidários e o credor extingue a dívida também para os codevedores."
+     "texto": "O art. 844 diz **quem** é atingido pela transação. É o artigo da transação mais cobrado."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Credor e devedor transigiram sobre a dívida afiançada, reduzindo o valor e alongando o prazo. O fiador fica desobrigado."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Quem transige",
-      "Efeito"
-     ],
-     "linhas": [
-      [
-       "Credor e devedor",
-       "Desobriga o fiador (§ 1º)"
-      ],
-      [
-       "Um credor solidário e o devedor",
-       "Extingue a obrigação do devedor perante os outros credores (§ 2º)"
-      ],
-      [
-       "Um devedor solidário e o credor",
-       "Extingue a dívida para os codevedores (§ 3º)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O caput: só as partes",
+     "partes": [
+      "A transação **só aproveita ou prejudica quem dela participou**, mesmo que diga respeito a **coisa indivisível**. Terceiros não ganham nem perdem com ela."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "A transação dos direitos da seguradora feita sem sua participação ou anuência não gera efeitos sobre os direitos sub-rogados decorrentes do pagamento da indenização securitária (STJ, Informativo 878)."
+     "tipo": "secao",
+     "titulo": "2. Os parágrafos: três situações com terceiros",
+     "partes": [
+      {
+       "colunas": [
+        "Parágrafo",
+        "Transação entre",
+        "Efeito"
+       ],
+       "linhas": [
+        [
+         "§ 1º",
+         "Credor e devedor",
+         "**Desobriga o fiador**"
+        ],
+        [
+         "§ 2º",
+         "Um dos **credores solidários** e o devedor",
+         "Extingue a obrigação do devedor perante **os outros credores**"
+        ],
+        [
+         "§ 3º",
+         "Um dos **devedores solidários** e o credor",
+         "Extingue a dívida em relação aos **codevedores**"
+        ]
+       ]
+      },
+      "Exemplo do § 1º: Rui e Lia fazem acordo sobre os aluguéis atrasados. Sérgio, o fiador, não participou e fica livre.\n\nExemplo do § 3º: Davi é credor de Elisa e Fábio, devedores solidários. Davi faz transação com Elisa, que encerra a dívida. Fábio também fica livre."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a transação sobre coisa indivisível vincula todos os interessados, ou que a transação entre credor e devedor mantém o fiador obrigado."
+     "tipo": "secao",
+     "titulo": "3. A seguradora sub-rogada (STJ, Informativo 878)",
+     "partes": [
+      "Quando a seguradora paga a indenização ao segurado, ela fica **sub-rogada** (assume o lugar dele) para cobrar o causador do dano. Se o segurado e o causador fazem um acordo **sem a seguradora**, esse acordo **não atinge** os direitos dela. É a regra do caput: a transação não prejudica quem não participou."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre os efeitos da transação, é correto afirmar:",
+     "alternativas": [
+      "a transação aproveita e prejudica terceiros sempre que disser respeito a coisa indivisível.",
+      "concluída entre o credor e o devedor, a transação mantém a obrigação do fiador.",
+      "a transação não aproveita, nem prejudica senão aos que nela intervierem, mas, concluída entre credor e devedor, desobriga o fiador.",
+      "a transação entre um dos devedores solidários e o credor não afeta os codevedores.",
+      "o acordo entre o segurado e o causador do dano atinge os direitos da seguradora sub-rogada."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "transação só vale entre as partes, mas libera o fiador e, na solidariedade, alcança os demais credores ou devedores."
+      }
+     ]
     }
    ],
    "juris": [
@@ -48574,7 +49402,7 @@
     "q-ls-19163",
     "q-lsc-0106"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-845",
@@ -48585,19 +49413,49 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Se a parte que recebeu a coisa na transação a perde por evicção, o litígio original não volta: a obrigação extinta continua extinta. O evicto, porém, não fica sem proteção, porque pode pedir perdas e danos a quem lhe entregou a coisa. O parágrafo único trata de outra situação: o transigente que renunciou à coisa pode exercer um direito novo sobre ela, adquirido depois da transação, como uma herança, porque esse direito não foi objeto do acordo."
+     "texto": "O art. 845 trata da **perda da coisa** entregue na transação."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Na transação, Ana entregou a Bruno um terreno, e Bruno depois o perdeu por evicção. A dívida original não revive, mas Bruno pode pedir perdas e danos a Ana."
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Evicção** é a perda da coisa por decisão que a atribui a outra pessoa, que tinha direito anterior sobre ela."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Evicção na transação: não revive a obrigação, cabem perdas e danos (art. 845). Evicção na dação em pagamento com fiança: o fiador continua desobrigado (art. 838, III)."
+     "tipo": "secao",
+     "titulo": "2. O caput: a obrigação extinta não volta",
+     "partes": [
+      "Se a coisa renunciada ou transferida a uma das partes na transação for perdida por **evicção**, a obrigação extinta pela transação **não revive** (não volta a existir). O **evicto** (quem perdeu a coisa) pode pedir **perdas e danos**.\n\nExemplo: para encerrar uma dívida, Elisa entrega a Davi uma moto. Depois, a moto é tomada por um terceiro que prova ser o verdadeiro dono. A dívida antiga não volta, mas Davi pode cobrar de Elisa perdas e danos."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a evicção faz reviver a obrigação extinta, ou que a transação impede o exercício de direito novo adquirido depois sobre a coisa."
+     "tipo": "secao",
+     "titulo": "3. O parágrafo único: direito novo",
+     "partes": [
+      "Se um dos transigentes adquirir, **depois** da transação, um **novo direito** sobre a coisa renunciada ou transferida, a transação **não o impede** de exercê-lo.\n\nExemplo: Davi renunciou, na transação, a discutir a posse de um terreno. Anos depois, ele compra esse terreno do verdadeiro dono. Davi pode exercer o novo direito de proprietário."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Dada a evicção da coisa transferida por um dos transigentes à outra parte:",
+     "alternativas": [
+      "revive a obrigação extinta pela transação.",
+      "não revive a obrigação extinta pela transação, mas ao evicto cabe o direito de reclamar perdas e danos.",
+      "o evicto não tem direito a nada.",
+      "a transação é nula.",
+      "o evicto pode escolher entre reviver a obrigação ou pedir perdas e danos."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "coisa da transação perdida por evicção: a dívida antiga não volta, cabem perdas e danos."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48611,7 +49469,7 @@
     "q-ls-18596",
     "q-ls-19164"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-846",
@@ -48622,19 +49480,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O crime pode gerar duas consequências: a civil, de reparar o dano, e a penal. A vítima e o autor podem transigir sobre a reparação civil, porque ela é direito patrimonial privado (art. 841). A ação penal pública, porém, não pertence à vítima, e o acordo civil não a extingue. A regra do Código Civil não trata dos efeitos penais que leis especiais atribuem à composição civil dos danos."
+     "texto": "O art. 846 separa a **esfera civil** da **esfera penal**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "A vítima de lesão corporal grave faz acordo de indenização com o autor. A ação penal pública continua cabível."
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "A transação sobre obrigações resultantes de **crime** (delito) **não extingue a ação penal pública**.\n\n**Ação penal pública** é a movida pelo Ministério Público, que não depende da vontade da vítima.\n\nExemplo: Fábio atropela Davi dirigindo embriagado. Eles fazem acordo sobre a indenização civil. O acordo resolve a parte do dinheiro, mas o Ministério Público continua podendo processar Fábio pelo crime."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Transação civil sobre a indenização do delito: válida, mas não extingue a ação penal pública (art. 846). Direitos de caráter público: não admitem transação (art. 841)."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "A transação concernente a obrigações resultantes de delito:",
+     "alternativas": [
+      "extingue a ação penal pública.",
+      "não extingue a ação penal pública.",
+      "é nula.",
+      "extingue a ação penal pública se homologada pelo juiz.",
+      "só pode ser feita após a condenação criminal."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o acordo civil sobre a indenização extingue a ação penal pública."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "acordo civil sobre o crime não apaga a ação penal pública."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48646,7 +49520,7 @@
     "q-ls-18597",
     "q-ls-18598"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-847",
@@ -48657,19 +49531,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "As partes podem prever na transação uma cláusula penal, isto é, uma multa para o caso de descumprimento do acordo. A cláusula reforça o cumprimento e pré-fixa as perdas e danos. Aplicam-se a ela as regras gerais da cláusula penal, inclusive o limite do valor da obrigação principal (art. 412) e a redução equitativa pelo juiz (art. 413)."
+     "texto": "O art. 847 permite pôr **multa** na transação."
     },
     {
-     "tipo": "exemplo",
-     "texto": "No acordo para encerrar uma ação de cobrança, as partes preveem multa de 10% se alguma parcela atrasar. A cláusula é admissível."
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Pena convencional** (ou cláusula penal) é a **multa** que as partes combinam para o caso de descumprimento (arts. 408 a 416)."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Pena convencional na transação: admitida (art. 847). Interpretação da transação: restritiva (art. 843)."
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "É **admissível** a cláusula penal na transação.\n\nExemplo: no acordo de R$ 8.000, Davi e Elisa combinam que, se Elisa atrasar alguma parcela, paga multa de 10%."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a transação não admite cláusula penal por já pôr fim ao litígio."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Na transação:",
+     "alternativas": [
+      "é proibida a pena convencional.",
+      "é admissível a pena convencional.",
+      "a pena convencional só vale se homologada pelo juiz.",
+      "a pena convencional substitui a própria transação.",
+      "a pena convencional é obrigatória."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "transação pode ter multa."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48681,7 +49578,7 @@
     "q-ls-18599",
     "q-ls-18600"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-848",
@@ -48692,19 +49589,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A transação é, em regra, indivisível, porque as concessões de uma parte estão ligadas às da outra. Se uma cláusula é nula, toda a transação cai. O parágrafo único abre exceção: se a transação reúne vários direitos contestados independentes entre si, cada um funciona como um acordo próprio, e a invalidade quanto a um não contamina os outros."
+     "texto": "O art. 848 trata da **cláusula nula** dentro da transação."
     },
     {
-     "tipo": "exemplo",
-     "texto": "A transação resolveu duas dívidas independentes entre as mesmas partes. Invalidada quanto a uma delas, segue válida quanto à outra."
+     "tipo": "secao",
+     "titulo": "1. O caput: a transação é indivisível",
+     "partes": [
+      "Sendo **nula qualquer cláusula** da transação, **nula será toda ela**. Isso porque as concessões são **recíprocas**: uma parte só cedeu em algo porque a outra cedeu em outra coisa. Tirar uma cláusula desequilibraria o acordo."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Transação sobre um direito: nulidade de cláusula anula toda a transação (caput). Transação sobre direitos independentes: a invalidade de uma parte não atinge as demais (parágrafo único)."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: direitos independentes",
+     "partes": [
+      "Se a transação tratar de **vários direitos independentes entre si**, a invalidade em relação a um **não prejudica** os demais.\n\nExemplo: Davi e Elisa, num só documento, resolvem duas disputas que não têm relação: uma dívida de serviço e um muro entre as casas. Se a parte do muro for nula, a parte da dívida continua válida."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a nulidade de uma cláusula atinge só essa cláusula, ou que a invalidade sobre um dos direitos independentes anula toda a transação."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sendo nula qualquer das cláusulas da transação:",
+     "alternativas": [
+      "só essa cláusula é desconsiderada, mantendo-se o restante.",
+      "nula será a transação; mas, se versar sobre diversos direitos contestados, independentes entre si, o fato de não prevalecer em relação a um não prejudicará os demais.",
+      "a transação permanece válida em qualquer caso.",
+      "o juiz pode substituir a cláusula nula.",
+      "a transação torna-se anulável, e não nula."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "cláusula nula derruba a transação inteira, salvo se ela tratar de direitos independentes."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48718,7 +49638,7 @@
     "q-ls-18603",
     "q-ls-19165"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-849",
@@ -48729,19 +49649,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo restringe as causas de anulação da transação, para preservar a estabilidade do acordo. São três: dolo, coação e erro essencial quanto à pessoa ou à coisa controversa. O erro de direito sobre as questões discutidas não anula a transação, porque as partes transigiram justamente para não depender da solução jurídica dessas questões. Quem fez o acordo assumiu o risco de estar certo ou errado sobre o direito."
+     "texto": "O art. 849 diz por quais **vícios** a transação pode ser anulada."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Depois do acordo, uma parte descobre que tinha interpretado mal a lei sobre o ponto discutido. Isso não anula a transação. Se tivesse sido coagida a assinar, poderia pedir a anulação."
+     "tipo": "secao",
+     "titulo": "1. O caput: só três vícios",
+     "partes": [
+      "A transação **só** se anula por:\n\n- **dolo** (engano provocado pela outra parte);\n- **coação** (ameaça);\n- **erro essencial** quanto à **pessoa** ou à **coisa controversa**."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Anulam a transação: dolo, coação, erro essencial quanto à pessoa ou coisa controversa. Não anula: erro de direito sobre as questões controvertidas."
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: erro de direito não anula",
+     "partes": [
+      "A transação **não** se anula por **erro de direito** sobre as questões que eram objeto da controvérsia.\n\n**Erro de direito** é o engano sobre o que a lei diz. Como a transação existe para encerrar justamente as dúvidas, inclusive sobre a lei aplicável, a parte não pode depois dizer que se enganou sobre a lei.\n\nExemplo: Elisa aceita pagar R$ 8.000 e depois descobre que, pela lei, a dívida já estava prescrita. Ela não pode anular o acordo alegando que não conhecia a regra da prescrição, porque isso era parte do que estava em discussão."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o erro de direito sobre a questão controvertida anula a transação, ou incluir causas não previstas, como a lesão, no rol do art. 849."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sobre a anulação da transação, é correto afirmar:",
+     "alternativas": [
+      "anula-se por qualquer vício do negócio jurídico, inclusive lesão e estado de perigo, conforme o art. 849.",
+      "só se anula por dolo, coação ou erro essencial quanto à pessoa ou coisa controversa, e não se anula por erro de direito a respeito das questões que foram objeto de controvérsia.",
+      "anula-se por erro de direito sobre as questões controvertidas.",
+      "não pode ser anulada em hipótese alguma.",
+      "anula-se por simples arrependimento."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "transação se anula por dolo, coação ou erro essencial sobre a pessoa ou a coisa; erro de direito não."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48755,7 +49698,7 @@
     "q-ls-18606",
     "q-ls-19166"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-850",
@@ -48766,19 +49709,58 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A transação pressupõe incerteza sobre o direito. O artigo declara nula a transação em duas situações em que essa incerteza era só aparente. Na primeira, o litígio já tinha sido decidido por sentença transitada em julgado, e algum dos transatores não sabia disso. Na segunda, um título descoberto depois mostra que nenhuma das partes tinha direito sobre o objeto. A sanção é a nulidade, e não a anulabilidade."
+     "texto": "O art. 850 traz duas hipóteses de **nulidade** da transação."
     },
     {
-     "tipo": "exemplo",
-     "texto": "As partes transigiram sobre um litígio já decidido por sentença transitada em julgado, sem que uma delas soubesse da decisão. A transação é nula."
+     "tipo": "secao",
+     "titulo": "1. As duas hipóteses",
+     "partes": [
+      {
+       "colunas": [
+        "Hipótese",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "Litígio **já decidido** por sentença **transitada em julgado**, se algum transigente **não sabia**",
+         "Davi já tinha ganho a ação de forma definitiva, sem saber, e faz acordo abrindo mão de parte"
+        ],
+        [
+         "Título descoberto depois mostra que **nenhum** dos dois tinha **direito** sobre o objeto",
+         "Os dois disputavam um terreno e depois se descobre que ele era de um terceiro"
+        ]
+       ]
+      },
+      "**Sentença passada (transitada) em julgado** é a decisão da qual não cabe mais recurso."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 850: nulidade (litígio já julgado sem ciência ou ausência de direito de ambos). Art. 849: anulabilidade (dolo, coação, erro essencial)."
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Nos dois casos falta a base da transação: não havia mais dúvida a resolver (já decidida), ou não havia direito a negociar."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a transação sobre litígio já julgado é nula mesmo que ambos soubessem da sentença, ou que é apenas anulável."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "É nula a transação a respeito do litígio decidido por sentença passada em julgado:",
+     "alternativas": [
+      "em qualquer caso.",
+      "se dela não tinha ciência algum dos transatores.",
+      "somente se ambos os transatores sabiam da sentença.",
+      "nunca, pois a transação prevalece sobre a sentença.",
+      "apenas se a sentença for posterior à transação."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "nula a transação sobre caso já julgado sem que um soubesse, ou quando nenhum dos dois tinha o direito."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48790,7 +49772,7 @@
     "q-ls-18607",
     "q-ls-18608"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-851",
@@ -48801,19 +49783,59 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O compromisso é o acordo pelo qual as partes submetem um litígio já existente à decisão de árbitros. Pode ser judicial, firmado no curso de um processo, ou extrajudicial. O requisito subjetivo é a capacidade de contratar. O Código trata do tema em poucos artigos (arts. 851 a 853); a disciplina da arbitragem está na lei especial, a que o art. 853 remete."
+     "texto": "Os arts. 851 a 853 tratam do **compromisso**, ligado à **arbitragem**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Duas empresas em disputa sobre um contrato firmam compromisso para que um árbitro decida a controvérsia."
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Arbitragem:** forma de resolver conflitos fora do Judiciário, por um **árbitro** escolhido pelas partes. A decisão (sentença arbitral) vale como a do juiz.\n- **Compromisso arbitral:** acordo pelo qual as partes submetem à arbitragem um litígio **que já existe**.\n- **Cláusula compromissória:** cláusula do contrato que prevê a arbitragem para litígios **futuros** (art. 853)."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Compromisso: as partes submetem à arbitragem um litígio já existente (art. 851). Cláusula compromissória: prevista no contrato para divergências futuras (art. 853)."
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "O compromisso é admitido, **judicial ou extrajudicial**, para resolver litígios entre **pessoas que podem contratar** (capazes).",
+      {
+       "colunas": [
+        "Compromisso",
+        "Quando é feito"
+       ],
+       "linhas": [
+        [
+         "Judicial",
+         "Durante um processo, por termo nos autos"
+        ],
+        [
+         "Extrajudicial",
+         "Fora do processo, por documento"
+        ]
+       ]
+      },
+      "Exemplo: duas empresas brigam sobre o preço de uma obra. Em vez de ir ao Judiciário, assinam um compromisso para que um engenheiro árbitro decida."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o compromisso só pode ser extrajudicial, ou que dispensa a capacidade de contratar."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O compromisso:",
+     "alternativas": [
+      "só pode ser judicial.",
+      "é admitido, judicial ou extrajudicial, para resolver litígios entre pessoas que podem contratar.",
+      "pode ser firmado por absolutamente incapaz, sem representação.",
+      "só pode ser extrajudicial.",
+      "é vedado no direito brasileiro."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "compromisso (judicial ou extrajudicial) entre pessoas capazes, para levar o litígio a árbitro."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48825,7 +49847,7 @@
     "q-ls-18609",
     "q-ls-18610"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-852",
@@ -48836,19 +49858,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Só questões de caráter estritamente patrimonial podem ser levadas à arbitragem pelo compromisso. Ficam de fora as questões de estado, como filiação e capacidade, as de direito pessoal de família e quaisquer outras sem esse caráter patrimonial. A lógica é parecida com a da transação (art. 841): o que as partes não podem dispor por acordo também não podem entregar a um árbitro."
+     "texto": "O art. 852 diz o que **não pode** ir para a arbitragem."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um casal quer submeter à arbitragem o reconhecimento da paternidade de um filho. O compromisso é vedado, porque se trata de questão de estado."
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "É **vedado** o compromisso sobre:\n\n- **questões de estado** (filiação, nacionalidade, estado civil);\n- **direito pessoal de família** (guarda, poder familiar);\n- outras questões **sem caráter estritamente patrimonial**."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Compromisso: vedado para questões de estado, de direito pessoal de família e sem caráter estritamente patrimonial (art. 852). Transação: só sobre direitos patrimoniais de caráter privado (art. 841)."
+     "tipo": "secao",
+     "titulo": "2. A lógica",
+     "partes": [
+      "É a mesma da transação (art. 841): só o que é **patrimonial e disponível** pode ser negociado ou decidido por árbitro.\n\nExemplo: um casal não pode levar a um árbitro a guarda dos filhos. Mas pode levar a partilha de uma empresa comum."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o compromisso pode versar sobre direito pessoal de família, ou sobre qualquer questão desde que as partes sejam capazes."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "É vedado compromisso para solução de:",
+     "alternativas": [
+      "disputas sobre o preço de contrato de empreitada.",
+      "questões de estado, de direito pessoal de família e de outras que não tenham caráter estritamente patrimonial.",
+      "litígios entre empresas.",
+      "questões patrimoniais disponíveis.",
+      "divergências sobre cláusulas de contrato de compra e venda."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "arbitragem só para o que é patrimonial; estado e família pessoal ficam fora."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48860,7 +49905,7 @@
     "q-ls-18611",
     "q-ls-18612"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-853",
@@ -48871,24 +49916,68 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A cláusula compromissória é inserida no contrato antes de surgir qualquer conflito: as partes se comprometem a levar à arbitragem as divergências futuras. O Código a admite e remete à lei especial, que regula sua forma e seus efeitos. Uma vez ajustada, a convenção de arbitragem vincula as partes e afasta, em regra, a competência do Judiciário para julgar o mérito da disputa."
+     "texto": "O art. 853 trata da **cláusula compromissória**, que prevê a arbitragem antes do conflito."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Um contrato de fornecimento prevê que eventuais divergências serão resolvidas por arbitragem. Surgida a disputa, as partes vão ao tribunal arbitral, e não ao juiz."
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Os contratos podem ter **cláusula compromissória**, para resolver divergências por **juízo arbitral**, na forma da **lei especial** (a Lei de Arbitragem, Lei 9.307/1996).\n\nExemplo: o contrato de fornecimento entre duas empresas diz: \"qualquer divergência será resolvida por arbitragem na câmara X\". Se surgir briga, ela vai ao árbitro, e não ao juiz."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "A convenção de arbitragem, tanto na modalidade de compromisso arbitral quanto na de cláusula compromissória, uma vez contratada, tem força vinculante e caráter obrigatório e define a competência do juízo arbitral para os litígios sobre direitos patrimoniais disponíveis (STJ, Jurisprudência em Teses 122.1). Em situações excepcionais, o Judiciário pode declarar a nulidade de cláusula compromissória claramente ilegal, em qualquer fase do procedimento arbitral (STJ, Jurisprudência em Teses 122.4)."
+     "tipo": "secao",
+     "titulo": "2. Compromisso x cláusula compromissória",
+     "partes": [
+      {
+       "colunas": [
+        "Ponto",
+        "Compromisso (851)",
+        "Cláusula compromissória (853)"
+       ],
+       "linhas": [
+        [
+         "Momento",
+         "O litígio já existe",
+         "Antes do litígio"
+        ],
+        [
+         "Onde está",
+         "Acordo próprio",
+         "Dentro do contrato"
+        ]
+       ]
+      },
+      "As duas são espécies de **convenção de arbitragem**."
+     ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Cláusula compromissória: para divergências futuras, no próprio contrato (art. 853). Compromisso: para litígio já existente (art. 851)."
+     "tipo": "secao",
+     "titulo": "3. A jurisprudência",
+     "partes": [
+      "- **Jurisprudência em Teses 122.1:** a convenção de arbitragem, nas duas modalidades, tem **força vinculante** e afasta a jurisdição estatal: o litígio vai ao árbitro.\n- **Jurisprudência em Teses 122.4:** **excepcionalmente**, o Judiciário pode declarar **nula** a cláusula compromissória **claramente ilegal**, em qualquer fase do procedimento arbitral."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o Código Civil veda a cláusula compromissória, ou que ela dispensa a lei especial."
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre a cláusula compromissória, é correto afirmar:",
+     "alternativas": [
+      "é proibida nos contratos civis.",
+      "admite-se nos contratos, para resolver divergências mediante juízo arbitral, na forma estabelecida em lei especial, e uma vez contratada tem força vinculante.",
+      "só pode ser pactuada depois de surgido o litígio.",
+      "o Judiciário nunca pode declarar nula a cláusula compromissória.",
+      "não afasta a jurisdição estatal."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "cláusula compromissória = arbitragem prevista no contrato para conflitos futuros; obriga as partes, salvo ilegalidade flagrante."
+      }
+     ]
     }
    ],
    "juris": [
@@ -48915,7 +50004,7 @@
     "q-lsc-0107",
     "q-lsc-0108"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-853-a",
@@ -48926,44 +50015,102 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Incluído pela Lei 14.711/2023, o artigo cria a figura do agente de garantia, útil quando vários credores partilham a mesma garantia, como nos empréstimos sindicalizados. Designado pelos credores, ele constitui, registra, gere e executa a garantia, agindo em nome próprio e em benefício deles, inclusive em ações sobre o crédito garantido. É vedada cláusula que afaste essa regra em desfavor do devedor ou do terceiro garantidor. O agente tem dever fiduciário e responde perante os credores por todos os seus atos. Pode ser substituído a qualquer tempo pelo credor único ou pela maioria simples dos créditos, em assembleia, mas a troca só vale depois de publicada pela mesma forma da garantia."
+     "texto": "O art. 853-A foi incluído pela Lei 14.711/2023 (o Marco Legal das Garantias). Ele cria o **agente de garantia**, figura nova e muito cobrada."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Cinco bancos financiam juntos uma usina e designam um agente de garantia para registrar e executar a hipoteca. Executada a garantia, o agente recebe o valor, que fica separado do seu patrimônio e não responde por suas dívidas por até 180 dias, e deve repassá-lo aos bancos em até 10 dias úteis."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Ponto",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "Execução extrajudicial",
-       "Se a lei especial da garantia a previr (§ 1º)"
-      ],
-      [
-       "Substituição do agente",
-       "Credor único ou maioria simples dos créditos; eficácia após publicidade (§ 3º)"
-      ],
-      [
-       "Produto da garantia",
-       "Patrimônio separado; não responde por dívidas do agente por até 180 dias (§ 5º)"
-      ],
-      [
-       "Repasse aos credores",
-       "Até 10 dias úteis do recebimento (§ 6º)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Agente de garantia:** pessoa (em geral, uma instituição) **designada pelos credores** para cuidar de uma garantia em nome deles.\n- **Garantia:** hipoteca, alienação fiduciária, penhor, fiança etc.\n- **Dever fiduciário:** dever de agir com lealdade total em favor de quem confiou nele.\n- **Patrimônio separado:** bens que ficam isolados, sem responder pelas dívidas do agente."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Agente de garantia: dever fiduciário perante os credores (§ 2º). Nos contratos paralelos com o devedor (§ 7º): dever de estrita boa-fé perante o devedor (§ 8º)."
+     "tipo": "secao",
+     "titulo": "2. Para que serve?",
+     "partes": [
+      "Num financiamento grande, há **vários credores** (vários bancos) e uma só garantia. Em vez de cada banco registrar, acompanhar e executar a garantia, eles nomeiam **um agente** que faz tudo por todos.\n\nExemplo: cinco bancos emprestam juntos R$ 500 milhões a uma indústria, garantidos pela hipoteca da fábrica. Os bancos nomeiam a empresa Garantia S.A. como agente de garantia. Ela registra a hipoteca, acompanha e, se a indústria não pagar, executa a garantia e reparte o dinheiro."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Trocar a maioria simples por maioria absoluta ou dois terços, os 180 dias ou os 10 dias úteis por outros prazos, ou dizer que o agente atua em nome dos credores, e não em nome próprio."
+     "tipo": "secao",
+     "titulo": "3. O caput: o que o agente faz",
+     "partes": [
+      "O agente de garantia pode **constituir, registrar, gerir e executar** qualquer garantia. Ele atua **em nome próprio** e **em benefício dos credores**, inclusive em ações sobre a existência, a validade ou a eficácia do crédito garantido. É **vedada** cláusula que afaste essa regra em prejuízo do devedor ou do terceiro garantidor."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "4. Os parágrafos",
+     "partes": [
+      {
+       "colunas": [
+        "Parágrafo",
+        "Regra"
+       ],
+       "linhas": [
+        [
+         "§ 1º",
+         "Pode usar a **execução extrajudicial** (sem processo judicial), se a lei da garantia a previr"
+        ],
+        [
+         "§ 2º",
+         "Tem **dever fiduciário** com os credores e **responde** perante eles por todos os seus atos"
+        ],
+        [
+         "§ 3º",
+         "Pode ser **substituído a qualquer tempo** pelo credor único ou pela **maioria simples** dos créditos, em assembleia; a troca só vale depois de **publicada** pela mesma forma em que a garantia foi publicada"
+        ],
+        [
+         "§ 4º",
+         "As regras de convocação e instalação das assembleias ficam no ato de designação ou contratação do agente"
+        ],
+        [
+         "§ 5º",
+         "O dinheiro da execução, até ser repassado, é **patrimônio separado** e não responde pelas dívidas do agente por até **180 dias** do recebimento"
+        ],
+        [
+         "§ 6º",
+         "O agente tem **10 dias úteis** para pagar os credores depois de receber"
+        ],
+        [
+         "§ 7º",
+         "Pode ter contratos paralelos **com o devedor**: pesquisar crédito mais barato, ajudar a formalizar contratos e garantias, intermediar problemas, e outros serviços não proibidos"
+        ],
+        [
+         "§ 8º",
+         "Nesses contratos com o devedor, deve agir com **estrita boa-fé**"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "5. Os números para gravar",
+     "partes": [
+      "- **Maioria simples** dos créditos para substituir o agente.\n- **180 dias**: proteção do produto da garantia contra os credores do agente.\n- **10 dias úteis**: prazo para pagar os credores.\n\nExemplo do § 5º: a Garantia S.A. vende a fábrica e recebe R$ 300 milhões. Se, nessa semana, um credor da própria Garantia S.A. tentar penhorar esse dinheiro, não poderá, porque é patrimônio separado. E a Garantia S.A. deve repassar o valor aos bancos em até 10 dias úteis."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "6. Questão para fixação",
+     "enunciado": "Sobre o agente de garantia, é correto afirmar:",
+     "alternativas": [
+      "é designado pelo devedor e atua em benefício dele.",
+      "atua em nome dos credores, nunca em nome próprio.",
+      "pode ser substituído a qualquer tempo pelo credor único ou pelos titulares da maioria simples dos créditos garantidos, reunidos em assembleia, e, após receber o produto da garantia, tem dez dias úteis para pagar os credores.",
+      "o produto da realização da garantia responde pelas dívidas do agente desde o recebimento.",
+      "está proibido de manter qualquer contrato com o devedor."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "agente de garantia: escolhido pelos credores, age em nome próprio por eles, com dever fiduciário; troca por maioria simples; dinheiro protegido por 180 dias e repassado em 10 dias úteis."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -48994,7 +50141,7 @@
     "q-ls-18634",
     "q-ls-19167"
    ],
-   "revisado_em": "2026-12-05"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-981",
