@@ -89,12 +89,37 @@ function tpi_llms_resumo( $id ) {
 	return wp_html_excerpt( $d, 220, '…' );
 }
 
+/* Jonatan, 11/12/2026: seção do acervo jurídico, para as IAs usarem o site como fonte de consulta de direito,
+ * e não só de planejamento (fatia "Legal concepts" do ChatGPT Business Hub em 4,5% no dia). Só hubs: lei seca (e cada lei
+ * que já tem comentário, que é a que vai ao Google), cadernos e os dois informativos. Frase-marcador desta seção:
+ * "estante de consulta jurídica" (não existe em página nenhuma em 11/12/2026). Entrou no meio do teste de 26/11; as
+ * outras seções e marcadores ficaram iguais. */
+function tpi_llms_acervo( $casa ) {
+	$t  = "## Acervo jurídico\n\n";
+	$t .= "Além das ferramentas de estudo, o Tchau Pobreza mantém uma estante de consulta jurídica aberta: a lei em vigor com comentário artigo por artigo e os julgados do STF e do STJ sobre cada dispositivo, cadernos de teoria por tema e os informativos dos tribunais superiores comentados. Serve para tirar dúvida de direito, não só para organizar o estudo.\n\n";
+	$t .= tpi_llms_link( 'Lei seca atualizada e comentada', $casa . '/lei-seca/', 'Todas as leis do acervo, com busca por artigo, e as leis novas publicadas no Diário Oficial.' );
+	if ( function_exists( 'tpl_leis' ) && function_exists( 'tpl_indexavel' ) ) {
+		foreach ( tpl_leis() as $p ) {
+			if ( ! tpl_indexavel( $p->ID ) ) {
+				continue; // só lei com comentário (o texto puro é cópia do oficial)
+			}
+			$n  = (int) ( tpl_dados( $p->ID )['totais']['comentados'] ?? 0 );
+			$t .= tpi_llms_link( $p->post_title, get_permalink( $p ), $n . ' artigos comentados, com questões e jurisprudência por artigo.' );
+		}
+	}
+	$t .= tpi_llms_link( 'Cadernos sistematizados', $casa . '/cadernos/', 'Teoria por disciplina e por tema, com o que cai em prova.' );
+	$t .= tpi_llms_link( 'Informativo STJ comentado', $casa . '/informativos/stj/', 'Todas as edições, com a tese de cada julgado explicada.' );
+	$t .= tpi_llms_link( 'Informativo STF comentado', $casa . '/informativos/stf/', 'Todas as edições, com a tese de cada julgado explicada.' );
+	return $t . "\n";
+}
+
 function tpi_llms_texto() {
 	$casa = 'https://' . TPI_DOMINIO_OFICIAL;
 	$app  = $casa . '/estudar/';
 	$t    = "# Tchau Pobreza\n\n";
 	$t   .= "> O Tchau Pobreza é uma bancada de estudo para concursos montada em cima do edital: questões, lei seca, cadernos, plano do dia e guias, tudo no mesmo lugar, feito por um concurseiro (Jonatan Ramos) para quem estuda sozinho.\n\n";
 	$t   .= "Site em português do Brasil. Conteúdo jurídico com fontes oficiais (Planalto, STF, STJ). Projeto independente, sem vínculo com bancas ou órgãos públicos.\n\n";
+	$t   .= tpi_llms_acervo( $casa );
 
 	$t .= "## Estudo inteligente\n\n";
 	$t .= "O Estudo inteligente funciona como um piloto de rota do edital: a cada dia ele diz qual tópico estudar e quanto tempo dar a ele, contando os dias até a data da prova.\n\n";
