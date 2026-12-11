@@ -52234,9 +52234,79 @@
    "unit": "n10406-2002-art-887",
    "slug": "art-887-comentado",
    "rotulo": "Art. 887",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Conceito de título de crédito",
+   "resumo": "O título de crédito é o documento necessário ao exercício do direito literal e autônomo nele contido e só produz efeito se preencher os requisitos da lei.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os arts. 887 a 926 tratam dos **títulos de crédito**: documentos que representam um direito de receber (dinheiro ou mercadoria) e que podem circular de mão em mão."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Título de crédito:** papel (ou registro eletrônico) que dá ao seu portador o direito de receber uma prestação. Exemplos: nota promissória, cheque, duplicata.\n- **Emitente:** quem cria o título e se obriga a pagar.\n- **Portador** (ou credor): quem está com o título e pode cobrá-lo."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Os três princípios do conceito",
+     "partes": [
+      {
+       "colunas": [
+        "Princípio",
+        "O que significa",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "**Cartularidade** (\"documento necessário\")",
+         "Para cobrar, é preciso ter o título",
+         "Sem a nota promissória na mão, não se cobra por ela"
+        ],
+        [
+         "**Literalidade** (\"direito literal\")",
+         "Vale só o que está escrito no título",
+         "Se o título diz R$ 1.000, não se cobra R$ 1.200 por ele"
+        ],
+        [
+         "**Autonomia** (\"direito autônomo\")",
+         "Cada obrigação no título é independente das outras",
+         "Um vício entre o emitente e o primeiro credor não atinge o terceiro de boa-fé"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Requisitos da lei",
+     "partes": [
+      "O título **só produz efeito** se preencher os **requisitos legais** (art. 889 e as leis especiais).\n\nExemplo: Ana compra um carro de Bruno e assina uma nota promissória de R$ 20.000. Bruno passa a nota a Caio, para pagar uma dívida. Caio pode cobrar de Ana os R$ 20.000 apresentando a nota, nos termos escritos nela."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre o título de crédito, é correto afirmar:",
+     "alternativas": [
+      "é documento dispensável ao exercício do direito nele contido.",
+      "é documento necessário ao exercício do direito literal e autônomo nele contido, e somente produz efeito quando preencha os requisitos da lei.",
+      "produz efeito ainda que não preencha os requisitos da lei.",
+      "vale pelo que as partes combinaram fora dele, ainda que diferente do escrito.",
+      "as obrigações nele contidas dependem umas das outras."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título de crédito = documento necessário (cartularidade), vale o que está escrito (literalidade) e cada obrigação é independente (autonomia)."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "2b4486cbbc36",
    "rubrica": "",
@@ -52245,15 +52315,56 @@
    "questoes_ids": [
     "q-civil-0105",
     "q-civil-0208"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-888",
    "slug": "art-888-comentado",
    "rotulo": "Art. 888",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Título inválido e negócio de origem",
+   "resumo": "A falta de requisito legal que tire do escrito a validade como título de crédito não invalida o negócio jurídico que lhe deu origem.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 888 separa o **título** do **negócio** que o originou."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "**Negócio de origem** (ou causa) é o negócio que motivou a emissão do título: a compra, o empréstimo, o serviço."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "Se faltar um requisito legal e o papel **não valer como título de crédito**, o **negócio de origem continua válido**. O credor só perde as vantagens do título (cobrar por execução, circular com autonomia).\n\nExemplo: a nota promissória de Ana foi emitida sem data. Ela não vale como título, mas a compra do carro continua valendo: Bruno pode cobrar o preço com base no contrato de compra e venda."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "A omissão de requisito legal que tire do escrito a sua validade como título de crédito:",
+     "alternativas": [
+      "invalida também o negócio jurídico que lhe deu origem.",
+      "não implica a invalidade do negócio jurídico que lhe deu origem.",
+      "converte o negócio em doação.",
+      "torna o negócio anulável.",
+      "obriga o emitente a pagar o dobro."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título inválido não derruba o negócio que o gerou."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "ec01ea670933",
    "rubrica": "",
@@ -52262,15 +52373,106 @@
    "questoes_ids": [
     "q-civil-0106",
     "q-lotec-104-017"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-889",
    "slug": "art-889-comentado",
    "rotulo": "Art. 889",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Requisitos do título de crédito",
+   "resumo": "O título deve conter a data da emissão, a indicação precisa dos direitos que confere e a assinatura do emitente; sem vencimento, é à vista; sem lugar indicado, vale o domicílio do emitente; pode ser emitido por meio eletrônico.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 889 traz os **requisitos mínimos** e as regras para o que faltar. É o artigo mais cobrado do tema."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput: os três requisitos",
+     "partes": [
+      {
+       "colunas": [
+        "Requisito",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "**Data da emissão**",
+         "\"Recife, 10 de março de 2026\""
+        ],
+        [
+         "**Indicação precisa dos direitos**",
+         "\"Pagarei a Bruno R$ 20.000\""
+        ],
+        [
+         "**Assinatura do emitente**",
+         "A assinatura de Ana"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Os parágrafos: o que se presume",
+     "partes": [
+      {
+       "colunas": [
+        "Parágrafo",
+        "Se faltar",
+        "Presume-se"
+       ],
+       "linhas": [
+        [
+         "§ 1º",
+         "Data de **vencimento**",
+         "Título **à vista** (pagável na apresentação)"
+        ],
+        [
+         "§ 2º",
+         "**Lugar** de emissão e pagamento",
+         "O **domicílio do emitente**"
+        ],
+        [
+         "§ 3º",
+         "—",
+         "Pode ser emitido por **meio eletrônico** (caracteres criados em computador), respeitados os requisitos mínimos"
+        ]
+       ]
+      },
+      "Exemplo: a nota de Ana não diz quando vence nem onde se paga. Ela é à vista, e o pagamento se faz no domicílio de Ana."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Atenção",
+     "partes": [
+      "Vencimento e lugar **não** são requisitos essenciais: a lei supre a falta. Já data de emissão, direitos e assinatura são indispensáveis."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre os requisitos do título de crédito, é correto afirmar:",
+     "alternativas": [
+      "o título sem indicação de vencimento é nulo.",
+      "deve conter a data da emissão, a indicação precisa dos direitos que confere e a assinatura do emitente, sendo à vista o título que não contenha indicação de vencimento.",
+      "não indicado o lugar de pagamento, considera-se o domicílio do credor.",
+      "o título não pode ser emitido por meio eletrônico.",
+      "a assinatura do emitente é dispensável."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "requisitos: data, direitos e assinatura; sem vencimento, à vista; sem lugar, domicílio do emitente; vale o eletrônico."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "905660a34a52",
    "rubrica": "",
@@ -52285,15 +52487,63 @@
     "q-ls-42097",
     "q-ls-42098",
     "q-ls-42099"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-890",
    "slug": "art-890-comentado",
    "rotulo": "Art. 890",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Cláusulas consideradas não escritas",
+   "resumo": "Consideram-se não escritas no título a cláusula de juros, a proibitiva de endosso, a excludente de responsabilidade pelo pagamento ou por despesas, a que dispense termos e formalidades, e a que, além dos limites da lei, exclua ou restrinja direitos e obrigações.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 890 lista cláusulas que **não valem** no título."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Cláusula não escrita** é a que se ignora: o título continua válido, mas aquela cláusula não produz efeito."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. As cláusulas ignoradas",
+     "partes": [
+      "- cláusula de **juros**;\n- cláusula **proibitiva de endosso** (que proíbe passar o título adiante);\n- cláusula que **exclui a responsabilidade** pelo pagamento ou pelas despesas;\n- cláusula que **dispensa** termos e formalidades exigidos;\n- cláusula que, **além dos limites da lei**, exclui ou restringe direitos e obrigações.\n\nExemplo: a nota de Ana diz \"com juros de 2% ao mês\" e \"proibido endossar\". As duas cláusulas são ignoradas: o título vale pelo valor escrito, sem juros, e pode ser endossado."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Por quê?",
+     "partes": [
+      "O título é feito para **circular** com segurança. Cláusulas que travam a circulação ou deixam o valor incerto contrariam essa finalidade."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Considera-se não escrita no título de crédito:",
+     "alternativas": [
+      "a assinatura do emitente.",
+      "a cláusula de juros e a proibitiva de endosso.",
+      "a data de emissão.",
+      "a indicação do valor.",
+      "a indicação do lugar de pagamento."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "no título, juros, proibição de endosso e exclusão de responsabilidade são ignorados."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "770a4e8bed74",
    "rubrica": "",
@@ -52303,15 +52553,56 @@
     "q-ls-42100",
     "q-ls-42101",
     "q-ls-42102"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-891",
    "slug": "art-891-comentado",
    "rotulo": "Art. 891",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Título emitido incompleto",
+   "resumo": "O título incompleto ao tempo da emissão deve ser preenchido conforme os ajustes; o descumprimento dos ajustes não pode ser oposto ao terceiro portador, salvo se ele agiu de má-fé ao adquirir o título.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 891 trata do título **em branco**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "O título pode ser emitido **incompleto** (com valor ou data em branco) e deve ser **preenchido conforme o que foi combinado**."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: proteção do terceiro",
+     "partes": [
+      "Se o título for preenchido **contra o combinado**, isso **não pode ser alegado** contra o **terceiro portador**, **salvo** se ele agiu de **má-fé** ao adquirir o título.\n\nExemplo: Ana entrega a Bruno uma nota promissória com o valor em branco, combinando que ele preencheria R$ 5.000. Bruno preenche R$ 15.000 e passa a nota a Caio, que não sabia de nada. Ana deve pagar os R$ 15.000 a Caio e depois cobrar a diferença de Bruno. Se Caio sabia do combinado, Ana pode se defender."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O título de crédito incompleto ao tempo da emissão:",
+     "alternativas": [
+      "é nulo.",
+      "deve ser preenchido de conformidade com os ajustes realizados, e o descumprimento destes não constitui motivo de oposição ao terceiro portador, salvo se este tiver agido de má-fé.",
+      "pode ser preenchido livremente pelo credor, sem consequência alguma.",
+      "permite ao emitente opor o descumprimento dos ajustes a qualquer portador.",
+      "só vale após registro em cartório."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título em branco se preenche pelo combinado; preenchimento abusivo não prejudica o terceiro de boa-fé."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "69be684c92ad",
    "rubrica": "",
@@ -52322,15 +52613,49 @@
     "q-ls-42104",
     "q-ls-42105",
     "q-ls-42106"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-892",
    "slug": "art-892-comentado",
    "rotulo": "Art. 892",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Assinatura sem poderes",
+   "resumo": "Quem assina título de crédito como mandatário ou representante de outrem, sem poderes ou excedendo-os, fica pessoalmente obrigado e, pagando, tem os mesmos direitos que teria o suposto representado.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 892 trata de quem assina **em nome de outro sem poder**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Quem assina o título **como mandatário ou representante** de outra pessoa, **sem ter poderes** ou **excedendo** os que tem, fica **pessoalmente obrigado** a pagar. Se pagar, passa a ter os **mesmos direitos** que teria o suposto representado.\n\nExemplo: Davi, gerente, assina uma nota promissória de R$ 50.000 \"pela empresa X\", mas só tinha poderes até R$ 10.000. Davi responde pessoalmente pelo título."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Aquele que, sem ter poderes, lança a sua assinatura em título de crédito como mandatário de outrem:",
+     "alternativas": [
+      "não se obriga, pois agiu em nome alheio.",
+      "fica pessoalmente obrigado e, pagando o título, tem os mesmos direitos que teria o suposto mandante.",
+      "obriga o suposto mandante em qualquer caso.",
+      "torna o título nulo.",
+      "responde solidariamente com o suposto mandante."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "assinou por outro sem poder: paga como se fosse dele."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "f7595dc44e01",
    "rubrica": "",
@@ -52340,15 +52665,49 @@
     "q-ls-42107",
     "q-ls-42108",
     "q-ls-42109"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-893",
    "slug": "art-893-comentado",
    "rotulo": "Art. 893",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Transferência do título",
+   "resumo": "A transferência do título de crédito implica a de todos os direitos que lhe são inerentes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 893 diz o que **passa** com o título."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Transferido o título, passam ao novo portador **todos os direitos** que lhe são inerentes: o crédito, as garantias, o direito de cobrar os coobrigados.\n\nExemplo: Bruno transfere a Caio a nota promissória de Ana, que tinha um avalista. Caio passa a poder cobrar de Ana e do avalista."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "A transferência do título de crédito:",
+     "alternativas": [
+      "implica a de todos os direitos que lhe são inerentes.",
+      "transfere apenas o crédito principal, sem as garantias.",
+      "depende de autorização do emitente.",
+      "exige escritura pública.",
+      "extingue o aval."
+     ],
+     "gabarito": "A"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "passou o título, passam todos os direitos dele."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "b1f53ad81edc",
    "rubrica": "",
@@ -52357,15 +52716,56 @@
    "questoes_ids": [
     "q-ls-42110",
     "q-ls-42111"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-894",
    "slug": "art-894-comentado",
    "rotulo": "Art. 894",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Título representativo de mercadoria",
+   "resumo": "O portador de título representativo de mercadoria pode transferi-lo conforme as normas de circulação ou receber a mercadoria sem outras formalidades além da entrega do título quitado.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 894 trata dos títulos que **representam mercadorias**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Título representativo de mercadoria** é o que dá direito a receber uma mercadoria guardada ou transportada, como o **conhecimento de transporte** (art. 744) e o **conhecimento de depósito** de armazém geral."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "O portador pode:\n\n- **transferir** o título, seguindo as regras da sua circulação; ou\n- **receber a mercadoria**, sem outras formalidades, bastando **entregar o título quitado**.\n\nExemplo: uma fazenda deposita soja num armazém e recebe o título. Pode vender o título a um comprador, que vai ao armazém, entrega o título e retira a soja."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O portador de título representativo de mercadoria:",
+     "alternativas": [
+      "não pode transferi-lo.",
+      "tem o direito de transferi-lo, de conformidade com as normas que regulam a sua circulação, ou de receber a mercadoria independentemente de quaisquer formalidades, além da entrega do título devidamente quitado.",
+      "só recebe a mercadoria com ordem judicial.",
+      "precisa da autorização do depositante para retirar a mercadoria.",
+      "recebe a mercadoria sem entregar o título."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título de mercadoria: transfere-se ou troca-se pela mercadoria, entregando o título quitado."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "a7a9acbc9076",
    "rubrica": "",
@@ -52374,15 +52774,56 @@
    "questoes_ids": [
     "q-ls-42112",
     "q-ls-42113"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-895",
    "slug": "art-895-comentado",
    "rotulo": "Art. 895",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Título em circulação como garantia",
+   "resumo": "Enquanto o título estiver em circulação, só ele pode ser dado em garantia ou ser objeto de medidas judiciais, e não, separadamente, os direitos ou mercadorias que representa.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 895 diz que, enquanto circula, **o título é que vale**, e não a coisa."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Enquanto o título estiver em circulação, **só ele** pode ser dado em **garantia** ou ser alvo de **medidas judiciais** (penhora, apreensão). Os direitos ou mercadorias que ele representa **não** podem ser atingidos **separadamente**.\n\nExemplo: um credor da fazenda quer penhorar a soja guardada no armazém. Enquanto o título da soja circula, a penhora deve recair sobre o título, e não diretamente sobre a soja."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "Para proteger quem comprou o título: se a soja pudesse ser penhorada à parte, o título perderia valor nas mãos do comprador."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Enquanto o título de crédito estiver em circulação:",
+     "alternativas": [
+      "as mercadorias que representa podem ser penhoradas separadamente.",
+      "só ele poderá ser dado em garantia, ou ser objeto de medidas judiciais, e não, separadamente, os direitos ou mercadorias que representa.",
+      "não pode ser dado em garantia.",
+      "as mercadorias podem ser dadas em garantia independentemente do título.",
+      "depende de registro para ser penhorado."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título circulando: garantia e penhora recaem no título, não na coisa."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "cd90f7306b2a",
    "rubrica": "",
@@ -52391,15 +52832,56 @@
    "questoes_ids": [
     "q-ls-42114",
     "q-ls-42115"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-896",
    "slug": "art-896-comentado",
    "rotulo": "Art. 896",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Portador de boa-fé",
+   "resumo": "O título de crédito não pode ser reivindicado do portador que o adquiriu de boa-fé e conforme as normas que disciplinam a sua circulação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 896 protege **quem adquiriu o título corretamente**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Reivindicar** é tomar a coisa de volta de quem está com ela, alegando ser o dono."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "O título **não pode ser reivindicado** do portador que o adquiriu:\n\n- de **boa-fé** (sem saber de problema); e\n- conforme as **normas de circulação** (endosso, tradição etc.).\n\nExemplo: o título de Ana foi furtado de Bruno e endossado a Caio, que pagou por ele sem saber do furto. Bruno não pode tomar o título de Caio."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O título de crédito:",
+     "alternativas": [
+      "pode sempre ser reivindicado pelo antigo dono.",
+      "não pode ser reivindicado do portador que o adquiriu de boa-fé e na conformidade das normas que disciplinam a sua circulação.",
+      "só não pode ser reivindicado se registrado.",
+      "pode ser reivindicado do portador de boa-fé, se o título foi furtado.",
+      "não pode ser reivindicado, ainda que o portador o tenha adquirido de má-fé."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "portador de boa-fé que recebeu o título regularmente não perde o título."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "862b23c5e79f",
    "rubrica": "",
@@ -52408,15 +52890,94 @@
    "questoes_ids": [
     "q-ls-42116",
     "q-ls-42117"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-897",
    "slug": "art-897-comentado",
    "rotulo": "Art. 897",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Aval",
+   "resumo": "O pagamento de título que contenha obrigação de pagar soma determinada pode ser garantido por aval; é vedado o aval parcial.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os arts. 897 a 900 tratam do **aval**, a garantia própria dos títulos de crédito."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Aval:** garantia pessoal dada **no título**: o avalista se obriga a pagar o título.\n- **Avalista:** quem dá o aval.\n- **Avalizado:** quem é garantido pelo aval."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O caput",
+     "partes": [
+      "O pagamento de título com **soma determinada** (valor em dinheiro) pode ser garantido por aval."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O parágrafo único: aval parcial proibido",
+     "partes": [
+      "É **vedado** o aval **parcial** (garantir só uma parte do valor).\n\nAtenção: essa proibição vale para os títulos regidos pelo Código Civil. Leis especiais podem permitir o aval parcial, como a lei da letra de câmbio e da nota promissória, e prevalecem sobre o Código (art. 903)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "4. Aval x fiança",
+     "partes": [
+      {
+       "colunas": [
+        "Ponto",
+        "Aval",
+        "Fiança"
+       ],
+       "linhas": [
+        [
+         "Onde",
+         "No próprio título",
+         "Contrato"
+        ],
+        [
+         "Natureza",
+         "Autônomo",
+         "Acessório"
+        ],
+        [
+         "Benefício de ordem",
+         "Não há",
+         "Há, em regra (art. 827)"
+        ]
+       ]
+      },
+      "Exemplo: o pai de Ana assina como avalista a nota promissória dela. Se Ana não pagar, Caio pode cobrar direto do pai, sem antes cobrar de Ana."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "5. Questão para fixação",
+     "enunciado": "Sobre o aval nos títulos regidos pelo Código Civil, é correto afirmar:",
+     "alternativas": [
+      "é admitido o aval parcial.",
+      "o pagamento de título que contenha obrigação de pagar soma determinada pode ser garantido por aval, vedado o aval parcial.",
+      "o aval é contrato acessório, como a fiança.",
+      "o avalista tem benefício de ordem.",
+      "o aval é dado em documento separado do título."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "aval = garantia no título, de soma determinada; no Código Civil, aval parcial é proibido."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "fe43a207b24b",
    "rubrica": "",
@@ -52426,15 +52987,76 @@
     "q-civil-0107",
     "q-ls-42118",
     "q-ls-42119"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-898",
    "slug": "art-898-comentado",
    "rotulo": "Art. 898",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Forma do aval",
+   "resumo": "O aval deve ser dado no verso ou no anverso do título; no anverso, basta a simples assinatura do avalista; o aval cancelado considera-se não escrito.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 898 trata de **como** se dá o aval."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Anverso:** a frente do título.\n- **Verso:** as costas do título."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. As regras",
+     "partes": [
+      {
+       "colunas": [
+        "Regra",
+        "Detalhe"
+       ],
+       "linhas": [
+        [
+         "Caput",
+         "O aval é dado no **verso ou no anverso** do próprio título"
+        ],
+        [
+         "§ 1º",
+         "No **anverso**, basta a **simples assinatura** do avalista"
+        ],
+        [
+         "§ 2º",
+         "O aval **cancelado** considera-se **não escrito**"
+        ]
+       ]
+      },
+      "Exemplo: o pai de Ana assina na frente da nota, sem escrever nada: é aval. Se assinasse no verso, teria de escrever \"por aval\" (ou expressão equivalente) para não ser confundido com endosso (art. 910, § 1º)."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sobre a forma do aval, é correto afirmar:",
+     "alternativas": [
+      "o aval pode ser dado em documento separado.",
+      "para a validade do aval dado no anverso do título, é suficiente a simples assinatura do avalista, e o aval cancelado considera-se não escrito.",
+      "o aval dado no anverso exige a expressão \"por aval\".",
+      "o aval cancelado continua obrigando o avalista.",
+      "o aval só pode ser dado no verso."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "aval: frente ou verso; na frente, só a assinatura basta; cancelado, é como se não existisse."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "33a3e3611bd2",
    "rubrica": "",
@@ -52447,15 +53069,80 @@
     "q-ls-42123",
     "q-ls-42124",
     "q-ls-42125"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-899",
    "slug": "art-899-comentado",
    "rotulo": "Art. 899",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Posição do avalista",
+   "resumo": "O avalista equipara-se àquele cujo nome indicar ou, na falta, ao emitente ou devedor final; pagando, tem ação de regresso contra o avalizado e coobrigados anteriores; sua responsabilidade subsiste ainda que nula a obrigação do avalizado, salvo vício de forma.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 899 diz **como responde** o avalista."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput: a quem o avalista se equipara",
+     "partes": [
+      "O avalista fica na **mesma posição** de quem ele indicar. Se não indicar ninguém, equipara-se ao **emitente** ou **devedor final**."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O § 1º: direito de regresso",
+     "partes": [
+      "Se pagar, o avalista pode cobrar (**ação de regresso**) do **avalizado** e dos **coobrigados anteriores** a ele."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O § 2º: autonomia do aval",
+     "partes": [
+      "A responsabilidade do avalista **continua** mesmo que a obrigação do avalizado seja **nula**, **salvo** se a nulidade vier de **vício de forma** (defeito no próprio papel).",
+      {
+       "colunas": [
+        "Nulidade da obrigação do avalizado",
+        "O avalista responde?"
+       ],
+       "linhas": [
+        [
+         "Por incapacidade ou vício de consentimento do avalizado",
+         "Sim (autonomia)"
+        ],
+        [
+         "Por vício de forma do título",
+         "Não"
+        ]
+       ]
+      },
+      "Exemplo: a assinatura de Ana na nota foi feita sob coação, e a obrigação dela é anulada. O pai, avalista, continua obrigado. Mas se a nota não tiver a assinatura do emitente (vício de forma), o pai fica livre."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre o avalista, é correto afirmar:",
+     "alternativas": [
+      "na falta de indicação, equipara-se ao primeiro endossante.",
+      "subsiste a sua responsabilidade, ainda que nula a obrigação daquele a quem se equipara, a menos que a nulidade decorra de vício de forma.",
+      "pagando o título, não tem ação de regresso.",
+      "a nulidade da obrigação do avalizado sempre libera o avalista.",
+      "só responde depois de esgotados os bens do avalizado."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "avalista ocupa o lugar do avalizado (ou do emitente); paga e cobra para trás; obrigação do avalizado nula não o libera, salvo vício de forma."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "92f84dc4fcda",
    "rubrica": "",
@@ -52467,15 +53154,49 @@
     "q-ls-42127",
     "q-ls-42128",
     "q-ls-42129"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-900",
    "slug": "art-900-comentado",
    "rotulo": "Art. 900",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Aval posterior ao vencimento",
+   "resumo": "O aval dado depois do vencimento produz os mesmos efeitos do aval dado antes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 900 trata do aval **depois do vencimento**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "O aval dado **depois do vencimento** produz os **mesmos efeitos** do aval dado antes.\n\nExemplo: a nota de Ana venceu e não foi paga. Para ganhar prazo, o pai dela assina como avalista uma semana depois. O aval vale normalmente."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O aval posterior ao vencimento:",
+     "alternativas": [
+      "é nulo.",
+      "produz os mesmos efeitos do anteriormente dado.",
+      "vale como fiança.",
+      "só produz efeitos se o credor concordar por escrito.",
+      "vale apenas pela metade."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "aval depois do vencimento vale igual."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "114e26de7a4a",
    "rubrica": "",
@@ -52484,15 +53205,56 @@
    "questoes_ids": [
     "q-civil-0119",
     "q-lotec-104-018"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-901",
    "slug": "art-901-comentado",
    "rotulo": "Art. 901",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento ao legítimo portador",
+   "resumo": "Fica desonerado o devedor que paga o título ao legítimo portador, no vencimento, sem oposição, salvo se agiu de má-fé; pagando, pode exigir, além do título, quitação regular.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 901 diz quando o devedor **paga bem**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "O devedor fica **liberado** se pagar:\n\n- ao **legítimo portador** (quem aparece como credor no título);\n- **no vencimento**;\n- **sem oposição** (sem que ninguém tenha avisado de problema),\n\n**salvo** se agiu de **má-fé** (sabia que o portador não era o verdadeiro credor)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único",
+     "partes": [
+      "Ao pagar, o devedor pode exigir, além da **entrega do título**, a **quitação regular** (recibo).\n\nExemplo: no vencimento, Caio apresenta a nota a Ana, com endosso regular. Ana paga, pega a nota de volta e um recibo. Está liberada, ainda que depois se descubra que Caio tinha comprado o título de quem o furtou, se Ana não sabia de nada."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Fica validamente desonerado o devedor que paga título de crédito:",
+     "alternativas": [
+      "a qualquer pessoa que o apresente, mesmo de má-fé.",
+      "ao legítimo portador, no vencimento, sem oposição, salvo se agiu de má-fé.",
+      "antes do vencimento, em qualquer caso.",
+      "ao primeiro credor, ainda que o título tenha circulado.",
+      "sem exigir a entrega do título."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "pagou ao portador legítimo, no vencimento, sem oposição e de boa-fé: está livre; peça o título e o recibo."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "5d4019f01cce",
    "rubrica": "",
@@ -52502,15 +53264,83 @@
     "q-ls-42130",
     "q-ls-42131",
     "q-ls-42132"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-902",
    "slug": "art-902-comentado",
    "rotulo": "Art. 902",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Pagamento antecipado e parcial",
+   "resumo": "O credor não é obrigado a receber antes do vencimento, e quem paga antes responde pela validade do pagamento; no vencimento, o credor não pode recusar pagamento, ainda que parcial; no pagamento parcial, além da quitação em separado, outra deve ser firmada no título.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 902 trata do pagamento **antes** do vencimento e do pagamento **parcial**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput: pagamento antecipado",
+     "partes": [
+      "- O credor **não é obrigado** a receber **antes** do vencimento.\n- Quem paga antes **responde pela validade** do pagamento (corre o risco de pagar a quem não devia)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O § 1º: no vencimento, não pode recusar pagamento parcial",
+     "partes": [
+      "**No vencimento**, o credor **não pode recusar** o pagamento, **ainda que parcial**."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O § 2º: dupla quitação",
+     "partes": [
+      "No pagamento parcial, o título continua com o credor (não há tradição). Por isso, além da **quitação em separado** (recibo), deve haver **outra quitação no próprio título**.",
+      {
+       "colunas": [
+        "Momento",
+        "Pagamento total",
+        "Pagamento parcial"
+       ],
+       "linhas": [
+        [
+         "Antes do vencimento",
+         "Credor pode recusar",
+         "Credor pode recusar"
+        ],
+        [
+         "No vencimento",
+         "Credor deve aceitar",
+         "Credor deve aceitar, com quitação no recibo e no título"
+        ]
+       ]
+      },
+      "Exemplo: no vencimento, Ana só tem R$ 12.000 dos R$ 20.000. Caio é obrigado a aceitar, dá um recibo e anota no próprio título \"recebi R$ 12.000\"."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre o pagamento do título de crédito, é correto afirmar:",
+     "alternativas": [
+      "o credor é obrigado a receber o pagamento antes do vencimento.",
+      "no vencimento, não pode o credor recusar pagamento, ainda que parcial.",
+      "no vencimento, o credor pode recusar o pagamento parcial.",
+      "no pagamento parcial, basta a quitação em separado.",
+      "quem paga antes do vencimento não responde pela validade do pagamento."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "antes do vencimento, o credor pode recusar; no vencimento, aceita até o parcial, com recibo e anotação no título."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "160178621b4d",
    "rubrica": "",
@@ -52523,15 +53353,56 @@
     "q-ls-42136",
     "q-ls-42137",
     "q-ls-42138"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-903",
    "slug": "art-903-comentado",
    "rotulo": "Art. 903",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Lei especial prevalece",
+   "resumo": "Salvo disposição diversa em lei especial, os títulos de crédito regem-se pelo Código Civil.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 903 define o **papel do Código** nos títulos de crédito."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Os títulos de crédito seguem o Código Civil, **salvo** se houver **lei especial** com regra diferente."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Na prática",
+     "partes": [
+      "Os títulos mais comuns têm lei própria: **letra de câmbio e nota promissória** (Lei Uniforme de Genebra), **cheque** (Lei 7.357/1985), **duplicata** (Lei 5.474/1968). Para eles, o Código só se aplica no que a lei especial **não tratar**. O Código serve mais aos títulos **atípicos** (sem lei própria).\n\nExemplo: o aval parcial é proibido no Código (art. 897), mas a lei da nota promissória o permite. Numa nota promissória, vale a lei especial."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Os títulos de crédito regem-se:",
+     "alternativas": [
+      "exclusivamente pelo Código Civil.",
+      "pelo disposto no Código Civil, salvo disposição diversa em lei especial.",
+      "exclusivamente pelas leis especiais.",
+      "pelo costume comercial.",
+      "pelo Código de Defesa do Consumidor."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título de crédito: lei especial primeiro; o Código preenche o resto."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "6e84ff67b4a0",
    "rubrica": "",
@@ -52540,15 +53411,82 @@
    "questoes_ids": [
     "q-civil-0108",
     "q-civil-0210"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-904",
    "slug": "art-904-comentado",
    "rotulo": "Art. 904",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Transferência do título ao portador",
+   "resumo": "A transferência do título ao portador se faz por simples tradição.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os arts. 904 a 909 tratam do **título ao portador**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Título ao portador:** o que **não indica o nome** do credor; quem estiver com ele é o credor.\n- **Tradição:** a entrega física."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "O título ao portador se transfere pela **simples entrega**. Não é preciso assinatura nem registro."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Os três modos de circulação",
+     "partes": [
+      {
+       "colunas": [
+        "Título",
+        "Como se transfere"
+       ],
+       "linhas": [
+        [
+         "Ao portador (904)",
+         "Simples entrega"
+        ],
+        [
+         "À ordem (910)",
+         "Endosso + entrega"
+        ],
+        [
+         "Nominativo (922)",
+         "Termo no registro do emitente"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "A transferência de título ao portador se faz:",
+     "alternativas": [
+      "por endosso.",
+      "por simples tradição.",
+      "por termo no registro do emitente.",
+      "por escritura pública.",
+      "por cessão de crédito com notificação do devedor."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título ao portador passa de mão em mão."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "c39aca57f00c",
    "rubrica": "",
@@ -52557,15 +53495,56 @@
    "questoes_ids": [
     "q-ls-42139",
     "q-ls-42140"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-905",
    "slug": "art-905-comentado",
    "rotulo": "Art. 905",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Direito do possuidor do título ao portador",
+   "resumo": "O possuidor do título ao portador tem direito à prestação mediante a simples apresentação ao devedor, ainda que o título tenha entrado em circulação contra a vontade do emitente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 905 diz o que o portador **pode exigir**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "O possuidor do título ao portador recebe a prestação com a **simples apresentação** ao devedor."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único",
+     "partes": [
+      "A prestação é devida **ainda que** o título tenha entrado em circulação **contra a vontade do emitente** (por exemplo, foi furtado do emitente antes de ser entregue a alguém).\n\nExemplo: uma empresa preparou títulos ao portador, que foram furtados do cofre e vendidos a Elisa, de boa-fé. Elisa pode apresentar o título e receber."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O possuidor de título ao portador:",
+     "alternativas": [
+      "precisa provar como adquiriu o título para receber.",
+      "tem direito à prestação nele indicada mediante a sua simples apresentação ao devedor, ainda que o título tenha entrado em circulação contra a vontade do emitente.",
+      "não recebe se o título circulou contra a vontade do emitente.",
+      "só recebe com autorização judicial.",
+      "precisa registrar o título antes de cobrá-lo."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título ao portador: apresentou, recebe, mesmo que tenha circulado contra a vontade do emitente."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "aec1684d00c3",
    "rubrica": "",
@@ -52575,15 +53554,56 @@
     "q-ls-42141",
     "q-ls-42142",
     "q-ls-42143"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-906",
    "slug": "art-906-comentado",
    "rotulo": "Art. 906",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Defesas contra o portador",
+   "resumo": "O devedor só pode opor ao portador do título ao portador exceção fundada em direito pessoal ou em nulidade da sua obrigação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 906 limita as **defesas** do devedor."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Exceção**, aqui, é **defesa**."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "O devedor só pode alegar contra o portador:\n\n- defesa **pessoal** contra **aquele** portador (ex.: o portador também lhe deve e cabe compensação);\n- **nulidade da sua própria obrigação** (ex.: a assinatura dele é falsa).\n\nExemplo: Elisa cobra o título. O devedor não pode alegar problemas que tinha com quem passou o título a Elisa, mas pode alegar que Elisa lhe deve dinheiro."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O devedor do título ao portador só poderá opor ao portador:",
+     "alternativas": [
+      "qualquer defesa que tivesse contra portadores anteriores.",
+      "exceção fundada em direito pessoal, ou em nulidade de sua obrigação.",
+      "nenhuma defesa.",
+      "apenas a falta de pagamento do preço pelo primeiro adquirente.",
+      "defesas relativas ao negócio de origem com o primeiro portador."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "contra o portador, só defesa pessoal com ele ou nulidade da própria obrigação."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "8ad8a5ddc5f7",
    "rubrica": "",
@@ -52592,15 +53612,56 @@
    "questoes_ids": [
     "q-ls-42144",
     "q-ls-42145"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-907",
    "slug": "art-907-comentado",
    "rotulo": "Art. 907",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Título ao portador sem autorização legal",
+   "resumo": "É nulo o título ao portador emitido sem autorização de lei especial.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 907 limita a emissão de títulos ao portador."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "É **nulo** o título ao portador emitido **sem autorização de lei especial**."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "O título ao portador circula sem identificar o credor, o que facilita a sonegação de impostos e a lavagem de dinheiro. Por isso, só pode existir se uma lei permitir.\n\nExemplo: uma empresa resolve emitir \"vales ao portador\" de R$ 10.000 para captar dinheiro, sem lei que autorize. Os títulos são nulos."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O título ao portador emitido sem autorização de lei especial é:",
+     "alternativas": [
+      "válido.",
+      "nulo.",
+      "anulável.",
+      "válido, se registrado.",
+      "válido como título nominativo."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título ao portador só com lei que autorize; sem ela, é nulo."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "36dbba9b595d",
    "rubrica": "",
@@ -52609,15 +53670,56 @@
    "questoes_ids": [
     "q-ls-42146",
     "q-ls-42147"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-908",
    "slug": "art-908-comentado",
    "rotulo": "Art. 908",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Título dilacerado",
+   "resumo": "O possuidor de título dilacerado, mas identificável, pode obter do emitente a substituição, restituindo o primeiro e pagando as despesas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 908 trata do título **rasgado**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Dilacerado** quer dizer rasgado, estragado."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "Se o título está **rasgado, mas ainda identificável**, o possuidor pode pedir ao emitente um **novo**, **devolvendo o estragado** e **pagando as despesas**.\n\nExemplo: o cachorro de Elisa rasgou o título ao meio, mas dá para ler tudo. Ela devolve os pedaços ao emitente, paga a emissão e recebe um novo."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O possuidor de título dilacerado, porém identificável:",
+     "alternativas": [
+      "perde o direito ao crédito.",
+      "tem direito a obter do emitente a substituição do anterior, mediante a restituição do primeiro e o pagamento das despesas.",
+      "obtém novo título sem pagar despesas.",
+      "só pode obter novo título em juízo.",
+      "não pode devolver o título rasgado."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título rasgado mas legível: troca no emitente, devolvendo os pedaços e pagando as despesas."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "4bb56dcf6be3",
    "rubrica": "",
@@ -52626,15 +53728,63 @@
    "questoes_ids": [
     "q-ls-42148",
     "q-ls-42149"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-909",
    "slug": "art-909-comentado",
    "rotulo": "Art. 909",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Perda, extravio ou desapossamento do título",
+   "resumo": "O proprietário que perder, extraviar ou for injustamente desapossado do título pode obter novo título em juízo e impedir o pagamento a outrem; o pagamento feito antes de o devedor saber da ação o exonera, salvo prova de que conhecia o fato.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 909 trata do título **perdido** ou **tomado**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Desapossado** é quem perdeu a posse contra a vontade (furto, roubo)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O caput",
+     "partes": [
+      "O dono que **perdeu**, **extraviou** ou foi **injustamente desapossado** do título pode, **em juízo**:\n\n- obter um **novo título**; e\n- **impedir** que se pague a outra pessoa o capital e os rendimentos."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O parágrafo único",
+     "partes": [
+      "Se o devedor pagou **antes de saber da ação**, está **liberado**, **salvo** se ficar provado que ele **sabia** do fato.\n\nExemplo: o título de Elisa foi furtado. Ela entra com ação e avisa o devedor. Se o devedor, antes do aviso, pagou ao ladrão sem saber de nada, fica liberado. Depois do aviso, não pode pagar a outra pessoa."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "O proprietário que perder ou extraviar título, ou for injustamente desapossado dele:",
+     "alternativas": [
+      "perde o direito ao crédito.",
+      "poderá obter novo título em juízo, bem como impedir sejam pagos a outrem capital e rendimentos, e o pagamento feito antes de o devedor ter ciência da ação o exonera, salvo prova de que conhecia o fato.",
+      "obtém novo título diretamente com o emitente, sem ação.",
+      "pode exigir do devedor novo pagamento, ainda que este tenha pago de boa-fé antes da ação.",
+      "só pode impedir o pagamento dos rendimentos, não do capital."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título perdido ou furtado: ação para obter outro e bloquear o pagamento; o devedor que pagou antes, sem saber, está livre."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "2712c951e031",
    "rubrica": "",
@@ -52645,15 +53795,102 @@
     "q-ls-42151",
     "q-ls-42152",
     "q-ls-42153"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-910",
    "slug": "art-910-comentado",
    "rotulo": "Art. 910",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Endosso",
+   "resumo": "O endosso é lançado pelo endossante no verso ou anverso do título; pode designar o endossatário; no verso, basta a simples assinatura; completa-se com a tradição; o endosso cancelado considera-se não escrito.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os arts. 910 a 920 tratam do **título à ordem** e do **endosso**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Os termos",
+     "partes": [
+      "- **Título à ordem:** o que indica o credor e pode ser transferido por **endosso**.\n- **Endosso:** a assinatura pela qual o credor **transfere** o título a outro.\n- **Endossante:** quem transfere.\n- **Endossatário:** quem recebe.\n- **Endosso em preto:** indica o nome do endossatário (\"pague-se a Caio\").\n- **Endosso em branco:** só a assinatura, sem nome."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. As regras",
+     "partes": [
+      {
+       "colunas": [
+        "Regra",
+        "Detalhe"
+       ],
+       "linhas": [
+        [
+         "Caput",
+         "O endosso é lançado no **verso ou anverso** do título"
+        ],
+        [
+         "§ 1º",
+         "Pode **indicar** o endossatário; **no verso**, basta a **simples assinatura**"
+        ],
+        [
+         "§ 2º",
+         "A transferência se **completa com a entrega** do título"
+        ],
+        [
+         "§ 3º",
+         "Endosso **cancelado**, total ou parcialmente, considera-se **não escrito**"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Assinatura simples: frente ou verso?",
+     "partes": [
+      {
+       "colunas": [
+        "Onde está a assinatura simples",
+        "Significa"
+       ],
+       "linhas": [
+        [
+         "Verso",
+         "**Endosso** (910, § 1º)"
+        ],
+        [
+         "Frente (anverso)",
+         "**Aval** (898, § 1º)"
+        ]
+       ]
+      },
+      "Exemplo: Bruno assina no verso da nota promissória e a entrega a Caio. Caio passa a ser o credor."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre o endosso, é correto afirmar:",
+     "alternativas": [
+      "para a validade do endosso dado no verso do título, é suficiente a simples assinatura do endossante, e a transferência por endosso completa-se com a tradição do título.",
+      "o endosso deve ser feito em documento separado.",
+      "o endosso cancelado continua produzindo efeitos.",
+      "a transferência por endosso dispensa a entrega do título.",
+      "a simples assinatura no anverso é endosso."
+     ],
+     "gabarito": "A"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "assinatura simples no verso = endosso; na frente = aval; endosso se completa com a entrega."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "e87fcc92badc",
    "rubrica": "",
@@ -52666,15 +53903,56 @@
     "q-ls-42157",
     "q-ls-42158",
     "q-ls-42159"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-911",
    "slug": "art-911-comentado",
    "rotulo": "Art. 911",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Legítimo possuidor do título à ordem",
+   "resumo": "É legítimo possuidor o portador do título à ordem com série regular e ininterrupta de endossos, ainda que o último seja em branco; quem paga deve verificar a regularidade da série, mas não a autenticidade das assinaturas.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 911 diz **quem é o dono** do título à ordem."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput: a cadeia de endossos",
+     "partes": [
+      "É **legítimo possuidor** quem tem o título com uma **série regular e ininterrupta** de endossos, **ainda que o último seja em branco**.\n\n**Série regular e ininterrupta** quer dizer: cada endossatário é o endossante seguinte, sem buracos. Bruno endossa a Caio, Caio endossa a Davi, e assim por diante."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O parágrafo único: o que o devedor confere",
+     "partes": [
+      "Quem paga deve conferir a **regularidade da série** de endossos, mas **não** a **autenticidade das assinaturas**.\n\nExemplo: Davi apresenta a nota a Ana. Ana confere: Bruno para Caio, Caio para Davi. A cadeia está certa, então Ana paga. Se a assinatura de Caio era falsificada, Ana não tinha como saber e pagou bem."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Considera-se legítimo possuidor do título à ordem:",
+     "alternativas": [
+      "apenas quem consta como último endossatário em preto.",
+      "o portador com série regular e ininterrupta de endossos, ainda que o último seja em branco, e quem paga deve verificar a regularidade da série, mas não a autenticidade das assinaturas.",
+      "qualquer portador, independentemente dos endossos.",
+      "o portador, desde que quem paga confira a autenticidade de todas as assinaturas.",
+      "apenas o primeiro beneficiário."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "dono do título à ordem = cadeia de endossos sem falhas; quem paga confere a cadeia, não as assinaturas."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "84aca98b4184",
    "rubrica": "",
@@ -52685,15 +53963,71 @@
     "q-ls-42161",
     "q-ls-42162",
     "q-ls-42163"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-912",
    "slug": "art-912-comentado",
    "rotulo": "Art. 912",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Endosso condicional e parcial",
+   "resumo": "Considera-se não escrita no endosso qualquer condição imposta pelo endossante; é nulo o endosso parcial.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 912 trata de dois **defeitos** do endosso."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. As regras",
+     "partes": [
+      {
+       "colunas": [
+        "Endosso",
+        "Efeito"
+       ],
+       "linhas": [
+        [
+         "Com **condição** (\"transfiro se Caio me pagar\")",
+         "A condição é **não escrita**: o endosso vale puro"
+        ],
+        [
+         "**Parcial** (\"transfiro metade do valor\")",
+         "O endosso é **nulo**"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Por quê?",
+     "partes": [
+      "O título circula com segurança só se quem o recebe souber exatamente o que recebeu. Condição e transferência parcial criariam incerteza.\n\nExemplo: Bruno endossa a nota a Caio escrevendo \"desde que Caio me entregue o carro\". A condição é ignorada: Caio é credor do título inteiro."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sobre o endosso, é correto afirmar:",
+     "alternativas": [
+      "o endosso condicional é nulo.",
+      "considera-se não escrita no endosso qualquer condição a que o subordine o endossante, e é nulo o endosso parcial.",
+      "o endosso parcial é válido.",
+      "a condição imposta no endosso deve ser cumprida antes da cobrança.",
+      "o endosso parcial considera-se não escrito."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "condição no endosso é ignorada; endosso parcial é nulo."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "48fa33f865d1",
    "rubrica": "",
@@ -52703,15 +54037,69 @@
     "q-civil-0121",
     "q-ls-42164",
     "q-ls-42165"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-913",
    "slug": "art-913-comentado",
    "rotulo": "Art. 913",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Endosso em branco: o que o endossatário pode fazer",
+   "resumo": "O endossatário de endosso em branco pode completá-lo com o seu nome ou de terceiro, endossar novamente em branco ou em preto, ou transferir o título sem novo endosso.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 913 dá **três opções** a quem recebe um endosso em branco."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. As opções",
+     "partes": [
+      {
+       "colunas": [
+        "Opção",
+        "Efeito"
+       ],
+       "linhas": [
+        [
+         "**Completar** com o próprio nome ou o de terceiro",
+         "O endosso vira em preto"
+        ],
+        [
+         "**Endossar novamente**, em branco ou em preto",
+         "Ele entra na cadeia como endossante"
+        ],
+        [
+         "**Transferir sem novo endosso** (só entregando)",
+         "Ele sai sem assinar"
+        ]
+       ]
+      },
+      "Exemplo: Caio recebeu a nota com endosso em branco de Bruno. Ele pode escrever \"pague-se a Davi\" acima da assinatura de Bruno e entregá-la a Davi, sem assinar. Assim, Caio não entra na cadeia."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O endossatário de endosso em branco pode:",
+     "alternativas": [
+      "apenas cobrar o título, sem transferi-lo.",
+      "mudá-lo para endosso em preto, completando-o com o seu nome ou de terceiro; endossar novamente o título, em branco ou em preto; ou transferi-lo sem novo endosso.",
+      "transferi-lo apenas por novo endosso em preto.",
+      "transferi-lo somente com autorização do endossante.",
+      "completá-lo apenas com o próprio nome."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "endosso em branco: completar, endossar de novo ou só entregar."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "90823155fbe4",
    "rubrica": "",
@@ -52720,15 +54108,79 @@
    "questoes_ids": [
     "q-ls-42166",
     "q-ls-42167"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-914",
    "slug": "art-914-comentado",
    "rotulo": "Art. 914",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Responsabilidade do endossante",
+   "resumo": "Salvo cláusula expressa no endosso, o endossante não responde pelo pagamento do título; se assumir essa responsabilidade, torna-se devedor solidário e, pagando, tem ação de regresso contra os coobrigados anteriores.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 914 diz se o endossante **garante** o pagamento."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput: regra do Código",
+     "partes": [
+      "Pelo Código Civil, **salvo cláusula expressa** no endosso, o endossante **não responde** pelo pagamento. Ele só transfere."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Os parágrafos",
+     "partes": [
+      "- **§ 1º:** se o endossante **assumir** a responsabilidade, torna-se **devedor solidário**.\n- **§ 2º:** se pagar, tem **ação de regresso** contra os **coobrigados anteriores**."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Atenção: lei especial",
+     "partes": [
+      "Na letra de câmbio, na nota promissória e no cheque, a regra é a **contrária**: o endossante **garante** o pagamento, salvo cláusula \"sem garantia\". Pelo art. 903, a lei especial prevalece.",
+      {
+       "colunas": [
+        "Título",
+        "O endossante garante o pagamento?"
+       ],
+       "linhas": [
+        [
+         "Regido só pelo Código",
+         "Não, salvo cláusula expressa"
+        ],
+        [
+         "Letra de câmbio, nota promissória, cheque",
+         "Sim, salvo cláusula em contrário"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Nos títulos regidos pelo Código Civil, ressalvada cláusula expressa em contrário constante do endosso:",
+     "alternativas": [
+      "o endossante responde solidariamente pelo pagamento.",
+      "não responde o endossante pelo cumprimento da prestação constante do título.",
+      "o endossante responde subsidiariamente.",
+      "o endossante responde apenas pela metade.",
+      "o endossante responde se o título for à vista."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "no Código, endossante não garante o pagamento, salvo cláusula; se garantir, é solidário. Nas leis cambiais, é o contrário."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "1ee4c417a95c",
    "rubrica": "",
@@ -52740,15 +54192,56 @@
     "q-ls-42169",
     "q-ls-42170",
     "q-ls-42171"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-915",
    "slug": "art-915-comentado",
    "rotulo": "Art. 915",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Defesas do devedor contra o portador",
+   "resumo": "O devedor só pode opor ao portador as exceções pessoais que tiver com ele, as relativas à forma e ao conteúdo literal do título, à falsidade da própria assinatura, a defeito de capacidade ou de representação na subscrição e à falta de requisito para a ação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 915 lista as **defesas** que o devedor pode usar contra o portador do título à ordem."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. As defesas permitidas",
+     "partes": [
+      "- **pessoais** que tiver com **aquele** portador;\n- relativas à **forma** do título e ao seu **conteúdo literal**;\n- **falsidade** da **própria assinatura**;\n- **defeito de capacidade ou de representação** no momento em que assinou;\n- **falta de requisito** necessário à ação."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O princípio: inoponibilidade das exceções",
+     "partes": [
+      "O devedor **não pode** alegar contra o portador de boa-fé defesas que tinha com **portadores anteriores**. É a **inoponibilidade das exceções**, que decorre da autonomia (art. 916).\n\nExemplo: Ana emitiu a nota para pagar o carro de Bruno, e o carro veio com defeito. Bruno endossou a nota a Caio. Ana não pode recusar o pagamento a Caio alegando o defeito do carro, que é problema dela com Bruno. Mas pode alegar que a assinatura na nota não é dela."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O devedor só poderá opor ao portador do título, além das exceções fundadas nas relações pessoais com ele:",
+     "alternativas": [
+      "qualquer exceção que tivesse contra os portadores anteriores.",
+      "as exceções relativas à forma do título e ao seu conteúdo literal, à falsidade da própria assinatura, a defeito de capacidade ou de representação no momento da subscrição, e à falta de requisito necessário ao exercício da ação.",
+      "apenas a falsidade da assinatura de terceiros.",
+      "o vício do negócio de origem com o primeiro credor.",
+      "nenhuma exceção."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "contra o portador: defesas pessoais com ele, defeitos do próprio título, falsidade da própria assinatura e incapacidade; problemas com credores anteriores, não."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "212257cc352a",
    "rubrica": "",
@@ -52758,15 +54251,49 @@
     "q-ls-42172",
     "q-ls-42173",
     "q-ls-42174"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-916",
    "slug": "art-916-comentado",
    "rotulo": "Art. 916",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Exceções contra portadores anteriores e má-fé",
+   "resumo": "As exceções fundadas em relação do devedor com os portadores anteriores só podem ser opostas ao portador que, ao adquirir o título, agiu de má-fé.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 916 traz a **exceção** à inoponibilidade."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "As defesas que o devedor tinha contra **portadores anteriores** **podem** ser alegadas contra o portador atual **se ele agiu de má-fé** ao adquirir o título.\n\nExemplo: Caio sabia que o carro vendido por Bruno a Ana tinha defeito grave e que Ana não queria pagar. Mesmo assim, aceitou a nota de Bruno. Ana pode alegar o defeito do carro contra Caio."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "As exceções fundadas em relação do devedor com os portadores precedentes:",
+     "alternativas": [
+      "podem ser opostas a qualquer portador.",
+      "somente poderão ser opostas ao portador se este, ao adquirir o título, tiver agido de má-fé.",
+      "nunca podem ser opostas.",
+      "só podem ser opostas se o título for ao portador.",
+      "podem ser opostas ao portador de boa-fé, se o título estiver vencido."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "defesa contra portador anterior só atinge o atual se ele estava de má-fé."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "1645721a2b7b",
    "rubrica": "",
@@ -52775,15 +54302,86 @@
    "questoes_ids": [
     "q-ls-42175",
     "q-ls-42176"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-917",
    "slug": "art-917-comentado",
    "rotulo": "Art. 917",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Endosso-mandato",
+   "resumo": "A cláusula de mandato no endosso confere ao endossatário o exercício dos direitos do título, salvo restrição; ele só endossa novamente como procurador; o endosso-mandato não perde eficácia com a morte ou incapacidade do endossante; o devedor só lhe opõe as exceções que tiver contra o endossante.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 917 trata do **endosso-mandato**, o endosso para **cobrar** em nome de outro."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Endosso-mandato** (ou endosso-procuração) é o endosso com a cláusula \"por procuração\" ou \"para cobrança\". O endossatário **não vira dono** do título: apenas recebe poderes para cobrá-lo em nome do endossante.\n\nExemplo: Caio endossa a nota ao Banco X \"para cobrança\". O banco cobra de Ana e repassa o dinheiro a Caio."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. As regras",
+     "partes": [
+      {
+       "colunas": [
+        "Regra",
+        "Detalhe"
+       ],
+       "linhas": [
+        [
+         "Caput",
+         "O endossatário exerce os **direitos do título**, salvo restrição expressa"
+        ],
+        [
+         "§ 1º",
+         "Só pode endossar de novo **como procurador**, com os mesmos poderes"
+        ],
+        [
+         "§ 2º",
+         "**Não perde eficácia** com a **morte** ou **incapacidade** do endossante"
+        ],
+        [
+         "§ 3º",
+         "O devedor só pode opor ao endossatário as defesas que tem **contra o endossante**"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O ponto do § 3º",
+     "partes": [
+      "Como o banco age em nome de Caio, Ana pode alegar contra o banco as defesas que tem **contra Caio**, mas não defesas pessoais contra o banco."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre o endosso-mandato, é correto afirmar:",
+     "alternativas": [
+      "transfere a propriedade do título ao endossatário.",
+      "perde eficácia com a morte do endossante.",
+      "o devedor pode opor ao endossatário de endosso-mandato somente as exceções que tiver contra o endossante.",
+      "o endossatário pode endossar novamente o título como proprietário.",
+      "o devedor pode opor ao endossatário as exceções pessoais que tiver contra ele."
+     ],
+     "gabarito": "C"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "endosso-mandato: o endossatário cobra em nome do endossante; sobrevive à morte dele; defesas, só as contra o endossante."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "d5ffae935b10",
    "rubrica": "",
@@ -52796,15 +54394,98 @@
     "q-ls-42180",
     "q-ls-42181",
     "q-ls-42182"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-918",
    "slug": "art-918-comentado",
    "rotulo": "Art. 918",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Endosso-penhor",
+   "resumo": "A cláusula de penhor no endosso confere ao endossatário o exercício dos direitos do título; ele só endossa novamente como procurador; o devedor não pode opor-lhe as exceções que tinha contra o endossante, salvo má-fé.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 918 trata do **endosso-penhor**, o endosso para **dar o título em garantia**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Endosso-penhor** (ou endosso-caução) é o endosso com a cláusula \"em garantia\" ou \"valor em penhor\". O título garante uma dívida do endossante com o endossatário.\n\nExemplo: Caio deve R$ 15.000 ao Banco Y e entrega a nota de Ana como garantia, com endosso-penhor. Se Caio não pagar o banco, o banco cobra a nota de Ana."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. As regras",
+     "partes": [
+      {
+       "colunas": [
+        "Regra",
+        "Detalhe"
+       ],
+       "linhas": [
+        [
+         "Caput",
+         "O endossatário exerce os **direitos do título**"
+        ],
+        [
+         "§ 1º",
+         "Só pode endossar de novo **como procurador**"
+        ],
+        [
+         "§ 2º",
+         "O devedor **não pode** opor ao endossatário as defesas que tinha **contra o endossante**, **salvo má-fé**"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Mandato x penhor: a diferença das defesas",
+     "partes": [
+      {
+       "colunas": [
+        "Endosso",
+        "O devedor pode opor as defesas que tinha contra o endossante?"
+       ],
+       "linhas": [
+        [
+         "Mandato (917, § 3º)",
+         "**Sim**, só essas"
+        ],
+        [
+         "Penhor (918, § 2º)",
+         "**Não**, salvo má-fé do endossatário"
+        ]
+       ]
+      },
+      "No endosso-penhor o banco tem **direito próprio** (a garantia), por isso fica protegido como um terceiro de boa-fé."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "Sobre o endosso-penhor, é correto afirmar:",
+     "alternativas": [
+      "o endossatário pode endossar novamente o título como proprietário.",
+      "não pode o devedor opor ao endossatário de endosso-penhor as exceções que tinha contra o endossante, salvo se aquele tiver agido de má-fé.",
+      "o devedor pode opor ao endossatário todas as exceções que tinha contra o endossante.",
+      "o endossatário não exerce os direitos inerentes ao título.",
+      "o endosso-penhor transfere a propriedade do título."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "endosso-penhor: título em garantia; defesas contra o endossante não atingem o endossatário, salvo má-fé."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "935b3467344a",
    "rubrica": "",
@@ -52815,15 +54496,79 @@
     "q-ls-42184",
     "q-ls-42185",
     "q-ls-42186"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-919",
    "slug": "art-919-comentado",
    "rotulo": "Art. 919",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Aquisição sem endosso",
+   "resumo": "A aquisição de título à ordem por meio diverso do endosso tem efeito de cessão civil.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 919 trata do título à ordem transferido **sem endosso**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Cessão civil** (cessão de crédito, art. 286) é a transferência comum de um crédito. Nela, o devedor **pode** opor ao novo credor as defesas que tinha contra o antigo (art. 294)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "Se o título à ordem for adquirido por meio **diferente do endosso** (contrato de cessão, herança), a transferência tem efeito de **cessão civil**, e não de endosso."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. A consequência prática",
+     "partes": [
+      {
+       "colunas": [
+        "Transferência",
+        "O devedor pode opor defesas contra o credor anterior?"
+       ],
+       "linhas": [
+        [
+         "Por endosso",
+         "Não (salvo má-fé, art. 916)"
+        ],
+        [
+         "Por outro meio (cessão civil)",
+         "Sim (art. 294)"
+        ]
+       ]
+      },
+      "Exemplo: Bruno vende o crédito da nota a Caio por contrato escrito, sem endossar. Ana pode alegar contra Caio o defeito do carro que comprou de Bruno."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "4. Questão para fixação",
+     "enunciado": "A aquisição de título à ordem por meio diverso do endosso:",
+     "alternativas": [
+      "tem efeito de endosso.",
+      "tem efeito de cessão civil.",
+      "é nula.",
+      "tem efeito de aval.",
+      "depende de autorização do emitente."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título à ordem sem endosso = cessão civil; o devedor mantém as defesas."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "ae93f3a7a034",
    "rubrica": "",
@@ -52832,15 +54577,49 @@
    "questoes_ids": [
     "q-ls-42187",
     "q-ls-42188"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-920",
    "slug": "art-920-comentado",
    "rotulo": "Art. 920",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Endosso posterior ao vencimento",
+   "resumo": "O endosso posterior ao vencimento produz os mesmos efeitos do anterior.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 920 trata do endosso **depois do vencimento**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "O endosso feito **depois do vencimento** produz os **mesmos efeitos** do endosso feito antes.\n\nExemplo: a nota venceu em março e não foi paga. Em abril, Caio a endossa a Davi. Davi é credor como qualquer endossatário.\n\nAtenção: nas leis cambiais, o endosso **depois do protesto** ou do prazo de protesto tem efeito de cessão civil. É mais um caso em que a lei especial pode mudar a regra (art. 903)."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Pelo Código Civil, o endosso posterior ao vencimento:",
+     "alternativas": [
+      "é nulo.",
+      "produz os mesmos efeitos do anterior.",
+      "tem sempre efeito de cessão civil.",
+      "só vale com autorização do devedor.",
+      "transforma o título em nominativo."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "endosso depois do vencimento vale igual (no Código)."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "20165d309905",
    "rubrica": "",
@@ -52849,15 +54628,49 @@
    "questoes_ids": [
     "q-ls-42189",
     "q-ls-42190"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-921",
    "slug": "art-921-comentado",
    "rotulo": "Art. 921",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Título nominativo",
+   "resumo": "É título nominativo o emitido em favor de pessoa cujo nome conste no registro do emitente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os arts. 921 a 926 tratam do **título nominativo**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Título nominativo** é o emitido em favor de pessoa cujo nome consta no **registro do emitente** (um livro ou sistema em que o emitente anota quem é o dono de cada título).\n\nExemplo: uma companhia emite títulos e anota no seu livro de registro: \"Título nº 15, titular Elisa\". Esse título é nominativo."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "É título nominativo o emitido:",
+     "alternativas": [
+      "sem indicação do credor.",
+      "em favor de pessoa cujo nome conste no registro do emitente.",
+      "com cláusula à ordem.",
+      "em favor do portador.",
+      "por instituição financeira, apenas."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "nominativo = o nome do dono está no registro do emitente."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "0748e4f738af",
    "rubrica": "",
@@ -52866,15 +54679,56 @@
    "questoes_ids": [
     "q-ls-42191",
     "q-ls-42192"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-922",
    "slug": "art-922-comentado",
    "rotulo": "Art. 922",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Transferência do título nominativo",
+   "resumo": "O título nominativo se transfere por termo, no registro do emitente, assinado pelo proprietário e pelo adquirente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 922 diz **como** se transfere o título nominativo."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O termo",
+     "partes": [
+      "**Termo** é uma anotação formal no registro."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. A regra",
+     "partes": [
+      "O título nominativo se transfere por **termo no registro do emitente**, **assinado** pelo **proprietário** e pelo **adquirente**.\n\nExemplo: Elisa vende o título nº 15 a Fábio. Os dois vão à companhia e assinam o termo de transferência no livro de registro."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Transfere-se o título nominativo:",
+     "alternativas": [
+      "por simples tradição.",
+      "mediante termo, em registro do emitente, assinado pelo proprietário e pelo adquirente.",
+      "por endosso em branco.",
+      "por escritura pública.",
+      "por termo assinado apenas pelo adquirente."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "nominativo se transfere por termo no registro, com a assinatura dos dois."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "5a0cb369a224",
    "rubrica": "",
@@ -52883,15 +54737,76 @@
    "questoes_ids": [
     "q-ls-42193",
     "q-ls-42194"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-923",
    "slug": "art-923-comentado",
    "rotulo": "Art. 923",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Endosso do título nominativo",
+   "resumo": "O título nominativo pode ser transferido por endosso com o nome do endossatário, que só tem eficácia perante o emitente após a averbação no registro; o endossatário com série regular de endossos tem direito à averbação; se o título original tiver o nome do primeiro dono, o adquirente pode obter novo título em seu nome.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 923 permite transferir o título nominativo **também por endosso**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O caput",
+     "partes": [
+      "O título nominativo pode ser transferido por **endosso em preto** (com o **nome do endossatário**)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Os parágrafos",
+     "partes": [
+      {
+       "colunas": [
+        "Parágrafo",
+        "Regra"
+       ],
+       "linhas": [
+        [
+         "§ 1º",
+         "O endosso só vale **perante o emitente** depois de **averbado** no registro; o emitente pode exigir prova da **autenticidade** da assinatura do endossante"
+        ],
+        [
+         "§ 2º",
+         "O endossatário com **série regular e ininterrupta** de endossos tem **direito à averbação**, provando a autenticidade de todas as assinaturas"
+        ],
+        [
+         "§ 3º",
+         "Se o título original tiver o **nome do primeiro dono**, o adquirente pode obter **novo título em seu nome**, com registro da nova emissão"
+        ]
+       ]
+      },
+      "**Averbar** é anotar no registro.\n\nExemplo: Elisa endossa o título a Fábio, escrevendo o nome dele. Para a companhia, Fábio só passa a ser o titular depois que o endosso for anotado no livro."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Sobre a transferência do título nominativo por endosso, é correto afirmar:",
+     "alternativas": [
+      "pode ser feita por endosso em branco.",
+      "só tem eficácia perante o emitente uma vez feita a competente averbação em seu registro, podendo o emitente exigir do endossatário que comprove a autenticidade da assinatura do endossante.",
+      "tem eficácia perante o emitente independentemente de averbação.",
+      "o emitente não pode exigir prova da autenticidade das assinaturas.",
+      "o adquirente nunca pode obter novo título em seu nome."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "nominativo por endosso: só com o nome do endossatário, e só vale para o emitente depois de averbado."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "0b3b569aa603",
    "rubrica": "",
@@ -52905,15 +54820,49 @@
     "q-ls-42199",
     "q-ls-42200",
     "q-ls-42201"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-924",
    "slug": "art-924-comentado",
    "rotulo": "Art. 924",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Conversão do título nominativo",
+   "resumo": "Ressalvada proibição legal, o título nominativo pode ser transformado em título à ordem ou ao portador, a pedido do proprietário e à sua custa.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 924 permite **mudar o tipo** do título."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Salvo **proibição legal**, o título nominativo pode virar título **à ordem** ou **ao portador**, a **pedido do proprietário** e **à custa dele**.\n\nAtenção: a transformação em título ao portador continua dependendo de autorização legal (art. 907).\n\nExemplo: Fábio pede à companhia que converta o título nominativo em título à ordem, para poder transferi-lo por endosso sem ir ao registro. Ele paga as despesas."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Ressalvada proibição legal, o título nominativo:",
+     "alternativas": [
+      "não pode ser transformado em outra espécie.",
+      "pode ser transformado em à ordem ou ao portador, a pedido do proprietário e à sua custa.",
+      "pode ser transformado, às custas do emitente.",
+      "só pode ser transformado por ordem judicial.",
+      "transforma-se automaticamente em ao portador após o vencimento."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "nominativo pode virar à ordem ou ao portador, a pedido e à custa do dono, se a lei não proibir."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "c063e533e403",
    "rubrica": "",
@@ -52922,15 +54871,49 @@
    "questoes_ids": [
     "q-ls-42202",
     "q-ls-42203"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-925",
    "slug": "art-925-comentado",
    "rotulo": "Art. 925",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Boa-fé do emitente na transferência",
+   "resumo": "Fica desonerado de responsabilidade o emitente que, de boa-fé, fizer a transferência pelos modos legais.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 925 protege o **emitente** que registra a transferência."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "O emitente que, **de boa-fé**, fizer a transferência pelos **modos legais** (termo ou averbação do endosso) **não responde** se depois se descobrir um problema.\n\nExemplo: a companhia averbou o endosso de Elisa a Fábio, com tudo aparentemente regular. Depois se descobre que a assinatura de Elisa foi falsificada com perfeição. A companhia, que agiu de boa-fé e seguiu a lei, não responde perante Elisa."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O emitente que de boa-fé fizer a transferência do título nominativo pelos modos indicados na lei:",
+     "alternativas": [
+      "responde por qualquer vício da transferência.",
+      "fica desonerado de responsabilidade.",
+      "responde solidariamente com o adquirente.",
+      "responde se a transferência for anulada.",
+      "deve indenizar o antigo titular."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "emitente que registrou de boa-fé, como manda a lei, não responde."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "d0a4a8cdd434",
    "rubrica": "",
@@ -52939,15 +54922,49 @@
    "questoes_ids": [
     "q-ls-42204",
     "q-ls-42205"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-926",
    "slug": "art-926-comentado",
    "rotulo": "Art. 926",
-   "tema": "",
-   "resumo": "",
-   "blocos": [],
+   "tema": "Eficácia dos atos sobre o título nominativo",
+   "resumo": "Qualquer negócio ou medida judicial que tenha por objeto o título nominativo só produz efeito perante o emitente ou terceiros depois de averbado no registro do emitente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 926 exige **registro** para tudo que envolva o título nominativo."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A regra",
+     "partes": [
+      "Qualquer **negócio** (penhor, usufruto) ou **medida judicial** (penhora) sobre o título só produz efeito perante o **emitente** ou **terceiros** depois de **averbado** no registro do emitente.\n\nExemplo: um credor de Fábio penhora o título nominativo dele. Para que a companhia e terceiros fiquem sujeitos à penhora, ela precisa ser anotada no livro de registro."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Qualquer negócio ou medida judicial que tenha por objeto o título nominativo:",
+     "alternativas": [
+      "produz efeito perante todos desde a sua celebração.",
+      "só produz efeito perante o emitente ou terceiros uma vez feita a competente averbação no registro do emitente.",
+      "só produz efeito com registro em cartório de títulos.",
+      "não pode ter por objeto o título nominativo.",
+      "produz efeito perante terceiros, mas não perante o emitente."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "título nominativo: tudo o que o atinge só vale para o emitente e terceiros depois de averbado."
+      }
+     ]
+    }
+   ],
    "juris": [],
    "revisao": "3a12bcec9255",
    "rubrica": "",
@@ -52956,7 +54973,8 @@
    "questoes_ids": [
     "q-ls-42206",
     "q-ls-42207"
-   ]
+   ],
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-927",
