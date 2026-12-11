@@ -342,3 +342,12 @@ button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px cu
 /* 0.68.3: legislação comentada no formato das edições dos informativos, até 3 colunas (Leis | EC e LC | MP) */
 @media (min-width: 1000px) { .tpn-edicoes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .tpn-edicoes .tpi-edicoes__lista--grade { grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr)); }
+
+/* Lido do artigo na página da lei (pedido do Jonatan em 11/12/2026): o card não lido fica neutro (sem a faixa
+   verde do .tpl-lei, que parecia "lido"); só o lido ganha a faixa verde e o fundo leve, no mesmo desenho do app
+   (.law-article.is-read) e dos cards de informativo (.tpi-card.is-lido). A faixa é box-shadow para não mexer no
+   layout ao marcar. O botão lido fica cheio (verde com ✓✓ branco) para a diferença ser clara também no botão. */
+.tpl-art .tpl-lei--card { border-left: 1px solid var(--tpi-linha); transition: box-shadow .15s, background-color .15s; }
+.tpl-art.is-lido .tpl-lei--card { border-color: #c5d8cb; border-left-color: var(--tpi-verde); box-shadow: inset 4px 0 0 var(--tpi-verde); background: linear-gradient(90deg, #eff5f0, #fff 45%); }
+.tpl-art header .tpl-lido[aria-pressed="true"], .tpl-art header .tpl-lido[aria-pressed="true"]:hover { border-color: var(--tpi-verde); background: var(--tpi-verde); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .tpl-art .tpl-lei--card { transition: none; } }
