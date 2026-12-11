@@ -20454,44 +20454,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O devedor tem interesse em pagar, porque só pagando se libera. Quando o credor cria um obstáculo, ou quando não se sabe a quem pagar, a lei dá ao devedor um caminho: depositar a coisa devida em juízo ou em estabelecimento bancário. Esse depósito vale como pagamento e extingue a obrigação. O artigo traz duas condições na expressão final: o depósito precisa ocorrer nos casos legais (as hipóteses do art. 335) e na forma legal (com os requisitos do pagamento válido quanto a pessoas, objeto, modo e tempo, art. 336). Sem elas, o depósito não tem força de pagamento. É o artigo que abre a cadeia da consignação, dos arts. 334 a 345."
+     "texto": "O art. 334 abre os **pagamentos especiais**: formas de extinguir a obrigação diferentes do pagamento comum. A primeira é o **pagamento em consignação**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ana, locadora, recusa sem justa causa o aluguel que Bruno oferece no prazo (art. 335, I). Bruno deposita o valor integral em banco, na forma da lei. O depósito vale como pagamento, e a obrigação se extingue. Julgado procedente, os juros e os riscos cessaram para Bruno desde o depósito (art. 337), e as despesas do depósito ficam com Ana (art. 343). Agora o contraste: Carla deve R$ 10 mil a Diego e, sem que Diego tenha recusado nada nem haja dúvida sobre o credor, deposita R$ 7 mil. Não há caso do art. 335 e falta o objeto integral (art. 336). Julgado improcedente o depósito, os juros e os riscos não cessam para Carla (art. 337), e as despesas correm por conta dela (art. 343)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "334",
-       "Depósito judicial ou em banco, nos casos e forma legais, vale como pagamento e extingue a obrigação"
-      ],
-      [
-       "335",
-       "Os casos: credor que não pode ou, sem justa causa, recusa receber ou dar quitação; que não vai nem manda receber; incapaz, desconhecido, ausente ou em lugar incerto, perigoso ou difícil; dúvida sobre quem deve receber; litígio sobre o objeto"
-      ],
-      [
-       "336",
-       "Requisitos do pagamento válido quanto a pessoas, objeto, modo e tempo"
-      ],
-      [
-       "337 e 343",
-       "Procedente: juros e riscos cessam desde o depósito; despesas do credor. Improcedente: juros e riscos não cessam; despesas do devedor"
-      ],
-      [
-       "338 a 345",
-       "Levantamento (338 a 340), imóvel e coisa incerta (341 e 342), obrigação litigiosa (344 e 345)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que é consignação?",
+     "partes": [
+      "**Consignar** é **depositar** a coisa devida, em juízo ou em banco, quando o devedor **quer pagar e não consegue** (o credor recusa, some, é desconhecido; os casos estão no art. 335).\n\nA ideia é que o devedor tem **direito de pagar**: ele não pode ficar preso à dívida, correndo juros e riscos, só porque o credor não colabora."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que se considera pagamento, com extinção da obrigação, somente o depósito judicial da coisa devida. A lei admite o depósito judicial ou em estabelecimento bancário. Também cai: dizer que o depósito não extingue a obrigação, ou que qualquer depósito vale como pagamento, sem os casos e a forma legais."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 334?",
+     "partes": [
+      "O depósito **considera-se pagamento** e **extingue a obrigação**. Pode ser:\n- **judicial:** feito numa ação de consignação em pagamento;\n- **em estabelecimento bancário:** em dinheiro, numa conta aberta para isso, com aviso ao credor (é a consignação extrajudicial, regulada no CPC, art. 539).\n\n**Nos casos e forma legais:** só nas hipóteses da lei (art. 335) e pelo procedimento previsto.\n\nExemplo: Ana tenta pagar o aluguel a Bruno, que se recusa a receber porque quer um valor maior. Ana deposita o valor devido. Se o depósito for julgado correto, a dívida está paga, e Ana não está em atraso."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "O depósito judicial ou em estabelecimento bancário da coisa devida, nos casos e forma legais:",
+     "alternativas": [
+      "não extingue a obrigação.",
+      "considera-se pagamento e extingue a obrigação.",
+      "só suspende a obrigação.",
+      "depende sempre de aceitação do credor para valer.",
+      "é proibido nas dívidas em dinheiro."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "consignação = depósito da coisa devida, em juízo ou banco; vale como pagamento."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -20503,7 +20501,7 @@
     "q-ls-25060",
     "q-ls-25061"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-335",
@@ -20640,44 +20638,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A consignação é forma de pagamento (art. 334). Por isso, só tem força de pagamento se cumprir os mesmos requisitos que o pagamento cumpriria, em quatro frentes, todas ao mesmo tempo: (1) pessoas: o depósito é feito em favor de quem deve receber; (2) objeto: é exatamente a prestação devida, e o credor não é obrigado a receber prestação diversa (art. 313); (3) modo: sem fracionar o que não se ajustou pagar por partes (art. 314); (4) tempo: no tempo devido. Basta faltar um para o depósito não liberar o devedor. O efeito prático aparece na sentença: o depósito sem os requisitos é julgado improcedente, os juros e os riscos não cessam para o devedor (art. 337), e as despesas do depósito correm por conta dele (art. 343)."
+     "texto": "O art. 336 diz que a consignação precisa cumprir os **mesmos requisitos do pagamento comum**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno deve R$ 10 mil a Ana, que recusa receber. Objeto: Bruno deposita só R$ 7 mil; o depósito não tem força de pagamento. Modo: Bruno deposita R$ 5 mil agora e promete o resto no mês seguinte, sem ajuste de pagamento em partes; também falha. Pessoas: Bruno deposita em favor de Carla, irmã de Ana, que não é a credora; falha. Tempo: o depósito não é feito no tempo devido; falha. Em qualquer desses casos, julgado improcedente o depósito, os juros da dívida continuam correndo contra Bruno, o risco da coisa segue com ele (art. 337), e Bruno paga as despesas do depósito (art. 343)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "334",
-       "Depósito judicial ou em banco, nos casos e forma legais, vale como pagamento e extingue a obrigação"
-      ],
-      [
-       "335",
-       "Os casos: credor que não pode ou, sem justa causa, recusa receber ou dar quitação; que não vai nem manda receber; incapaz, desconhecido, ausente ou em lugar incerto, perigoso ou difícil; dúvida sobre quem deve receber; litígio sobre o objeto"
-      ],
-      [
-       "336",
-       "Requisitos do pagamento válido quanto a pessoas, objeto, modo e tempo"
-      ],
-      [
-       "337 e 343",
-       "Procedente: juros e riscos cessam desde o depósito; despesas do credor. Improcedente: juros e riscos não cessam; despesas do devedor"
-      ],
-      [
-       "338 a 345",
-       "Levantamento (338 a 340), imóvel e coisa incerta (341 e 342), obrigação litigiosa (344 e 345)"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 336?",
+     "partes": [
+      "Para a consignação ter força de pagamento, ela precisa ser correta quanto:\n- **às pessoas:** feita pelo devedor (ou quem pode pagar, art. 304) em favor do verdadeiro credor;\n- **ao objeto:** a coisa devida, inteira (art. 313 e 314);\n- **ao modo:** como foi combinado;\n- **ao tempo:** a dívida tem de estar vencida, ou no prazo combinado.\n\nExemplo: Ana deve R$ 2 mil de aluguel e deposita só R$ 1.500. A consignação não tem força de pagamento: o credor não é obrigado a receber parte (art. 314).\n\nA consignação é só um outro caminho para pagar; não dá ao devedor o direito de pagar menos ou de outro jeito."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, para a consignação ter força de pagamento, basta que o objeto seja o devido, sendo irrelevantes o tempo e o modo. A lei exige os requisitos do pagamento válido quanto às pessoas, ao objeto, ao modo e ao tempo. Também cai: dizer que o depósito a menor libera o devedor."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Para que a consignação tenha força de pagamento:",
+     "alternativas": [
+      "basta o depósito de qualquer valor.",
+      "será necessário que concorram, em relação às pessoas, ao objeto, modo e tempo, todos os requisitos sem os quais não é válido o pagamento.",
+      "basta a recusa do credor.",
+      "o depósito deve ser feito sempre em juízo.",
+      "é dispensado o vencimento da dívida."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "consignação só vale se cumprir tudo o que o pagamento comum exige: pessoas, objeto, modo e tempo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -20689,7 +20678,7 @@
     "q-ls-25068",
     "q-ls-25069"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-337",
@@ -20700,35 +20689,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo traz três regras. (1) Lugar: o depósito se requer no lugar do pagamento. Como a consignação é forma de pagamento (art. 334), ela segue o lugar onde o pagamento deveria ser feito. Em regra, esse lugar é o domicílio do devedor, salvo se as partes convencionarem diversamente, ou se o contrário resultar da lei, da natureza da obrigação ou das circunstâncias (art. 327). Por isso é errado dizer que o depósito se faz, em qualquer caso, no domicílio do credor. (2) Efeitos: assim que o depósito se efetua, cessam para o depositante os juros da dívida e os riscos. O marco é o depósito, e não a sentença. A lógica é a do art. 334: o depósito vale como pagamento, e quem já pagou não deve continuar respondendo por juros nem pelos riscos da coisa. (3) Ressalva: se o depósito for julgado improcedente, os juros e os riscos não cessam para o depositante."
+     "texto": "O art. 337 diz **onde** se faz o depósito e **o que ele produz**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno, que mora em Campinas, deve a Ana 30 sacas de café. O contrato não fixou lugar de pagamento. Ana recusa sem justa causa receber. Lugar: Bruno requer o depósito em Campinas, lugar do pagamento (art. 327), e não na cidade de Ana. Juros: a partir do depósito, deixam de correr juros contra Bruno. Riscos: dias depois, uma enchente destrói as sacas depositadas; julgada procedente a consignação, o risco já não era de Bruno desde o depósito. Ressalva: se a consignação fosse julgada improcedente, Bruno não se beneficiaria da cessação de juros e riscos."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Resultado do depósito",
-      "Juros e riscos (art. 337)",
-      "Despesas (art. 343)"
-     ],
-     "linhas": [
-      [
-       "Julgado procedente",
-       "Cessam para o depositante desde o depósito",
-       "Conta do credor"
-      ],
-      [
-       "Julgado improcedente",
-       "Não cessam para o depositante",
-       "Conta do devedor"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 337?",
+     "partes": [
+      "**Lugar:** o depósito se requer **no lugar do pagamento** (em regra, o domicílio do devedor, art. 327).\n\n**Efeitos:** assim que o depósito é feito, **cessam** para o devedor:\n- os **juros** da dívida;\n- os **riscos** sobre a coisa (se ela se perder depois, o prejuízo não é mais do devedor).\n\n**Salvo se for julgado improcedente.** Se o juiz decidir que a consignação foi indevida (por exemplo, o valor era insuficiente), os efeitos caem, e o devedor responde como se não tivesse depositado.\n\nExemplo: Ana deposita o aluguel correto em 5 de março. A partir daí, não correm juros contra ela. Se o juiz confirmar o depósito, a dívida está paga desde 5 de março."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o depósito em consignação se requer, em qualquer caso, no domicílio do credor. O depósito se requer no lugar do pagamento, que em regra é o domicílio do devedor (art. 327). Também cai: dizer que os juros e os riscos só cessam com a sentença de procedência, quando cessam desde que o depósito se efetua."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Efetuado o depósito em consignação no lugar do pagamento:",
+     "alternativas": [
+      "continuam correndo os juros até a sentença.",
+      "cessam, para o depositante, os juros da dívida e os riscos, salvo se for julgado improcedente.",
+      "os riscos passam ao Estado.",
+      "o devedor continua em mora.",
+      "os juros dobram."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depositou no lugar do pagamento: param os juros e os riscos (salvo improcedência)."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -20740,7 +20729,7 @@
     "q-ls-25070",
     "q-ls-25071"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-338",
@@ -20751,40 +20740,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Enquanto o credor não se manifesta, o depósito ainda é uma decisão só do devedor, e ninguém mais conta com ele. Por isso a lei deixa o devedor desistir: ele pode requerer o levantamento. O preço da desistência está no próprio artigo: (1) ele paga as despesas do depósito; (2) a obrigação subsiste para todas as consequências de direito, como se não tivesse havido depósito. O marco é a declaração do credor de que aceita o depósito ou a impugnação. Depois desse marco, o regime muda (arts. 339 e 340)."
+     "texto": "Os arts. 338 a 340 tratam do **levantamento** do depósito. **Levantar** é retirar o que foi depositado."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno consigna o aluguel que Ana recusou. Antes de Ana aceitar ou impugnar o depósito, Bruno pede o levantamento. Ele pode levantar, pagando as despesas, e a dívida do aluguel continua de pé, com todas as consequências. Se Ana já tivesse aceitado o depósito e concordasse com o levantamento, aplicar-se-ia o art. 340; se o depósito já tivesse sido julgado procedente, o art. 339."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Momento",
-      "Levantamento do depósito"
-     ],
-     "linhas": [
-      [
-       "338",
-       "Antes de o credor aceitar ou impugnar",
-       "O devedor pode levantar, pagando as despesas; a obrigação subsiste"
-      ],
-      [
-       "339",
-       "Depois de julgado procedente",
-       "Só com acordo dos outros devedores e fiadores, ainda que o credor consinta"
-      ],
-      [
-       "340",
-       "Depois de o credor contestar ou aceitar",
-       "Se o credor concorda, perde preferência e garantia; libera quem não anuiu"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 338?",
+     "partes": [
+      "Enquanto o credor **não aceitar** o depósito **nem o impugnar** (contestar), o devedor **pode levantá-lo**.\n\nMas, se o fizer:\n- **paga as despesas** do depósito;\n- a **obrigação continua** com todas as consequências (juros, mora, riscos), como se o depósito não tivesse existido.\n\nExemplo: Ana deposita o aluguel, mas, antes de Bruno se manifestar, se arrepende e retira o dinheiro. A dívida volta a existir, e Ana arca com as despesas."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, se o devedor levantar o depósito antes de o credor aceitá-lo ou impugná-lo, a obrigação se extingue, porque o depósito já valeu como pagamento. Levantado o depósito, a obrigação subsiste para todas as consequências de direito. Também cai: dizer que o devedor pode levantar o depósito a qualquer tempo, mesmo depois de aceito, sem consequências."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Enquanto o credor não declarar que aceita o depósito, ou não o impugnar:",
+     "alternativas": [
+      "o devedor não pode levantá-lo.",
+      "poderá o devedor requerer o levantamento, pagando as despesas, e subsistindo a obrigação para todas as consequências de direito.",
+      "o depósito vale como pagamento definitivo.",
+      "o credor perde o direito ao crédito.",
+      "o devedor pode levantá-lo e fica livre da obrigação."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "antes de o credor aceitar ou impugnar, o devedor pode retirar o depósito, pagando as despesas, e a dívida volta."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -20796,7 +20780,7 @@
     "q-ls-25072",
     "q-ls-25073"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-339",
@@ -20807,44 +20791,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Julgado procedente, o depósito vale como pagamento e extingue a obrigação (art. 334). Essa extinção aproveita também aos outros devedores e aos fiadores. Por isso, o levantamento deixa de ser assunto só entre devedor e credor: o consentimento do credor não basta, e o devedor precisa também do acordo dos outros devedores e dos fiadores. Sem esse acordo, não há levantamento."
+     "texto": "O art. 339 trata do levantamento **depois** que o juiz confirma o depósito."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno deve R$ 20 mil a Ana, com Carlos como fiador. Bruno consigna, e o depósito é julgado procedente. Depois, Bruno e Ana combinam que ele retire o dinheiro. Não basta: Carlos também precisa concordar. Se Carlos concorda, o levantamento pode ocorrer; se não concorda, Bruno não levanta."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Momento",
-      "Levantamento do depósito"
-     ],
-     "linhas": [
-      [
-       "338",
-       "Antes de o credor aceitar ou impugnar",
-       "O devedor pode levantar, pagando as despesas; a obrigação subsiste"
-      ],
-      [
-       "339",
-       "Depois de julgado procedente",
-       "Só com acordo dos outros devedores e fiadores, ainda que o credor consinta"
-      ],
-      [
-       "340",
-       "Depois de o credor contestar ou aceitar",
-       "Se o credor concorda, perde preferência e garantia; libera quem não anuiu"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 339?",
+     "partes": [
+      "**Julgado procedente** o depósito (o juiz decide que a consignação estava correta), o devedor **não pode mais levantá-lo**, **mesmo que o credor concorde**, a não ser com o acordo dos **outros devedores e fiadores**.\n\nA razão: com a sentença, a dívida está extinta, e os codevedores e fiadores ficaram livres. Se o devedor retirasse o dinheiro, a dívida \"renasceria\" e prejudicaria essas pessoas. Por isso elas precisam concordar.\n\nExemplo: Carla deposita a dívida que tinha com Diego, garantida pela fiança de Elisa. O juiz julga o depósito procedente. Carla e Diego não podem combinar o levantamento sem a concordância de Elisa."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 339: o foco é o devedor; depois da procedência, ele não pode levantar o depósito, embora o credor consinta, senão de acordo com os outros devedores e fiadores. Art. 340: o foco é o credor que, depois de contestar a lide ou aceitar o depósito, aquiesce no levantamento; ele perde a preferência e a garantia sobre a coisa consignada, e os codevedores e fiadores que não anuíram ficam desobrigados desde logo."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Julgado procedente o depósito, o devedor:",
+     "alternativas": [
+      "pode levantá-lo livremente.",
+      "já não poderá levantá-lo, embora o credor consinta, senão de acordo com os outros devedores e fiadores.",
+      "pode levantá-lo com a concordância apenas do credor.",
+      "pode levantá-lo pagando multa.",
+      "pode levantá-lo depois de um ano."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, julgado procedente o depósito, basta o consentimento do credor para o devedor levantá-lo, ainda que o fiador não tenha sido ouvido. A lei exige também o acordo dos outros devedores e fiadores."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "depósito confirmado pelo juiz só se retira com o acordo dos outros devedores e fiadores."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -20856,7 +20831,7 @@
     "q-ls-25074",
     "q-ls-25075"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-340",
@@ -20867,44 +20842,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O artigo se aplica quando três fatos se somam: (1) o credor contestou a lide ou aceitou o depósito; (2) depois disso, concordou com o levantamento pelo devedor; (3) há codevedores ou fiadores, para a segunda consequência. Antes do primeiro passo, a situação é a do art. 338: o devedor pode levantar sozinho. A lógica está aí: depois que o credor aceita ou contesta, o depósito deixa de ser uma decisão só do devedor. A coisa depositada passa a servir ao pagamento, e os codevedores e fiadores contam com ela. Se o credor permite que o devedor a retire, ele abre mão disso por conta própria e não pode piorar a posição de quem não concordou. Por isso sofre duas consequências: (a) perde a preferência e a garantia que lhe competiam com respeito à coisa consignada; (b) os codevedores e fiadores que não anuíram ficam desobrigados de imediato. Quem anuiu com o levantamento não se beneficia da liberação."
+     "texto": "O art. 340 trata do credor que, **depois de contestar ou aceitar** o depósito, **concorda** que o devedor o retire."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno deve 50 sacas de soja a Ana. Diego é codevedor, e Carlos é fiador. Bruno deposita as sacas em consignação, e Ana aceita o depósito (ou contesta a ação). Depois, Ana concorda que Bruno retire as sacas. Primeira consequência: Ana perde a preferência e a garantia que tinha sobre aquelas sacas. Segunda consequência: Diego e Carlos, que não anuíram, ficam desobrigados desde logo. Se Carlos tivesse concordado com o levantamento, a liberação não o alcançaria."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Momento",
-      "Levantamento do depósito"
-     ],
-     "linhas": [
-      [
-       "338",
-       "Antes de o credor aceitar ou impugnar",
-       "O devedor pode levantar, pagando as despesas; a obrigação subsiste"
-      ],
-      [
-       "339",
-       "Depois de julgado procedente",
-       "Só com acordo dos outros devedores e fiadores, ainda que o credor consinta"
-      ],
-      [
-       "340",
-       "Depois de o credor contestar ou aceitar",
-       "Se o credor concorda, perde preferência e garantia; libera quem não anuiu"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 340?",
+     "partes": [
+      "Esse credor:\n- **perde a preferência e a garantia** que tinha sobre a coisa consignada;\n- e os **codevedores e fiadores** que não concordaram ficam **imediatamente liberados**.\n\nExemplo: Diego aceitou o depósito de Carla, mas depois concorda que ela o retire. Elisa, a fiadora, não foi consultada. Elisa fica livre da fiança. E, se o depósito era de um bem sobre o qual Diego tinha garantia, ele a perde.\n\nA lógica é a mesma do art. 339: o acordo entre credor e devedor não pode prejudicar quem não participou dele."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 339: depois da procedência, o problema é do devedor, que não pode levantar o depósito, embora o credor consinta, senão de acordo com os outros devedores e fiadores. Art. 340: o foco é o credor que, já tendo contestado ou aceitado o depósito, concorda com o levantamento; a consequência recai sobre ele."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O credor que, depois de aceitar o depósito, aquiescer no levantamento:",
+     "alternativas": [
+      "mantém todas as garantias.",
+      "perderá a preferência e a garantia que lhe competiam com respeito à coisa consignada, ficando desobrigados os codevedores e fiadores que não tenham anuído.",
+      "pode cobrar dos fiadores o valor integral.",
+      "recebe juros em dobro.",
+      "só perde a garantia se houver sentença."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, se o credor, depois de aceitar o depósito, concorda com o levantamento, os fiadores que não anuíram continuam obrigados. Eles ficam desobrigados de imediato. Também cai: dizer que o credor mantém a preferência e a garantia sobre a coisa consignada."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "credor que concorda com o levantamento perde a garantia sobre a coisa e libera fiadores e codevedores que não concordaram."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -20916,7 +20882,7 @@
     "q-ls-25076",
     "q-ls-25077"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-341",
@@ -20927,20 +20893,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A regra geral é que o depósito se requer no lugar do pagamento (art. 337). Quando a coisa é um imóvel, ou um corpo certo que deve ser entregue no mesmo lugar onde está, ela não sai dali. O pagamento de imóvel, aliás, se faz no lugar onde situado o bem (art. 328). Por isso o artigo dá ao devedor um passo próprio: citar o credor para vir ou mandar receber a coisa, sob pena de ela ser depositada. Se o credor, citado, não vem nem manda receber, a coisa é depositada, e o depósito, feito nos casos e forma legais, vale como pagamento (art. 334). O art. 342 remete a este artigo: na coisa incerta, depois da escolha, procede-se como aqui."
+     "texto": "O art. 341 trata da consignação de **coisa que não se transporta** até o juízo."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno vendeu a Ana uma fazenda e um trator que deve ser entregue na própria fazenda. Ana não aparece para receber. Bruno cita Ana para vir ou mandar receber. Ana, citada, não comparece nem manda ninguém. A fazenda e o trator são depositados, e o depósito vale como pagamento: a obrigação de Bruno se extingue (art. 334). Bruno não precisa levar nada até a cidade de Ana."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 341?",
+     "partes": [
+      "Se a coisa devida é um **imóvel** ou um **corpo certo** (coisa individualizada) que deve ser entregue **no lugar onde está**, o devedor pode **citar o credor** para vir ou mandar buscá-la, **sob pena de ser depositada**.\n\nExemplo: Fábio vendeu a Gisele uma fazenda e deve entregá-la. Gisele não aparece para receber. Fábio cita Gisele para receber a fazenda; se ela não vier, a fazenda será depositada.\n\nNão teria sentido \"levar\" a fazenda até o fórum. Por isso o procedimento é chamar o credor."
+     ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 337 e 342",
-     "texto": "Art. 337: o depósito se requer no lugar do pagamento, e, assim que se efetua, cessam para o depositante os juros e os riscos, salvo improcedência. Art. 341: para imóvel ou corpo certo entregue onde está, o devedor cita o credor para vir ou mandar receber, sob pena de depósito. Art. 342: se a escolha da coisa indeterminada cabia ao credor, ele é citado para escolher; se não escolhe, perde o direito, o devedor escolhe e se procede como no art. 341."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Se a coisa devida for imóvel ou corpo certo que deva ser entregue no mesmo lugar onde está:",
+     "alternativas": [
+      "o devedor deve transportá-la até o juízo.",
+      "poderá o devedor citar o credor para vir ou mandar recebê-la, sob pena de ser depositada.",
+      "a consignação é impossível.",
+      "o credor perde o direito à coisa.",
+      "a obrigação se converte em dinheiro."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o imóvel devido deve ser levado ao lugar do domicílio do credor para ser consignado, ou que o credor citado que não vem receber impede o depósito."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "imóvel ou corpo certo: o devedor cita o credor para buscar, sob pena de depósito."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -20951,7 +20932,7 @@
    "questoes_ids": [
     "q-ls-25078"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-342",
@@ -20962,15 +20943,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na obrigação de coisa incerta em que a escolha cabe ao credor (art. 244), o devedor não pode consignar sem que a coisa esteja definida. Por isso cita o credor para escolher. Se o credor não escolher, perde o direito, e o devedor escolhe e deposita a coisa; a partir daí, segue-se o art. 341."
+     "texto": "O art. 342 trata da consignação de **coisa incerta** (indicada pelo gênero e pela quantidade, art. 243)."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno deve entregar a Ana 10 bois, à escolha dela. Ana não escolhe. Citada, se continuar inerte, perde o direito, e Bruno escolhe os bois e os deposita."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 342?",
+     "partes": [
+      "**Se a escolha cabe ao credor:** ele é **citado para escolher**. Se não escolher, **perde o direito de escolha**, e será depositada a coisa que o **devedor** escolher.\n\n**Feita a escolha pelo devedor:** segue-se o art. 341 (cita-se o credor para vir buscar, sob pena de depósito).\n\nExemplo: Hugo deve a Íris 50 sacas de café, e o contrato dá a Íris o direito de escolher quais. Íris não aparece para escolher. Hugo a cita; se ela continuar inerte, Hugo escolhe as sacas e as deposita."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, se o credor citado não escolher, a obrigação se extingue."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Se a escolha da coisa indeterminada competir ao credor, na consignação:",
+     "alternativas": [
+      "o devedor não pode consignar.",
+      "será ele citado para esse fim, sob cominação de perder o direito e de ser depositada a coisa que o devedor escolher.",
+      "o juiz fará a escolha sempre.",
+      "a obrigação se extingue.",
+      "o devedor deve depositar a melhor coisa."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "escolha do credor na consignação de coisa incerta: ele é citado para escolher; se não escolher, escolhe o devedor."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -20982,7 +20983,7 @@
     "q-ls-25079",
     "q-ls-25080"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-343",
@@ -20993,35 +20994,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "A despesa segue o resultado do depósito. O critério é só o resultado, e não quem deu causa à consignação: procedente o depósito, as despesas correm à conta do credor, mesmo nas hipóteses do art. 335 em que ele não criou o obstáculo (credor desconhecido, dúvida sobre quem deve receber, litígio); improcedente, correm à conta do devedor, que consignou sem razão (por exemplo, o credor recusou com justa causa uma prestação incompleta, ou faltou algum requisito do art. 336). O mesmo resultado decide os juros e os riscos: na procedência, cessam para o depositante desde o depósito; na improcedência, não (art. 337)."
+     "texto": "O art. 343 diz **quem paga as despesas** da consignação."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Procedência: Ana recusa sem justa causa o aluguel que Bruno oferece no prazo. Bruno consigna, e o depósito é julgado procedente. As despesas do depósito ficam com Ana. Improcedência: Carla deve R$ 10 mil a Diego, oferece só R$ 7 mil, e Diego recusa. Carla consigna os R$ 7 mil, e o depósito é julgado improcedente, porque a recusa tinha justa causa. As despesas ficam com Carla."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Resultado do depósito",
-      "Despesas (art. 343)",
-      "Juros e riscos (art. 337)"
-     ],
-     "linhas": [
-      [
-       "Julgado procedente",
-       "Conta do credor",
-       "Cessam para o depositante desde o depósito"
-      ],
-      [
-       "Julgado improcedente",
-       "Conta do devedor",
-       "Não cessam para o depositante"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 343?",
+     "partes": [
+      "- **depósito julgado procedente:** as despesas são do **credor**, porque foi ele quem obrigou o devedor a consignar;\n- **depósito julgado improcedente:** as despesas são do **devedor**, porque consignou sem razão.\n\nExemplo: Ana consignou o aluguel porque Bruno se recusou a receber sem motivo. O juiz dá razão a Ana. Bruno paga as despesas."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que as despesas do depósito correm à conta do credor em qualquer caso, porque ele deu causa à consignação. Se o depósito for julgado improcedente, as despesas correm à conta do devedor. Também cai a versão inversa: dizer que correm sempre por conta do devedor, que é quem requer o depósito."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "As despesas com o depósito, quando julgado procedente, correrão à conta:",
+     "alternativas": [
+      "do devedor.",
+      "do credor.",
+      "do Estado.",
+      "de ambos, em partes iguais.",
+      "dos fiadores."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "consignação procedente, despesas do credor; improcedente, do devedor."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21033,7 +21034,7 @@
     "q-ls-25081",
     "q-ls-25082"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-344",
@@ -21044,49 +21045,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quando pende litígio sobre o objeto do pagamento, o devedor não sabe quem vai ser reconhecido como credor. A lei o protege: a consignação é hipótese prevista no art. 335, V, e o art. 344 diz que, consignando, ele se exonera. Se preferir pagar diretamente a um dos pretendidos credores, a escolha tem um preço, mas só se reunidos dois fatos: (1) ele paga a um dos pretendidos credores; (2) tem conhecimento do litígio. Nesse caso assume o risco do pagamento: se o outro vencer, pode ter de pagar de novo. A ressalva do conhecimento é a chave da regra."
+     "texto": "O art. 344 trata da dívida **disputada** por mais de uma pessoa."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ana e Carla, irmãs, disputam em juízo quem herdou o crédito contra Bruno. Bruno sabe da disputa. Caminho seguro: Bruno consigna o valor e se exonera. Caminho arriscado: Bruno paga a Ana; se Carla vencer o litígio, Bruno pode ter de pagar outra vez a Carla. Se a dívida vencer durante a disputa, qualquer das duas pode também requerer a consignação (art. 345)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Situação",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "335, IV",
-       "Dúvida sobre quem deva legitimamente receber",
-       "Cabe consignação"
-      ],
-      [
-       "335, V",
-       "Litígio pendente sobre o objeto do pagamento",
-       "Cabe consignação"
-      ],
-      [
-       "344",
-       "Devedor de obrigação litigiosa",
-       "Exonera-se consignando; se paga a um litigante, ciente do litígio, assume o risco"
-      ],
-      [
-       "345",
-       "Dívida vence com litígio entre credores que se excluem",
-       "Qualquer credor pode requerer a consignação"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 344?",
+     "partes": [
+      "**Obrigação litigiosa** é aquela em que há um **processo** discutindo quem é o verdadeiro credor.\n\nO devedor **se exonera consignando**. Mas, se **pagar a um dos supostos credores sabendo do litígio**, **assume o risco**: se esse não for o credor verdadeiro, terá de pagar de novo.\n\nExemplo: Jorge e Kátia disputam na Justiça quem herdou um crédito contra Lúcio. Lúcio sabe do processo. Se pagar a Jorge e Kátia ganhar, terá de pagar de novo a Kátia. O caminho seguro é consignar e deixar que o vencedor levante o depósito."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 335, IV: há dúvida sobre quem deva legitimamente receber, sem litígio pendente (por exemplo, parentes do credor morto disputam o recebimento). Art. 335, V, e art. 344: já pende litígio sobre o objeto do pagamento; o devedor se exonera consignando e, se paga a um litigante sabendo do litígio, assume o risco. Nos dois casos cabe consignação; o que separa é a existência de litígio pendente."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O devedor de obrigação litigiosa:",
+     "alternativas": [
+      "pode pagar a qualquer dos pretendidos credores sem risco.",
+      "exonerar-se-á mediante consignação, mas, se pagar a qualquer dos pretendidos credores, tendo conhecimento do litígio, assumirá o risco do pagamento.",
+      "deve aguardar o fim do processo sem pagar.",
+      "paga sempre ao autor da ação.",
+      "fica dispensado de pagar."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o devedor de obrigação litigiosa se exonera pagando a qualquer dos pretendidos credores, mesmo ciente do litígio. Ele se exonera mediante consignação; pagando a um deles com conhecimento do litígio, assume o risco. Também cai: dizer que, pendendo litígio, não cabe consignação."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "dívida disputada: consigne; pagar a um dos disputantes sabendo do litígio é por sua conta e risco."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21098,7 +21085,7 @@
     "q-ls-25083",
     "q-ls-25084"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-345",
@@ -21109,45 +21096,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Em regra, quem toma a iniciativa da consignação é o devedor. O artigo abre a iniciativa também aos credores, com dois requisitos: (1) a dívida vence; (2) pende litígio entre credores que se pretendem mutuamente excluir. Presentes os dois, qualquer deles pode requerer a consignação. A finalidade decorre do texto: vencida a dívida, nenhum dos credores em disputa precisa esperar que o devedor decida o que fazer; o valor fica depositado até que se decida quem tem direito a ele. O artigo completa o art. 335, V (o litígio é hipótese de consignação) e o art. 344 (o devedor que paga a um litigante, sabendo do litígio, assume o risco)."
+     "texto": "O art. 345 traz uma situação curiosa: a consignação **pedida pelo credor**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Ana e Carla disputam em juízo quem é credora de Bruno. A dívida vence durante o processo. Carla requer a consignação, e o valor fica depositado. Decidido o litígio, quem vencer é quem tem direito ao valor depositado. Se Bruno, em vez disso, tivesse pago a Ana sabendo da disputa, assumiria o risco de pagar de novo caso Carla vencesse (art. 344)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Situação",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "335, IV",
-       "Dúvida sobre quem deva legitimamente receber",
-       "Cabe consignação"
-      ],
-      [
-       "335, V",
-       "Litígio pendente sobre o objeto do pagamento",
-       "Cabe consignação"
-      ],
-      [
-       "344",
-       "Devedor de obrigação litigiosa",
-       "Exonera-se consignando; se paga a um litigante, ciente do litígio, assume o risco"
-      ],
-      [
-       "345",
-       "Dívida vence com litígio entre credores que se excluem",
-       "Qualquer credor pode requerer a consignação"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 345?",
+     "partes": [
+      "Se a dívida vence enquanto **credores que se excluem** (cada um diz ser o único credor) disputam o crédito, **qualquer um deles** pode **requerer a consignação**.\n\nExemplo: Jorge e Kátia disputam o crédito contra Lúcio, e a dívida vence. Lúcio não faz nada. Kátia pode pedir que Lúcio deposite o valor em juízo. Assim, o dinheiro fica garantido para quem vencer a disputa."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, vencida a dívida e pendendo litígio entre credores que se pretendem mutuamente excluir, somente o devedor pode requerer a consignação. Nesse caso, qualquer dos credores pode requerê-la."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Se a dívida se vencer, pendendo litígio entre credores que se pretendem mutuamente excluir:",
+     "alternativas": [
+      "somente o devedor pode requerer a consignação.",
+      "poderá qualquer deles requerer a consignação.",
+      "a dívida se extingue.",
+      "o devedor deve pagar ao credor mais antigo.",
+      "o juiz deve suspender o vencimento."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "credores em disputa sobre dívida vencida: qualquer deles pode pedir a consignação."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21159,7 +21136,7 @@
     "q-ls-25085",
     "q-ls-25086"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-346",
@@ -21170,48 +21147,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na sub-rogação, quem paga a dívida de outro toma o lugar do credor pago e recebe todos os seus direitos, ações, privilégios e garantias contra o devedor principal e os fiadores (art. 349). No art. 346, isso acontece de pleno direito, isto é, por força de lei, sem acordo com o credor. Em cada inciso, quem paga tem um interesse próprio no pagamento, e a lei lhe dá a posição do credor pago. Inciso I: um credor paga a dívida que o devedor comum tem com outro credor; assim passa a ter também o crédito pago, com as garantias dele. Inciso II: o adquirente do imóvel hipotecado paga ao credor hipotecário, e o terceiro paga para não ser privado de direito sobre imóvel; os dois pagam para proteger seu direito sobre o imóvel. Inciso III: o terceiro interessado, que era ou podia ser obrigado pela dívida, no todo ou em parte, como o fiador, paga a dívida. Em todos os casos há um limite: na sub-rogação legal, o sub-rogado só exerce os direitos do credor até a soma que desembolsou para desobrigar o devedor (art. 350)."
+     "texto": "Os arts. 346 a 351 tratam do **pagamento com sub-rogação**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: Bruno deve a Ana, credora quirografária, e ao banco, credor hipotecário. Ana paga ao banco a dívida de Bruno e se sub-roga, de pleno direito, nos direitos do banco, inclusive a hipoteca. Inciso II: Carla compra de Bruno uma casa hipotecada ao banco e paga o credor hipotecário para que a casa não seja executada; ela se sub-roga nos direitos do banco contra Bruno. Na segunda parte do inciso, Diego, que tem direito sobre um imóvel de Bruno, paga a dívida para não ser privado desse direito, e também se sub-roga. Inciso III: Eva, fiadora de Bruno, paga a dívida dele e se sub-roga nos direitos do credor. Limite do art. 350: se Eva quitou uma dívida de R$ 10 mil pagando R$ 8 mil, com desconto obtido do credor, só pode cobrar de Bruno R$ 8 mil."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "346",
-       "Sub-rogação legal, de pleno direito, em três casos (I a III)"
-      ],
-      [
-       "347",
-       "Sub-rogação convencional: cláusula expressa (I e II)"
-      ],
-      [
-       "348",
-       "Ao caso do art. 347, I, aplicam-se as regras da cessão do crédito"
-      ],
-      [
-       "349",
-       "O novo credor recebe direitos, ações, privilégios e garantias do primitivo"
-      ],
-      [
-       "350",
-       "Na sub-rogação legal, só até a soma desembolsada"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que é sub-rogação?",
+     "partes": [
+      "**Sub-rogar** é **colocar no lugar**. Na sub-rogação, **um terceiro paga a dívida** e **ocupa o lugar do credor**, com os mesmos direitos e garantias. Para o credor original, a dívida está paga. Para o devedor, não: ele continua devendo, agora ao terceiro."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Terceiro interessado que paga (art. 346, III): sub-roga-se de pleno direito. Terceiro não interessado que paga em seu próprio nome (art. 305): tem direito a reembolsar-se do que pagar, mas não se sub-roga. Sub-rogação legal (art. 346): decorre da lei, sem acordo. Sub-rogação convencional (art. 347): depende de transferência ou condição expressa."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 346: sub-rogação legal",
+     "partes": [
+      "A sub-rogação é **legal** (decorre da própria lei, **de pleno direito**, sem precisar de acordo) em favor:\n\n**I. Do credor que paga a dívida do devedor comum.** Exemplo: Mara e Nilo são credores de Otto. O crédito de Nilo tem hipoteca e vai levar o imóvel a leilão num momento ruim. Mara paga Nilo para assumir o lugar dele e controlar a cobrança.\n\n**II. Do adquirente do imóvel hipotecado que paga ao credor hipotecário, e do terceiro que paga para não perder direito sobre imóvel.** Quem comprou uma casa hipotecada e paga a dívida para liberá-la passa a ser credor do vendedor.\n\n**III. Do terceiro interessado que paga dívida pela qual era ou podia ser obrigado.** É o caso do **fiador**: se paga a dívida do afiançado, assume o lugar do credor contra ele."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a sub-rogação legal opera-se em favor do terceiro não interessado que paga a dívida em nome próprio. Ela é do terceiro interessado, que era ou podia ser obrigado pela dívida (inciso III); o não interessado só tem direito a reembolso. Também cai: dizer que a sub-rogação legal depende de acordo com o credor, ou que o sub-rogado legal cobra o valor integral do crédito mesmo tendo pago menos (art. 350)."
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "A sub-rogação opera-se, de pleno direito, em favor:",
+     "alternativas": [
+      "de qualquer terceiro não interessado que paga em nome próprio.",
+      "do terceiro interessado que paga a dívida pela qual era ou podia ser obrigado, no todo ou em parte.",
+      "somente do fiador que obtém autorização do devedor.",
+      "do credor que recebe parte da dívida.",
+      "do devedor que paga a própria dívida."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sub-rogação legal: credor que paga a outro credor do mesmo devedor; quem paga a hipoteca do imóvel que adquiriu; terceiro interessado (como o fiador) que paga."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21224,7 +21195,7 @@
     "q-ls-25088",
     "q-ls-25089"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-347",
@@ -21235,53 +21206,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Fora dos casos do art. 346, a sub-rogação pode nascer da vontade. Por isso se chama convencional. São duas hipóteses, e as duas exigem manifestação expressa. Inciso I: (1) o credor recebe o pagamento de um terceiro; (2) e expressamente lhe transfere todos os seus direitos. O acordo é entre o credor e o terceiro. Inciso II: (1) um terceiro empresta ao devedor a quantia precisa para solver a dívida; (2) sob a condição expressa de ficar o mutuante sub-rogado nos direitos do credor satisfeito. O acordo é entre o devedor e quem empresta. Se falta a transferência expressa (inciso I) ou a condição expressa no empréstimo (inciso II), não há sub-rogação convencional. Feita a sub-rogação, o novo credor recebe os direitos, ações, privilégios e garantias do primitivo (art. 349)."
+     "texto": "O art. 347 trata da sub-rogação **convencional**: a que nasce de um **acordo**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Inciso I: Bruno deve R$ 30 mil a Ana. Carla, que não tem interesse na dívida, paga Ana. No recibo, Ana declara que transfere a Carla todos os seus direitos contra Bruno. Carla se sub-roga por convenção. Inciso II: Bruno deve R$ 50 mil ao banco, com hipoteca. Diego empresta a Bruno os R$ 50 mil para quitar a dívida, com cláusula expressa de que ficará sub-rogado nos direitos do banco. Pago o banco, Diego assume os direitos dele, inclusive a hipoteca."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "346",
-       "Sub-rogação legal, de pleno direito, em três casos (I a III)"
-      ],
-      [
-       "347",
-       "Sub-rogação convencional: cláusula expressa (I e II)"
-      ],
-      [
-       "348",
-       "Ao caso do art. 347, I, aplicam-se as regras da cessão do crédito"
-      ],
-      [
-       "349",
-       "O novo credor recebe direitos, ações, privilégios e garantias do primitivo"
-      ],
-      [
-       "350",
-       "Na sub-rogação legal, só até a soma desembolsada"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 347?",
+     "partes": [
+      "**I. O credor recebe de um terceiro e lhe transfere expressamente seus direitos.** Exemplo: Paulo deve R$ 10 mil a Rita. Sérgio paga Rita, e Rita declara por escrito que transfere a Sérgio todos os seus direitos. Sérgio passa a ser o credor de Paulo.\n\n**II. Um terceiro empresta ao devedor o dinheiro para pagar, com a condição expressa de ficar sub-rogado.** Exemplo: Tiago empresta a Paulo os R$ 10 mil para pagar Rita, com a condição de ficar no lugar dela. Paulo paga Rita, e Tiago assume os direitos dela, inclusive a hipoteca que garantia o crédito.\n\nNos dois casos, a sub-rogação precisa ser **expressa**."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Leitura com os arts. 348 e 350",
-     "texto": "Art. 348: na hipótese do inciso I do art. 347, vigora o disposto quanto à cessão do crédito. O texto do art. 348 menciona só o inciso I, e não o inciso II. Art. 350: o limite de cobrar só até a soma desembolsada está previsto para a sub-rogação legal; o texto não o estende à convencional."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "A sub-rogação é convencional quando:",
+     "alternativas": [
+      "o fiador paga a dívida do afiançado.",
+      "terceira pessoa empresta ao devedor a quantia precisa para solver a dívida, sob a condição expressa de ficar o mutuante sub-rogado nos direitos do credor satisfeito.",
+      "o adquirente do imóvel hipotecado paga ao credor hipotecário.",
+      "o credor paga a dívida do devedor comum.",
+      "qualquer terceiro paga sem acordo."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Sub-rogação legal (art. 346): opera-se de pleno direito, em favor de quem tem interesse próprio no pagamento (credor do devedor comum, adquirente do imóvel hipotecado, terceiro interessado), com o limite do art. 350. Sub-rogação convencional (art. 347): depende de transferência expressa do credor (I) ou de condição expressa no empréstimo ao devedor (II)."
-    },
-    {
-     "tipo": "pegadinha",
-     "texto": "Dizer que há sub-rogação legal quando terceiro empresta ao devedor a quantia para pagar a dívida, sob a condição expressa de ficar sub-rogado nos direitos do credor. Esse caso é de sub-rogação convencional (inciso II), porque depende da condição expressa no mútuo; a legal está no art. 346."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sub-rogação convencional: o credor transfere expressamente seus direitos a quem pagou, ou o terceiro empresta ao devedor com cláusula de sub-rogação."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21293,7 +21246,7 @@
     "q-ls-25090",
     "q-ls-25091"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-348",
@@ -21304,15 +21257,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quando o credor recebe de terceiro e lhe transfere seus direitos (art. 347, I), a situação se parece com a cessão de crédito. Por isso, o artigo manda aplicar as regras da cessão (arts. 286 a 298), como a necessidade de notificar o devedor (art. 290). A remissão não alcança o inciso II do art. 347."
+     "texto": "O art. 348 aproxima uma hipótese de sub-rogação da **cessão de crédito**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Carla paga a Ana a dívida de Bruno, e Ana lhe transfere expressamente os seus direitos. Para que isso tenha eficácia contra Bruno, aplica-se a regra da cessão: Bruno deve ser notificado."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 348?",
+     "partes": [
+      "No caso do **inciso I do art. 347** (o credor recebe de terceiro e lhe transfere os direitos), aplicam-se as **regras da cessão de crédito** (arts. 286 a 298).\n\nPor quê? Porque, na prática, o credor está **transferindo o crédito** ao terceiro, como numa cessão. Por isso valem, por exemplo, a necessidade de **notificar o devedor** (art. 290) e as regras sobre as **defesas** que o devedor pode opor (art. 294)."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que as regras da cessão de crédito se aplicam a todas as hipóteses de sub-rogação, legal ou convencional."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Na sub-rogação convencional em que o credor recebe o pagamento de terceiro e expressamente lhe transfere todos os seus direitos, vigorará o disposto quanto:",
+     "alternativas": [
+      "à novação.",
+      "à cessão do crédito.",
+      "à assunção de dívida.",
+      "à dação em pagamento.",
+      "à compensação."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "credor que recebe de terceiro e lhe transfere os direitos: aplicam-se as regras da cessão."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21324,7 +21297,7 @@
     "q-ls-25092",
     "q-ls-25093"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-349",
@@ -21335,49 +21308,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Os arts. 346 e 347 dizem quando há sub-rogação; o art. 349 diz o que ela transfere. O novo credor toma o lugar do primitivo por inteiro: recebe todos os direitos, ações, privilégios e garantias relativos à dívida. E pode exercê-los contra dois alvos: o devedor principal e os fiadores. Assim, quem paga não fica só com um crédito sem garantia; fica com a mesma posição que o credor pago tinha. Há dois limites no próprio capítulo: na sub-rogação legal, o sub-rogado só exerce os direitos até a soma que desembolsou (art. 350); e o credor originário só em parte reembolsado tem preferência na cobrança do restante, se os bens do devedor não bastarem (art. 351)."
+     "texto": "O art. 349 diz o que o sub-rogado recebe."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno deve R$ 100 mil ao banco. A dívida tem hipoteca sobre a casa de Bruno e fiança de Diego. Eva, que também é credora de Bruno, paga ao banco a dívida dele e se sub-roga de pleno direito (art. 346, I). Eva recebe a hipoteca: se Bruno não pagar, pode executá-la contra ele. E recebe a posição contra o fiador: pode cobrar de Diego. Em outra versão, Carlos, fiador de uma dívida de Bruno garantida por hipoteca, paga o banco e se sub-roga (art. 346, III); Carlos pode executar a hipoteca contra Bruno."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "346",
-       "Sub-rogação legal, de pleno direito, em três casos (I a III)"
-      ],
-      [
-       "347 e 348",
-       "Sub-rogação convencional, por transferência ou condição expressa; no caso do 347, I, regras da cessão"
-      ],
-      [
-       "349",
-       "O novo credor recebe direitos, ações, privilégios e garantias do primitivo, contra devedor e fiadores"
-      ],
-      [
-       "350",
-       "Na sub-rogação legal, só até a soma desembolsada"
-      ],
-      [
-       "351",
-       "Credor só em parte reembolsado tem preferência ao sub-rogado, se os bens do devedor não bastarem"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 349?",
+     "partes": [
+      "A sub-rogação transfere ao novo credor **todos os direitos, ações, privilégios e garantias** do credor original, contra o **devedor principal** e os **fiadores**.\n\nExemplo: Sérgio pagou a dívida de Paulo com Rita, que tinha hipoteca da casa de Paulo e fiança de Úrsula. Sérgio passa a ter a hipoteca e a fiança, como Rita tinha.\n\n**No STJ:** configurada a sub-rogação legal em favor de um terceiro, ele **sucede o credor no processo**; o cumprimento de sentença continua no estado em que está, sem nova intimação do devedor para pagar (STJ, Informativo 887)."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "Configurada a sub-rogação legal em favor do terceiro, opera-se a sucessão processual, autorizando o prosseguimento do cumprimento de sentença no estado em que se encontra, sendo desnecessária nova intimação da executada para pagamento (STJ, Informativo 887)."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "A sub-rogação transfere ao novo credor:",
+     "alternativas": [
+      "apenas o crédito, sem garantias.",
+      "todos os direitos, ações, privilégios e garantias do primitivo, em relação à dívida, contra o devedor principal e os fiadores.",
+      "apenas as garantias reais.",
+      "apenas os direitos contra os fiadores.",
+      "nenhum direito contra os fiadores."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a sub-rogação transfere ao novo credor os direitos e ações do credor primitivo, exceto as garantias reais. Transferem-se todos os direitos, ações, privilégios e garantias. Também cai: dizer que, configurada a sub-rogação legal no cumprimento de sentença, é necessária nova intimação da executada para pagamento."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o sub-rogado recebe tudo o que o credor tinha: direitos, ações, privilégios e garantias."
+      }
+     ]
     }
    ],
    "juris": [
@@ -21397,7 +21356,7 @@
     "q-ls-25095",
     "q-lsc-0151"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-350",
@@ -21408,48 +21367,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O art. 349 transfere ao sub-rogado todos os direitos do credor. O art. 350 põe um teto quando a sub-rogação é legal (art. 346): o sub-rogado só exerce os direitos e as ações do credor até a soma que desembolsou para desobrigar o devedor. A lógica decorre do texto: a lei dá a posição do credor a quem pagou para que ele recupere o que pagou, e não para que ganhe sobre o devedor. Se quitou a dívida com desconto, só cobra o que desembolsou. O texto do artigo fala só da sub-rogação legal."
+     "texto": "O art. 350 limita o que o sub-rogado **legal** pode cobrar."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno deve R$ 10 mil a Ana. Carlos, fiador, negocia com Ana e quita a dívida por R$ 8 mil. Carlos se sub-roga de pleno direito (art. 346, III) e só pode cobrar de Bruno R$ 8 mil, com as garantias da dívida (art. 349). Se Carlos tivesse pago só R$ 6 mil e Ana continuasse credora de R$ 4 mil, Carlos cobraria até R$ 6 mil, e, se os bens de Bruno não bastassem para os dois, Ana teria preferência no restante (art. 351)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "346",
-       "Sub-rogação legal, de pleno direito, em três casos (I a III)"
-      ],
-      [
-       "347 e 348",
-       "Sub-rogação convencional, por transferência ou condição expressa; no caso do 347, I, regras da cessão"
-      ],
-      [
-       "349",
-       "O novo credor recebe direitos, ações, privilégios e garantias do primitivo, contra devedor e fiadores"
-      ],
-      [
-       "350",
-       "Na sub-rogação legal, só até a soma desembolsada"
-      ],
-      [
-       "351",
-       "Credor só em parte reembolsado tem preferência ao sub-rogado, se os bens do devedor não bastarem"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 350?",
+     "partes": [
+      "Na sub-rogação **legal**, o sub-rogado só pode exercer os direitos do credor **até o valor que desembolsou** para liberar o devedor.\n\nExemplo: o fiador Vítor paga ao credor R$ 8 mil para quitar uma dívida de R$ 10 mil, porque o credor aceitou um desconto. Vítor só pode cobrar do devedor R$ 8 mil, e não R$ 10 mil.\n\nA finalidade é impedir o lucro: a sub-rogação legal existe para **reembolsar** quem pagou, e não para gerar ganho. (Na convencional, as partes podem combinar outra coisa, como numa cessão.)"
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Sub-rogação legal (art. 346): opera-se de pleno direito, e o art. 350 limita o sub-rogado à soma desembolsada. Sub-rogação convencional (art. 347): nasce de transferência expressa do credor (I) ou de condição expressa no empréstimo ao devedor (II); o texto do art. 350 não estende o limite a ela. Na hipótese do art. 347, I, vigoram as regras da cessão do crédito (art. 348)."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Na sub-rogação legal, o sub-rogado:",
+     "alternativas": [
+      "pode cobrar o valor integral da dívida, mesmo que tenha pago menos.",
+      "não poderá exercer os direitos e as ações do credor, senão até a soma que tiver desembolsado para desobrigar o devedor.",
+      "pode cobrar o dobro do que pagou.",
+      "não pode cobrar juros nem garantias.",
+      "perde os direitos contra os fiadores."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, na sub-rogação legal, o sub-rogado pode exercer os direitos do credor pelo valor integral do crédito, ainda que tenha pago menos. O limite é a soma desembolsada para desobrigar o devedor."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sub-rogado legal cobra só o que efetivamente pagou."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21461,7 +21407,7 @@
     "q-ls-25096",
     "q-ls-25097"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-351",
@@ -21472,44 +21418,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quando o terceiro paga só parte da dívida, credor originário e sub-rogado passam a ter créditos contra o mesmo devedor. O artigo resolve a disputa entre eles. A preferência do credor originário exige dois requisitos ao mesmo tempo: (1) ele foi só em parte reembolsado; (2) os bens do devedor não chegam para saldar inteiramente o que se deve a um e a outro. Se os bens bastam, não há o que disputar: os dois recebem por inteiro. A finalidade decorre do texto: o credor que aceitou receber só uma parte não pode sair prejudicado, na cobrança do restante, por quem entrou no crédito com esse pagamento parcial."
+     "texto": "O art. 351 resolve um conflito quando o terceiro paga **só parte** da dívida."
     },
     {
-     "tipo": "exemplo",
-     "texto": "O banco tinha R$ 100 mil a receber de Bruno. Carlos, fiador, pagou R$ 60 mil e se sub-rogou nesse valor (arts. 349 e 350). Restam R$ 40 mil ao banco. Bens insuficientes: Bruno só tem R$ 50 mil em bens. O banco recebe primeiro os R$ 40 mil; Carlos fica com os R$ 10 mil que sobram. Bens suficientes: Bruno tem R$ 120 mil em bens. O banco recebe os R$ 40 mil e Carlos recebe os R$ 60 mil; a preferência não chega a operar."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "346",
-       "Sub-rogação legal, de pleno direito, em três casos (I a III)"
-      ],
-      [
-       "347 e 348",
-       "Sub-rogação convencional, por transferência ou condição expressa; no caso do 347, I, regras da cessão"
-      ],
-      [
-       "349",
-       "O novo credor recebe direitos, ações, privilégios e garantias do primitivo, contra devedor e fiadores"
-      ],
-      [
-       "350",
-       "Na sub-rogação legal, só até a soma desembolsada"
-      ],
-      [
-       "351",
-       "Credor só em parte reembolsado tem preferência ao sub-rogado, se os bens do devedor não bastarem"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 351?",
+     "partes": [
+      "Se o credor original recebeu **só uma parte** e o sub-rogado ficou com a outra, e os **bens do devedor não bastam** para pagar os dois, o **credor original tem preferência** sobre o sub-rogado na cobrança do restante.\n\nExemplo: Paulo deve R$ 10 mil a Rita. O fiador paga R$ 4 mil e se sub-roga nesse valor. Rita ainda tem R$ 6 mil a receber. Paulo só tem R$ 7 mil em bens. Rita recebe primeiro seus R$ 6 mil; o fiador fica com R$ 1 mil.\n\nA lógica é que quem pagou parte não pode competir em pé de igualdade com o credor que ainda não foi satisfeito."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, se os bens do devedor não bastarem, o credor originário parcialmente reembolsado e o sub-rogado concorrem em igualdade de condições, ou que o sub-rogado tem preferência. A preferência é do credor originário."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O credor originário, só em parte reembolsado, se os bens do devedor não chegarem para saldar o que a ele e ao sub-rogado dever:",
+     "alternativas": [
+      "concorre em igualdade com o sub-rogado.",
+      "terá preferência ao sub-rogado na cobrança da dívida restante.",
+      "perde o restante do crédito.",
+      "recebe depois do sub-rogado.",
+      "divide proporcionalmente com o sub-rogado."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "pagamento parcial com sub-rogação: o credor original recebe o restante antes do sub-rogado."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21521,7 +21458,7 @@
     "q-ls-25098",
     "q-ls-25099"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-352",
@@ -21532,45 +21469,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Imputação do pagamento é a indicação de qual dívida está sendo paga. Quando alguém deve várias dívidas ao mesmo credor e paga só uma quantia, é preciso saber qual delas se extingue. A lei dá essa escolha, em primeiro lugar, ao devedor. O direito exige requisitos cumulativos: (1) uma pessoa obrigada por dois ou mais débitos; (2) a um só credor; (3) débitos da mesma natureza; (4) todos líquidos e vencidos. Faltando um, o art. 352 não dá ao devedor esse direito de indicar. Se ele não indica, a imputação pode ser feita pelo credor na quitação que o devedor aceita (art. 353) ou, sendo a quitação omissa, pela lei (art. 355). Havendo capital e juros, vale ainda a ordem do art. 354."
+     "texto": "Os arts. 352 a 355 tratam da **imputação do pagamento**: definir **qual dívida** está sendo paga, quando o devedor tem **várias com o mesmo credor**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno deve a Ana duas parcelas em dinheiro, de empréstimos diferentes, ambas líquidas e vencidas, e paga R$ 1 mil, que cobre só uma delas. Bruno diz que quita a primeira: a indicação é dele, e Ana não pode imputar em outra. Agora com requisito faltante: uma das parcelas só vence no mês seguinte. Nem todas são vencidas, e o art. 352 não garante a Bruno o direito de imputar o pagamento na parcela que ainda não venceu. O mesmo vale se uma das dívidas fosse de dinheiro e a outra de entregar sacas de milho: não são da mesma natureza."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Quem imputa",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "352",
-       "Devedor",
-       "Indica a dívida, se todas forem da mesma natureza, com o mesmo credor, líquidas e vencidas"
-      ],
-      [
-       "353",
-       "Credor",
-       "Pela quitação que o devedor aceita; reclamação só provando violência ou dolo"
-      ],
-      [
-       "354",
-       "Regra de juros",
-       "Primeiro nos juros vencidos, depois no capital, salvo estipulação ou quitação por conta do capital"
-      ],
-      [
-       "355",
-       "Lei",
-       "Sem indicação e com quitação omissa: a vencida primeiro; se ao mesmo tempo, a mais onerosa"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 352?",
+     "partes": [
+      "Quem deve **duas ou mais dívidas da mesma natureza** (por exemplo, todas em dinheiro) **ao mesmo credor** tem o **direito de indicar** qual delas está pagando, desde que todas sejam **líquidas** (de valor certo) e **vencidas**.\n\nExemplo: Wagner deve a Xênia R$ 1 mil de um empréstimo sem juros e R$ 1 mil de outro com juros altos. Wagner tem R$ 1 mil e diz: \"este pagamento é do empréstimo com juros\". É direito dele.\n\nQuem escolhe primeiro é o **devedor**. Se ele não escolher, o credor pode (art. 353); se ninguém escolher, a lei decide (art. 355)."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, mesmo tendo o devedor indicado a dívida que quita, cabe ao credor indicar a qual delas se refere o pagamento. A indicação é direito do devedor; o credor só imputa se o devedor não o fizer (art. 353). Também cai: dizer que o devedor pode indicar dívida ilíquida ou ainda não vencida, quando o art. 352 exige que todas sejam líquidas e vencidas."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "A pessoa obrigada por dois ou mais débitos da mesma natureza, a um só credor, tem o direito de indicar a qual deles oferece pagamento:",
+     "alternativas": [
+      "sempre, mesmo que não vencidos.",
+      "se todos forem líquidos e vencidos.",
+      "somente com autorização do credor.",
+      "somente se forem de valores iguais.",
+      "somente em juízo."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "várias dívidas líquidas e vencidas com o mesmo credor: o devedor escolhe qual está pagando."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21582,7 +21509,7 @@
     "q-ls-25100",
     "q-ls-25101"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-353",
@@ -21593,45 +21520,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "O devedor tem a primeira palavra (art. 352). Se não a usa, o credor pode imputar o pagamento ao dar a quitação. A regra depende de dois fatos: (1) o devedor não declarou em qual dívida líquida e vencida imputava o pagamento; (2) aceitou a quitação de uma delas. Aceita a quitação, ele não pode reclamar da imputação feita pelo credor. A finalidade é dar segurança à quitação aceita: o devedor teve a chance de indicar e não indicou, e depois concordou com o recibo. A única saída é provar que o credor cometeu violência ou dolo. Se a quitação nada diz sobre a imputação, não se aplica este artigo, e sim a imputação da lei (art. 355)."
+     "texto": "O art. 353 trata da imputação feita **pelo credor**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno deve a Ana as parcelas de março e de abril, ambas vencidas, e paga uma delas sem dizer qual. Quitação com imputação: Ana lhe dá recibo da parcela de março, e Bruno aceita. Depois, Bruno não pode pretender que o pagamento fosse da parcela de abril, salvo se provar que Ana agiu com violência ou dolo. Quitação omissa: se o recibo de Ana não dissesse qual parcela foi paga, a imputação seria feita pela lei, na vencida em primeiro lugar, a de março (art. 355)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Quem imputa",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "352",
-       "Devedor",
-       "Indica a dívida, se todas forem da mesma natureza, com o mesmo credor, líquidas e vencidas"
-      ],
-      [
-       "353",
-       "Credor",
-       "Pela quitação que o devedor aceita; reclamação só provando violência ou dolo"
-      ],
-      [
-       "354",
-       "Regra de juros",
-       "Primeiro nos juros vencidos, depois no capital, salvo estipulação ou quitação por conta do capital"
-      ],
-      [
-       "355",
-       "Lei",
-       "Sem indicação e com quitação omissa: a vencida primeiro; se ao mesmo tempo, a mais onerosa"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 353?",
+     "partes": [
+      "Se o devedor **não disse** qual dívida estava pagando e **aceitou a quitação** de uma delas (o recibo indicando a dívida escolhida pelo credor), **não pode reclamar depois** da escolha feita pelo credor.\n\n**Salvo se provar violência ou dolo** do credor: se foi forçado ou enganado a aceitar aquela quitação.\n\nExemplo: Wagner paga R$ 1 mil sem dizer a qual dívida se refere. Xênia dá recibo dizendo \"quitado o empréstimo sem juros\". Wagner aceita o recibo. Depois não pode exigir que o pagamento seja do empréstimo com juros."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o devedor que aceitou a quitação com imputação feita pelo credor pode reclamar contra ela por simples discordância, dentro de trinta dias. Ele só pode reclamar provando violência ou dolo do credor, e a lei não prevê prazo de trinta dias para discordância."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Não tendo o devedor declarado em qual das dívidas quer imputar o pagamento, se aceitar a quitação de uma delas:",
+     "alternativas": [
+      "poderá reclamar a qualquer tempo.",
+      "não terá direito a reclamar contra a imputação feita pelo credor, salvo provando haver ele cometido violência ou dolo.",
+      "a imputação será feita pelo juiz.",
+      "a imputação será sempre na dívida mais antiga.",
+      "o pagamento é nulo."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o devedor calou e aceitou o recibo do credor: vale a escolha do credor, salvo violência ou dolo."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21643,7 +21560,7 @@
     "q-ls-25102",
     "q-ls-25103"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-354",
@@ -21654,50 +21571,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Quando a dívida tem capital e juros, o pagamento abate primeiro os juros vencidos e depois o capital. A regra cede em dois casos, cada um suficiente sozinho: (1) estipulação em contrário; (2) o credor passa a quitação por conta do capital. O artigo se lê com os arts. 352, 353 e 355, que dizem a qual dívida se imputa o pagamento; o art. 354 diz, dentro da dívida, se o pagamento vai para os juros ou para o capital. O STJ aplica a regra aos contratos do Sistema Financeiro da Habitação, salvo disposição contratual em sentido diferente, e a afasta na compensação tributária."
+     "texto": "O art. 354 trata da dívida que tem **capital e juros**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno deve a Ana R$ 10 mil de capital e R$ 1 mil de juros vencidos, e paga R$ 3 mil. Regra: R$ 1 mil abate os juros e R$ 2 mil abatem o capital, que cai para R$ 8 mil. Estipulação em contrário: se o contrato dissesse que os pagamentos abatem primeiro o capital, os R$ 3 mil iriam para o capital, que cairia para R$ 7 mil. Quitação por conta do capital: se Ana desse recibo dos R$ 3 mil por conta do capital, o efeito seria o mesmo, e o capital cairia para R$ 7 mil."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Quem imputa",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "352",
-       "Devedor",
-       "Indica a dívida, se todas forem da mesma natureza, com o mesmo credor, líquidas e vencidas"
-      ],
-      [
-       "353",
-       "Credor",
-       "Pela quitação que o devedor aceita; reclamação só provando violência ou dolo"
-      ],
-      [
-       "354",
-       "Regra de juros",
-       "Primeiro nos juros vencidos, depois no capital, salvo estipulação ou quitação por conta do capital"
-      ],
-      [
-       "355",
-       "Lei",
-       "Sem indicação e com quitação omissa: a vencida primeiro; se ao mesmo tempo, a mais onerosa"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 354?",
+     "partes": [
+      "O pagamento se imputa **primeiro nos juros vencidos** e **depois no capital** (o valor principal).\n\n**Salvo:** estipulação em contrário, ou se o credor der quitação **por conta do capital**.\n\nExemplo: Yara deve R$ 10 mil de capital e R$ 1 mil de juros vencidos. Paga R$ 3 mil. Primeiro quitam-se os R$ 1 mil de juros; os outros R$ 2 mil abatem o capital, que fica em R$ 8 mil.\n\nEssa ordem é mais favorável ao credor: como o capital continua alto, continua rendendo juros.\n\n**No STJ:**\n- salvo previsão contratual diferente, a regra do art. 354 se aplica aos contratos do **Sistema Financeiro da Habitação** (STJ, Tema repetitivo 426);\n- a regra do art. 354 **não se aplica à compensação tributária** (Súmula 464 do STJ)."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "Salvo disposição contratual em sentido diferente, aplica-se aos contratos celebrados no âmbito do Sistema Financeiro da Habitação a regra de imputação prevista no art. 354 do Código Civil (STJ, Tema 426 dos repetitivos). A regra de imputação de pagamentos do art. 354 do Código Civil não se aplica às hipóteses de compensação tributária (Súmula 464 do STJ)."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Havendo capital e juros, salvo estipulação em contrário ou quitação por conta do capital, o pagamento imputar-se-á:",
+     "alternativas": [
+      "primeiro no capital, e depois nos juros.",
+      "primeiro nos juros vencidos, e depois no capital.",
+      "proporcionalmente no capital e nos juros.",
+      "à escolha do devedor, sempre.",
+      "somente no capital."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a regra de imputação de pagamentos do art. 354 se aplica também à compensação tributária. Pela Súmula 464 do STJ, não se aplica. Também cai: dizer que o pagamento parcial se imputa primeiro no capital, sem estipulação nem quitação nesse sentido."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "capital e juros: paga-se primeiro os juros vencidos, depois o capital."
+      }
+     ]
     }
    ],
    "juris": [
@@ -21723,7 +21625,7 @@
     "q-lsc-0153",
     "q-prof-12068"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-355",
@@ -21734,45 +21636,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "É a última etapa da imputação. Ela só entra se faltarem as duas anteriores: (1) o devedor não fez a indicação do art. 352; (2) a quitação é omissa quanto à imputação (se a quitação imputou e o devedor aceitou, vale o art. 353). Aí a lei decide em dois passos. Primeiro passo: imputa-se na dívida líquida e vencida em primeiro lugar. Segundo passo, só se todas venceram ao mesmo tempo: imputa-se na mais onerosa, isto é, a que pesa mais ao devedor, como a que tem juros. O valor da dívida não é critério."
+     "texto": "O art. 355 trata da imputação **feita pela lei**, quando nem o devedor nem o credor escolheram."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Primeiro passo: Bruno deve a Ana R$ 5 mil, vencidos em março, e R$ 8 mil, vencidos em maio, ambos líquidos. Paga R$ 5 mil sem indicar qual dívida, e o recibo nada diz. Imputa-se na de março, vencida em primeiro lugar, embora a de maio seja maior. Segundo passo: Bruno deve a Ana duas dívidas líquidas que venceram no mesmo dia; uma tem juros de 2% ao mês, a outra não tem juros. Sem indicação e com quitação omissa, imputa-se na que tem juros, a mais onerosa."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Quem imputa",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "352",
-       "Devedor",
-       "Indica a dívida, se todas forem da mesma natureza, com o mesmo credor, líquidas e vencidas"
-      ],
-      [
-       "353",
-       "Credor",
-       "Pela quitação que o devedor aceita; reclamação só provando violência ou dolo"
-      ],
-      [
-       "354",
-       "Regra de juros",
-       "Primeiro nos juros vencidos, depois no capital, salvo estipulação ou quitação por conta do capital"
-      ],
-      [
-       "355",
-       "Lei",
-       "Sem indicação e com quitação omissa: a vencida primeiro; se ao mesmo tempo, a mais onerosa"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 355?",
+     "partes": [
+      "Se o devedor não indicou (art. 352) e a quitação **não diz** qual dívida foi paga:\n- imputa-se nas dívidas **líquidas e vencidas em primeiro lugar** (as mais antigas);\n- se todas venceram **ao mesmo tempo**, imputa-se na **mais onerosa** (a que mais pesa para o devedor, por exemplo, a de juros mais altos ou a que tem garantia).\n\nExemplo: Wagner deve a Xênia duas dívidas de R$ 1 mil, uma vencida em janeiro e outra em março. Paga R$ 1 mil sem indicar e recebe recibo genérico. Considera-se paga a de janeiro."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, se o devedor não indicar e a quitação for omissa, a imputação se fará na dívida de maior valor. O critério legal é a dívida vencida em primeiro lugar; se todas venceram juntas, a mais onerosa. Também cai: dizer que, no silêncio, a imputação se faz na menos onerosa ou na de vencimento mais recente."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Se o devedor não fizer a indicação e a quitação for omissa, e as dívidas forem todas líquidas e vencidas ao mesmo tempo, a imputação far-se-á:",
+     "alternativas": [
+      "na menos onerosa.",
+      "na mais onerosa.",
+      "na de menor valor.",
+      "proporcionalmente em todas.",
+      "na mais recente."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "imputação pela lei: primeiro a que venceu antes; vencidas juntas, a mais onerosa."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21784,7 +21676,7 @@
     "q-ls-25104",
     "q-ls-25105"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-356",
@@ -21795,45 +21687,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Dação em pagamento é o acordo pelo qual o credor aceita receber prestação diversa da devida, e a obrigação se extingue. A regra geral é o contrário: o credor não é obrigado a receber prestação diversa da que lhe é devida, ainda que mais valiosa (art. 313). Por isso o elemento decisivo da dação é o consentimento do credor. Sem ele, o devedor não pode impor a troca, por maior que seja o valor da coisa oferecida. Os arts. 357 a 359 completam o regime: dizem que normas regem a dação conforme a coisa entregue e o que acontece se o credor perde a coisa por evicção."
+     "texto": "Os arts. 356 a 359 tratam da **dação em pagamento**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno deve R$ 50 mil a Ana e, sem dinheiro, oferece seu carro. Ana aceita: a dívida se extingue pela dação em pagamento. Agora Ana recusa, ainda que o carro valha R$ 60 mil: Bruno não pode impor a troca (art. 313), e a dívida de R$ 50 mil continua. Se as partes fixam o preço do carro, a relação passa a seguir as normas da compra e venda (art. 357); se, em vez do carro, Bruno entrega um título de crédito, a transferência importa cessão (art. 358)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "356",
-       "A dação depende do consentimento do credor (sem ele, vale o art. 313)"
-      ],
-      [
-       "357",
-       "Preço da coisa determinado: normas da compra e venda"
-      ],
-      [
-       "358",
-       "Coisa dada é título de crédito: a transferência importa cessão"
-      ],
-      [
-       "359",
-       "Evicção da coisa: obrigação primitiva restabelecida, quitação sem efeito, ressalvados direitos de terceiros"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 356?",
+     "partes": [
+      "**Dação em pagamento** é quando o **credor concorda em receber prestação diferente** da devida, e com isso a dívida se extingue.\n\nExemplo: Zeca deve R$ 50 mil a Ana e não tem o dinheiro. Ana aceita receber o carro de Zeca no lugar. Com a entrega do carro, a dívida está paga.\n\nO ponto central é o **consentimento do credor**: sem ele, vale o art. 313 (o credor não é obrigado a receber coisa diversa, ainda que mais valiosa).\n\n**No STJ:** quando o pai transfere bens ao filho para pagar **pensão alimentícia**, há dação em pagamento, e não adiantamento de herança; por isso o filho não precisa **colacionar** esses bens no inventário (trazê-los para a conta da partilha) (STJ, Informativo 900)."
      ]
     },
     {
-     "tipo": "texto",
-     "titulo": "Na jurisprudência do STJ",
-     "texto": "Quando o genitor transfere bens a descendente em pagamento de obrigação alimentar, não se caracteriza adiantamento de herança, mas sim mera dação em pagamento, o que afasta o dever de colacionar os bens recebidos no processo de inventário (STJ, Informativo 900). A doação de ascendente a descendente, por sua vez, importa adiantamento do que lhe cabe por herança (art. 544)."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "O credor:",
+     "alternativas": [
+      "é obrigado a receber prestação diversa, se mais valiosa.",
+      "pode consentir em receber prestação diversa da que lhe é devida.",
+      "nunca pode receber prestação diversa.",
+      "só pode receber prestação diversa com autorização judicial.",
+      "pode exigir prestação diversa da devida."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que o devedor pode impor ao credor o recebimento de prestação diversa da devida, se de valor igual ou superior. A dação depende do consentimento do credor. Também cai: dizer que, segundo o STJ, os bens transferidos pelo genitor ao filho em pagamento de obrigação alimentar configuram adiantamento de legítima e devem ser colacionados no inventário. São dação em pagamento, sem dever de colação."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "dação em pagamento = o credor aceita outra coisa no lugar da devida."
+      }
+     ]
     }
    ],
    "juris": [
@@ -21853,7 +21735,7 @@
     "q-ls-25106",
     "q-ls-25107"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-357",
@@ -21864,44 +21746,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Na dação, o credor recebe uma coisa no lugar da prestação devida (art. 356). Se as partes determinam o preço dessa coisa, a operação fica parecida com uma venda em que o preço é pago com a dívida. Por isso o artigo manda aplicar às relações entre as partes as normas do contrato de compra e venda. O requisito é um só: o preço da coisa dada em pagamento ter sido determinado. A consequência prática é atrair as garantias do adquirente, como a de enjeitar a coisa com vício oculto (art. 441) ou pedir abatimento no preço (art. 442). Para a perda da coisa por evicção na dação, há regra própria no art. 359."
+     "texto": "O art. 357 aproxima a dação da **compra e venda**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno deve R$ 80 mil a Ana e lhe entrega um trator avaliado em R$ 80 mil para quitar a dívida. O preço foi determinado, e a relação passa a seguir as normas da compra e venda. Semanas depois, Ana descobre um defeito oculto no motor, que torna o trator impróprio ao uso. Ana pode valer-se das regras da compra e venda: enjeitar o trator por vício oculto (art. 441) ou, em vez disso, reclamar abatimento no preço (art. 442)."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "356",
-       "A dação depende do consentimento do credor (sem ele, vale o art. 313)"
-      ],
-      [
-       "357",
-       "Preço da coisa determinado: normas da compra e venda"
-      ],
-      [
-       "358",
-       "Coisa dada é título de crédito: a transferência importa cessão"
-      ],
-      [
-       "359",
-       "Evicção da coisa: obrigação primitiva restabelecida, quitação sem efeito, ressalvados direitos de terceiros"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 357?",
+     "partes": [
+      "Se as partes **fixam o preço** da coisa dada em pagamento, as relações entre elas seguem as regras da **compra e venda** (arts. 481 e seguintes).\n\nExemplo: Zeca entrega a Ana o carro, avaliado em R$ 50 mil, para quitar a dívida de R$ 50 mil. É como se Zeca tivesse vendido o carro a Ana pelo valor da dívida. Por isso, se o carro tiver um **vício oculto** (um defeito escondido que diminui o valor), Ana tem os mesmos direitos de um comprador (arts. 441 e seguintes)."
      ]
     },
     {
-     "tipo": "nao_confunda",
-     "texto": "Art. 357: a coisa dada em pagamento tem preço determinado; as relações seguem as normas da compra e venda. Art. 358: a coisa dada em pagamento é título de crédito; a transferência importa cessão, e se aplicam as regras da cessão de crédito (arts. 286 e seguintes)."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Determinado o preço da coisa dada em pagamento, as relações entre as partes regular-se-ão pelas normas:",
+     "alternativas": [
+      "da doação.",
+      "do contrato de compra e venda.",
+      "da troca.",
+      "do mútuo.",
+      "da cessão de crédito."
+     ],
+     "gabarito": "B"
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, determinado o preço da coisa dada em pagamento, as relações entre as partes se regulam pelas normas da doação. A lei manda aplicar as normas da compra e venda."
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "dação com preço fixado = regras da compra e venda."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21913,7 +21786,7 @@
     "q-ls-25108",
     "q-ls-25109"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-358",
@@ -21924,15 +21797,35 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Se o devedor entrega ao credor um título de crédito como pagamento, a transferência é tratada como cessão de crédito. Aplicam-se, então, as regras da cessão (arts. 286 a 298), como a responsabilidade do cedente pela existência do crédito (art. 295)."
+     "texto": "O art. 358 trata da dação feita com um **título de crédito**."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno paga sua dívida com Ana entregando-lhe uma nota promissória emitida por Carla em favor dele. A transferência equivale a uma cessão do crédito contra Carla."
+     "tipo": "secao",
+     "titulo": "1. O que diz o art. 358?",
+     "partes": [
+      "Se a coisa dada em pagamento é um **título de crédito** (um cheque de terceiro, uma nota promissória, uma duplicata), a transferência **importa em cessão**. Aplicam-se, então, as regras da **cessão de crédito** (arts. 286 a 298).\n\nExemplo: Zeca entrega a Ana, para pagar a dívida, uma nota promissória de R$ 50 mil que Bruno lhe devia. Ana passa a ser credora de Bruno, como cessionária. Pelo art. 296, Zeca, em regra, não responde se Bruno não pagar."
+     ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que a dação de título de crédito equivale a uma novação, e não a uma cessão."
+     "tipo": "fixacao",
+     "titulo": "2. Questão para fixação",
+     "enunciado": "Se for título de crédito a coisa dada em pagamento, a transferência importará em:",
+     "alternativas": [
+      "novação.",
+      "cessão.",
+      "compensação.",
+      "confusão.",
+      "remissão."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "dação de título de crédito = cessão."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -21944,7 +21837,7 @@
     "q-ls-25110",
     "q-ls-25111"
    ],
-   "revisado_em": "2026-12-07"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-359",
@@ -21955,40 +21848,42 @@
    "blocos": [
     {
      "tipo": "contexto",
-     "texto": "Evicção é a perda da coisa para quem tinha direito anterior sobre ela. Na dação, o credor aceitou a coisa no lugar da prestação devida (art. 356); se a perde por evicção, ficou sem nada. Por isso o artigo traz três efeitos: (1) a obrigação primitiva se restabelece; (2) a quitação dada fica sem efeito; (3) ressalvam-se os direitos de terceiros. A ressalva é o ponto que cai em prova: o restabelecimento vale entre credor e devedor, mas não prejudica terceiros. O fiador é o caso típico: ele fica desobrigado se o credor, em pagamento da dívida, aceitar amigavelmente do devedor objeto diverso do que este era obrigado a dar, ainda que depois venha a perdê-lo por evicção (art. 838, III)."
+     "texto": "O art. 359 trata da **evicção** da coisa dada em pagamento."
     },
     {
-     "tipo": "exemplo",
-     "texto": "Bruno deve R$ 50 mil a Ana, com Carlos como fiador. Ana aceita um carro de Bruno em dação e dá quitação. Meses depois, o carro é entregue a Diego, que prova ser o verdadeiro dono: Ana é evicta. A dívida de Bruno com Ana se restabelece, e a quitação fica sem efeito; Ana volta a poder cobrar os R$ 50 mil de Bruno. Mas a fiança de Carlos, extinta com a dação, não renasce: Carlos é terceiro, e o art. 838, III, o desobriga mesmo com a evicção posterior."
-    },
-    {
-     "tipo": "tabela",
-     "colunas": [
-      "Artigo",
-      "Regra"
-     ],
-     "linhas": [
-      [
-       "356",
-       "A dação depende do consentimento do credor (sem ele, vale o art. 313)"
-      ],
-      [
-       "357",
-       "Preço da coisa determinado: normas da compra e venda"
-      ],
-      [
-       "358",
-       "Coisa dada é título de crédito: a transferência importa cessão"
-      ],
-      [
-       "359",
-       "Evicção da coisa: obrigação primitiva restabelecida, quitação sem efeito, ressalvados direitos de terceiros"
-      ]
+     "tipo": "secao",
+     "titulo": "1. O que é evicção?",
+     "partes": [
+      "**Evicção** é a **perda da coisa** por decisão que reconhece que ela pertencia a outra pessoa (art. 447). Exemplo: alguém compra um carro e depois descobre que ele era roubado; o verdadeiro dono o recupera."
      ]
     },
     {
-     "tipo": "pegadinha",
-     "texto": "Dizer que, evicto o credor da coisa recebida em dação, a obrigação primitiva se restabelece com todas as garantias, inclusive contra terceiros. O restabelecimento ressalva os direitos de terceiros; a fiança extinta com a dação, por exemplo, não renasce. Também cai: dizer que o credor evicto só tem direito a perdas e danos, sem restabelecer a obrigação original."
+     "tipo": "secao",
+     "titulo": "2. O que diz o art. 359?",
+     "partes": [
+      "Se o credor **perde, por evicção**, a coisa recebida em pagamento:\n- **restabelece-se a obrigação original**: a dívida volta a existir;\n- a **quitação fica sem efeito**;\n- **ressalvados os direitos de terceiros**.\n\nExemplo: Ana recebeu o carro de Zeca em dação, e depois o carro é tomado pelo verdadeiro dono, porque Zeca o tinha comprado de um ladrão. A dívida de R$ 50 mil volta a existir, e Ana pode cobrá-la de Zeca.\n\n**Direitos de terceiros:** a volta da dívida não pode prejudicar terceiros de boa-fé que confiaram na quitação."
+     ]
+    },
+    {
+     "tipo": "fixacao",
+     "titulo": "3. Questão para fixação",
+     "enunciado": "Se o credor for evicto da coisa recebida em pagamento:",
+     "alternativas": [
+      "a dívida se extingue definitivamente.",
+      "restabelecer-se-á a obrigação primitiva, ficando sem efeito a quitação dada, ressalvados os direitos de terceiros.",
+      "o credor perde o direito de cobrar.",
+      "o credor só pode pedir perdas e danos.",
+      "a quitação permanece válida."
+     ],
+     "gabarito": "B"
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "perdeu por evicção a coisa recebida em dação: a dívida original volta (ressalvados terceiros)."
+      }
+     ]
     }
    ],
    "juris": [],
@@ -22000,7 +21895,7 @@
     "q-ls-25112",
     "q-ls-25113"
    ],
-   "revisado_em": "2026-12-09"
+   "revisado_em": "2026-12-11"
   },
   {
    "unit": "n10406-2002-art-360",
