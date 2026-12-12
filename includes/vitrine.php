@@ -63,7 +63,7 @@ function tpv_etapas() {
 		'praticar'    => array( 'Praticar com questões', 'Questões logo depois da teoria, o jeito como a banca escreve um item errado e o que os gabaritos oficiais mostram.', array( 'como-estudar-por-questoes', 'como-resolver-questoes-do-cebraspe', 'raio-x-provas-cebraspe' ), 'Praticar' ),
 		'revisar'     => array( 'Revisar sem esquecer', 'Revisar pouco antes de esquecer, com intervalos que crescem, e usar flashcards sem perder horas.', array( 'revisao-espacada', 'anki-para-concursos' ), 'Revisar' ),
 		'prova'       => array( 'Na hora da prova', 'Quanto vale o acerto, o erro e o item em branco, quanto é preciso acertar para passar e quando vale chutar.', array( 'cebraspe-uma-errada-anula-uma-certa', 'nota-de-corte-concurso', 'deixar-em-branco-ou-chutar-cebraspe' ), 'Prova' ),
-		'ferramentas' => array( 'Escolher as ferramentas', 'Qual banco de questões usar e quando não precisa assinar nenhum.', array( 'qconcursos-ou-tec-concursos' ), 'Ferramentas' ),
+		'ferramentas' => array( 'Escolher as ferramentas', 'Que tipo de site usar em cada fase, qual banco de questões assinar e quando não precisa assinar nenhum.', array( 'melhor-site-para-estudar-para-concurso', 'qconcursos-ou-tec-concursos' ), 'Ferramentas' ),
 	);
 }
 /** Etapa do guia: array( slug, nome ) ou null. */
