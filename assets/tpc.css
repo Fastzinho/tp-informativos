@@ -112,8 +112,12 @@
 .tpc-literal mark { background: #f3dfae; color: inherit; padding: 0 .15em; border-radius: 3px; font-weight: 700; }
 .tpc-literal .tpc-rotulo { margin: .2rem 0 0; }
 .tpc-literal p { margin: 0; }
-.tpc-literal__gab { font-size: .95rem; }
-.tpc-literal__porque { font-size: .95rem; color: var(--tpi-tinta); }
+.tpc-literal__gab, .tpc-gab { font-size: .95rem; font-weight: 700; }
+.tpc-literal__porque, .tpc-pq { font-size: .95rem; color: var(--tpi-tinta); }
+/* Rótulos fixos das caixas de literalidade vêm daqui, não do HTML (peso do caderno). */
+.tpc-af::before { content: "Literalidade que a banca troca · como cai"; display: block; margin: .2rem 0 .4rem; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tpi-suave); }
+.tpc-gab::before { content: "Gabarito da afirmação acima: "; }
+.tpc-pq::before { content: "Por quê: "; font-weight: 700; }
 .tpc-jacaiu { margin: .4rem 0 0; font-size: .82rem; color: var(--tpi-suave); }
 .tpc-jacaiu span { font-weight: 700; }
 .tpc-ponte { margin: 0 0 1rem; padding: .75rem 1rem; border: 1px dashed var(--tpi-areia); border-radius: 10px; }

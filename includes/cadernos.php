@@ -480,11 +480,13 @@ function tpc_literalidades( $lits ) {
 				$q = preg_replace( '/' . preg_quote( $m, '/' ) . '/u', '<mark>' . $m . '</mark>', $q, 1 );
 			}
 		}
+		/* 12/12/2026: rótulos fixos ("Literalidade que a banca troca", "Gabarito da afirmação acima:", "Por quê:")
+		   saem do HTML e vêm do CSS (tpc.css, ::before). Eram ~200 KB repetidos no caderno de Processo Civil (972
+		   caixas), que chegou a 1,9 MB, perto do corte de 2 MB do Googlebot. O leitor vê o mesmo texto. */
 		$h .= '<div class="tpc-literal"><q class="tpc-lei">' . $q . '</q>'
-			. '<p class="tpc-rotulo">Literalidade que a banca troca · como cai</p>'
-			. '<p class="tpc-literal__afirmacao">' . tpc_html( $x['afirmacao'] ) . '</p>'
-			. '<p class="tpc-literal__gab"><strong>Gabarito da afirmação acima: ' . ( 'C' === $gb ? 'Certo' : 'Errado' ) . '.</strong></p>'
-			. ( ! empty( $x['porque'] ) ? '<p class="tpc-literal__porque"><strong>Por quê:</strong> ' . tpc_html( $x['porque'] ) . '</p>' : '' )
+			. '<p class="tpc-af">' . tpc_html( $x['afirmacao'] ) . '</p>'
+			. '<p class="tpc-gab"><b>' . ( 'C' === $gb ? 'Certo' : 'Errado' ) . '.</b></p>'
+			. ( ! empty( $x['porque'] ) ? '<p class="tpc-pq">' . tpc_html( $x['porque'] ) . '</p>' : '' )
 			. '</div>';
 	}
 	return $h;
