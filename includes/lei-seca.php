@@ -1232,8 +1232,8 @@ function tpl_troca_lei( $atual ) {
 		}
 		$links .= '<a href="' . esc_url( get_permalink( $p ) ) . '" title="' . esc_attr( $d['lei'] ?? '' ) . '">' . esc_html( $d['sigla'] ?? ( $d['lei'] ?? '' ) ) . '</a>';
 	}
-	return '<div class="tpl-troca" role="search" aria-label="Trocar de lei"><div class="tpv-busca"><label class="screen-reader-text" for="tpv-busca">Trocar de lei</label>'
-		. '<input id="tpv-busca" type="search" autocomplete="off" placeholder="Trocar de lei (ex.: CP, 14133, art. 121 CP)" data-tpv-busca>'
+	return '<div class="tpl-troca" role="search" aria-label="Trocar de lei"><label class="tpl-troca__rotulo" for="tpv-busca"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg><span>Trocar de lei</span></label><div class="tpv-busca">'
+		. '<input id="tpv-busca" type="search" autocomplete="off" placeholder="Digite a lei: CP, 14133, art. 121 CP…" data-tpv-busca>'
 		. '<ul class="tpv-busca__lista" data-tpv-resultados hidden></ul></div>'
 		. '<script type="application/json" data-tpv-indice data-tpv-url="' . esc_url( tpl_busca_url() ) . '">[]</script></div>'
 		. '<nav class="tpl-troca__leis" aria-label="Leis mais estudadas">' . $links . '<a href="' . esc_url( home_url( '/lei-seca/#todas-as-leis' ) ) . '">Todas as leis</a></nav>';

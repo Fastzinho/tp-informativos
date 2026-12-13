@@ -363,11 +363,13 @@ button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px cu
 
 /* 0.70.0 (Jonatan, 13/12/2026): barra "Trocar de lei" fixa no topo da página da lei (busca da vitrine, tpv.js) e,
    abaixo dela (rola junto), os links das leis mais estudadas. O sumário lateral desce para não ficar por baixo. */
-.tpl-troca { position: sticky; top: var(--wp-admin--admin-bar--height, 0px); z-index: 40; margin: 0 0 .5rem; padding: .5rem 0; background: #fff; }
-.tpl-troca .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.tpl-troca .tpv-busca { max-width: none; }
-.tpl-troca .tpv-busca input { min-height: 44px; padding: .55rem .9rem; font-size: 1rem; border: 1px solid var(--tpi-linha, #d6dfda); border-radius: 10px; }
-.tpl-troca .tpv-busca input:focus-visible { outline: 3px solid var(--tpi-verde, #2c5748); outline-offset: 1px; }
+.tpl-troca { position: sticky; top: var(--wp-admin--admin-bar--height, 0px); z-index: 40; display: flex; align-items: center; gap: .75rem; margin: 0 0 .6rem; padding: .6rem .75rem; border-radius: 14px; background: #2c5748; box-shadow: 0 6px 18px rgba(20,40,32,.18); }
+.tpl-troca__rotulo { display: inline-flex; align-items: center; gap: .4rem; flex: none; margin: 0; font-weight: 800; font-size: .95rem; color: #f2e3bf; white-space: nowrap; }
+.tpl-troca .tpv-busca { flex: 1; min-width: 0; max-width: none; }
+.tpl-troca .tpv-busca input { width: 100%; min-height: 44px; padding: .55rem .9rem; font-size: 1rem; border: 2px solid transparent; border-radius: 10px; background: #fff; color: #1e2b26; }
+.tpl-troca .tpv-busca input:focus-visible { outline: 3px solid #f2e3bf; outline-offset: 1px; }
+/* Celular: só o ícone (o texto fica para leitor de tela), para a lista de resultados ter a largura toda. */
+@media (max-width: 520px) { .tpl-troca { gap: .5rem; padding: .5rem .5rem .5rem .65rem; } .tpl-troca__rotulo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .tpl-troca__leis { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 1rem; font-size: .85rem; }
 .tpl-troca__leis a { padding: .2rem .6rem; border: 1px solid var(--tpi-linha, #d6dfda); border-radius: 999px; color: var(--tpi-verde, #2c5748); text-decoration: none; font-weight: 600; }
 .tpl-troca__leis a:hover, .tpl-troca__leis a:focus-visible { background: var(--tpi-nevoa, #f1f5f2); }
