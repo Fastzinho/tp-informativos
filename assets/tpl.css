@@ -360,3 +360,16 @@ button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px cu
 .tpl-art header .tpl-praticar { --tpl-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E"); }
 .tpl-art header .tpl-praticar::before { width: 15px; height: 15px; }
 .tpl-art header .tpl-praticar:not([href]) { cursor: default; }
+
+/* 0.70.0 (Jonatan, 13/12/2026): barra "Trocar de lei" fixa no topo da página da lei (busca da vitrine, tpv.js) e,
+   abaixo dela (rola junto), os links das leis mais estudadas. O sumário lateral desce para não ficar por baixo. */
+.tpl-troca { position: sticky; top: var(--wp-admin--admin-bar--height, 0px); z-index: 40; margin: 0 0 .5rem; padding: .5rem 0; background: #fff; }
+.tpl-troca .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tpl-troca .tpv-busca { max-width: none; }
+.tpl-troca .tpv-busca input { min-height: 44px; padding: .55rem .9rem; font-size: 1rem; border: 1px solid var(--tpi-linha, #d6dfda); border-radius: 10px; }
+.tpl-troca .tpv-busca input:focus-visible { outline: 3px solid var(--tpi-verde, #2c5748); outline-offset: 1px; }
+.tpl-troca__leis { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 1rem; font-size: .85rem; }
+.tpl-troca__leis a { padding: .2rem .6rem; border: 1px solid var(--tpi-linha, #d6dfda); border-radius: 999px; color: var(--tpi-verde, #2c5748); text-decoration: none; font-weight: 600; }
+.tpl-troca__leis a:hover, .tpl-troca__leis a:focus-visible { background: var(--tpi-nevoa, #f1f5f2); }
+.tpl-troca__leis a:last-child { border-style: dashed; }
+.tpl-pagina--lei .tpc-sumario { top: calc(var(--wp-admin--admin-bar--height, 0px) + 4.25rem); max-height: calc(100vh - 5.5rem); }

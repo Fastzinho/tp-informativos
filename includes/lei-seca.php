@@ -881,6 +881,7 @@ function tpl_pagina_lei( $id ) {
 	$tot = (array) ( $tx['totais'] ?? $d['totais'] ?? array() );
 	$pts = (array) ( $tx['partes'] ?? array() );
 	$h   = '<div class="tpc alignwide tpl-lei-pg" data-tpl-pratica="' . esc_url( tpl_link_pratica( $d, '__ART__' ) ) . '">'; // 0.71.0: base do Praticar (tpi.js)
+	$h  .= tpl_eh_embed() ? '' : tpl_troca_lei( $id );
 	$h  .= tpi_byline( array( array( 'atualizado em', (string) ( $tx['gerado_em'] ?? get_the_modified_date( 'Y-m-d', $id ) ) ) ) );
 	$h  .= '<p class="tpc-lede">' . esc_html( tpl_descricao_lei( $d, $tx ) ) . '</p>';
 	if ( $tot ) {
@@ -1028,6 +1029,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', $dep, TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ) ) );
 	// 0.60.0: busca dinâmica no texto da lei (tplb.js, ~3 KB), só na página da lei, depois do tpi.js (filtro dos títulos).
+	// 0.70.0: barra "Trocar de lei" usa a busca da vitrine.
+	if ( tpl_eh_lei( get_queried_object_id() ) && ! tpl_eh_embed() && function_exists( 'tpv_assets' ) ) {
+		tpv_assets();
+	}
 	if ( tpl_eh_lei( get_queried_object_id() ) ) {
 		wp_enqueue_script( 'tp-lei-busca', TPI_URL . 'assets/tplb.js', array( 'tp-informativos' ), TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
@@ -1185,6 +1190,54 @@ function tpl_chips_lei( $t, $alt ) {
 		. ( ! empty( $t['questoes'] ) ? '<span class="tpv-chip">' . esc_html( tpl_n( $t['questoes'], 'questão no app', 'questões no app' ) ) . '</span>' : '' )
 		. ( ! empty( $t['com_julgado'] ) ? '<span class="tpv-chip">' . esc_html( tpl_n( $t['com_julgado'], 'artigo com julgado', 'artigos com julgado' ) ) . '</span>' : '' );
 }
+/* 0.70.0: apelidos e siglas de estudante por id do app (o mesmo APELIDOS de lib/busca-lei.ts do app). Só o que o nome e a sigla não trazem. */
+function tpl_apelidos( $id ) {
+	static $m = array(
+		'nCF-1988' => 'cf crfb cf88 constituicao carta magna', 'n2848-1940' => 'cp codigo penal', 'n3689-1941' => 'cpp processo penal',
+		'n10406-2002' => 'cc codigo civil', 'n13105-2015' => 'cpc ncpc processo civil', 'n5172-1966' => 'ctn tributario', 'n8078-1990' => 'cdc consumidor',
+		'n8069-1990' => 'eca crianca adolescente', 'n7210-1984' => 'lep execucao penal', 'n9503-1997' => 'ctb transito', 'n4657-1942' => 'lindb licc introducao',
+		'n14133-2021' => 'nllc licitacao licitacoes contratos administrativos nova lei licitacoes', 'n8429-1992' => 'lia improbidade',
+		'n11343-2006' => 'drogas entorpecentes trafico', 'n11340-2006' => 'violencia domestica maria penha', 'n9099-1995' => 'jecrim jec juizados',
+		'n12850-2013' => 'orcrim organizacao criminosa', 'n13869-2019' => 'abuso autoridade', 'n9613-1998' => 'lavagem capitais',
+		'n10826-2003' => 'desarmamento armas porte', 'n8072-1990' => 'hediondos', 'n5452-1943' => 'clt trabalho', 'n8906-1994' => 'eaoab oab advocacia',
+		'n9784-1999' => 'lpa processo administrativo', 'n12527-2011' => 'lai acesso informacao', 'n13709-2018' => 'lgpd dados pessoais',
+		'n12846-2013' => 'anticorrupcao empresa limpa', 'n101-2000' => 'lrf responsabilidade fiscal', 'n8112-1990' => 'rju regime juridico servidores federais',
+		'n35-1979' => 'loman magistratura', 'n12016-2009' => 'ms mandado seguranca', 'n7347-1985' => 'acp acao civil publica', 'n9868-1999' => 'adi adc',
+		'n9882-1999' => 'adpf', 'n1001-1969' => 'cpm penal militar', 'n1002-1969' => 'cppm processo penal militar', 'n4737-1965' => 'eleitoral',
+		'n10741-2003' => 'idoso estatuto idoso', 'n13146-2015' => 'lbi pcd deficiencia inclusao', 'n3688-1941' => 'lcp contravencoes',
+		'n9605-1998' => 'ambiental meio ambiente', 'n13964-2019' => 'anticrime', 'n12965-2014' => 'marco civil internet', 'n9394-1996' => 'ldb educacao',
+		'n8213-1991' => 'previdencia beneficios', 'n8742-1993' => 'loas assistencia social', 'n80-1994' => 'londp defensoria', 'n8625-1993' => 'lonmp ministerio publico',
+		'n75-1993' => 'lompu mpu', 'n6015-1973' => 'lrp registros publicos', 'n8935-1994' => 'cartorios notarios registradores', 'nCNN-2023' => 'cnn provimento 149',
+		'n7960-1989' => 'prisao temporaria', 'n9296-1996' => 'interceptacao telefonica escuta', 'n13445-2017' => 'migracao estrangeiro',
+		'n123-2006' => 'simples nacional microempresa me epp', 'n6404-1976' => 'sa sociedades anonimas', 'n11101-2005' => 'falencia recuperacao judicial',
+		'n9307-1996' => 'arbitragem', 'n8245-1991' => 'inquilinato locacao', 'n6830-1980' => 'lef execucao fiscal', 'n10257-2001' => 'cidade urbanistico',
+		'n13140-2015' => 'mediacao', 'n12594-2012' => 'sinase', 'n214-2025' => 'reforma tributaria ibs cbs',
+	);
+	return $m[ $id ] ?? '';
+}
+/* Endereço do índice da busca, com versão (muda quando as leis ou as normas recentes mudam). */
+function tpl_busca_url() {
+	return add_query_arg( 'v', substr( md5( TPI_VERSION . get_option( 'tpl_sync_assinatura' ) . get_option( 'tpn_sync_assinatura' ) ), 0, 8 ), rest_url( 'tp/v1/lei-seca-busca' ) );
+}
+/* 0.70.0 (Jonatan, 13/12/2026: "estou na 14.133 e quero ir pro Código Penal, só voltando pra tela inicial"): barra
+   "Trocar de lei" fixa no topo da página da lei. A busca é a mesma da vitrine (assets/tpv.js, índice baixado só no
+   primeiro toque); abaixo, links HTML para as leis mais estudadas (as da 1ª leva, que são as indexadas) e para a lista
+   completa. Não lista as ~300 leis em toda página: seria um bloco de 300 links repetido em 300 páginas. */
+function tpl_troca_lei( $atual ) {
+	$links = '';
+	foreach ( tpl_leis() as $p ) {
+		$d = tpl_dados( $p->ID );
+		if ( (int) ( $d['ordem'] ?? 999 ) >= 100 || $p->ID === $atual ) {
+			continue;
+		}
+		$links .= '<a href="' . esc_url( get_permalink( $p ) ) . '" title="' . esc_attr( $d['lei'] ?? '' ) . '">' . esc_html( $d['sigla'] ?? ( $d['lei'] ?? '' ) ) . '</a>';
+	}
+	return '<div class="tpl-troca" role="search" aria-label="Trocar de lei"><div class="tpv-busca"><label class="screen-reader-text" for="tpv-busca">Trocar de lei</label>'
+		. '<input id="tpv-busca" type="search" autocomplete="off" placeholder="Trocar de lei (ex.: CP, 14133, art. 121 CP)" data-tpv-busca>'
+		. '<ul class="tpv-busca__lista" data-tpv-resultados hidden></ul></div>'
+		. '<script type="application/json" data-tpv-indice data-tpv-url="' . esc_url( tpl_busca_url() ) . '">[]</script></div>'
+		. '<nav class="tpl-troca__leis" aria-label="Leis mais estudadas">' . $links . '<a href="' . esc_url( home_url( '/lei-seca/#todas-as-leis' ) ) . '">Todas as leis</a></nav>';
+}
 function tpl_busca_itens() {
 	$c = get_transient( 'tpl_busca' );
 	if ( is_array( $c ) ) {
@@ -1194,16 +1247,22 @@ function tpl_busca_itens() {
 	foreach ( tpl_leis() as $p ) {
 		$d   = tpl_dados( $p->ID );
 		$url = get_permalink( $p );
-		// 0.65.0: com ~300 leis, artigo por artigo pesaria megabytes; lei sem comentário entra pelo nome e pelo número.
-		// As leis da 1ª leva (ordem < 100, as mais cobradas) seguem artigo por artigo, comentadas ou não.
+		// 0.70.0 (Jonatan, 13/12/2026: "código penal" só achava o CP Militar e "14133" não achava nada): TODA lei tem um
+		// item próprio na busca (l = é lei; q = questões no app, para desempate), com número sem ponto e os apelidos de
+		// quem estuda (tpl_apelidos). Antes as leis da 1ª leva entravam só artigo por artigo, sem o nome nem o número.
+		$out[] = array(
+			't' => $d['lei'] ?? get_the_title( $p ),
+			'd' => $d['sigla'] ?? '',
+			'g' => (string) ( $d['norma'] ?? '' ),
+			'p' => trim( preg_replace( '/(\d)\.(\d)/', '$1$2', (string) ( $d['sigla'] ?? '' ) . ' ' . (string) ( $d['norma'] ?? '' ) ) . ' ' . tpl_apelidos( $d['id_app'] ?? '' ) ), // só para achar, não aparece
+			'x' => 1,
+			'l' => 1,
+			'q' => (int) ( $d['totais']['questoes'] ?? 0 ),
+			'u' => $url,
+		);
+		// 0.65.0: com ~300 leis, artigo por artigo pesaria megabytes; lei sem comentário entra só pelo item acima.
+		// As leis da 1ª leva (ordem < 100, as mais cobradas) seguem também artigo por artigo, comentadas ou não.
 		if ( empty( $d['totais']['comentados'] ) && (int) ( $d['ordem'] ?? 0 ) >= 100 ) {
-			$out[] = array(
-				't' => $d['lei'] ?? get_the_title( $p ),
-				'd' => $d['sigla'] ?? '',
-				'g' => trim( ( $d['norma'] ?? '' ) . ' ' . preg_replace( '/(\d)\.(\d)/', '$1$2', (string) ( $d['sigla'] ?? '' ) ) ),
-				'x' => 1,
-				'u' => $url,
-			);
 			continue;
 		}
 		$tx  = tpl_texto( $d['slug'] ?? $p->post_name );
@@ -1307,7 +1366,7 @@ add_shortcode( 'tp_lei_seca', function () {
 		. '<div class="tpv-busca"><input id="tpv-busca" type="search" autocomplete="off" placeholder="Ex.: art. 121 CP, prescrição, lei 15.438" data-tpv-busca>'
 		. '<ul class="tpv-busca__lista" data-tpv-resultados hidden></ul></div>'
 		. '<p class="tpv-hero__nota">Digite o número do artigo, a sigla da lei, o número de uma lei recente ou um assunto. Cada artigo mostra o texto em vigor, quantas questões e julgados o app tem sobre ele e o link para praticar.</p>'
-		. '<script type="application/json" data-tpv-indice data-tpv-url="' . esc_url( add_query_arg( 'v', substr( md5( TPI_VERSION . get_option( 'tpl_sync_assinatura' ) . get_option( 'tpn_sync_assinatura' ) ), 0, 8 ), rest_url( 'tp/v1/lei-seca-busca' ) ) ) . '">[]</script>'
+		. '<script type="application/json" data-tpv-indice data-tpv-url="' . esc_url( tpl_busca_url() ) . '">[]</script>'
 		. '</section>'
 		. tpi_byline( array( array( 'atualizado em', (string) get_the_modified_date( 'Y-m-d', $leis ? $leis[0]->ID : 0 ) ) ) );
 	$h .= '<h2 class="tpv-secao">Leis comentadas</h2>'
