@@ -1681,3 +1681,49 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
 })();
+
+/* 13/12/2026: botão "Compartilhar" logo abaixo do título (julgado, edição, caderno, lei seca). O link é
+   sempre o canonical da página, sem parâmetros de app e de campanha. No celular abre a folha de compartilhar do
+   sistema; no computador copia o link. Fora do painel do app (?tp_embed=1) e de qualquer iframe: lá o app tem o dele.
+   Evento GA4 link_share (tipo "site"), o mesmo nome do app. */
+(function () {
+  if (window.top !== window || document.body.classList.contains('tp-embed')) return;
+  function limpa(u) {
+    try {
+      var x = new URL(u, location.href);
+      if (x.origin !== location.origin || /^\/estudar(\/|$)/.test(x.pathname)) return '';
+      Array.from(x.searchParams.keys()).forEach(function (k) { if (/^(tp_embed|tp_app|visitante|voltar|fbclid|gclid|msclkid|utm_.+)$/i.test(k)) x.searchParams.delete(k); });
+      return x.toString();
+    } catch (e) { return ''; }
+  }
+  function monta() {
+    var h1 = document.querySelector('main h1, h1.wp-block-post-title');
+    if (!h1 || document.querySelector('.tpi-share')) return;
+    var can = document.querySelector('link[rel="canonical"]');
+    var url = limpa(can ? can.href : location.href.split('#')[0]);
+    if (!url || new URL(url).pathname === '/') return;
+    var titulo = (h1.textContent || document.title).trim();
+    var toque = typeof navigator.share === 'function' && window.matchMedia && matchMedia('(pointer:coarse)').matches;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tpi-share'; b.title = 'Compartilhar o link desta página';
+    var ICONE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>';
+    b.innerHTML = ICONE + '<span aria-live="polite">Compartilhar</span>';
+    var rot = b.querySelector('span'), t = 0;
+    function diz(m) { clearTimeout(t); rot.textContent = m; t = setTimeout(function () { rot.textContent = 'Compartilhar'; }, 2500); }
+    function conta(m) { try { if (window.gtag) window.gtag('event', 'link_share', { tipo: 'site', metodo: m }); } catch (e) {} }
+    function copia() {
+      if (!navigator.clipboard) { diz('Copie o endereço da barra'); conta('failed'); return; }
+      navigator.clipboard.writeText(url).then(function () { diz('Link copiado'); conta('copied'); }, function () { diz('Copie o endereço da barra'); conta('failed'); });
+    }
+    b.addEventListener('click', function () {
+      if (!toque) { copia(); return; }
+      navigator.share({ title: titulo, url: url }).then(function () { conta('shared'); }, function (e) { if (e && e.name === 'AbortError') conta('cancel'); else copia(); });
+    });
+    /* Caixa de bloco com o mesmo alinhamento do título: no layout "constrained" do tema, ela fica na coluna do texto. */
+    var cx = document.createElement('div');
+    cx.className = 'tpi-share-cx' + (h1.classList.contains('alignwide') ? ' alignwide' : '');
+    cx.appendChild(b);
+    h1.insertAdjacentElement('afterend', cx);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
+})();
