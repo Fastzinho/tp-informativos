@@ -23,6 +23,9 @@ Guia de estudos + edital verticalizado por concurso. Código em `includes/concur
 | `proximo` | opcional: caixa "Situação do próximo concurso" na ficha, quando há anúncio sem edital. `atualizado_em` (AAAA-MM-DD) e `itens` ([rótulo, texto]). Só fatos confirmados; previsão de data só como fala atribuída. Tirar quando o edital sair |
 | `banca_texto` | parágrafo escrito à mão sobre como a banca cobra (HTML simples) |
 | `pesos_nota`, `ordem_guia` | opcionais: quando o edital só dá o peso por bloco (ex.: PC-PE Agente, 20 questões de Direito e 40 de Específicos), o app reparte por igual dentro do bloco. `pesos_nota` avisa isso sob o gráfico de pesos e `ordem_guia` (HTML simples) troca o texto calculado do passo "Por onde começar" |
+| `area` | opcional (13/12/2026): `"medicina"` para o piloto de medicina. A página tira lei seca e caderno dos textos, esconde o "Ainda sem questões" dos tópicos e, sem questão nenhuma, troca a barra de cobertura por um aviso; no hub, o guia vai para a seção **Medicina**, depois dos jurídicos, e some de "Outros cargos" |
+| `titulo` | opcional (13/12/2026): troca o título padrão "Edital verticalizado SIGLA ANO: cargo" quando a busca não é "edital verticalizado" (ex.: ENAMED, foco "enamed 2027") |
+| `indexar_sem_questoes` | opcional (13/12/2026): `{"motivo": "...", "revisar_em": "AAAA-MM-DD"}` indexa a página abaixo dos 60% de tópicos com questões. Só com OK do Jonatan. Vence sozinha na data: depois dela volta a regra dos 60% |
 
 ## Regras
 - Página por cargo (decisão de 01/12/2026), só onde há procura (ficha de pesquisa em /mnt/project-files/seo/fichas/). Cargos da mesma `sigla` se ligam sozinhos no bloco "Outros cargos", que também leva ao app com todos os cargos do órgão (`/estudar/?orgao=<sigla>`).
@@ -31,5 +34,6 @@ Guia de estudos + edital verticalizado por concurso. Código em `includes/concur
 - Vocabulário: "questões" (nunca Certo/Errado ou C/E) e sem "grátis".
 - Baixar (0.50.0): a lista sai em planilha (CSV com `;` e BOM, que o Excel abre com acento) e em PDF pela impressão do navegador, com as marcações T/Q/R do aparelho. Não há arquivo no servidor nem pedido de e-mail. O title do Rank Math é o título da página + " · PDF e planilha", porque a busca "edital verticalizado <sigla>" quer o arquivo.
 - Foco do órgão com mais de um cargo: o termo curto ("edital verticalizado pcpe") fica com o cargo de mais vagas, e os outros levam o cargo no foco (como PC-MG Investigador e Delegado).
-- Indexa só com 60% ou mais dos tópicos com questões no app (`tpcon_min_index`); abaixo disso, noindex e fora do sitemap.
+- Indexa só com 60% ou mais dos tópicos com questões no app (`tpcon_min_index`); abaixo disso, noindex e fora do sitemap. Exceção só pelo campo `indexar_sem_questoes`, com OK do Jonatan (primeira: ENAMED, piloto de medicina, até 24/01/2027).
+- Medicina (piloto de 13/12/2026): página só do ENAMED. A residência de Patos-PB (`rmpatos`) ficou só no app: ~10 buscas/mês e inscrições encerradas.
 - Concurso novo: crie o JSON com um `plano` que exista no app. Confira os fatos do `banca_texto` no edital.
