@@ -93,7 +93,7 @@ MUDA = re.compile(r"reda[çc][ãa]o|acrescid|inclu[íi]d|revogad|transformad|ren
 DATA_EC = {"128": date(2022, 12, 22), "129": date(2023, 7, 5), "130": date(2023, 10, 3), "131": date(2023, 10, 3),
            "132": date(2023, 12, 20), "133": date(2024, 8, 22), "134": date(2024, 9, 24), "135": date(2024, 12, 20),
            "136": date(2025, 9, 9), "137": date(2025, 12, 9), "138": date(2025, 12, 19), "139": date(2026, 5, 5),
-           "140": date(2026, 10, 16), "141": date(2026, 10, 16), "142": date(2026, 12, 3)}
+           "140": date(2026, 10, 16), "141": date(2026, 10, 16), "142": date(2026, 12, 3), "143": date(2026, 12, 11)}
 JANELA = 3  # anos guardados no "auto" (o site mostra só os últimos 12 meses)
 
 
