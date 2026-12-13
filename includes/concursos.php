@@ -110,11 +110,14 @@ function tpcon_plano( $id ) {
 	return $mem[ $id ] = $p;
 }
 
-function tpcon_cobertura( $plano ) {
+function tpcon_cobertura( $plano, $sem_peso_zero = false ) {
 	$total = 0;
 	$com   = 0;
 	$pr    = (int) ( $plano['pronto'] ?? 3 );
 	foreach ( $plano['disciplinas'] ?? array() as $d ) {
+		if ( $sem_peso_zero && isset( $d['peso'] ) && 0.0 === (float) $d['peso'] ) {
+			continue; // 13/12/2026: na matriz do ENAMED, os conteúdos de peso 0 atravessam as áreas e não têm questões próprias.
+		}
 		foreach ( $d['topicos'] as $t ) {
 			$total++;
 			$com += ( (int) $t['questoes'] >= $pr ) ? 1 : 0;
@@ -129,7 +132,7 @@ function tpcon_indexavel( $id ) {
 		return true;
 	}
 	$plano = tpcon_plano( $d['plano'] ?? '' );
-	list( $com, $total ) = tpcon_cobertura( $plano );
+	list( $com, $total ) = tpcon_cobertura( $plano, 'medicina' === tpcon_area( $d ) );
 	return $total > 0 && $com / $total >= tpcon_min_index();
 }
 
@@ -529,7 +532,7 @@ function tpcon_guia( $c, $plano, $total ) {
 		}
 	}
 	$lacuna = 'medicina' === tpcon_area( $c )
-		? 'O app ainda não tem questões nem cadernos de medicina. Estude a teoria pelo seu material e use os tópicos abaixo como roteiro; as questões de provas anteriores ficam no site do Inep.'
+		? 'As questões do app vêm da prova oficial do Enamed 2026 (gabarito definitivo do Inep) e cobrem as 7 áreas. Os 21 conteúdos transversais da matriz não têm questões próprias: eles caem dentro das áreas. A teoria fica no Caderno de Medicina do site.'
 		: ( $fracas
 		? 'No app, ainda há poucas questões de ' . tpcon_lista_e( $fracas ) . '. Para essas, estude pela teoria e use os tópicos abaixo como roteiro. No app, o painel do plano tem o botão “Pedir este tópico”.'
 		: 'Todas as disciplinas da objetiva já têm questões no app, então dá para estudar cada tópico com teoria e questões no mesmo dia.' );
@@ -783,7 +786,7 @@ function tpcon_pagina( $id ) {
 	$h .= '<p class="tpcon-eyebrow">Guia de estudos · ' . esc_html( $c['banca'] ) . '</p>';
 	$h .= '<h1 class="tpcon-h1">' . str_replace( esc_html( $c['sigla'] ), '<span class="tpcon-nw">' . esc_html( $c['sigla'] ) . '</span>', esc_html( tpcon_titulo( $c ) ) ) . '<small>' . esc_html( $c['orgao'] ) . '</small></h1>';
 	$h .= 'medicina' === tpcon_area( $c )
-		? '<p class="tpcon-lede">Por onde começar, um cronograma pronto com as horas de cada área por semana e os <b>' . (int) $total . '</b> tópicos da matriz oficial em checklist, para marcar o que você já estudou, praticou e revisou. A lista também sai em PDF e em planilha.</p>'
+		? '<p class="tpcon-lede">Por onde começar, um cronograma pronto com as horas de cada área por semana e os <b>' . (int) $total . '</b> tópicos da matriz oficial em checklist, para marcar o que você já estudou, praticou e revisou. Cada área mostra quantas questões o app tem. A lista também sai em PDF e em planilha.</p>'
 		: '<p class="tpcon-lede">Por onde começar, um cronograma pronto com as horas de cada disciplina por semana até a prova e os <b>' . (int) $total . '</b> tópicos do edital em checklist, para marcar o que você já estudou, praticou e revisou. Cada tópico mostra quantas questões o app tem e qual caderno explica o assunto. A lista também sai em PDF e em planilha.</p>';
 	$h .= tpi_byline( array( array( 'conferido no edital em', $conf ) ) );
 	$h .= '<p class="tpcon-ctas"><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="topo" href="' . esc_url( $app ) . '">Estudar por este edital</a><a class="tpcon-btn" href="#como-estudar">Como estudar</a><a class="tpcon-btn" href="#baixar">Baixar PDF ou planilha</a></p>';
@@ -900,7 +903,7 @@ function tpcon_pagina( $id ) {
 	$h .= 'medicina' === tpcon_area( $c ) ? '' : tpcon_outros_cargos( $id, $c );
 	// Chamada final + fontes
 	$final = 'medicina' === tpcon_area( $c )
-		? 'O plano de ' . esc_html( $c['sigla'] ) . ' é gratuito: monta o cronograma pelo peso de cada área, guarda o que você já estudou e marca as revisões do dia. Questões de medicina ainda não fazem parte do app.'
+		? 'O plano de ' . esc_html( $c['sigla'] ) . ' é gratuito: monta o cronograma pelo peso de cada área, guarda o que você já estudou e marca as revisões do dia. Traz também questões da prova oficial do Inep com comentário, ligadas ao Caderno de Medicina.'
 		: 'O plano de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ' é gratuito: já monta o cronograma pelo peso de cada disciplina, traz a lei seca de cada tópico e marca as revisões do dia.';
 	$h .= '<section class="tpcon-final"><div><h2>Estude por este edital no app</h2><p>' . $final . '</p></div><a class="tpcon-btn" data-tpcon-cta="final" href="' . esc_url( tpcon_link_app( $c, 'final' ) ) . '">Começar o plano</a></section>';
 	$gerado = ! empty( $plano['gerado'] ) ? tpi_data_br( substr( $plano['gerado'], 0, 10 ) ) : '';
@@ -1014,7 +1017,7 @@ add_shortcode( 'tp_concursos', function ( $atts ) {
 		$h .= '<h2 class="tpv-secao" id="ultimo-edital">Pelo último edital</h2><p class="tpv-secao__texto">Ainda sem edital novo. O guia segue o último publicado, porque a maior parte do conteúdo costuma se repetir, e é atualizado quando o novo sair.</p>' . tpcon_grade( $ultimo );
 	}
 	if ( $med ) {
-		$h .= '<h2 class="tpv-secao" id="medicina">Medicina</h2><p class="tpv-secao__texto">Guias de exames médicos montados pela matriz ou edital oficial. O app organiza o cronograma, mas ainda não tem questões nem cadernos de medicina.</p>' . tpcon_grade( $med );
+		$h .= '<h2 class="tpv-secao" id="medicina">Medicina</h2><p class="tpv-secao__texto">Guias de exames médicos montados pela matriz ou edital oficial. O app organiza o cronograma e traz questões de prova oficial comentadas; a teoria fica no <a href="/cadernos/medicina/">Caderno de Medicina</a>.</p>' . tpcon_grade( $med );
 	}
 	// 0.28.1: a auditoria contou 42 palavras na página; o texto que explica o guia fica, agora em lista e depois dos cartões.
 	$h .= '<h2 class="tpv-secao" id="o-que-tem">O que tem em cada guia</h2><ul class="tpcon-traz">'
