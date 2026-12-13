@@ -5,7 +5,7 @@
 # arquivos mudados (um por linha, na entrada padrão) e só roda as checagens pesadas da área que o PR mexeu:
 #   sempre      php -l nos .php mudados, JSON válido nos .json mudados, aviso se o PR mexeu na versão
 #   cadernos    sobreposição entre temas e repetição dentro do tema (playbook, seções 11 e 12)
-#   lei seca    confere.py, testa-grifos.js e selos.py
+#   lei seca    confere.py, testa-grifos.js, selos.py e testa-busca.js (buscas que já falharam)
 #   leis novas  confere.py e teste do Senado a partir do GitHub (sem gravar estado)
 # PR que só mexe em concursos/, docs/ etc. passa em poucos segundos.
 #
@@ -74,10 +74,11 @@ if [ $TUDO = 1 ] || mexeu '^(cadernos/[^/]+\.json|ferramentas/sobreposicao\.py|f
 fi
 
 # --- Lei seca ---
-if [ $TUDO = 1 ] || mexeu '^(lei-seca/([^/]+|selos/[^/]+|texto/[^/]+)\.json|ferramentas/lei-seca/(selos\.py|confere\.py|testa-grifos\.js)|assets/tplg\.js)$'; then
+if [ $TUDO = 1 ] || mexeu '^(lei-seca/([^/]+|selos/[^/]+|texto/[^/]+)\.json|ferramentas/lei-seca/(selos\.py|confere\.py|testa-grifos\.js|testa-busca\.js)|assets/(tplg|tpv)\.js|includes/lei-seca\.php)$'; then
 	rodar "lei seca: confere" python3 ferramentas/lei-seca/confere.py
 	rodar "lei seca: grifos" node ferramentas/lei-seca/testa-grifos.js
 	rodar "lei seca: selos" python3 ferramentas/lei-seca/selos.py
+	rodar "lei seca: busca" node ferramentas/lei-seca/testa-busca.js
 fi
 
 # --- Leis novas ---
