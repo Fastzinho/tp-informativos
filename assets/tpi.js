@@ -1535,8 +1535,13 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', function () { document.documentElement.classList.remove('tpc-sem-rolagem'); });
   }
-  function extrai(html) {
+  function extrai(html, jul) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
+    if (jul) { /* 14/12/2026: julgado comentado citado no caderno (data-tpj-modal): a tese em uma frase e o destaque oficial. */
+      var tese = doc.querySelector('.tpi-tese'), dest = doc.querySelector('.tpi-destaque'), t1 = doc.querySelector('h1');
+      if (!tese && !dest) throw new Error('sem julgado');
+      return { titulo: t1 ? t1.textContent.trim() : '', html: (tese ? tese.outerHTML : '') + (dest ? dest.outerHTML : '') };
+    }
     var com = doc.querySelector('.tpl-com');
     if (!com) throw new Error('sem comentário');
     var res = doc.querySelector('.tpl-resumo');
@@ -1544,12 +1549,14 @@
     return { titulo: h1 ? h1.textContent.trim() : '', html: (res ? res.outerHTML : '') + com.outerHTML };
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[data-tpl-modal]');
+    var a = e.target.closest && e.target.closest('a[data-tpl-modal],a[data-tpj-modal]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if (typeof HTMLDialogElement !== 'function' || !window.fetch || !window.DOMParser) return;
     e.preventDefault();
     if (!dlg) monta();
-    var url = a.href;
+    var url = a.href, jul = a.hasAttribute('data-tpj-modal');
+    dlg.querySelector('.tpc-gaveta__topo span').textContent = jul ? 'Julgado comentado' : 'Artigo comentado';
+    dlg.querySelector('.tpc-gaveta__ver').textContent = jul ? 'Ler o comentário completo' : 'Abrir a página do artigo';
     var art = a.closest('.tpl-art');
     var rot = art && art.querySelector('h4');
     dlg.querySelector('#tpl-gaveta-titulo').textContent = rot ? rot.textContent : '';
@@ -1559,8 +1566,8 @@
     var prat = art && art.querySelector('a.tpl-praticar[href]'); var link = prat ? prat.href : ''; /* 0.71.0 */
     pr.hidden = !link; if (link) pr.href = link;
     if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('tpc-sem-rolagem'); }
-    if (typeof window.gtag === 'function') window.gtag('event', 'lei_comentario_modal', { url: url, origem: location.pathname });
-    (cache[url] ? Promise.resolve(cache[url]) : fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(extrai))
+    if (typeof window.gtag === 'function') window.gtag('event', jul ? 'julgado_comentado_modal' : 'lei_comentario_modal', { url: url, origem: location.pathname });
+    (cache[url] ? Promise.resolve(cache[url]) : fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (h) { return extrai(h, jul); }))
       .then(function (d) {
         cache[url] = d;
         if (d.titulo) dlg.querySelector('#tpl-gaveta-titulo').textContent = d.titulo;
