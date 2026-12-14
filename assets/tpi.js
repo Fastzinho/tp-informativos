@@ -631,6 +631,14 @@
         else if (st.hl) salvaGrifo(art, opMarks(function (ms) { return G.copyMark(ms, st.hl.id, G.UNDERLINE); }));
       } else if (acao === 'rem') {
         salvaGrifo(art, opMarks(function (ms) { if (st.hl) ms = G.removeMark(ms, st.hl.id); if (st.ul) ms = G.removeMark(ms, st.ul); return ms; }));
+      } else if (acao === 'card') {
+        var tx = textosDe(art), frente = G.clozeDeLinhas ? G.clozeDeLinhas(tx, st.ranges) : '';
+        var rot = ((art.querySelector('h4 .tpi-sr') || {}).textContent || '').replace(/\s*·\s*$/, '').trim();
+        var cfg = C.card || {};
+        fechaBarra(true);
+        CARD.abre({ type: 'cloze', front: frente || st.texto.trim(), back: '', deck: cfg.deck || 'Lei seca', origem: 'lei',
+          source: { kind: 'law', law: art.getAttribute('data-tpl-unit'), label: rot, title: cfg.deck || '', revision: art.getAttribute('data-tpl-rev') || '' } }, b);
+        return;
       } else if (acao === 'nota') {
         var q = st.texto.trim().replace(/\s+/g, ' ');
         fechaBarra(true);
@@ -658,6 +666,7 @@
     h += '<button type="button" class="tpl-gbar__sub' + (subOn ? ' on' : '') + '" data-a="sub" aria-label="' + rs + '" title="' + rs + '"' + (st.modo === 'mark' ? ' aria-pressed="' + subOn + '"' : '') + '>S</button><span class="tpl-gbar__sep" aria-hidden="true"></span>';
     h += st.modo === 'sel'
       ? '<button type="button" data-a="nota" aria-label="Anotar sobre o trecho" title="Anotar sobre o trecho">✍<span>Nota</span></button>'
+        + '<button type="button" data-a="card" aria-label="Criar flashcard do trecho" title="Criar flashcard do trecho">▤<span>Card</span></button>'
       : '<button type="button" data-a="rem" aria-label="Remover destaque" title="Remover destaque">✕<span>Remover</span></button>';
     BAR.innerHTML = h;
     BAR.setAttribute('aria-label', st.modo === 'sel' ? 'Grifar o trecho selecionado' : 'Destaque');
@@ -748,6 +757,140 @@
     });
     window.addEventListener('scroll', function () { if (barEstado) { if (barEstado.modo === 'mark') fechaBarra(false); else leSelecao(); } }, { passive: true });
   }
+
+  /* Card do trecho (Jonatan 14/12/2026, o mesmo do app): selecionar um trecho e criar o flashcard ali mesmo, com o
+     baralho decidido pela origem (C.card, posto pelo PHP): lei seca = nome da lei (como o app), caderno = disciplina,
+     julgado = "<ramo>::Informativos" (como "Adicionar ao app"). Baralho com nome de disciplina entra nessa disciplina
+     no Estudo inteligente. Grava em tp_records kind "flashcard", no formato do app (cardData em src/platform/api.ts).
+     Na lei seca o botão fica na barra de grifo (cloze do trecho, como no app); no caderno e no julgado, um botão
+     pequeno aparece junto da seleção, só para quem entrou. A janela fica no canto (não cobre o texto) para dar para
+     copiar mais coisa enquanto escreve. No painel do app (?tp_embed=1) não aparece: lá o app tem o dele. */
+  var CARD = (function () {
+    var cfg = C.card || null, painel = null, dados = null, volta = null, botao = null, selAtual = '';
+    var dentroApp = window.top !== window || document.body.classList.contains('tp-embed');
+    function uid() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+    }
+    function monta() {
+      painel = document.createElement('section'); painel.className = 'tpk-card'; painel.hidden = true;
+      painel.setAttribute('role', 'dialog'); painel.setAttribute('aria-labelledby', 'tpk-tit');
+      painel.innerHTML = '<header><h2 id="tpk-tit">Novo flashcard</h2><button type="button" class="tpk-x" data-a="fechar" aria-label="Fechar">✕</button></header>'
+        + '<form><p class="tpk-dica"></p>'
+        + '<label for="tpk-frente">Frente</label><textarea id="tpk-frente" rows="4" maxlength="6000"></textarea>'
+        + '<label for="tpk-verso">Verso</label><textarea id="tpk-verso" rows="4" maxlength="6000"></textarea>'
+        + '<p class="tpk-deck"></p><p class="tpk-estado" role="status" aria-live="polite"></p>'
+        + '<div class="tpk-acoes"><button type="submit" class="tpk-salvar">Salvar card</button><button type="button" data-a="fechar">Fechar</button></div></form>';
+      document.body.appendChild(painel);
+      painel.addEventListener('click', function (e) { var b = e.target.closest('[data-a="fechar"]'); if (b) fecha(); });
+      painel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); fecha(); } });
+      painel.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); salva(); });
+    }
+    function abre(d, origem) {
+      if (semSessao || !lerSessao()) { if (!abreLogin(origem, { geral: true })) location.href = linkAppDeVolta(); return; }
+      if (!painel) monta();
+      dados = d; volta = origem || null;
+      var cloze = d.type === 'cloze', f = painel.querySelector('#tpk-frente'), v = painel.querySelector('#tpk-verso');
+      painel.querySelector('.tpk-dica').textContent = cloze
+        ? 'O trecho entre [[ ]] vira lacuna. Ajuste se quiser; o verso é opcional.'
+        : 'Escreva na frente a pergunta que este trecho responde.';
+      f.value = d.front || ''; v.value = d.back || '';
+      f.placeholder = cloze ? '' : 'Ex.: o que caracteriza…?';
+      v.placeholder = cloze ? 'Comentário (opcional)' : '';
+      painel.querySelector('.tpk-deck').textContent = 'Vai para o baralho ' + (d.deck || 'Geral') + '. Ele entra na sua revisão no app.';
+      var est = painel.querySelector('.tpk-estado'); est.textContent = '';
+      var sv = painel.querySelector('.tpk-salvar'); sv.disabled = false; sv.textContent = 'Salvar card';
+      painel.hidden = false;
+      (cloze ? f : (f.value ? v : f)).focus();
+      if (typeof window.gtag === 'function') window.gtag('event', 'card_trecho_abrir', { origem: d.origem || '', pagina: location.pathname });
+    }
+    function fecha() { if (painel) painel.hidden = true; dados = null; if (volta && volta.focus && document.contains(volta)) volta.focus(); volta = null; }
+    function salva() {
+      if (!dados) return;
+      var f = painel.querySelector('#tpk-frente').value.trim(), v = painel.querySelector('#tpk-verso').value.trim();
+      var est = painel.querySelector('.tpk-estado'), sv = painel.querySelector('.tpk-salvar');
+      var cloze = dados.type === 'cloze';
+      if (!f) { est.textContent = 'Escreva a frente do card.'; return; }
+      if (cloze && !/\[\[.+?\]\]/.test(f)) { est.textContent = 'Marque ao menos um trecho entre [[ ]] como lacuna.'; return; }
+      if (!cloze && !v) { est.textContent = 'Escreva o verso do card.'; return; }
+      var d = dados, linha = function (s) {
+        return { user_id: s.user.id, id: 'card:' + uid(), kind: 'flashcard', data: {
+          type: d.type, front: f, back: v, deck: d.deck || 'Geral', topic: '', tags: [], source: d.source || { kind: 'free' },
+          suspended: false, srs: srsNovo(), log: [] } };
+      };
+      var grava = function (s) { return api(s, 'tp_records?on_conflict=user_id,id', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(linha(s)) }); };
+      sv.disabled = true; sv.textContent = 'Salvando…'; est.textContent = '';
+      sessao().then(function (s) {
+        if (!s) throw new Error('sessao');
+        return grava(s).catch(function (err) {
+          if (String(err && err.message) !== 'jwt') throw err;
+          sessaoP = renovar(s).catch(function () { return null; });
+          return sessaoP.then(function (n) { if (!n) throw err; s = n; return grava(n); });
+        }).then(function () { return s; });
+      }).then(function (s) {
+        try { localStorage.setItem('tchau-records-changed:' + s.user.id, String(Date.now())); } catch (e) {}
+        dados = null; sv.textContent = 'Card salvo';
+        est.innerHTML = 'Card salvo nos seus Flashcards. <a href="' + linkApp() + '">Ver no app</a>';
+        if (typeof window.gtag === 'function') window.gtag('event', 'card_trecho_salvar', { origem: d.origem || '', pagina: location.pathname });
+      }).catch(function (err) {
+        if (window.console) console.error('[tp-informativos] falha ao salvar o card:', err && err.message);
+        sv.disabled = false; sv.textContent = 'Salvar card';
+        est.textContent = /^(jwt|sessao)$/.test(String(err && err.message)) ? 'Sua sessão expirou. Entre de novo no app e volte aqui.' : 'Não deu para salvar agora. Tente de novo.' + detalhe(err);
+      });
+    }
+
+    /* Caderno e julgado: botão junto da seleção. */
+    var FORA = 'input, textarea, select, button, nav, form, .tpk-card, .tpk-btn, .tpl-gbar, .tpl-linhas, .tpc-sumario, .tpi-dialogo, dialog';
+    function escopo(no) {
+      var el = no && (no.nodeType === 1 ? no : no.parentElement);
+      if (!el || !el.closest || el.closest(FORA)) return null;
+      return el.closest('.tpc, .entry-content');
+    }
+    function tituloDe(no) {
+      var el = no && (no.nodeType === 1 ? no : no.parentElement), tema = el && el.closest && el.closest('article.tpc-tema');
+      var h = tema && tema.querySelector('.tpc-tema__titulo');
+      return ((h ? h.firstChild && h.firstChild.textContent : '') || cfg.title || document.title || '').trim();
+    }
+    function esconde() { if (botao) botao.hidden = true; selAtual = ''; }
+    function le() {
+      var sel = window.getSelection && window.getSelection();
+      if (!sel || !sel.rangeCount || sel.isCollapsed) return esconde();
+      var r = sel.getRangeAt(0), a = escopo(r.startContainer);
+      if (!a || escopo(r.endContainer) !== a) return esconde();
+      var t = sel.toString().replace(/[ \t ]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+      if (t.length < 3) return esconde();
+      selAtual = t.slice(0, 6000);
+      if (!botao) {
+        botao = document.createElement('button'); botao.type = 'button'; botao.className = 'tpk-btn'; botao.hidden = true;
+        botao.innerHTML = '<span aria-hidden="true">▤</span> Criar card';
+        botao.setAttribute('aria-label', 'Criar flashcard do trecho selecionado');
+        botao.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        botao.addEventListener('click', function () {
+          var s = window.getSelection && window.getSelection(), no = s && s.rangeCount ? s.getRangeAt(0).startContainer : null;
+          var titulo = tituloDe(no), texto = selAtual;
+          var src = cfg.kind === 'informativo'
+            ? { kind: 'informativo', url: cfg.url || '', title: cfg.title || titulo, label: cfg.label || '' }
+            : { kind: 'free', title: titulo };
+          esconde(); if (s) s.removeAllRanges();
+          abre({ type: 'basic', front: '', back: texto, deck: cfg.deck || 'Geral', source: src, origem: cfg.kind || 'caderno' }, null);
+        });
+        document.body.appendChild(botao);
+      }
+      var rect = r.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+      botao.hidden = false; botao.style.visibility = 'hidden';
+      var w = botao.offsetWidth, hh = botao.offsetHeight;
+      var baixo = grosso() || rect.top - hh - 10 < 70, y = baixo ? rect.bottom + 10 : rect.top - hh - 10;
+      if (baixo && y + hh > vh - 8) y = Math.max(8, rect.top - hh - 10);
+      botao.style.left = Math.min(vw - w - 8, Math.max(8, rect.left + rect.width / 2 - w / 2)) + 'px';
+      botao.style.top = y + 'px'; botao.style.visibility = '';
+    }
+    if (cfg && !dentroApp && cfg.kind !== 'law' && lerSessao()) {
+      var tK = 0;
+      document.addEventListener('selectionchange', function () { clearTimeout(tK); tK = setTimeout(le, grosso() ? 250 : 80); });
+      window.addEventListener('scroll', function () { if (botao && !botao.hidden) le(); }, { passive: true });
+    }
+    return { abre: abre };
+  })();
 
   function carregar(s) {
     carregarLei(s);

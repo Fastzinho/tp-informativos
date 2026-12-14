@@ -817,3 +817,29 @@ h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800;
 .tpi-share:hover { background: var(--tpi-nevoa); }
 .tpi-share:focus-visible { outline: 2px solid var(--tpi-verde); outline-offset: 2px; }
 @media print { .tpi-share { display: none; } }
+
+/* Card do trecho (14/12/2026): botão junto da seleção (caderno e julgado) e janela do card no canto, que não cobre
+   o texto (dá para selecionar e copiar mais enquanto escreve). No celular vira folha baixa, 60% da altura. */
+.tpk-btn { position: fixed; z-index: 1000; display: inline-flex; align-items: center; gap: .35rem; min-height: 40px; padding: 0 .85rem; border: 1px solid var(--tpi-linha); border-radius: 12px; background: #fff; color: var(--tpi-verde); font: 600 13px/1 system-ui, sans-serif; box-shadow: 0 8px 28px #1e321e2e; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.tpk-btn[hidden] { display: none; }
+.tpk-btn:hover { background: var(--tpi-nevoa); }
+.tpk-btn:focus-visible { outline: 3px solid var(--tpi-verde); outline-offset: 1px; }
+.tpk-card { position: fixed; z-index: 1001; right: 16px; bottom: 16px; width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; background: #fff; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio); box-shadow: 0 12px 40px #1e321e33; font-family: system-ui, sans-serif; color: var(--tpi-tinta); }
+.tpk-card[hidden] { display: none; }
+.tpk-card header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem .6rem .2rem 1rem; }
+.tpk-card h2 { margin: 0; font-size: 1rem; }
+.tpk-card form { display: grid; gap: .35rem; padding: 0 1rem 1rem; }
+.tpk-card label { font-size: .82rem; font-weight: 600; margin-top: .3rem; }
+.tpk-card textarea { width: 100%; box-sizing: border-box; padding: .5rem .6rem; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio-p); font: inherit; font-size: .92rem; line-height: 1.4; resize: vertical; }
+.tpk-card textarea:focus { outline: 2px solid var(--tpi-verde); outline-offset: 1px; }
+.tpk-dica, .tpk-deck { margin: 0; font-size: .8rem; color: var(--tpi-suave); }
+.tpk-estado { margin: 0; min-height: 1.1em; font-size: .85rem; }
+.tpk-estado a { color: var(--tpi-verde); font-weight: 600; }
+.tpk-acoes { display: flex; gap: .5rem; flex-wrap: wrap; }
+.tpk-acoes button, .tpk-x { min-height: 40px; padding: 0 .9rem; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio-p); background: #fff; color: var(--tpi-verde); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.tpk-x { min-width: 40px; padding: 0; border-color: transparent; }
+.tpk-acoes .tpk-salvar { background: var(--tpi-verde); border-color: var(--tpi-verde); color: #fff; }
+.tpk-acoes .tpk-salvar:disabled { opacity: .7; cursor: default; }
+.tpk-acoes button:focus-visible, .tpk-x:focus-visible { outline: 3px solid var(--tpi-verde); outline-offset: 1px; }
+@media (max-width: 640px) { .tpk-card { left: 0; right: 0; bottom: 0; width: auto; max-height: 60vh; border-radius: var(--tpi-raio) var(--tpi-raio) 0 0; } }
+@media print { .tpk-btn, .tpk-card { display: none !important; } }
