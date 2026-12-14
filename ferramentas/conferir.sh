@@ -88,7 +88,8 @@ if [ $TUDO = 1 ] || mexeu '^(leis-novas/|ferramentas/leis-novas/|\.github/workfl
 	rodar "leis novas: confere" python3 -I ferramentas/leis-novas/confere.py
 	# Teste de rede (o Senado às vezes não responde): só informa, não reprova o PR (igual ao workflow antigo).
 	echo "::group::leis novas: Senado a partir do GitHub (só informa)"
-	python3 -I ferramentas/leis-novas/vigia.py --estado "${RUNNER_TEMP:-/tmp}/estado-leis-novas" --main . | head -40 || true
+	# 14/12/2026: com prazo. Sem ele, o Senado sem resposta prendia o job até o timeout de 6 min (PR #443, cancelado).
+	timeout 60 python3 -I ferramentas/leis-novas/vigia.py --estado "${RUNNER_TEMP:-/tmp}/estado-leis-novas" --main . | head -40 || true
 	echo "::endgroup::"
 fi
 
