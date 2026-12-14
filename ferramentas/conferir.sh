@@ -4,7 +4,8 @@
 # Roda em TODO PR, para o auto-merge nunca ficar esperando um check que não existe. Recebe a lista de
 # arquivos mudados (um por linha, na entrada padrão) e só roda as checagens pesadas da área que o PR mexeu:
 #   sempre      php -l nos .php mudados, JSON válido nos .json mudados, aviso se o PR mexeu na versão
-#   cadernos    sobreposição entre temas e repetição dentro do tema (playbook, seções 11 e 12)
+#   cadernos    sobreposição entre temas, repetição dentro do tema (playbook, seções 11 e 12) e lei do artigo
+#               (norma_na_lei.py: bloco lei sem norma no ref trava; artigo solto em texto novo só avisa)
 #   lei seca    confere.py, testa-grifos.js, selos.py e testa-busca.js (buscas que já falharam)
 #   leis novas  confere.py e teste do Senado a partir do GitHub (sem gravar estado)
 # PR que só mexe em concursos/, docs/ etc. passa em poucos segundos.
@@ -64,8 +65,9 @@ if mexeu '^tp-informativos\.php$' && [ -n "${BASE:-}" ] && git rev-parse -q --ve
 fi
 
 # --- Cadernos ---
-if [ $TUDO = 1 ] || mexeu '^(cadernos/[^/]+\.json|ferramentas/sobreposicao\.py|ferramentas/repeticao\.py|ferramentas/poda/sobreposicao-conhecida\.json)$'; then
+if [ $TUDO = 1 ] || mexeu '^(cadernos/[^/]+\.json|ferramentas/sobreposicao\.py|ferramentas/repeticao\.py|ferramentas/norma_na_lei\.py|ferramentas/poda/sobreposicao-conhecida\.json)$'; then
 	rodar "cadernos: sobreposição" python3 ferramentas/sobreposicao.py --ci
+	rodar "cadernos: lei do artigo" python3 -I ferramentas/norma_na_lei.py --ci ${BASE:+--base "$BASE"}
 	if [ -n "${BASE:-}" ]; then
 		rodar "cadernos: repetição" python3 ferramentas/repeticao.py --ci --base "$BASE"
 	else

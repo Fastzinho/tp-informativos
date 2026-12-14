@@ -439,7 +439,12 @@ function tpc_lei_p( $para ) {
    rodapé vira, no navegador, o botão que abre o artigo do acervo em janela (tp-leis). Assim o caderno não substitui a
    leitura da lei e não envelhece quando ela muda: o conferir_lei.py avisa pelo "conferido" (hash do artigo). */
 function tpc_lei_regras( $l ) {
-	$h = '<ul class="tpc-regras">';
+	/* 14/12/2026 (Jonatan): "Art. 78." solto não diz de que lei é. Cada bloco abre com a referência completa ("Art. 78 do
+	   Código Tributário Nacional"), tirada do campo `ref`, que todo bloco tem e o conferir.sh exige com a norma. Vale para o
+	   site e para o app (que mostra a mesma página com ?tp_embed=1), sem mexer nas 5,5 mil regras dos JSON. */
+	$ref = trim( (string) ( $l['ref'] ?? '' ) );
+	$h   = '' !== $ref ? '<p class="tpc-norma">' . esc_html( mb_strtoupper( mb_substr( $ref, 0, 1 ) ) . mb_substr( $ref, 1 ) ) . '</p>' : '';
+	$h  .= '<ul class="tpc-regras">';
 	foreach ( $l['regras'] as $r ) {
 		$h .= '<li>' . tpc_html( $r ) . '</li>';
 	}
@@ -720,7 +725,7 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2, $solo = false ) {
 		$so_regras = ! array_filter( $t['lei'], function ( $l ) {
 			return empty( $l['regras'] );
 		} );
-		$h .= '<section class="tpc-bloco"><' . $hb . '>' . ( $so_regras ? $tit( 'Na lei seca', 'na lei seca', ' ' ) . ' <span class="tpc-tag">o que cada dispositivo diz</span>' : $tit( 'Lei seca', 'na lei seca', ' ' ) . ' <span class="tpc-tag">texto oficial</span>' ) . '</' . $hb . '>';
+		$h .= '<section class="tpc-bloco"><' . $hb . '>' . ( $so_regras ? $tit( 'Na lei seca', 'na lei seca', ' ' ) . ' <span class="tpc-tag">cada dispositivo, em resumo</span>' : $tit( 'Lei seca', 'na lei seca', ' ' ) . ' <span class="tpc-tag">texto oficial</span>' ) . '</' . $hb . '>';
 		foreach ( $t['lei'] as $l ) {
 			if ( ! empty( $l['regras'] ) && is_array( $l['regras'] ) ) {
 				$h .= tpc_lei_regras( $l );

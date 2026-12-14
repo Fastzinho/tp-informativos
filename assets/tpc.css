@@ -102,6 +102,8 @@
 .tpc-lei .tpc-lei__epigrafe { margin: .9rem 0 .35rem; font-family: inherit; font-size: .85rem; font-weight: 600; font-style: italic; letter-spacing: .01em; opacity: .8; }
 .tpc-lei .tpc-lei__epigrafe:first-child { margin-top: 0; }
 .tpc-lei .tpc-lei__corte { opacity: .6; }
+.tpc-norma { margin: .9rem 0 .35rem; font-size: .92rem; font-weight: 700; color: var(--tpi-tinta); }
+.tpc-bloco > .tpc-norma:first-of-type { margin-top: .2rem; }
 .tpc-regras { margin: 0 0 .6rem; padding-left: 1.1rem; line-height: 1.6; }
 .tpc-regras li { margin: 0 0 .4rem; }
 .tpc-trechos { margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .35rem .5rem; align-items: baseline; }
