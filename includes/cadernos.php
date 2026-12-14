@@ -132,7 +132,7 @@ add_action( 'init', function () {
 		update_option( 'tpc_sync_assinatura', $sig, true );
 	}
 	tpc_garante_hub();
-	delete_transient( 'tpc_indice_v2' );
+	delete_transient( 'tpc_indice_v3' );
 	delete_transient( 'tpc_sync_trava' );
 }, 30 );
 
@@ -1440,8 +1440,30 @@ function tpc_norm( $s ) {
 	$s = remove_accents( mb_strtolower( wp_strip_all_tags( html_entity_decode( (string) $s, ENT_QUOTES, 'UTF-8' ) ) ) );
 	return ' ' . trim( preg_replace( '/[^a-z0-9]+/', ' ', $s ) ) . ' ';
 }
+/**
+ * Palavras lidas de um tema (texto visível: resumo, lei, juris, detalhes, figuras etc.), sem os campos de ligação e busca.
+ * O app usa para estimar o tempo de leitura da etapa Teoria do IE (antes era um "2 min por tema" fixo; um tema médio passa
+ * de 1.000 palavras). 14/12/2026.
+ */
+function tpc_palavras_tema( $v, $chave = '' ) {
+	static $fora = array( 'slug', 'tax', 'dispositivos', 'conceitos', 'palavras', 'relacionados', 'mudancas', 'grupo', 'base', 'arquivo', 'arquivo_celular', 'img', 'id' );
+	if ( in_array( $chave, $fora, true ) ) {
+		return 0;
+	}
+	if ( is_string( $v ) ) {
+		$txt = trim( html_entity_decode( wp_strip_all_tags( $v ), ENT_QUOTES, 'UTF-8' ) );
+		return '' === $txt ? 0 : count( preg_split( '/\s+/u', $txt ) );
+	}
+	$n = 0;
+	if ( is_array( $v ) ) {
+		foreach ( $v as $k => $x ) {
+			$n += tpc_palavras_tema( $x, is_string( $k ) ? $k : $chave );
+		}
+	}
+	return $n;
+}
 function tpc_indice() {
-	$idx = get_transient( 'tpc_indice_v2' );
+	$idx = get_transient( 'tpc_indice_v3' );
 	if ( is_array( $idx ) ) {
 		return $idx;
 	}
@@ -1485,9 +1507,10 @@ function tpc_indice() {
 			'dis'    => array_values( array_filter( array_map( 'strval', (array) ( $t['dispositivos'] ?? array() ) ) ) ),
 			'post'   => get_permalink( $p ),
 			'mud'    => tpc_mudanca( $t ), // 0.16.0
+			'pal'    => tpc_palavras_tema( $t ), // 14/12/2026: tamanho de leitura do tema, para o app estimar o tempo
 		);
 	}
-	set_transient( 'tpc_indice_v2', $idx, DAY_IN_SECONDS );
+	set_transient( 'tpc_indice_v3', $idx, DAY_IN_SECONDS );
 	return $idx;
 }
 function tpc_tema_para( $texto ) {
@@ -1650,6 +1673,10 @@ add_action( 'rest_api_init', function () {
 					'x' => $i['tax'],
 					'd' => $i['dis'],
 				);
+				// 14/12/2026: palavras do tema (o app estima o tempo de leitura da etapa Teoria por aqui).
+				if ( ! empty( $i['pal'] ) ) {
+					$items[ count( $items ) - 1 ]['w'] = (int) $i['pal'];
+				}
 				// 0.16.0: última mudança relevante (AAAA-MM-DD e frase); o app compara com o readAt do lido que já baixou.
 				if ( ! empty( $i['mud']['em'] ) ) {
 					$items[ count( $items ) - 1 ]['m'] = $i['mud']['em'];
