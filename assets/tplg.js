@@ -130,12 +130,36 @@
   }
   function joinSeg(quote, rest) { return !rest.trim() ? '' : quote ? '«' + quote + '» ' + rest.trim() : rest.trim(); }
 
+  /* Card do trecho (Jonatan 14/12/2026): o mesmo cloze do app (clozeFromSelection em law-marks.ts), mas a partir das
+     linhas e posições da seleção. O trecho vira [[lacuna]]; sobe do 1º dispositivo marcado até o caput, um por nível
+     (alínea → inciso → § → caput), e põe (…) onde pula linhas. Notas de alteração fora da lacuna saem do card. */
+  function levelOf(p) { return /^Art(?:igo)?\.?\s*\d/.test(p) ? 0 : /^(§\s*\d|Par[áa]grafo [úu]nico)/i.test(p) ? 1 : /^[IVXLCDM]+(?:\s*[-–]\s*[A-Z]+)?\s*[-–—]/.test(p) ? 2 : /^[a-z]\)/.test(p) ? 3 : -1; }
+  var NOTA_ALT = /\s*\((?:Reda[çc][ãa]o dada|Inclu[íi]d|Acrescid|Acrescentad|Revogad|Vide|Vig[êe]ncia|Renumerad|Vetad|Alterad|Regulamento)[^()]*\)/gi;
+  function semNotas(t) { return t.split(/(\[\[.+?\]\])/).map(function (x, k) { return k % 2 ? x : x.replace(NOTA_ALT, ''); }).join('').replace(/[ \t\u00a0]+/g, ' ').trim(); }
+  function clozeDeLinhas(lines, ranges) {
+    var hit = {}, ks = [];
+    ranges.slice().sort(function (a, b) { return a.l - b.l || b.s - a.s; }).forEach(function (r) {
+      var t = lines[r.l]; if (t === undefined) return;
+      var x = trimRange(t, r.s, r.e); if (!x.q) return;
+      var cur = hit[r.l] === undefined ? t : hit[r.l];
+      hit[r.l] = cur.slice(0, x.s) + '[[' + x.q + ']]' + cur.slice(x.e);
+      if (ks.indexOf(r.l) < 0) ks.push(r.l);
+    });
+    if (!ks.length) return '';
+    var first = Math.min.apply(null, ks), last = Math.max.apply(null, ks), ctx = [], need = levelOf(lines[first]);
+    for (var j = first - 1; j >= 0 && need !== 0; j--) { var lv = levelOf(lines[j]); if (lv >= 0 && (need < 0 || lv < need)) { ctx.unshift(j); need = lv; } }
+    for (j = first; j <= last; j++) ctx.push(j);
+    var out = [], prev = -1;
+    ctx.forEach(function (k) { if (prev >= 0 && k > prev + 1) out.push('(…)'); out.push(semNotas(hit[k] !== undefined ? hit[k] : lines[k])); prev = k; });
+    return out.join('\n\n');
+  }
+
   var API = {
     UNDERLINE: UNDERLINE, MAX_MARKS: MAX_MARKS, MAX_QUOTE: MAX_QUOTE, MARK_COLORS: MARK_COLORS, isUnderline: isUnderline,
     sanitizeMarks: sanitizeMarks, anchor: anchor, addMarks: addMarks, removeMark: removeMark, recolorMark: recolorMark,
     copyMark: copyMark, newMarkId: newMarkId, pieces: pieces, trimRange: trimRange, rangesToMarks: rangesToMarks,
     splitNote: splitNote, quoteOf: quoteOf, findLine: findLine, placeNote: placeNote, replaceSeg: replaceSeg,
-    splitSeg: splitSeg, coversLine: coversLine, joinSeg: joinSeg
+    splitSeg: splitSeg, coversLine: coversLine, joinSeg: joinSeg, levelOf: levelOf, clozeDeLinhas: clozeDeLinhas
   };
   if (typeof module === 'object' && module.exports) module.exports = API; else raiz.TPLG = API;
 })(this);

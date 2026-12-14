@@ -90,4 +90,17 @@ assert.equal(joinSeg('abc',' novo comentário '),'«abc» novo comentário');
 assert.equal(joinSeg('abc','  '),'');
 assert.equal(joinSeg('','livre'),'livre');
 }
+{
+// Card do trecho (14/12/2026): mesmo cloze do app, a partir das linhas e posições da seleção.
+const { clozeDeLinhas, levelOf } = T;
+const ls=['Art. 312. Apropriar-se o funcionário público de dinheiro, valor ou qualquer outro bem móvel:','Pena - reclusão, de dois a doze anos, e multa.','§ 1º Aplica-se a mesma pena, se o funcionário público, embora não tendo a posse:','I - texto do inciso (Incluído pela Lei nº 1, de 2000)','a) alínea qualquer','§ 2º Se o funcionário concorre culposamente:'];
+assert.deepEqual(ls.map(levelOf),[0,-1,1,2,3,1]);
+// Trecho no caput: só o caput.
+assert.equal(clozeDeLinhas(ls,[{l:0,s:10,e:22}]),'Art. 312. [[Apropriar-se]] o funcionário público de dinheiro, valor ou qualquer outro bem móvel:');
+// Trecho na alínea: sobe inciso, § e caput, com (…) onde pula; nota de alteração fora da lacuna sai.
+assert.equal(clozeDeLinhas(ls,[{l:4,s:3,e:9}]),'Art. 312. Apropriar-se o funcionário público de dinheiro, valor ou qualquer outro bem móvel:\n\n(…)\n\n§ 1º Aplica-se a mesma pena, se o funcionário público, embora não tendo a posse:\n\nI - texto do inciso\n\na) [[alínea]] qualquer');
+// Dois trechos na mesma linha e espaço nas pontas.
+assert.equal(clozeDeLinhas(['Art. 1º Não há crime sem lei anterior que o defina.'],[{l:0,s:7,e:15},{l:0,s:29,e:37}]),'Art. 1º [[Não há]] crime sem lei [[anterior]] que o defina.');
+assert.equal(clozeDeLinhas(ls,[]),'');
+}
 console.log('testa-grifos: ok');
