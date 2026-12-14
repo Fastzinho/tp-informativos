@@ -164,6 +164,23 @@ O leitor não pode ficar sem saber de que lei é um artigo ("Art. 78." sem dizer
 - **Texto corrido** (resumo, detalhes, esquema, figuras, pegadinhas): em tema que cita mais de uma norma, escreva a lei junto do número ("art. 37 da CF", "Lei 8.987/1995, art. 6º"). Na tabela de figuras basta o `grupo` dizer a lei ("Prescrição (Lei 9.873/1999)"). Texto novo sem isso gera aviso no PR (não reprova; a heurística erra às vezes). O acervo antigo tem ~1,2 mil menções soltas assim (medido em 14/12/2026): corrija ao reescrever o tema, sem PR só para isso.
 - **Regras são resumo, não cópia:** o rótulo do card diz "cada dispositivo, em resumo". Ao resumir, não troque a palavra que a banca troca: se a expressão literal é a pegadinha ("regula a prática de ato ou abstenção de fato"), mantenha-a na regra ou leve-a para `literalidades`, conferida no acervo.
 
+## Origem do julgado (pedido do Jonatan em 14/12/2026)
+
+Todo julgado citado diz de onde vem: "(STJ)" ou "o STF decidiu" sozinhos não bastam. Ordem de preferência, só com o identificador conferido no acervo oficial (`/mnt/project-files/juris/`, coletado das páginas do STF e do STJ) ou na fonte oficial:
+
+1. Súmula: "(Súmula 561 do STJ)", "(Súmula Vinculante 13)".
+2. Tema: "(STJ, Tema 553 dos repetitivos)", "(STF, Tema 1.244 da repercussão geral)".
+3. Processo e informativo: "(STJ, REsp 2.002.734-SP, Informativo 885)", "(STF, ADI 7.236, Informativo 1225)"; edição extraordinária do STJ: "Informativo Edição Extraordinária 31".
+4. Jurisprudência em Teses: "(STJ, Jurisprudência em Teses, ed. 61)".
+
+No bloco `juris`, o identificador vai em `quem`: "STF · Tema 41 da repercussão geral", "STJ · Jurisprudência em Teses, ed. 13". Nunca invente número: o que não se acha fica sem, e aparece na lista de pendentes.
+
+- **Achar candidatos:** `python3 ferramentas/juris_origem.py --acervo /mnt/project-files/juris cadernos/<caderno>.json` lista cada citação sem identificador com os 5 julgados mais parecidos do acervo (súmulas, temas, Teses e informativos inteiros). O script só sugere: leia o texto do candidato antes de escrever o número. `--contar` dá o volume por caderno (os pendentes).
+- **Não é citação:** o tribunal como órgão ("subsídio dos ministros do STF"), regra de competência e a afirmação de prova (pegadinha), que pode ser falsa de propósito. O script já pula esses casos.
+- **No PR:** citação nova sem identificador gera aviso no `conferir` (não reprova).
+- **Link:** processo citado no texto ("REsp 2.002.734-SP", "ADI 7.236") que tem julgado comentado publicado vira link na hora de montar a página (`includes/links-julgados.php`, mesmas regras dos artigos: 1ª menção por tema, até 10). O clique abre a tese e o destaque oficial na gaveta, no site e no app; Ctrl/botão do meio abre a página. Súmula, tema e Teses não viram link (o site comenta julgados de informativo).
+- **Revisão em lotes (14/12/2026):** ~1 mil citações sem origem. Piloto no Administrativo (88% achadas no acervo); depois Constitucional, Processo Penal, Penal, Processo Civil e Civil; Trabalho por último (o acervo não tem o TST).
+
 ## Peso do HTML (0.44.0)
 O Google lê só os 2 MB iniciais do HTML (blog do Google, mar/2026). O Processual Civil chegou a 2,09 MB. A caixa "Marcar como lido" sai vazia do PHP (`data-tpi-montar`) e o `tpi.js` (`montaLido`) monta o botão: −270 KB nesse caderno. Caderno novo passando de 1,8 MB: avisar antes de crescer mais (próximo passo é dividir ou dar página própria a temas). 09/12/2026: 15 temas têm página própria; os 10 novos foram escolhidos pela demanda de busca (Planejador do Google e Ubersuggest: habeas corpus, crimes hediondos, improbidade, prisão preventiva e temporária, inquérito policial, legítima defesa, poder constituinte, responsabilidade civil do Estado, processo legislativo). Critério para os próximos: conceito com 1 mil+ buscas/mês e tema já escrito por inteiro; medir pela aba Páginas do GSC em jan/2027 antes de ampliar de novo. 10/12/2026 (0.66.0): na página própria o tema ganha "Por Jonatan Ramos · atualizado em" no topo, os títulos das seções levam o termo (o título até os dois-pontos: "Prisão preventiva: esquema", "Prisão preventiva na lei seca"), e o campo `descricao` vira a meta description (até ~155 caracteres; antes o Rank Math mostrava o resumo inteiro). Por isso o título do tema deve começar pelo termo buscado, antes dos dois-pontos.
 

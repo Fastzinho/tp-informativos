@@ -859,6 +859,9 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2, $solo = false ) {
 		$ctx = tpla_ctx( $t['dispositivos'] ?? array() );
 		$h   = tpla_linkar( $h, $ctx );
 	}
+	if ( function_exists( 'tplj_linkar' ) ) { // 14/12/2026: processo citado com julgado comentado no site vira link
+		$h = tplj_linkar( $h );
+	}
 	return $h . '</article>';
 }
 
