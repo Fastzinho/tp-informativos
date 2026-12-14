@@ -1837,9 +1837,46 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'tp-informativos', TPI_URL . 'assets/tpi.css', array(), TPI_VERSION );
 	$cfg = tpi_supabase();
 	wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', array(), TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ) ) );
+	wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ), 'card' => tpi_card_cfg() ) );
 } );
 
+
+/* Card do trecho (Jonatan 14/12/2026): baralho e origem do flashcard criado de um trecho selecionado (tpi.js, CARD).
+   O baralho segue o app: lei seca = nome da lei; caderno = disciplina; julgado = "<ramo>::Informativos", o mesmo
+   do "Adicionar ao app". Baralho com nome de disciplina faz o card entrar nessa disciplina no Estudo inteligente. */
+function tpi_card_cfg() {
+	if ( ! is_singular( array( 'informativo', 'caderno', 'lei_seca' ) ) ) {
+		return null;
+	}
+	$id = get_queried_object_id();
+	$p  = get_post( $id );
+	if ( ! $p ) {
+		return null;
+	}
+	if ( 'informativo' === $p->post_type ) {
+		$ramo = function_exists( 'tpi_ramo_principal' ) ? tpi_ramo_principal( $p ) : null;
+		$trib = tpi_meta( $id, 'tp_tribunal' );
+		$num  = tpi_meta( $id, 'tp_numero' );
+		return array(
+			'kind'  => 'informativo',
+			'deck'  => ( $ramo && ! is_wp_error( $ramo ) ? $ramo->name . '::' : '' ) . 'Informativos',
+			'title' => $p->post_title,
+			'label' => $trib && $num ? $trib . ', Inf. ' . $num : '',
+			'url'   => get_permalink( $p ),
+		);
+	}
+	if ( 'caderno' === $p->post_type ) {
+		$disc = $p->post_parent ? get_post( $p->post_parent ) : $p;
+		return array( 'kind' => 'caderno', 'deck' => $disc ? $disc->post_title : '', 'title' => $p->post_title );
+	}
+	if ( ! function_exists( 'tpl_dados' ) ) {
+		return null;
+	}
+	$lei = tpl_eh_lei( $id ) ? $p : ( $p->post_parent ? get_post( $p->post_parent ) : null );
+	$d   = $lei ? tpl_dados( $lei->ID ) : array();
+	$nome = (string) ( $d['lei'] ?? ( $lei ? $lei->post_title : '' ) );
+	return array( 'kind' => tpl_eh_lei( $id ) ? 'law' : 'lei-comentada', 'deck' => $nome, 'title' => $p->post_title );
+}
 
 /* 0.12.0: lei em janela. Cada "art. 298, III, do CTB" do julgado, da edição ou do caderno vira um botão que abre o
    artigo do acervo da Lei seca, só para leitura. O script e as leis são do plugin do app (tchau-pobreza/app/embed/leis.js

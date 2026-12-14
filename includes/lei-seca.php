@@ -1027,7 +1027,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		$dep = array( 'tp-lei-grifos' );
 	}
 	wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', $dep, TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ) ) );
+	wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ), 'card' => tpi_card_cfg() ) );
 	// 0.60.0: busca dinâmica no texto da lei (tplb.js, ~3 KB), só na página da lei, depois do tpi.js (filtro dos títulos).
 	// 0.70.0: barra "Trocar de lei" usa a busca da vitrine.
 	if ( tpl_eh_lei( get_queried_object_id() ) && ! tpl_eh_embed() && function_exists( 'tpv_assets' ) ) {
