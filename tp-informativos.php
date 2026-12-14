@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.69.4
+ * Version:           0.70.0
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.69.4' );
+define( 'TPI_VERSION', '0.70.0' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -1884,6 +1884,19 @@ function tpi_verso_com_fonte( $verso, $trib, $num ) {
 	}
 	return $verso . ' (' . $trib . ', Inf. ' . $num . ')';
 }
+/* 0.70.0: cartão Certo/Errado. No julgado.json: {"tipo": "ce", "gabarito": "C"|"E", "frente": afirmação, "verso": explicação}.
+   Devolve 'C', 'E' ou '' (cartão comum, frente e verso). No app vira o tipo "ce" (botões Certo/Errado); no Anki
+   continua nota Básico, com "Certo." ou "Errado." no começo do verso, como o export do próprio app. */
+function tpi_card_ce( $c ) {
+	if ( 'ce' !== strtolower( (string) ( $c['tipo'] ?? '' ) ) ) {
+		return '';
+	}
+	$g = strtoupper( substr( trim( (string) ( $c['gabarito'] ?? '' ) ), 0, 1 ) );
+	return in_array( $g, array( 'C', 'E' ), true ) ? $g : '';
+}
+function tpi_verso_ce( $verso, $ce ) {
+	return $ce ? ( 'C' === $ce ? 'Certo.' : 'Errado.' ) . ( '' !== $verso ? ' ' . $verso : '' ) : $verso;
+}
 function tpi_uuid_card( $post_id, $frente ) {
 	$h = sha1( 'tpi-card:' . $post_id . ':' . $frente );
 	$h = substr( $h, 0, 12 ) . '5' . substr( $h, 13, 3 ) . dechex( 8 | ( hexdec( $h[16] ) & 3 ) ) . substr( $h, 17, 15 );
@@ -1906,14 +1919,23 @@ function tpi_cards_app( $id ) {
 			if ( '' === $frente || '' === $verso ) {
 				continue;
 			}
-			$out[] = array(
-				'id'     => 'card:' . tpi_uuid_card( $p->ID, $frente ),
+			$ce = tpi_card_ce( $c );
+			// 0.70.0: id_frente guarda a frente antiga quando o cartão é reescrito (pergunta Sim/Não virou
+			// afirmação C/E). O id fica o mesmo: quem já levou o cartão ao app não ganha uma cópia.
+			$base  = tpi_limpa_card( $c['id_frente'] ?? '' );
+			$card  = array(
+				'id'     => 'card:' . tpi_uuid_card( $p->ID, '' !== $base ? $base : $frente ),
+				'type'   => $ce ? 'ce' : 'basic',
 				'front'  => $frente,
 				'back'   => tpi_verso_com_fonte( $verso, $trib, $num ),
 				'deck'   => $deck,
 				'tags'   => array( $tag ),
 				'source' => array( 'kind' => 'informativo', 'guid' => 'tpi:' . $p->ID, 'title' => get_the_title( $p ), 'label' => $trib . ', Inf. ' . $num, 'url' => get_permalink( $p ) ),
 			);
+			if ( $ce ) {
+				$card['answer'] = $ce;
+			}
+			$out[] = $card;
 		}
 	}
 	return $out;
@@ -2001,7 +2023,7 @@ add_action( 'rest_api_init', function () {
 						if ( null !== $so && ! isset( $so[ $i ] ) ) {
 							continue;
 						}
-						$verso    = tpi_verso_com_fonte( $limpa( $c['verso'] ?? '' ), $trib, $num );
+						$verso    = tpi_verso_com_fonte( tpi_verso_ce( $limpa( $c['verso'] ?? '' ), tpi_card_ce( $c ) ), $trib, $num );
 						$linhas[] = $limpa( $c['frente'] ?? '' ) . "\t" . $verso . "\t" . $tag;
 					}
 				}

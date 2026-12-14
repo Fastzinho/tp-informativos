@@ -1185,8 +1185,9 @@
       if (!s) throw new Error('sessao');
       var linhas = lista.map(function (c) {
         return { user_id: s.user.id, id: c.id, kind: 'flashcard', data: {
-          type: 'basic', front: c.front, back: c.back, deck: c.deck, topic: '', tags: c.tags || [], source: c.source || { kind: 'free' },
-          suspended: false, srs: srsNovo(), log: []
+          type: c.type === 'ce' ? 'ce' : 'basic', front: c.front, back: c.back, deck: c.deck, topic: '', tags: c.tags || [], source: c.source || { kind: 'free' },
+          suspended: false, srs: srsNovo(), log: [],
+          answer: c.type === 'ce' ? (c.answer === 'E' ? 'E' : 'C') : undefined /* 0.70.0: cartão Certo/Errado; undefined some no JSON */
         } };
       });
       return api(s, 'tp_records?on_conflict=user_id,id&select=id', {
