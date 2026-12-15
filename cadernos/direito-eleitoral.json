@@ -463,6 +463,25 @@
       ]
     },
     {
+      "slug": "mp-condicoes-elegibilidade-idade",
+      "titulo": "Condições de elegibilidade e registrabilidade",
+      "grupo": "Direitos políticos e elegibilidade",
+      "tax": [
+        "eleitoral.mp-condicoes-elegibilidade-idade"
+      ],
+      "dispositivos": [],
+      "resumo": "São condições de elegibilidade a nacionalidade brasileira, o pleno exercício dos direitos políticos, o alistamento eleitoral, o domicílio eleitoral na circunscrição, a filiação partidária e a idade mínima (CF, art. 14, § 3º). A idade mínima é de 35 anos para Presidente, Vice e Senador; 30 para Governador e Vice; 21 para Deputado, Prefeito, Vice e juiz de paz; e 18 para Vereador.",
+      "detalhes": [
+        "A idade mínima é verificada na data da posse, salvo quando fixada em 18 anos, caso em que é aferida na data-limite para o pedido de registro (Lei 9.504/1997, art. 11, § 2º).",
+        "Para concorrer, o candidato deve ter domicílio eleitoral na circunscrição e estar com a filiação deferida pelo partido no mínimo 6 meses antes da eleição (Lei 9.504/1997, art. 9º)."
+      ],
+      "pegadinha": {
+        "afirmacao": "A idade mínima de 21 anos para Prefeito é aferida na data do pedido de registro da candidatura.",
+        "gabarito": "E",
+        "explicacao": "A idade é verificada na data da posse; só a de 18 anos (Vereador) é aferida na data-limite do pedido de registro."
+      }
+    },
+    {
       "slug": "cota-de-genero-e-fraude",
       "titulo": "Cota de gênero nas candidaturas e fraude",
       "grupo": "Candidaturas e financiamento",
@@ -765,6 +784,45 @@
       "detalhes": [
         "A EC 143/2026 incluiu o § 10 no art. 17 da CF: é permitido, nos termos da lei, o financiamento de campanhas por doações de pessoas físicas e jurídicas. A ADI 4.650 foi julgada antes da emenda; a doação de pessoa jurídica passou a ter previsão na Constituição, mas depende da lei."
       ]
+    },
+    {
+      "slug": "mp-partidos-federacao-fidelidade",
+      "titulo": "Partidos, coligações, federações e infidelidade partidária",
+      "grupo": "Candidaturas e financiamento",
+      "tax": [
+        "eleitoral.mp-partidos-federacao-fidelidade"
+      ],
+      "dispositivos": [],
+      "resumo": "Os partidos políticos são pessoas jurídicas de direito privado: adquirem personalidade na forma da lei civil e registram seus estatutos no TSE (CF, art. 17, § 2º). Desde a EC 97/2017, são vedadas as coligações nas eleições proporcionais.",
+      "detalhes": [
+        "A federação partidária (Lei 9.096/1995, art. 11-A) reúne partidos que atuam como uma só agremiação, e os partidos federados devem permanecer na federação por no mínimo 4 anos.",
+        "Perde o mandato o detentor de cargo eletivo que se desfiliar sem justa causa do partido pelo qual foi eleito (art. 22-A); o STF afastou essa perda nos cargos majoritários (ADI 5081).",
+        "São justas causas a mudança substancial ou o desvio do programa partidário, a grave discriminação política pessoal e a troca de partido nos 30 dias anteriores ao fim do prazo de filiação exigido para concorrer, ao término do mandato."
+      ],
+      "pegadinha": {
+        "afirmacao": "Senador eleito que deixa o partido sem justa causa perde o mandato por infidelidade partidária.",
+        "gabarito": "E",
+        "explicacao": "O STF (ADI 5081) afastou a perda do mandato por infidelidade nos cargos majoritários."
+      }
+    },
+    {
+      "slug": "mp-doacoes-financiamento",
+      "titulo": "Captação de recursos e doações eleitorais",
+      "grupo": "Candidaturas e financiamento",
+      "tax": [
+        "eleitoral.mp-doacoes-financiamento"
+      ],
+      "dispositivos": [],
+      "resumo": "As doações de pessoas físicas a campanhas ficam limitadas a 10% dos rendimentos brutos auferidos pelo doador no ano anterior à eleição (Lei 9.504/1997, art. 23, § 1º). O STF declarou inconstitucional a doação de pessoas jurídicas a campanhas e partidos (ADI 4650, 2015).",
+      "detalhes": [
+        "O candidato pode usar recursos próprios até 10% dos limites de gastos fixados para o cargo que disputa (art. 23, § 2º-A).",
+        "É permitida a arrecadação por financiamento coletivo pela internet, por empresas cadastradas na Justiça Eleitoral (art. 23, § 4º, IV)."
+      ],
+      "pegadinha": {
+        "afirmacao": "Empresa pode doar a campanha eleitoral até 2% do faturamento bruto do ano anterior.",
+        "gabarito": "E",
+        "explicacao": "O STF declarou inconstitucional a doação de pessoas jurídicas (ADI 4650)."
+      }
     },
     {
       "slug": "propaganda-antecipada-e-propaganda-em-bens",
@@ -1181,6 +1239,43 @@
       "relacionados": [
         "propaganda-antecipada-e-propaganda-em-bens"
       ]
+    },
+    {
+      "slug": "mp-poder-policia-eleitoral",
+      "titulo": "Poder de polícia na propaganda eleitoral",
+      "grupo": "Propaganda eleitoral",
+      "tax": [
+        "eleitoral.mp-poder-policia-eleitoral"
+      ],
+      "dispositivos": [],
+      "resumo": "O poder de polícia sobre a propaganda eleitoral é exercido pelos juízes eleitorais e pelos juízes designados pelos TREs (Lei 9.504/1997, art. 41, § 1º). O poder de polícia se restringe às providências necessárias para inibir práticas ilegais, vedada a censura prévia sobre o teor dos programas e matérias jornalísticas (art. 41, § 2º).",
+      "detalhes": [
+        "Pela Súmula 18 do TSE, o juiz eleitoral, embora investido de poder de polícia, não tem legitimidade para, de ofício, instaurar procedimento com a finalidade de impor multa por propaganda irregular."
+      ],
+      "pegadinha": {
+        "afirmacao": "No exercício do poder de polícia, o juiz eleitoral pode instaurar de ofício procedimento para aplicar multa por propaganda irregular.",
+        "gabarito": "E",
+        "explicacao": "A Súmula 18 do TSE nega essa legitimidade; a multa depende de representação de legitimado."
+      }
+    },
+    {
+      "slug": "mp-meios-comunicacao",
+      "titulo": "Uso indevido dos meios de comunicação e propaganda paga",
+      "grupo": "Propaganda eleitoral",
+      "tax": [
+        "eleitoral.mp-meios-comunicacao"
+      ],
+      "dispositivos": [],
+      "resumo": "O uso indevido dos veículos ou meios de comunicação social em benefício de candidato ou partido é apurado por ação de investigação judicial eleitoral (LC 64/1990, art. 22). No rádio e na televisão, a propaganda eleitoral se restringe ao horário gratuito, vedada a veiculação de propaganda paga (Lei 9.504/1997, art. 44).",
+      "detalhes": [
+        "Na internet, é vedada a propaganda eleitoral paga, salvo o impulsionamento de conteúdo identificado como tal e contratado exclusivamente por partidos, federações, coligações, candidatos e seus representantes (art. 57-C).",
+        "Na imprensa escrita, cada candidato pode ter até 10 anúncios de propaganda paga por veículo, em datas diversas (art. 43)."
+      ],
+      "pegadinha": {
+        "afirmacao": "Candidato pode comprar espaço publicitário em emissora de televisão, desde que fora do horário gratuito.",
+        "gabarito": "E",
+        "explicacao": "No rádio e na TV é vedada a propaganda paga; só existe o horário gratuito (Lei 9.504/1997, art. 44)."
+      }
     },
     {
       "slug": "condutas-vedadas-aos-agentes-publicos",
@@ -1647,6 +1742,44 @@
         "direitos-politicos-suspensao-e-inelegibilidade",
         "direitos-politicos-e-partidos"
       ]
+    },
+    {
+      "slug": "mp-acoes-recursos-eleitorais",
+      "titulo": "Ações eleitorais, corrupção eleitoral e recursos",
+      "grupo": "Condutas vedadas, abuso e ações eleitorais",
+      "tax": [
+        "eleitoral.mp-acoes-recursos-eleitorais"
+      ],
+      "dispositivos": [],
+      "resumo": "A ação de impugnação de mandato eletivo é proposta no prazo de 15 dias contados da diplomação, instruída com provas de abuso do poder econômico, corrupção ou fraude, e tramita em segredo de justiça (CF, art. 14, §§ 10 e 11). A captação ilícita de sufrágio (Lei 9.504/1997, art. 41-A) é punida com multa e cassação do registro ou do diploma; para caracterizá-la não é preciso provar que o fato alterou o resultado da eleição.",
+      "detalhes": [
+        "A representação por captação ou gasto ilícito de recursos de campanha (art. 30-A) pode ser ajuizada em 15 dias da diplomação.",
+        "Dar, oferecer, prometer, solicitar ou receber dinheiro ou vantagem para obter ou dar voto é o crime de corrupção eleitoral (Código Eleitoral, art. 299).",
+        "Os recursos eleitorais não têm, em regra, efeito suspensivo, e o prazo geral para interpô-los é de 3 dias (Código Eleitoral, arts. 257 e 258); terá efeito suspensivo o recurso contra decisão que resulte em cassação de registro, afastamento do titular ou perda de mandato (art. 257, § 2º)."
+      ],
+      "pegadinha": {
+        "afirmacao": "A ação de impugnação de mandato eletivo deve ser proposta em 30 dias da posse e tramita publicamente.",
+        "gabarito": "E",
+        "explicacao": "O prazo é de 15 dias da diplomação, e a ação tramita em segredo de justiça (CF, art. 14, §§ 10 e 11)."
+      }
+    },
+    {
+      "slug": "mp-abuso-fraude-cota",
+      "titulo": "Abuso de poder, gravidade das circunstâncias e fraude à cota de gênero",
+      "grupo": "Condutas vedadas, abuso e ações eleitorais",
+      "tax": [
+        "eleitoral.mp-abuso-fraude-cota"
+      ],
+      "dispositivos": [],
+      "resumo": "Para configurar o ato abusivo na ação de investigação judicial eleitoral, não se considera a potencialidade de o fato alterar o resultado da eleição, mas a gravidade das circunstâncias que o caracterizam (LC 64/1990, art. 22, XVI). Julgada procedente a investigação judicial, o candidato beneficiado tem o registro ou o diploma cassado, e quem contribuiu para o abuso fica inelegível por 8 anos (art. 22, XIV).",
+      "detalhes": [
+        "A Súmula 73 do TSE reconhece fraude à cota de gênero diante de votação zerada ou inexpressiva, prestação de contas padronizada e ausência de atos efetivos de campanha; a consequência é a cassação do DRAP e dos diplomas dos candidatos vinculados, além da nulidade dos votos."
+      ],
+      "pegadinha": {
+        "afirmacao": "Para cassar o diploma por abuso de poder em ação de investigação judicial eleitoral, é preciso provar que o abuso foi capaz de alterar o resultado da eleição.",
+        "gabarito": "E",
+        "explicacao": "Desde a LC 135/2010, o critério é a gravidade das circunstâncias, e não a potencialidade de alterar o resultado (LC 64/1990, art. 22, XVI)."
+      }
     },
     {
       "slug": "crimes-eleitorais-parte-geral-e-processo",
