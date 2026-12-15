@@ -862,6 +862,9 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2, $solo = false ) {
 	if ( function_exists( 'tplj_linkar' ) ) { // 14/12/2026: processo citado com julgado comentado no site vira link
 		$h = tplj_linkar( $h );
 	}
+	if ( function_exists( 'tpln_linkar' ) ) { // 15/12/2026: "Lei 15.438/2026" com página comentada no site vira link
+		$h = tpln_linkar( $h );
+	}
 	return $h . '</article>';
 }
 

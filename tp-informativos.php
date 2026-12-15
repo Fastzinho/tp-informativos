@@ -28,6 +28,7 @@ require_once __DIR__ . '/includes/lei-seca-selos.php';
 require_once __DIR__ . '/includes/leis-novas.php';
 require_once __DIR__ . '/includes/links-artigos.php';
 require_once __DIR__ . '/includes/links-julgados.php';
+require_once __DIR__ . '/includes/links-normas.php';
 require_once __DIR__ . '/includes/concursos.php';
 require_once __DIR__ . '/includes/como-estudar.php';
 require_once __DIR__ . '/includes/vitrine.php';

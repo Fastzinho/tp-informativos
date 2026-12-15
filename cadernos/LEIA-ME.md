@@ -156,6 +156,8 @@ O card do tema mostra "Artigos comentados:" com link para cada artigo de `dispos
 ## Links automáticos no texto (0.51.0, pedido do Jonatan em 07/12/2026)
 Menção a artigo que tem página comentada publicada vira link para ela na hora de montar a página (`includes/links-artigos.php`); nada se escreve à mão nem nos JSON. Regras: só a 1ª menção de cada artigo por tema, no máximo 10 links por tema; o texto do link é a própria menção; menção sem a lei ("art. 121") só vira link se o tema tem esse artigo em `dispositivos` e nenhuma outra lei aparece logo depois; fora de títulos, links, citação literal, Certo/Errado, pegadinhas e rodapés de fonte. "Leia na íntegra" do card da lei aponta para o artigo comentado (um artigo só) ou para a âncora do artigo na página da lei. Os informativos usam o mesmo código (sem a regra do `dispositivos`). Como o link só existe para página publicada, artigo que sai do ar (`revisao_pendente`) leva o link junto: não há link quebrado a conferir. Teste: `php ferramentas/links/testa-links.php`. Escreva a lei junto do número ("art. 5º, X, da CF") quando o tema citar artigo de outra lei.
 
+Norma nova comentada (15/12/2026, `includes/links-normas.php`): menção a "Lei 15.438/2026", "Lei nº 15.353/2026", "LC 230/2026", "EC 142/2026" ou "MP 1.405/2026" vira link para `/lei-seca/<slug>/comentada/` quando a norma tem página publicada e indexável em `leis-novas/` (1ª menção por tema, até 5; mesmas áreas puladas). Ao corrigir um tema por causa de norma nova, cite-a pelo número e ano no texto corrido para o tema ganhar o link. Teste: `php ferramentas/links/testa-normas.php`.
+
 ## Artigo sempre com a lei (pedido do Jonatan em 14/12/2026)
 
 O leitor não pode ficar sem saber de que lei é um artigo ("Art. 78." sem dizer que é do CTN).
