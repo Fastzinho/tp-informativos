@@ -22,7 +22,7 @@ from collections import Counter, defaultdict
 # Identificador que já basta (a citação está ok).
 ID = re.compile(
     r'\b(?:AREsp|EREsp|REsp|RHC|HC|ARE|RE|ADPFs?|ADIs?|ADOs?|ADCs?|RMS|MS|MIs?|Rcl|CC|Pet|APn|IAC|AI|Inq|AP|AgRg|EDcl|EAREsp|RvCr|QO)\b'
-    r'\s*(?:n[º°o.]*\s*)?\d|\bTemas?\s*\d|\bS[úu]mulas?\s*(?:Vinculantes?\s*)?(?:n[º°o.]*\s*)?\d|\bInformativos?\s*\d|\bSV\s*\d'
+    r'\s*(?:n[º°o.]*\s*)?\d|\bTemas?\s*\d|\bS[úu]mulas?\s*(?:Vinculantes?\s*)?(?:n[º°o.]*\s*)?\d|\bInformativos?\s*(?:Edi[çc][ãa]o\s+Extraordin[áa]ria\s*)?\d|\bSV\s*\d'
     r'|\bIRDR\b|\bJurisprud[êe]ncia em Teses\b,?\s*(?:ed(?:ição)?\.?\s*)?\d|\bAc[óo]rd[ãa]o\s*(?:n[º°o.]*\s*)?\d',
     re.I,
 )
