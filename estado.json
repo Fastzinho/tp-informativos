@@ -2,14 +2,14 @@
   "versao": 1,
   "tribunais": {
     "STF": {
-      "ultima_detectada": 1239,
-      "falhas_seguidas": 3,
-      "ultimo_erro": "STF 1240: HTTP 403 text/html; charset=UTF-8"
+      "ultima_detectada": 1240,
+      "falhas_seguidas": 4,
+      "ultimo_erro": "STF 1241: HTTP 403 text/html; charset=UTF-8"
     },
     "STJ": {
       "ultima_detectada": 913,
-      "falhas_seguidas": 0,
-      "ultimo_erro": ""
+      "falhas_seguidas": 1,
+      "ultimo_erro": "STJ 914: HTTP 403"
     }
   },
   "pendentes": [
@@ -21,7 +21,25 @@
       "detectada_em": "2026-12-09T08:35:49-03:00",
       "erro": "STF 1240: HTTP 403 text/html; charset=UTF-8",
       "avisado_em": null
+    },
+    {
+      "id": "falha-stf-1241",
+      "tipo": "falha_acesso",
+      "tribunal": "STF",
+      "numero": 1241,
+      "detectada_em": "2026-12-15T07:54:27-03:00",
+      "erro": "STF 1241: HTTP 403 text/html; charset=UTF-8",
+      "avisado_em": null
+    },
+    {
+      "id": "falha-stj-914",
+      "tipo": "falha_acesso",
+      "tribunal": "STJ",
+      "numero": 914,
+      "detectada_em": "2026-12-15T07:54:28-03:00",
+      "erro": "STJ 914: HTTP 403",
+      "avisado_em": null
     }
   ],
-  "atualizado_em": "2026-12-10T11:33:49-03:00"
+  "atualizado_em": "2026-12-15T07:54:28-03:00"
 }
