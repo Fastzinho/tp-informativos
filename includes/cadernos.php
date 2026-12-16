@@ -910,7 +910,7 @@ function tpc_temas_por_unit( $unit ) {
  */
 function tpc_chaves_proc( $court, $s ) {
 	$out = array();
-	if ( ! preg_match_all( '/\b(AREsp|EREsp|REsp|RHC|HC|ARE|RE|ADPF|ADI|ADO|ADC|RMS|MS|Rcl|CC|Pet|APn|IAC|AI|Inq|AP)\s*(?:n[º°o.]*\s*)?(\d[\d.]*\d)/i', (string) $s, $m, PREG_SET_ORDER ) ) {
+	if ( ! preg_match_all( '/\b(EAREsp|AREsp|EREsp|REsp|RHC|HC|ARE|RE|ADPF|ADI|ADO|ADC|RMS|MS|Rcl|CC|Pet|APn|IAC|AI|Inq|AP)\s*(?:n[º°o.]*\s*)?(\d[\d.]*\d)/i', (string) $s, $m, PREG_SET_ORDER ) ) {
 		return $out;
 	}
 	foreach ( $m as $x ) {

@@ -89,6 +89,10 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 ## Ponte com os cadernos (0.43.0, SEO, 04/12/2026)
 A página do artigo comentado ganha "Teoria no caderno:" com os temas escritos que citam a unidade em `dispositivos`, e o tema do caderno ganha "Artigos comentados:". Vem do campo `dispositivos` dos cadernos; não há campo novo aqui.
 
+Desde 16/12/2026 (pedido do Jonatan), o próprio comentário também ganha os links automáticos (`tpl_comentado_links()` em includes/lei-seca.php, mesmas funções dos cadernos): artigo citado com a lei ou da própria lei sem o nome dela ("art. 157" no CP) vai ao artigo comentado publicado; processo com julgado comentado no site vai ao informativo comentado; "Lei N/AAAA" com página comentada vai a ela. Fora de pegadinha e questão de fixação; o artigo não linka a si mesmo; no máximo 10 por página.
+
+**Origem do julgado no comentário (Jonatan, 16/12/2026):** "(STJ)" ou "para o STF" sem identificador não tem para onde linkar. O comentário cita a origem como nos cadernos (súmula > tema > processo + informativo), conferida no acervo (`ferramentas/juris_origem.py`, que lê o formato de temas: converta os artigos antes), e o julgado entra no `juris` do artigo (regra 12; o confere.py trava informativo ou tema citado sem `juris`). Julgado que não está na base de jurisprudência do app fica pendente até entrar lá, nunca chutado.
+
 Desde a 0.51.0, a menção "art. X da LEI" no texto dos cadernos e dos informativos também vira link para o artigo comentado publicado (regras no `cadernos/LEIA-ME.md`, seção "Links automáticos no texto"). Artigo novo ganha os links no deploy seguinte.
 
 ## 9. Selos nos artigos (0.53.0, pedido do Jonatan em 06-07/12/2026)
