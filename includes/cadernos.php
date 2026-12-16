@@ -862,6 +862,9 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2, $solo = false ) {
 	if ( function_exists( 'tplj_linkar' ) ) { // 14/12/2026: processo citado com julgado comentado no site vira link
 		$h = tplj_linkar( $h );
 	}
+	if ( function_exists( 'tpln_linkar' ) ) { // 15/12/2026: "Lei 15.438/2026" com página comentada no site vira link
+		$h = tpln_linkar( $h );
+	}
 	return $h . '</article>';
 }
 
@@ -907,7 +910,7 @@ function tpc_temas_por_unit( $unit ) {
  */
 function tpc_chaves_proc( $court, $s ) {
 	$out = array();
-	if ( ! preg_match_all( '/\b(AREsp|EREsp|REsp|RHC|HC|ARE|RE|ADPF|ADI|ADO|ADC|RMS|MS|Rcl|CC|Pet|APn|IAC|AI|Inq|AP)\s*(?:n[º°o.]*\s*)?(\d[\d.]*\d)/i', (string) $s, $m, PREG_SET_ORDER ) ) {
+	if ( ! preg_match_all( '/\b(EAREsp|AREsp|EREsp|REsp|RHC|HC|ARE|RE|ADPF|ADI|ADO|ADC|RMS|MS|Rcl|CC|Pet|APn|IAC|AI|Inq|AP)\s*(?:n[º°o.]*\s*)?(\d[\d.]*\d)/i', (string) $s, $m, PREG_SET_ORDER ) ) {
 		return $out;
 	}
 	foreach ( $m as $x ) {

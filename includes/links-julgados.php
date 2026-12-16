@@ -22,7 +22,7 @@ function tplj_tribunais( $classe, $antes ) {
 		return array( $m[1] );
 	}
 	$c = strtoupper( $classe );
-	if ( in_array( $c, array( 'RESP', 'ARESP', 'ERESP', 'APN', 'RHC' ), true ) ) {
+	if ( in_array( $c, array( 'RESP', 'ARESP', 'ERESP', 'EARESP', 'APN', 'RHC' ), true ) ) {
 		return array( 'STJ' );
 	}
 	if ( in_array( $c, array( 'RE', 'ARE', 'ADI', 'ADPF', 'ADO', 'ADC', 'AI', 'INQ', 'AP' ), true ) ) {
@@ -32,7 +32,7 @@ function tplj_tribunais( $classe, $antes ) {
 }
 
 function tplj_texto( $s, &$ctx ) {
-	$rx = '/(?<![\p{L}\d])(?:(?:AgInt|AgRg|EDcl|QO)\s+(?:n[oa]s?\s+|na\s+|no\s+)?)*(AREsp|EREsp|REsp|RHC|HC|ARE|RE|ADPF|ADI|ADO|ADC|RMS|MS|Rcl|CC|Pet|APn|AI|Inq|AP)(?:\s|&nbsp;|\x{00A0})*(?:n[º°o.]*\s*)?(\d{1,3}(?:\.\d{3})+|\d{3,7})(?:[-\/][A-Z]{2})?(?:\s+(?:AgR|ED|MC-Ref|QO))?/u';
+	$rx = '/(?<![\p{L}\d])(?:(?:AgInt|AgRg|EDcl|QO)\s+(?:n[oa]s?\s+|na\s+|no\s+)?)*(EAREsp|AREsp|EREsp|REsp|RHC|HC|ARE|RE|ADPF|ADI|ADO|ADC|RMS|MS|Rcl|CC|Pet|APn|AI|Inq|AP)(?:\s|&nbsp;|\x{00A0})*(?:n[º°o.]*\s*)?(\d{1,3}(?:\.\d{3})+|\d{3,7})(?:[-\/][A-Z]{2})?(?:\s+(?:AgR|ED|MC-Ref|QO))?/u';
 	if ( ! preg_match_all( $rx, $s, $mm, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
 		return $s;
 	}
@@ -69,12 +69,12 @@ function tplj_texto( $s, &$ctx ) {
 /* Só nós de texto fora de título, link, citação literal, Certo/Errado, bloco de jurisprudência (já tem o link dele)
    e rodapés. Mesma lógica de pilha do tpla_linkar(). */
 function tplj_linkar( $html ) {
-	if ( '' === $html || ! function_exists( 'tpc_comentado_por_quem' ) || ! preg_match( '/\b(?:REsp|AREsp|ADI|RE|HC|Rcl|MS|Pet|CC|ADPF|ARE|RHC)\b/', $html ) ) {
+	if ( '' === $html || ! function_exists( 'tpc_comentado_por_quem' ) || ! preg_match( '/\b(?:REsp|AREsp|EAREsp|ADI|RE|HC|Rcl|MS|Pet|CC|ADPF|ARE|RHC)\b/', $html ) ) {
 		return $html;
 	}
 	$ctx    = array( 'ja' => array(), 'n' => 0 );
 	$pular  = array( 'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'q', 'blockquote', 'button', 'summary', 'script', 'style', 'svg', 'code', 'pre', 'label', 'select', 'textarea', 'header', 'figcaption', 'noscript', 'template' );
-	$classe = '/\b(?:tpc-kicker|tpc-norma|tpc-jacaiu|tpc-rel|tpc-cta|tpc-ce|tpc-literal|tpc-trechos|tpc-fonte|tpc-juris|tpi-flash|tpi-cards)\b/';
+	$classe = '/\b(?:tpc-kicker|tpc-norma|tpc-jacaiu|tpc-rel|tpc-cta|tpc-ce|tpc-literal|tpc-trechos|tpc-fonte|tpc-juris|tpi-flash|tpi-cards|tpl-peg|tpl-fix)\b/';
 	$vazias = array( 'br', 'img', 'hr', 'input', 'source', 'meta', 'link', 'wbr', 'col', 'area', 'base', 'embed', 'track', 'param' );
 	$partes = preg_split( '/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
 	$pilha  = array();
