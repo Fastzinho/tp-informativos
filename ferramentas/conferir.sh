@@ -94,6 +94,7 @@ if [ $TUDO = 1 ] || mexeu '^(leis-novas/|ferramentas/leis-novas/|\.github/workfl
 	echo "::group::leis novas: Senado a partir do GitHub (só informa)"
 	# 14/12/2026: com prazo. Sem ele, o Senado sem resposta prendia o job até o timeout de 6 min (PR #443, cancelado).
 	timeout 60 python3 -I ferramentas/leis-novas/vigia.py --estado "${RUNNER_TEMP:-/tmp}/estado-leis-novas" --main . | head -40 || true
+	timeout 60 python3 -I ferramentas/leis-novas/resolucoes.py --estado "${RUNNER_TEMP:-/tmp}/estado-resolucoes" | head -20 || true
 	echo "::endgroup::"
 fi
 

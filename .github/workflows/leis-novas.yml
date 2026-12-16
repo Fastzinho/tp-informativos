@@ -1,4 +1,4 @@
-# Vigia de leis novas (sem IA). Todo dia lê a lista de normas federais do Senado, aplica o filtro de relevância e grava
+# Vigia de leis novas e de resoluções do CNMP/CNJ/TSE (sem IA). Todo dia lê a lista de normas federais do Senado, aplica o filtro de relevância e grava
 # as candidatas em estado.json no branch `vigia-leis-novas` (fora do main: não dispara deploy). Quem lê e escreve as
 # páginas: docs/rotinas/leis-novas.md. Repositório público: minutos do Actions sem custo.
 # No PR, a conferência das páginas e o teste do Senado rodam no check "conferir" (conferir.yml).
@@ -39,6 +39,10 @@ jobs:
           fi
       - name: Vigiar
         run: python3 -I codigo/ferramentas/leis-novas/vigia.py --estado estado --main codigo
+      - name: Vigiar resoluções (CNMP, CNJ, TSE)
+        # Falha aqui não derruba as leis: o estado das resoluções só não muda nessa rodada.
+        continue-on-error: true
+        run: python3 -I codigo/ferramentas/leis-novas/resolucoes.py --estado estado --main codigo
       - name: Gravar estado
         working-directory: estado
         run: |

@@ -5,7 +5,12 @@ Roda de segunda a sexta às 9h37 de Recife, em sessão nova. O vigia sem IA (wor
 ## Passos
 1. Ler as pendências, sem clonar nada:
    `gh api repos/Fastzinho/tp-informativos/contents/estado.json?ref=vigia-leis-novas --jq .content | base64 -d`
-   Campo `pendentes` (ordem: alta primeiro, mais antiga primeiro). **Lista vazia e `leis-novas/fila/` sem arquivo: encerrar a sessão aqui, sem PR e sem mensagem.** Com fila, seguir para "Fila de 2026" abaixo (hoje PAUSADA: ver a seção; com a fila pausada e sem pendência, encerrar aqui).
+   Campo `pendentes` (ordem: alta primeiro, mais antiga primeiro). **Lista vazia, `resolucoes.json` (passo 1b) sem pendente e `leis-novas/fila/` sem arquivo: encerrar a sessão aqui, sem PR e sem mensagem.** Com fila, seguir para "Fila de 2026" abaixo (hoje PAUSADA: ver a seção; com a fila pausada e sem pendência, encerrar aqui).
+1b. **Resoluções do CNMP, do CNJ e do TSE** (desde 16/12/2026, pedido do Jonatan): mesmo comando com `resolucoes.json` no lugar de `estado.json`. Campo `pendentes` (alta primeiro). Entra **1 ato por dia**, além das 2 normas do passo 2. Não tem página no site: o pacote é o do app e dos cadernos.
+   - Ato que altera resolução do acervo do app (ex.: `nCNJ...` em `codigo-fonte/sources/legal/`): atualizar o texto como no passo 3b. Ato autônomo que cai em prova de carreira (MP, magistratura, cartórios, eleitoral): importar no acervo (`import.py` + `package.py --novas`), com a URL oficial do campo `url`.
+   - Cadernos e questões: passos 3e a 3g (questões com base no texto do ato no acervo).
+   - Depois do PR, pôr o slug em `ferramentas/leis-novas/resolucoes-tratadas.json` com `"feita: app PR #N"`; ato sem cara de prova vai com `"fora: <motivo>"`. Os dois saem das pendências na rodada seguinte do vigia. O arquivo entra no PR do site do dia (ou num PR só dele, se não houver outro).
+   - Lista vazia: nada a fazer aqui. Só ela não abre sessão de escrita.
 2. Pegar no máximo **2 normas por dia** (tokens; o pacote completo pesa). O resto fica para o dia seguinte. Emenda constitucional e lei que mexe em código ou estatuto vêm antes.
 3. **Pacote completo por norma** (regra do Jonatan, 10/12/2026: "já resolve a legislação, atualiza os cadernos, as questões existentes e cria questões novas"; também no `docs/DECISOES.md` do app). Clone raso dos dois repositórios lado a lado (`tp-informativos` e `tchaupobreza`). Para cada norma:
    a. **Texto oficial:** o link `legis.senado.leg.br/norma/<id>` do campo `fontes` (o Planalto não abre do container). Sem ele, o LexML (`https://www.lexml.gov.br/urn/urn:lex:br:federal:lei:AAAA-MM-DD;NUMERO`).
@@ -31,6 +36,8 @@ Depois das pendências do dia (ou se não houver nenhuma, em vez de encerrar no 
 ## Uma vez por semana (sexta)
 - MPs com página: conferir no Congresso se foram convertidas, prorrogadas ou perderam a eficácia; atualizar `situacao` e `vigencia` no mesmo PR do dia.
 - Se `estado.json` tiver `falhas` nas duas fontes por mais de 2 dias seguidos, avisar o Jonatan.
+- **TSE à mão:** o site do TSE recusa robôs, então `resolucoes.json` sempre traz a falha do TSE. Toda sexta, buscar na web "resolução TSE" dos últimos 7 dias (notícias do próprio TSE primeiro) e tratar o que achar como no passo 1b. Em ano de eleição (resoluções de março), conferir todas as do calendário eleitoral.
+- Se `resolucoes.json` tiver falha do CNMP ou do CNJ por mais de 2 dias seguidos, avisar o Jonatan.
 
 ## Custo
-Sessão vazia (sem pendência e sem fila) encerra no passo 1. Medição de 2026: cerca de 4 normas altas por mês, ou seja, perto de 4 sessões com escrita, 1 PR no site e 1 no app em cada uma (o do app gasta uns 5 minutos de Actions); o resto encerra cedo.
+Sessão vazia (sem pendência de lei ou de resolução e sem fila) encerra no passo 1. Medição de 2026: cerca de 4 normas altas por mês, ou seja, perto de 4 sessões com escrita, 1 PR no site e 1 no app em cada uma (o do app gasta uns 5 minutos de Actions); o resto encerra cedo.
