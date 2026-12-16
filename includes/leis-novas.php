@@ -560,8 +560,20 @@ add_action( 'init', function () {
 } );
 
 /* Seção "Legislação recente" na vitrine /lei-seca/ (cards no formato das leis). */
+/* Jonatan 16/12/2026: ordem pela data da NORMA (mais recente primeiro), não pela data de publicação do post
+   (normas antigas publicadas depois embaralhavam a grade). Empate: número maior primeiro. */
 function tpn_recentes( $n = -1 ) {
-	return get_posts( array( 'post_type' => 'lei_nova', 'post_status' => 'publish', 'numberposts' => $n, 'orderby' => 'date', 'order' => 'DESC' ) );
+	$posts = get_posts( array( 'post_type' => 'lei_nova', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'date', 'order' => 'DESC' ) );
+	usort(
+		$posts,
+		function ( $a, $b ) {
+			$da = tpn_dados( $a->ID );
+			$db = tpn_dados( $b->ID );
+			$c  = strcmp( (string) ( $db['data'] ?? '' ), (string) ( $da['data'] ?? '' ) );
+			return 0 !== $c ? $c : ( (int) str_replace( '.', '', (string) ( $db['numero'] ?? '' ) ) <=> (int) str_replace( '.', '', (string) ( $da['numero'] ?? '' ) ) );
+		}
+	);
+	return $n > 0 ? array_slice( $posts, 0, $n ) : $posts;
 }
 /* "Lei 15.438/2026", "LC 240/2026", "MP 1.405/2026", "EC 142/2026" */
 function tpn_curto( $d ) {
