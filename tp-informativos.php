@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.70.0
+ * Version:           0.72.0
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.70.0' );
+define( 'TPI_VERSION', '0.72.0' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -775,7 +775,8 @@ function tpi_lateral( $id, $tipo, $html ) {
 	if ( '' === $sumario && '' === $nl ) {
 		return '';
 	}
-	return '<aside class="tpi-lateral" aria-label="Atalhos e inscrição"><div class="tpi-lateral__fixo">' . $nl . $app . $sumario . '</div></aside>';
+	// 0.72.0 (15/12): o sumário vem primeiro. Em tela baixa os cartões ficavam com ~70% da altura e travavam o índice.
+	return '<aside class="tpi-lateral" aria-label="Atalhos e inscrição"><div class="tpi-lateral__fixo">' . $sumario . $nl . $app . '</div></aside>';
 }
 
 /* 0.55.0: no celular não há coluna lateral; a inscrição entra no meio do julgado, antes de "Como o tema pode cair
