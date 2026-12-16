@@ -89,7 +89,8 @@ def confere(arq):
         erros.append("flashcards: cartão sem frente ou sem verso")
     if len(set(frentes)) != len(frentes):
         erros.append("flashcards: frente repetida (o id do cartão no app sai da frente)")
-    if cards and not str(d.get("disciplina", "")).startswith("Direito "):
+    # "Direitos Humanos" também é disciplina do app (Lei 15.582/2026, Estatuto da Pessoa Idosa).
+    if cards and not str(d.get("disciplina", "")).startswith(("Direito ", "Direitos ")):
         erros.append('flashcards: falta "disciplina" com o nome da disciplina do app (ex.: "Direito Penal"), 1º nível do baralho')
     for b in blocos:
         if b.get("tipo") == "fixacao" and b.get("gabarito") not in [a[:1] for a in b.get("alternativas", [])]:
