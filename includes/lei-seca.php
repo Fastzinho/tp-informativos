@@ -678,7 +678,37 @@ function tpl_comentado( $d ) {
 	foreach ( (array) ( $d['blocos'] ?? array() ) as $b ) {
 		$h .= tpl_bloco( $b );
 	}
-	return $h . tpl_juris( $d );
+	return tpl_comentado_links( $h, $d ) . tpl_juris( $d );
+}
+
+/*
+ * 16/12/2026 (pedido do Jonatan: "faltando linkagem interna nos artigos comentados"): os mesmos links automáticos dos
+ * cadernos, agora no comentário. Sem rotina de IA e só para página publicada (mapas de cada include), como lá:
+ * - artigo citado com a lei ("art. 5º da CF") ou da própria lei sem o nome dela ("art. 157", no comentário do CP) vai
+ *   ao artigo comentado; a menção sem lei não vira link se outra lei aparece logo depois (regra do tpla_texto);
+ *   o próprio artigo não se linka; no máximo TPLA_MAX por página;
+ * - processo com julgado comentado no site ("REsp 1.234.567") vai ao informativo comentado (links-julgados.php);
+ *   "(STJ)" sem processo não tem alvo: a correção é no texto (origem do julgado, lei-seca/LEIA-ME.md);
+ * - "Lei 15.397/2026" com página comentada vai a ela (links-normas.php).
+ */
+function tpl_comentado_links( $h, $d ) {
+	$unit = (string) ( $d['unit'] ?? '' );
+	if ( function_exists( 'tpla_linkar' ) && function_exists( 'tpl_por_unit' ) && false !== ( $k = strpos( $unit, '-art-' ) ) ) {
+		$pre  = substr( $unit, 0, $k + 5 );
+		$disp = array_values( array_filter( array_keys( tpl_por_unit() ), function ( $u ) use ( $pre ) {
+			return 0 === strpos( $u, $pre );
+		} ) );
+		$ctx  = tpla_ctx( $disp );
+		$ctx['ja'][ $unit ] = 1;
+		$h = tpla_linkar( $h, $ctx );
+	}
+	if ( function_exists( 'tplj_linkar' ) ) {
+		$h = tplj_linkar( $h );
+	}
+	if ( function_exists( 'tpln_linkar' ) ) {
+		$h = tpln_linkar( $h );
+	}
+	return $h;
 }
 
 function tpl_link_app() {

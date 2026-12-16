@@ -84,7 +84,7 @@ function tpln_linkar( $html ) {
 	}
 	$ctx    = array( 'mapa' => $mapa, 'ja' => array(), 'n' => 0 );
 	$pular  = array( 'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'q', 'blockquote', 'button', 'summary', 'script', 'style', 'svg', 'code', 'pre', 'label', 'select', 'textarea', 'header', 'figcaption', 'noscript', 'template' );
-	$classe = '/\b(?:tpc-kicker|tpc-norma|tpc-jacaiu|tpc-rel|tpc-cta|tpc-ce|tpc-trocas|tpc-literal|tpc-trechos|tpc-fonte|tpc-juris__quem|tpi-flash|tpi-cards)\b/';
+	$classe = '/\b(?:tpc-kicker|tpc-norma|tpc-jacaiu|tpc-rel|tpc-cta|tpc-ce|tpc-trocas|tpc-literal|tpc-trechos|tpc-fonte|tpc-juris__quem|tpi-flash|tpi-cards|tpl-peg|tpl-fix)\b/';
 	$vazias = array( 'br', 'img', 'hr', 'input', 'source', 'meta', 'link', 'wbr', 'col', 'area', 'base', 'embed', 'track', 'param' );
 	$partes = preg_split( '/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
 	$pilha  = array();

@@ -553,7 +553,29 @@ function tpcon_guia( $c, $plano, $total ) {
 	if ( ! empty( $c['banca_texto'] ) ) {
 		$h .= '<div class="tpcon-banca"><h3>Como a banca costuma cobrar (' . esc_html( $c['banca'] ) . ')</h3>' . wp_kses_post( $c['banca_texto'] ) . '</div>';
 	}
-	return $h . '</section>';
+	return $h . tpcon_links_prova( $c ) . '</section>';
+}
+
+/* 16/12/2026 (auditoria do GSC, Jonatan "sim"): os guias de prova estavam na posição 7-8 do Google e as páginas de
+ * concurso não os linkavam (só 7 de 12 do Cebraspe, à mão no banca_texto). A linha sai sozinha, sem repetir link que
+ * o banca_texto já tem: nota de corte em toda página fora da medicina; Cebraspe e "deixar em branco" quando a banca é Cebraspe. */
+function tpcon_links_prova( $c ) {
+	if ( 'medicina' === tpcon_area( $c ) ) {
+		return '';
+	}
+	$ja    = (string) ( $c['banca_texto'] ?? '' );
+	$guias = array( 'nota-de-corte-concurso' => 'nota de corte: quanto acertar para passar' );
+	if ( false !== stripos( (string) ( $c['banca'] ?? '' ), 'cebraspe' ) ) {
+		$guias['cebraspe-uma-errada-anula-uma-certa'] = 'como a nota do Cebraspe funciona (uma errada anula uma certa)';
+		$guias['deixar-em-branco-ou-chutar-cebraspe'] = 'quando deixar em branco ou chutar';
+	}
+	$links = array();
+	foreach ( $guias as $slug => $ancora ) {
+		if ( false === strpos( $ja, '/como-estudar/' . $slug . '/' ) ) {
+			$links[] = '<a href="' . esc_url( home_url( '/como-estudar/' . $slug . '/' ) ) . '">' . esc_html( $ancora ) . '</a>';
+		}
+	}
+	return $links ? '<p class="tpcon-prova">Na hora da prova: ' . tpcon_lista_e( $links ) . '.</p>' : '';
 }
 
 /* ---------------------------------------------------------------------------
@@ -1027,7 +1049,8 @@ add_shortcode( 'tp_concursos', function ( $atts ) {
 		. '<li><strong>Edital verticalizado em checklist.</strong> O conteúdo programático tópico por tópico, na redação do próprio edital, com as marcas de teoria, questões e revisão salvas no seu navegador.</li>'
 		. '<li><strong>Questões e caderno por tópico.</strong> Quantas questões o app já tem sobre cada tópico e o link para o tema no caderno, quando existe.</li>'
 		. '</ul>';
-	$h .= '<p class="tpv-secao__texto">Novos guias entram quando o app já tem questões para a maior parte do edital. Para montar o seu próprio checklist de qualquer concurso, veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">Edital verticalizado: o que é e como fazer o seu</a>.</p>';
+	$h .= '<p class="tpv-secao__texto">Novos guias entram quando o app já tem questões para a maior parte do edital. Para montar o seu próprio checklist de qualquer concurso, veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">Edital verticalizado: o que é e como fazer o seu</a>.</p>'
+		. '<p class="tpv-secao__texto">Ainda escolhendo o concurso? Veja <a href="' . esc_url( home_url( '/como-estudar/concursos-mais-dificeis/' ) ) . '">quais são os concursos mais difíceis do Brasil</a> e <a href="' . esc_url( home_url( '/como-estudar/nota-de-corte-concurso/' ) ) . '">quanto acertar para passar (nota de corte)</a>.</p>';
 	$h .= tpv_cta( 'Seu concurso não está na lista?', 'O app tem planos para outros editais: escolha o seu e estude pelos tópicos dele, com questões e revisões agendadas.', 'Escolher meu concurso', add_query_arg( array( 'pagina' => 'concursos', 'visitante' => 1 ), tpv_app_url() ) );
 	return $h . '</div>';
 } );
