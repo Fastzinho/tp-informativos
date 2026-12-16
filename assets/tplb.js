@@ -113,6 +113,7 @@
     if (q === ultimaQ) return;
     ultimaQ = q;
     var alvoNum = idNumero(q);
+    var alvoLetras = !!alvoNum && !/-[a-z]$/.test(alvoNum);
     var termos = q.split(/[\s,;:()"“”]+/).filter(function (t) { return t.length > 1; });
     /* Menos de 3 letras: o filtro dos títulos (tpi.js) basta; não esconde a lei por "pr". */
     if (!alvoNum && (q.length < 3 || !termos.length)) { mostrarTudo(); return; }
@@ -127,7 +128,9 @@
         if (it.tipo === 'cap') { if (cap) cap.hidden = !capN; cap = it.el; capN = 0; return; }
         var ok = false;
         if (it.tipo === 'art') {
-          if (alvoNum) ok = it.el.id === alvoNum;
+          /* "350" acha o 350 e os artigos com letra que vêm depois dele (350-A, 350-B), que costumam ser os
+             incluídos por lei recente; "350-a" acha só o 350-A. */
+          if (alvoNum) ok = it.el.id === alvoNum || (alvoLetras && it.el.id.indexOf(alvoNum + '-') === 0 && /^-[a-z]$/.test(it.el.id.slice(alvoNum.length)));
           else { ok = true; for (var k = 0; k < termos.length; k++) { if (it.n.indexOf(termos[k]) < 0) { ok = false; break; } } }
         }
         it.el.hidden = !ok;
