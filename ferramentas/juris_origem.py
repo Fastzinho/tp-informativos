@@ -21,9 +21,9 @@ from collections import Counter, defaultdict
 
 # Identificador que já basta (a citação está ok).
 ID = re.compile(
-    r'\b(?:AREsp|EREsp|REsp|RHC|HC|ARE|RE|ADPFs?|ADIs?|ADOs?|ADCs?|RMS|MS|MIs?|Rcl|CC|Pet|APn|IAC|AI|Inq|AP|AgRg|EDcl|EAREsp|RvCr|QO)\b'
-    r'\s*(?:n[º°o.]*\s*)?\d|\bTemas?\s*\d|\bS[úu]mulas?\s*(?:Vinculantes?\s*)?(?:n[º°o.]*\s*)?\d|\bInformativos?\s*(?:Edi[çc][ãa]o\s+Extraordin[áa]ria\s*)?\d|\bSV\s*\d'
-    r'|\bIRDR\b|\bJurisprud[êe]ncia em Teses\b,?\s*(?:ed(?:ição)?\.?\s*)?\d|\bAc[óo]rd[ãa]o\s*(?:n[º°o.]*\s*)?\d',
+    r'\b(?:AREsp|EREsp|REsp|RHC|HC|ARE|RE|ADPFs?|ADIs?|ADOs?|ADCs?|RMS|MS|MIs?|Rcl|CC|Pet|APn|IAC|AI|Inq|AP|AgRg|EDcl|EAREsp|RvCr|QO|SL|STA|IDC|AO|ACO|IF)\b'
+    r'\s*(?:n[º°o.]*\s*)?\d|\bTemas?\s*(?:Repetitivos?\s*)?\d|\bS[úu]mulas?\s*(?:Vinculantes?\s*)?(?:n[º°o.]*\s*)?\d|\b(?:Informativos?|Inf\.)\s*(?:Edi[çc][ãa]o\s+)?(?:Extraordin[áa]ri[ao]\s*)?\d|\bSV\s*\d'
+    r'|\bIRDR\b|\bJurisprud[êe]ncia em Teses\b(?:\s+do\s+STJ)?,?\s*(?:ed(?:ição)?\.?\s*)?\d|\bAc[óo]rd[ãa]o\s*(?:n[º°o.]*\s*)?\d',
     re.I,
 )
 # Não é citação de julgado: o tribunal como órgão ("subsídio dos ministros do STF") ou afirmação de prova que pode ser falsa.
