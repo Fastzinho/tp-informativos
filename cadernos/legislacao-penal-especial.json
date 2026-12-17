@@ -13251,28 +13251,43 @@
      "rotulo": "todos os crimes da Lei 9.605/1998 (Crimes ambientais)",
      "de": "29",
      "ate": "69-A",
-     "fora": [],
+     "fora": [
+      "31"
+     ],
      "linhas": [
       {
        "art": "29",
        "conduta": "Matar, perseguir, caçar, apanhar, utilizar espécimes da fauna silvestre, nativos ou em rota migratória, sem a devida permissão, licença ou autorização da autoridade…",
-       "pena": "detenção de seis meses a um ano, e multa",
-       "troca": "Guarda doméstica de espécie silvestre não ameaçada: o juiz pode deixar de aplicar a pena (§ 2º)."
+       "pena": "reclusão, de 2 a 5 anos, e multa",
+       "troca": "Lei 15.587/2026: a pena era detenção de 6 meses a 1 ano, e o perdão judicial da guarda doméstica (§ 2º) foi revogado."
       },
       {
        "art": "29, § 1º",
-       "conduta": "Incorre nas mesmas penas: quem impede a procriação da fauna, sem licença, autorização ou em desacordo com a obtida; quem modifica, danifica ou destrói ninho, abrigo ou…",
+       "conduta": "Incorre nas mesmas penas: quem impede a procriação da fauna, sem licença, autorização ou em desacordo com a obtida; quem modifica, danifica ou destrói ninho, abrigo ou criadouro natural (o inciso III foi revogado)",
        "pena": "as mesmas do caput"
+      },
+      {
+       "art": "29-A",
+       "conduta": "Vender, expor ou anunciar à venda, oferecer, permutar, exportar, importar ou introduzir no País, adquirir, receber, trazer consigo, guardar, ter em cativeiro ou em…",
+       "pena": "reclusão de 2 a 5 anos, e multa",
+       "troca": "Tráfico de animais silvestres (Lei 15.587/2026): vale ainda que gratuitamente; o lucro é qualificadora."
+      },
+      {
+       "art": "29-A, § 1º",
+       "conduta": "Incorre nas mesmas penas quem vender, expor ou anunciar à venda, oferecer, permutar, exportar, importar ou introduzir no País, adquirir, receber, trazer consigo…",
+       "pena": "as mesmas do caput"
+      },
+      {
+       "art": "29-A, § 2º",
+       "conduta": "Se o crime previsto no caput ou no § 1º deste artigo é praticado: contra espécie rara, endêmica de bioma brasileiro ou considerada ameaçada de extinção, ainda que…",
+       "pena": "reclusão de 3 a 8 anos, e multa",
+       "troca": "Qualificadoras: espécie ameaçada, função pública, violência, maus-tratos no transporte, modificação física, partes do animal, interestadual, lucro, morte, transnacional."
       },
       {
        "art": "30",
        "conduta": "Exportar para o exterior peles e couros de anfíbios e répteis em bruto, sem a autorização da autoridade ambiental competente",
-       "pena": "reclusão, de um a três anos, e multa"
-      },
-      {
-       "art": "31",
-       "conduta": "Introduzir espécime animal no País, sem parecer técnico oficial favorável e licença expedida por autoridade competente",
-       "pena": "detenção, de três meses a um ano, e multa"
+       "pena": "reclusão, de 2 a 5 anos, e multa",
+       "troca": "Lei 15.587/2026: a pena era reclusão de 1 a 3 anos."
       },
       {
        "art": "32",
@@ -13299,6 +13314,18 @@
        "art": "32, § 1º-C",
        "conduta": "Incorre nas mesmas penas quem provoca desastre ambiental que prejudique a vida, a integridade física ou o bem-estar de animais silvestres ou domésticos.",
        "pena": "as mesmas do caput"
+      },
+      {
+       "art": "32, § 1º-D",
+       "conduta": "Quando se tratar de animais silvestres nativos ou em rota migratória",
+       "pena": "reclusão, de 2 a 5 anos, e multa",
+       "troca": "Silvestre nativo ou em rota migratória (Lei 15.587/2026): sem proibição da guarda."
+      },
+      {
+       "art": "32, § 1º-E",
+       "conduta": "Quando se tratar de equídeos",
+       "pena": "reclusão, de 2 a 5 anos, multa e proibição da guarda",
+       "troca": "Equídeos (Lei 15.587/2026): mesma pena de cão ou gato."
       },
       {
        "art": "33",
@@ -13537,6 +13564,13 @@
        "pena": "detenção, de 1 a 3 anos"
       }
      ]
+    }
+   ],
+   "mudancas": [
+    {
+     "em": "2026-12-17",
+     "tipo": "lei",
+     "nota": "Lei 15.587/2026: penas dos arts. 29 e 30 subiram, novo art. 29-A (tráfico de animais), art. 31 e perdão do art. 29, § 2º revogados."
     }
    ]
   },
@@ -14169,6 +14203,7 @@
    ],
    "dispositivos": [
     "n9605-1998-art-29",
+    "n9605-1998-art-29-a",
     "n9605-1998-art-30",
     "n9605-1998-art-31",
     "n9605-1998-art-32",
@@ -14182,10 +14217,10 @@
     "fauna silvestre",
     "caça sem licença",
     "figuras equiparadas do art. 29",
-    "perdão judicial na guarda doméstica",
+    "tráfico de animais silvestres",
     "aumento de metade e até o triplo",
     "exportação de peles e couros",
-    "introdução de espécime",
+    "maus-tratos a equídeos",
     "maus-tratos",
     "cão ou gato",
     "tatuagem e piercing em cão e gato",
@@ -14274,18 +14309,28 @@
     "animal nocivo",
     "lei 14064",
     "lei 15150",
-    "lei 15355"
+    "lei 15355",
+    "art 29-a",
+    "trafico de animais",
+    "trafico de animais silvestres",
+    "lei 15587",
+    "equideos",
+    "cavalo",
+    "fauna exotica invasora",
+    "qualificadoras do trafico",
+    "ainda que gratuitamente"
    ],
-   "resumo": "O art. 29 pune matar, perseguir, caçar, apanhar ou utilizar espécime da <strong>fauna silvestre</strong>, nativa ou em rota migratória, sem licença ou em desacordo com ela. A pena é detenção de <strong>6 meses a 1 ano</strong> e multa. Respondem igual quem impede a procriação, destrói ninho ou criadouro e quem vende, guarda ou transporta espécimes, ovos ou produtos sem origem autorizada. Na <strong>guarda doméstica</strong> de espécie não ameaçada, o juiz pode deixar de aplicar a pena. A pena sobe de <strong>metade</strong> contra espécie rara ou ameaçada, em período proibido, à noite, com abuso de licença, em unidade de conservação ou com destruição em massa. Sobe <strong>até o triplo</strong> na caça profissional. O artigo não se aplica à pesca. Os <strong>maus-tratos</strong> a qualquer animal, silvestre, doméstico ou domesticado, nativo ou exótico, têm detenção de 3 meses a 1 ano (art. 32). Contra <strong>cão ou gato</strong>, a pena é reclusão de <strong>2 a 5 anos</strong>, multa e proibição da guarda (§ 1º-A). Incorre nas mesmas penas quem faz ou permite <strong>tatuagem ou piercing</strong> estético em cão e gato (§ 1º-B, Lei 15.150/2025) e quem provoca <strong>desastre ambiental</strong> que prejudique animais silvestres ou domésticos (§ 1º-C, Lei 15.355/2026). A morte do animal aumenta a pena de 1/6 a 1/3. Na pesca, o período ou local proibido tem detenção de 1 a 3 anos ou multa (art. 34). Com <strong>explosivos ou substâncias tóxicas</strong>, a pena é reclusão de 1 a 5 anos (art. 35). <strong>Não é crime</strong> o abate para saciar a fome do agente ou da família, para proteger lavoura e rebanho com autorização expressa ou de animal declarado nocivo pelo órgão competente (art. 37).",
+   "resumo": "O art. 29 pune matar, perseguir, caçar, apanhar ou utilizar espécime da <strong>fauna silvestre</strong>, nativa ou em rota migratória, sem licença ou em desacordo com ela. Desde a <strong>Lei 15.587/2026</strong>, a pena é <strong>reclusão de 2 a 5 anos</strong> e multa (era detenção de 6 meses a 1 ano). Respondem igual quem impede a procriação e quem destrói ninho ou criadouro. O <strong>perdão judicial</strong> da guarda doméstica de espécie não ameaçada foi <strong>revogado</strong>. A pena sobe de <strong>metade</strong> contra espécie rara ou ameaçada, em período proibido, à noite, com abuso de licença, em unidade de conservação ou com destruição em massa, e <strong>até o triplo</strong> na caça profissional. O artigo não se aplica à pesca nem ao controle da fauna exótica invasora nociva feito conforme a lei (§ 7º). O novo <strong>art. 29-A</strong> é o <strong>tráfico de animais silvestres</strong>: vender, comprar, guardar, ter em cativeiro, transportar, importar ou introduzir no País ovos, larvas ou espécimes da fauna exótica ou silvestre, e seus produtos, sem autorização, <strong>ainda que gratuitamente</strong>, com reclusão de 2 a 5 anos e multa; o § 1º estende a substância, princípio ativo e patrimônio genético. Nas <strong>qualificadoras</strong> do § 2º (espécie ameaçada, função pública, violência, maus-tratos no transporte, comércio interestadual, lucro, morte do animal, transnacionalidade, entre outras), a pena é de <strong>3 a 8 anos</strong>. Exportar peles e couros de anfíbios e répteis em bruto (art. 30) passou a reclusão de 2 a 5 anos, e o art. 31 (introdução de espécime) foi revogado: a conduta foi para o art. 29-A. Os <strong>maus-tratos</strong> a qualquer animal têm detenção de 3 meses a 1 ano (art. 32). Contra <strong>cão ou gato</strong> e contra <strong>equídeos</strong>, a pena é reclusão de <strong>2 a 5 anos</strong>, multa e proibição da guarda (§§ 1º-A e 1º-E); contra animal <strong>silvestre nativo</strong> ou em rota migratória, reclusão de 2 a 5 anos e multa, sem proibição da guarda (§ 1º-D). Incorre nas penas de cão e gato quem faz ou permite <strong>tatuagem ou piercing</strong> estético neles (§ 1º-B, Lei 15.150/2025); e nas do caput quem provoca <strong>desastre ambiental</strong> que prejudique animais (§ 1º-C, Lei 15.355/2026). A morte do animal aumenta a pena de 1/6 a 1/3. Na pesca, o período ou local proibido tem detenção de 1 a 3 anos ou multa (art. 34); com <strong>explosivos ou substâncias tóxicas</strong>, reclusão de 1 a 5 anos (art. 35). <strong>Não é crime</strong> o abate para saciar a fome do agente ou da família, para proteger lavoura e rebanho com autorização expressa ou de animal declarado nocivo pelo órgão competente (art. 37).",
    "esquema": {
     "rotulo": "penas dos crimes contra a fauna",
-    "html": "<table><thead><tr><th>Artigo</th><th>Conduta</th><th>Pena</th></tr></thead><tbody><tr><td><strong>29</strong></td><td>Caçar, matar, apanhar ou utilizar fauna silvestre sem licença</td><td>Detenção de 6 meses a 1 ano, e multa</td></tr><tr><td><strong>30</strong></td><td>Exportar peles e couros de anfíbios e répteis em bruto sem autorização</td><td>Reclusão de 1 a 3 anos, e multa</td></tr><tr><td><strong>31</strong></td><td>Introduzir espécime animal no País sem parecer técnico e licença</td><td>Detenção de 3 meses a 1 ano, e multa</td></tr><tr><td><strong>32</strong></td><td>Maus-tratos a animais</td><td>Detenção de 3 meses a 1 ano, e multa</td></tr><tr><td><strong>32, § 1º-A</strong></td><td>Maus-tratos a cão ou gato</td><td>Reclusão de 2 a 5 anos, multa e proibição da guarda</td></tr><tr><td><strong>33</strong></td><td>Perecimento da fauna aquática por efluentes ou carreamento</td><td>Detenção de 1 a 3 anos, ou multa, ou ambas</td></tr><tr><td><strong>34</strong></td><td>Pesca em período ou local proibido</td><td>Detenção de 1 a 3 anos, ou multa, ou ambas</td></tr><tr><td><strong>35</strong></td><td>Pesca com explosivos ou substâncias tóxicas</td><td>Reclusão de 1 a 5 anos</td></tr></tbody></table>"
+    "html": "<table><thead><tr><th>Artigo</th><th>Conduta</th><th>Pena</th></tr></thead><tbody><tr><td><strong>29</strong></td><td>Caçar, matar, apanhar ou utilizar fauna silvestre sem licença</td><td>Reclusão de 2 a 5 anos, e multa</td></tr><tr><td><strong>29-A</strong></td><td>Tráfico de animais silvestres (vender, guardar, transportar, importar, introduzir no País...)</td><td>Reclusão de 2 a 5 anos, e multa</td></tr><tr><td><strong>29-A, § 2º</strong></td><td>Tráfico qualificado</td><td>Reclusão de 3 a 8 anos, e multa</td></tr><tr><td><strong>30</strong></td><td>Exportar peles e couros de anfíbios e répteis em bruto sem autorização</td><td>Reclusão de 2 a 5 anos, e multa</td></tr><tr><td><strong>31</strong></td><td>Revogado pela Lei 15.587/2026 (a introdução de espécime foi para o art. 29-A)</td><td>—</td></tr><tr><td><strong>32</strong></td><td>Maus-tratos a animais</td><td>Detenção de 3 meses a 1 ano, e multa</td></tr><tr><td><strong>32, §§ 1º-A e 1º-E</strong></td><td>Maus-tratos a cão, gato ou equídeo</td><td>Reclusão de 2 a 5 anos, multa e proibição da guarda</td></tr><tr><td><strong>32, § 1º-D</strong></td><td>Maus-tratos a animal silvestre nativo ou em rota migratória</td><td>Reclusão de 2 a 5 anos, e multa</td></tr><tr><td><strong>33</strong></td><td>Perecimento da fauna aquática por efluentes ou carreamento</td><td>Detenção de 1 a 3 anos, ou multa, ou ambas</td></tr><tr><td><strong>34</strong></td><td>Pesca em período ou local proibido</td><td>Detenção de 1 a 3 anos, ou multa, ou ambas</td></tr><tr><td><strong>35</strong></td><td>Pesca com explosivos ou substâncias tóxicas</td><td>Reclusão de 1 a 5 anos</td></tr></tbody></table>"
    },
    "lei": [
     {
      "norma": "n9605-1998",
      "artigos": [
       "Art. 29.",
+      "Art. 29-A.",
       "Art. 30.",
       "Art. 31.",
       "Art. 32.",
@@ -14297,21 +14342,31 @@
      ],
      "ref": "arts. 29 a 37 da Lei 9.605/1998",
      "regras": [
-      "<strong>Art. 29.</strong> Caça e uso da fauna silvestre sem licença; figuras equiparadas (procriação, ninho, comércio, guarda e transporte de espécimes, ovos e produtos); perdão judicial na guarda doméstica de espécie não ameaçada; conceito de fauna silvestre; aumento de metade (§ 4º) e até o triplo na caça profissional (§ 5º); não se aplica à pesca.",
-      "<strong>Arts. 30 e 31.</strong> Exportar peles e couros de anfíbios e répteis em bruto sem autorização; introduzir espécime animal no País sem parecer técnico oficial favorável e licença.",
-      "<strong>Art. 32.</strong> Maus-tratos a animais silvestres, domésticos ou domesticados, nativos ou exóticos; experiência dolorosa ou cruel havendo alternativa; cão ou gato com reclusão de 2 a 5 anos, multa e proibição da guarda; nas mesmas penas, tatuagem e piercing estético em cão e gato e desastre ambiental que prejudique animais; aumento de 1/6 a 1/3 com a morte.",
+      "<strong>Art. 29.</strong> Caça e uso da fauna silvestre sem licença, com reclusão de 2 a 5 anos e multa (Lei 15.587/2026); figuras equiparadas (impedir a procriação; destruir ninho, abrigo ou criadouro); o comércio, a guarda e o transporte do antigo § 1º, III, e o perdão judicial da guarda doméstica (§ 2º) foram revogados; conceito de fauna silvestre; aumento de metade (§ 4º) e até o triplo na caça profissional (§ 5º); não se aplica à pesca (§ 6º) nem ao manejo e controle da fauna exótica invasora nociva conforme a legislação (§ 7º).",
+      "<strong>Art. 29-A (Lei 15.587/2026).</strong> Tráfico de animais silvestres: vender, expor ou anunciar à venda, oferecer, permutar, exportar, importar ou introduzir no País, adquirir, receber, trazer consigo, guardar, ter em cativeiro ou depósito, utilizar, fornecer, remeter ou transportar, ainda que gratuitamente, ovos, larvas ou espécimes da fauna exótica ou silvestre, e seus produtos, sem autorização: reclusão de 2 a 5 anos e multa. § 1º: mesmas penas para substância, princípio ativo ou patrimônio genético derivados da fauna. § 2º: reclusão de 3 a 8 anos e multa se contra espécie rara, endêmica ou ameaçada ou oriunda de unidade de conservação; com o agente valendo-se de função pública ou de atividade de guarda, vigilância, proteção ou criação de animais; com violência, grave ameaça ou arma de fogo; com transporte ou armazenamento que submeta o animal a maus-tratos; com modificação física do animal; para extrair partes do animal; entre Estados ou com o DF; para lucro; com morte do animal; ou com evidências de transnacionalidade. § 3º: não se aplica ao controle da fauna exótica invasora nociva. § 4º: vetado.",
+      "<strong>Arts. 30 e 31.</strong> Exportar peles e couros de anfíbios e répteis em bruto sem autorização: reclusão de 2 a 5 anos e multa (Lei 15.587/2026). O art. 31 (introduzir espécime animal no País sem parecer técnico e licença) foi revogado pela mesma lei.",
+      "<strong>Art. 32.</strong> Maus-tratos a animais silvestres, domésticos ou domesticados, nativos ou exóticos: detenção de 3 meses a 1 ano e multa; experiência dolorosa ou cruel havendo alternativa; cão ou gato (§ 1º-A) e equídeos (§ 1º-E, Lei 15.587/2026) com reclusão de 2 a 5 anos, multa e proibição da guarda; animal silvestre nativo ou em rota migratória com reclusão de 2 a 5 anos e multa (§ 1º-D, Lei 15.587/2026); tatuagem e piercing estético em cão e gato e desastre ambiental que prejudique animais; aumento de 1/6 a 1/3 com a morte; o manejo e o controle da fauna exótica invasora nociva não configuram o crime, vedados os maus-tratos (§ 3º); § 4º vetado.",
       "<strong>Arts. 33 a 36.</strong> Perecimento da fauna aquática e figuras equiparadas (viveiros e açudes de domínio público, campos de invertebrados e algas, bancos de moluscos ou corais demarcados); pesca em período ou local proibido e figuras equiparadas; pesca com explosivos ou tóxicos; conceito de pesca.",
       "<strong>Art. 37.</strong> Não é crime o abate em estado de necessidade para saciar a fome do agente ou da família, para proteger lavouras, pomares e rebanhos com autorização legal e expressa, ou de animal caracterizado como nocivo pelo órgão competente."
      ],
      "literalidades": [
       {
-       "trecho": "pode o juiz, considerando as circunstâncias, deixar de aplicar a pena",
+       "trecho": "ainda que gratuitamente",
        "marcas": [
-        "deixar de aplicar a pena"
+        "ainda que gratuitamente"
        ],
-       "afirmacao": "Uma senhora mantém em casa, há anos, um papagaio de espécie silvestre não ameaçada. Condenada pelo art. 29, ela pode ficar sem pena, a critério do juiz.",
+       "afirmacao": "Quem envia pelo correio, de presente e sem cobrar nada, filhotes de pássaros silvestres retirados da natureza sem autorização não comete o tráfico do art. 29-A, porque não houve venda.",
+       "gabarito": "E",
+       "porque": "O art. 29-A (Lei 15.587/2026) pune remeter ou transportar espécimes sem autorização ainda que gratuitamente. O fim de lucro só qualifica o crime (§ 2º, VIII)."
+      },
+      {
+       "trecho": "Quando se tratar de equídeos",
+       "marcas": [
+        "equídeos"
+       ],
+       "afirmacao": "Um carroceiro que espanca o cavalo responde por maus-tratos com reclusão de 2 a 5 anos, multa e proibição da guarda.",
        "gabarito": "C",
-       "porque": "Na guarda doméstica de espécie não ameaçada de extinção, o juiz pode deixar de aplicar a pena (art. 29, § 2º)."
+       "porque": "Para equídeos, o § 1º-E do art. 32 (Lei 15.587/2026) fixa reclusão de 2 a 5 anos, multa e proibição da guarda, como para cão ou gato."
       },
       {
        "trecho": "que tenham todo ou parte de seu ciclo de vida ocorrendo dentro dos limites do território brasileiro",
@@ -14414,10 +14469,11 @@
       }
      ],
      "conferido": {
-      "Art. 29.": "530c5e40021c",
-      "Art. 30.": "45f1b5b58199",
-      "Art. 31.": "fd63aced921c",
-      "Art. 32.": "4dab0ff10ef6",
+      "Art. 29.": "bfb0fb879170",
+      "Art. 29-A.": "ecb9f99bec9c",
+      "Art. 30.": "71d94a4088b9",
+      "Art. 31.": "7c5393fc1e18",
+      "Art. 32.": "febdd7f55f2d",
       "Art. 33.": "d6a2b826d1a9",
       "Art. 34.": "32e2e5b28864",
       "Art. 35.": "8e45773b2c09",
@@ -14431,7 +14487,9 @@
    "juris": [],
    "detalhes": [
     "Matar animal doméstico não está no art. 29, que trata só da fauna silvestre. O fato é maus-tratos do art. 32, com aumento se o animal morre; se for cão ou gato, aplica-se o § 1º-A.",
-    "Nas figuras do art. 29, § 1º, III, o comércio, a guarda e o transporte alcançam também ovos, larvas e produtos e objetos oriundos da fauna, e não só espécimes vivos.",
+    "A Lei 15.587/2026 revogou o perdão judicial da guarda doméstica (antigo art. 29, § 2º). Como é mudança mais grave, não alcança fatos anteriores a 16/12/2026 (art. 5º, XL, da CF), que continuam podendo receber o perdão.",
+    "Com as penas novas (máximo de 5 anos), os arts. 29, 29-A e 30 deixaram de ser infrações de menor potencial ofensivo (art. 61 da Lei 9.099/1995): não cabe transação penal. A suspensão condicional do processo (art. 89, pena mínima de até 1 ano) também deixou de caber.",
+    "O comércio, a guarda e o transporte de ovos, larvas, espécimes e produtos da fauna saíram do art. 29, § 1º, III (revogado) e foram para o art. 29-A (Lei 15.587/2026), com pena maior. O art. 29-A alcança a fauna exótica, e não só a silvestre.",
     "O § 1º do art. 32 pune a experiência dolorosa ou cruel em animal vivo, ainda que didática ou científica, quando existem recursos alternativos.",
     "Na fauna aquática, a degradação só é crime em viveiros, açudes ou estações de aquicultura de domínio público, e o fundeio sobre bancos de moluscos ou corais exige que estejam demarcados em carta náutica (art. 33, parágrafo único).",
     "Incorrem nas penas da pesca proibida quem pesca espécies a preservar ou abaixo do tamanho, em quantidade superior ou com petrechos não permitidos, e quem transporta, comercializa ou industrializa o produto da pesca proibida (art. 34, parágrafo único).",
@@ -14441,8 +14499,8 @@
    ],
    "macetes": [
     {
-     "sigla": "CÃO OU GATO: RECLUSÃO",
-     "texto": "Maus-tratos em geral: detenção de 3 meses a 1 ano. Contra cão ou gato: reclusão de 2 a 5 anos, com proibição da guarda."
+     "sigla": "CÃO, GATO E CAVALO: RECLUSÃO",
+     "texto": "Maus-tratos em geral: detenção de 3 meses a 1 ano. Contra cão, gato ou equídeo: reclusão de 2 a 5 anos, com proibição da guarda. Silvestre nativo: 2 a 5 anos, sem proibição da guarda."
     },
     {
      "sigla": "METADE OU TRIPLO",
@@ -14451,6 +14509,10 @@
     {
      "sigla": "PEIXE NÃO É ART. 29",
      "texto": "O art. 29 não se aplica à pesca: ela tem os arts. 34 e 35."
+    },
+    {
+     "sigla": "TRÁFICO: 2 A 5, QUALIFICADO 3 A 8",
+     "texto": "Art. 29-A: reclusão de 2 a 5 anos, ainda que gratuito. Nas qualificadoras do § 2º (inclusive lucro e morte do animal), 3 a 8 anos."
     }
    ],
    "pegadinha": {
@@ -14459,6 +14521,16 @@
     "explicacao": "O art. 32 protege animais silvestres, domésticos ou domesticados, nativos ou exóticos."
    },
    "pegadinhas": [
+    {
+     "errado": "Na guarda doméstica de espécie silvestre não ameaçada, o juiz pode deixar de aplicar a pena.",
+     "certo": "O perdão judicial do art. 29, § 2º, foi revogado pela Lei 15.587/2026 (só vale para fatos anteriores).",
+     "fonte": "Questão do app sobre a Lei 15.587/2026"
+    },
+    {
+     "errado": "No tráfico de animais silvestres, a morte do animal aumenta a pena de metade.",
+     "certo": "É qualificadora: reclusão de 3 a 8 anos (art. 29-A, § 2º, IX).",
+     "fonte": "Questão do app sobre a Lei 15.587/2026"
+    },
     {
      "errado": "O abate para proteger lavouras e rebanhos é sempre lícito.",
      "certo": "Só se legal e expressamente autorizado pela autoridade competente (art. 37, II).",
@@ -14476,7 +14548,7 @@
     }
    ],
    "ja_caiu": [
-    "Questão do app sobre a guarda doméstica e o aumento do art. 29",
+    "Questão do app sobre o aumento do art. 29",
     "Questão do app sobre maus-tratos a cão ou gato (art. 32, § 1º-A)"
    ],
    "relacionados": [
@@ -14484,6 +14556,13 @@
     "processo-penal-ambiental-e-cooperacao-internacional",
     "penas-e-aplicacao-da-pena-nos-crimes-ambientais",
     "crimes-ambientais"
+   ],
+   "mudancas": [
+    {
+     "em": "2026-12-17",
+     "tipo": "lei",
+     "nota": "Lei 15.587/2026: caça com reclusão de 2 a 5 anos, tráfico de animais (art. 29-A), equídeos e silvestres no art. 32; perdão da guarda doméstica e art. 31 revogados."
+    }
    ]
   },
   {
