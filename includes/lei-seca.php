@@ -1405,9 +1405,21 @@ add_shortcode( 'tp_lei_seca', function () {
 	// 0.68.3 (Jonatan, 10/12/2026): legislação no formato das edições dos informativos (número + data, por ano).
 	// Jonatan 10/12 (tarde): voltou ao card padrão das vitrines (tpv-card), como as demais seções.
 	if ( function_exists( 'tpn_grade' ) && function_exists( 'tpn_recentes' ) ) {
-		$ed = tpn_recentes() ? tpn_grade( tpn_recentes() ) : '';
+		// 17/12/2026 (Jonatan): "Novidades legislativas", agrupadas por ano (o mais recente aberto, os anteriores recolhidos).
+		$por_ano = array();
+		foreach ( tpn_recentes() as $p ) {
+			$por_ano[ substr( (string) ( tpn_dados( $p->ID )['data'] ?? '' ), 0, 4 ) ][] = $p;
+		}
+		krsort( $por_ano );
+		$ed       = '';
+		$primeiro = true;
+		foreach ( $por_ano as $ano => $lista ) {
+			$ed      .= '<details class="tpl-todas tpn-ano" id="novidades-' . esc_attr( $ano ) . '"' . ( $primeiro ? ' open' : '' ) . '><summary>' . esc_html( 'Novidades legislativas de ' . $ano ) . ' <span>(' . count( $lista ) . ')</span></summary>' . tpn_grade( $lista ) . '</details>';
+			$primeiro = false;
+		}
 		if ( '' !== $ed ) {
-			$h .= '<h2 class="tpv-secao" id="legislacao-recente">Legislação comentada</h2><p class="tpv-secao__texto">Normas federais que mexem em matéria de prova: o que mudou, desde quando vale e o texto integral.</p>' . $ed;
+			// O id antigo (legislacao-recente) continua valendo para links e para o 301 de /leis-novas/.
+			$h .= '<span id="legislacao-recente"></span><h2 class="tpv-secao" id="novidades-legislativas">Novidades legislativas</h2><p class="tpv-secao__texto">Normas federais novas que mexem em matéria de prova, separadas por ano: o que mudou, desde quando vale e o texto integral.</p>' . $ed;
 		}
 	}
 	if ( $todas ) {
