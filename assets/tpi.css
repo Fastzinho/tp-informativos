@@ -96,8 +96,9 @@
 .tpi-questao { margin: 3rem 0 0; padding: 1.4rem 1.4rem 1.2rem; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio); }
 .tpi-pagina .entry-content .tpi-questao h2 { margin-top: 0; font-size: 1.3rem; }
 .tpi-pagina .entry-content .tpi-alternativas { list-style: none; counter-reset: alt; padding: 0; margin: 1rem 0; display: grid; gap: .5rem; }
-.tpi-pagina .entry-content .tpi-alternativas li { counter-increment: alt; display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; align-items: start; margin: 0; padding: .55rem .7rem; border-radius: var(--tpi-raio-p); background: var(--tpi-nevoa); }
-.tpi-alternativas li::before { content: counter(alt, upper-alpha); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #fff; border: 1px solid var(--tpi-linha); font-weight: 800; color: var(--tpi-verde); }
+/* 0.73.0: li em bloco com a letra posicionada. Em grid, um link de artigo no meio da alternativa (art. 192) virava célula e quebrava a linha. */
+.tpi-pagina .entry-content .tpi-alternativas li { counter-increment: alt; display: block; position: relative; min-height: 2rem; margin: 0; padding: .55rem .7rem .55rem 3.45rem; border-radius: var(--tpi-raio-p); background: var(--tpi-nevoa); }
+.tpi-alternativas li::before { position: absolute; left: .7rem; top: .55rem; content: counter(alt, upper-alpha); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #fff; border: 1px solid var(--tpi-linha); font-weight: 800; color: var(--tpi-verde); }
 .tpi-pagina .entry-content .tpi-assertiva { font-size: inherit; padding: .9rem 1rem; margin: .8rem 0 1rem; background: var(--tpi-nevoa); border-radius: var(--tpi-raio-p); }
 /* Texto da lei no "Para lembrar" (0.11.2) */
 .tpi-pagina .tpi-como-cai .tpi-lei { margin: .45rem 0 0; }
@@ -285,8 +286,8 @@ h2.tpi-proximo__titulo { margin: .2rem 0 .4rem; font-size: clamp(1.4rem, 1.1rem 
 
 @media (max-width: 600px) {
   .tpi-questao { padding: 1.1rem 1rem 1rem; }
-  .tpi-pagina .entry-content .tpi-alternativas li { grid-template-columns: 1.75rem 1fr; gap: .6rem; padding: .5rem .55rem; }
-  .tpi-alternativas li::before { width: 1.75rem; height: 1.75rem; }
+  .tpi-pagina .entry-content .tpi-alternativas li { padding: .5rem .55rem .5rem 2.9rem; }
+  .tpi-alternativas li::before { width: 1.75rem; height: 1.75rem; left: .55rem; top: .5rem; }
   .tpi-ficha { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -643,8 +644,9 @@ h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800;
 @media (max-width:600px){.tpr-bloco{padding:.95rem .9rem}}
 @media print{
  @page{margin:14mm}
- body *{visibility:hidden}
- .tpr-resumo,.tpr-resumo *{visibility:visible}
+ /* 0.73.0: escopo na edição com Resumo. Antes valia para toda página com tpi.css e o julgado saía em branco no Ctrl+P. */
+ body.tpi-tipo-periodico:has(.tpr-resumo) *{visibility:hidden}
+ body.tpi-tipo-periodico:has(.tpr-resumo) .tpr-resumo,body.tpi-tipo-periodico:has(.tpr-resumo) .tpr-resumo *{visibility:visible}
  .tpr-resumo,.tpr-resumo[hidden]{display:block!important;position:absolute;top:0;left:0;right:0;margin:0}
  .tpr-topo,.tpr-indice,.tpr-indice-cards,.tpr-legenda,.tpr-bloco .tpi-lido{display:none!important}
  .tpi-pagina .entry-content .tpr-resumo h2.tpr-cab{font-size:15pt;margin:0 0 .2rem}
@@ -850,3 +852,28 @@ h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800;
 .tpk-acoes button:focus-visible, .tpk-x:focus-visible { outline: 3px solid var(--tpi-verde); outline-offset: 1px; }
 @media (max-width: 640px) { .tpk-card { left: 0; right: 0; bottom: 0; width: auto; max-height: 60vh; border-radius: var(--tpi-raio) var(--tpi-raio) 0 0; } }
 @media print { .tpk-btn, .tpk-card { display: none !important; } }
+
+/* 0.73.0: botão "Imprimir ou salvar em PDF" ao lado de Compartilhar (julgado, edição, teses) e impressão do comentário
+   inteiro: só o texto, sem cabeçalho, lateral, newsletter, botões do app e navegação. Gabaritos e conceitos saem
+   abertos (o JS abre os <details> antes de imprimir e fecha depois). A edição com Resumo continua imprimindo o Resumo. */
+.tpi-share-cx{display:flex;flex-wrap:wrap;gap:.5rem}
+.tpi-share__curto{display:none}
+@media (max-width:480px){.tpi-share__longo{display:none}.tpi-share__curto{display:inline}}
+@media print{
+ .tpi-pagina header.wp-block-template-part,.tpi-pagina footer.wp-block-template-part,#wpadminbar,
+ .tpi-pagina .tpi-trilha,.tpi-pagina .tpi-share-cx,.tpi-pagina .tpi-lateral,.tpi-pagina .tpi-lido,.tpi-pagina .tpi-newsletter,
+ .tpi-pagina .tpi-nl-form,.tpi-pagina .tpi-app,.tpi-pagina .tpi-anki,.tpi-pagina .tpi-vizinhos,.tpi-pagina .tpi-ponte-guias,
+ .tpi-pagina .tpi-sumario,.tpi-pagina .tpi-link-edicao,.tpi-pagina .tpi-citar__erro,.tpi-pagina .tpi-flashcard__sel,
+ .tpi-pagina .tpi-rodape,.tpi-pagina .tp-social,.tpi-pagina .tpi-flashcards__dica,.tpi-pagina .tpi-conta-status{display:none!important}
+ body.tpi-pagina{background:#fff!important;color:#000}
+ .tpi-pagina main,.tpi-pagina .wp-site-blocks{margin:0!important;padding:0!important}
+ .tpi-pagina .entry-content{font-size:11pt;line-height:1.5}
+ .tpi-pagina h1.wp-block-post-title{font-size:18pt;line-height:1.25;margin:0 0 .4rem}
+ .tpi-pagina .entry-content h2,.tpi-pagina .entry-content h3{break-after:avoid;page-break-after:avoid}
+ .tpi-pagina .entry-content blockquote,.tpi-pagina .tpi-destaque,.tpi-pagina .tpi-ficha,.tpi-pagina .tpi-flashcard,
+ .tpi-pagina .tpi-alternativas,.tpi-pagina .tpi-gabarito,.tpi-pagina .tpi-assertiva{break-inside:avoid;page-break-inside:avoid}
+ .tpi-pagina .entry-content a{color:inherit}
+ .tpi-pagina .tpi-fonte a::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+ .tpi-pagina .tpi-gabarito>summary{list-style:none;font-weight:700}
+ .tpi-pagina .tpi-gabarito>summary::-webkit-details-marker{display:none}
+}
