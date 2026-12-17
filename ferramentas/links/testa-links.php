@@ -49,3 +49,13 @@ foreach (glob("$R/cadernos/*.json") as $f) { $j=json_decode(file_get_contents($f
   } }
 printf("cadernos: %d temas, %d com link, %d links, %.2fs\n",$temas,$com,$tot,microtime(true)-$t0);
 arsort($porcad); print_r(array_slice($porcad,0,8)); echo implode(' | ',$ex),"\n";
+// 17/12/2026: âncora do dispositivo citado (tpla_frag) e o mesmo esquema no texto da lei (tpl_disp_id).
+$fr = [
+ ['art. 121, § 2º, IV, do CP', '#d-p2-i4'], ['art. 5º, LXIII, da CF', '#d-i63'], ['art. 121 do CP', ''],
+ ['art. 157, § 2º-A, I, do CP', '#d-p2a-i1'], ['art. 121, caput, do CP', '#d-caput'], ['art. 14, parágrafo único, do CP', '#d-pu'],
+ ['art. 121, § 2º, VII, a), do CP', '#d-p2-i7-a'], ['art. 5º, XLVI-A, da CF', '#d-i46a'], ['art. 155, §§ 1º e 4º, do CP', '#d-p1'],
+ ['art. 5º, inciso XI, da CF', '#d-i11'], ['art. 121 do CC', ''], ['art. 1.228, § 1º, do CC', '#d-p1'],
+];
+foreach ($fr as [$t,$esp]) { $r=tpla_frag($t); if($r!==$esp){$ok=false; echo "FRAG FALHOU: $t => $r (esperado $esp)\n";} }
+if(!$ok) exit(1);
+echo "âncoras dos links ok\n";

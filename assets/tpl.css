@@ -375,3 +375,6 @@ button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px cu
 .tpl-troca__leis a:hover, .tpl-troca__leis a:focus-visible { background: var(--tpi-nevoa, #f1f5f2); }
 .tpl-troca__leis a:last-child { border-style: dashed; }
 .tpl-pagina--lei .tpc-sumario { top: calc(var(--wp-admin--admin-bar--height, 0px) + 4.25rem); max-height: calc(100vh - 5.5rem); }
+/* 17/12/2026: dispositivo aberto pela âncora (#d-p2-i4) fica destacado e não some sob o cabeçalho fixo. */
+.tpl-lei .tpl-d[id] { scroll-margin-top: 6rem; }
+.tpl-lei .tpl-d:target { background: #fff3c4; box-shadow: -.5rem 0 0 #fff3c4, .5rem 0 0 #fff3c4; border-radius: 4px; }

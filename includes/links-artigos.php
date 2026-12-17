@@ -121,7 +121,58 @@ function tpla_ctx( $disp = array() ) {
 }
 
 function tpla_a( $u, $com, $txt ) {
-	return '<a class="tpl-cita" href="' . esc_url( $com[ $u ]['u'] ) . '" data-tpl-modal>' . $txt . '</a>';
+	return '<a class="tpl-cita" href="' . esc_url( $com[ $u ]['u'] . tpla_frag( $txt ) ) . '" data-tpl-modal>' . $txt . '</a>';
+}
+
+/* Algarismo romano do inciso => número (XLVI => 46). Usado também por tpl_disp_id() em includes/lei-seca.php. */
+function tpl_romano( $r ) {
+	$v = array( 'I' => 1, 'V' => 5, 'X' => 10, 'L' => 50, 'C' => 100 );
+	$n = 0;
+	$r = strtoupper( (string) $r );
+	for ( $i = 0, $l = strlen( $r ); $i < $l; $i++ ) {
+		$a  = $v[ $r[ $i ] ] ?? 0;
+		$b  = $i + 1 < $l ? ( $v[ $r[ $i + 1 ] ] ?? 0 ) : 0;
+		$n += $a < $b ? -$a : $a;
+	}
+	return $n;
+}
+
+/* 17/12/2026: "art. 121, § 2º, IV, do CP" => "#d-p2-i4", a âncora do dispositivo no texto da lei do comentado (esquema em
+   tpl_disp_id(), includes/lei-seca.php). Vale o primeiro dispositivo citado; sem dispositivo, sem âncora. O Google
+   descarta o "#" (a página indexada é a mesma): o ganho é a gaveta e a página abrirem no ponto citado. */
+function tpla_frag( $txt ) {
+	$t = html_entity_decode( wp_strip_all_tags( (string) $txt ), ENT_QUOTES, 'UTF-8' );
+	$t = str_replace( "\u{00A0}", ' ', $t );
+	if ( ! preg_match( '/^[Aa]rt\.\s*\d{1,3}(?:\.\d{3})?[º°]?(?:-[A-Z])?(.*)$/su', $t, $m ) ) {
+		return '';
+	}
+	$d = preg_split( '/\s+d[oa]\s+/u', $m[1] )[0]; // só a parte antes de "do CP"
+	if ( '' === trim( $d, " ,\t" ) ) {
+		return '';
+	}
+	if ( preg_match( '/^\s*,?\s*caput\b/u', $d ) ) {
+		return '#d-caput';
+	}
+	$par = '';
+	$inc = '';
+	$ali = '';
+	if ( preg_match( '/§§?\s*(\d+)\s*[º°]?(?:-([A-Z]))?/u', $d, $x ) ) {
+		$par = 'p' . $x[1] . strtolower( $x[2] ?? '' );
+	} elseif ( preg_match( '/parágrafo único/u', $d ) ) {
+		$par = 'pu';
+	}
+	if ( preg_match( '/(?:^|[\s,])(?:inciso\s+)?([IVXLC]+)(?:-([A-Z]))?(?![\p{L}\d])/u', $d, $x, PREG_OFFSET_CAPTURE ) ) {
+		$inc = 'i' . tpl_romano( $x[1][0] ) . strtolower( $x[2][0] ?? '' );
+		$p   = preg_match( '/§|parágrafo único/u', $d, $y, PREG_OFFSET_CAPTURE ) ? $y[0][1] : PHP_INT_MAX;
+		if ( $x[1][1] < $p ) {
+			$par = ''; // "XIII e § 1º": o inciso vem antes, é do caput; o parágrafo é outro dispositivo citado
+		}
+	}
+	if ( preg_match( '/al[íi]nea\s+["“]?([a-z])\b|(?:^|[\s,])([a-z])\)/u', $d, $x ) ) {
+		$ali = '' !== ( $x[1] ?? '' ) ? $x[1] : ( $x[2] ?? '' );
+	}
+	$id = implode( '-', array_filter( array( $par, $inc, $ali ), 'strlen' ) );
+	return '' !== $id ? '#d-' . $id : '';
 }
 
 /* Aplica as regras a um pedaço de HTML. Só nós de texto fora das marcas puladas. */

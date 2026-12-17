@@ -264,3 +264,11 @@ dialog.tpc-gaveta::backdrop { background: rgba(20,32,28,.35); }
 /* 0.36.2: gaveta do artigo comentado na página da lei; mais larga, porque o comentário tem tabelas. */
 dialog.tpc-gaveta.tpl-gaveta { width: min(720px, 100vw); }
 dialog.tpl-gaveta .tpc-gaveta__corpo .tpl-com > .tpl-h2 { margin-top: 1.25rem; }
+/* 17/12/2026: trecho citado no topo da gaveta (link com o dispositivo, #d-...). Autossuficiente: a gaveta abre também
+   nos informativos, onde o tpl.css não carrega. */
+dialog.tpl-gaveta .tpl-citado { margin: 0 0 1rem; padding: .7rem .9rem; border-left: 4px solid #d9a400; background: #fff8dc; border-radius: 6px; }
+dialog.tpl-gaveta .tpl-citado__rot { margin: 0 0 .35rem; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6b5200; }
+dialog.tpl-gaveta .tpl-citado .tpl-d { margin: .25rem 0; }
+dialog.tpl-gaveta .tpl-citado .tpl-inc { padding-left: 1rem; }
+dialog.tpl-gaveta .tpl-citado .tpl-ali { padding-left: 2rem; }
+dialog.tpl-gaveta .tpl-citado .tpl-nota { display: none; }
