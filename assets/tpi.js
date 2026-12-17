@@ -1905,3 +1905,30 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
 })();
+
+/* 0.73.0 (pedido do Jonatan, 17/12/2026): botão "Imprimir ou salvar em PDF" ao lado de Compartilhar no julgado, na
+   edição e nas teses. No celular o mesmo diálogo oferece "Salvar como PDF". Na edição com Resumo, imprime o Resumo
+   (CSS da 0.21.0); no resto, o comentário inteiro. Antes de imprimir (botão ou Ctrl+P) abre gabaritos e conceitos;
+   depois fecha o que estava fechado. Evento GA4 edicao_imprimir (o mesmo do Resumo), com o tipo da página. */
+(function () {
+  var corpo = document.body;
+  var tipo = (corpo.className.match(/\btpi-tipo-(julgado|periodico|teses)\b/) || [])[1];
+  if (!tipo || window.top !== window || corpo.classList.contains('tp-embed')) return;
+  var abertos = [];
+  window.addEventListener('beforeprint', function () {
+    abertos = [];
+    document.querySelectorAll('.entry-content details:not([open])').forEach(function (d) { d.open = true; abertos.push(d); });
+  });
+  window.addEventListener('afterprint', function () { abertos.forEach(function (d) { d.open = false; }); abertos = []; });
+  var cx = document.querySelector('.tpi-share-cx');
+  if (!cx || cx.querySelector('.tpi-share--imprimir')) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'tpi-share tpi-share--imprimir';
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span class="tpi-share__longo">Imprimir ou salvar em PDF</span><span class="tpi-share__curto">Imprimir / PDF</span>';
+  b.setAttribute('aria-label', 'Imprimir ou salvar em PDF');
+  b.addEventListener('click', function () {
+    if (typeof window.gtag === 'function') window.gtag('event', 'edicao_imprimir', { origem: location.pathname, tipo: tipo, local: 'topo' });
+    window.print();
+  });
+  cx.appendChild(b);
+})();
