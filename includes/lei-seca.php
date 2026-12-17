@@ -414,24 +414,63 @@ add_action( 'wp_head', function () {
 /* ---------------------------------------------------------------------------
  * 4. Montagem da página
  * ------------------------------------------------------------------------- */
+/*
+ * Jonatan, 17/12/2026: âncora em cada dispositivo do texto da lei do comentado, para o link do caderno ou
+ * de outro comentário ("art. 121, § 2º, IV, do CP") abrir a gaveta e a página no ponto exato. Esquema do id:
+ * d-caput, d-p2 (§ 2º), d-p2a (§ 2º-A), d-pu (parágrafo único), d-i4 (inciso IV do caput), d-p2-i4, d-p2-i7-a
+ * (alínea). O mesmo esquema sai de tpla_frag() (includes/links-artigos.php, onde fica tpl_romano()). O Google ignora o "#": é só leitura.
+ */
+/* Id do dispositivo de uma linha do texto da lei; $st guarda o parágrafo e o inciso em curso. '' = sem id. */
+function tpl_disp_id( $p, &$st ) {
+	if ( preg_match( '/^Art\.\s*\d/u', $p ) ) {
+		$st = array( 'par' => '', 'inc' => '' );
+		return 'd-caput';
+	}
+	if ( preg_match( '/^§\s*(\d+)\s*[º°o]?(?:-([A-Z]))?/u', $p, $m ) ) {
+		$st = array( 'par' => 'p' . $m[1] . strtolower( $m[2] ?? '' ), 'inc' => '' );
+		return 'd-' . $st['par'];
+	}
+	if ( preg_match( '/^Parágrafo único/u', $p ) ) {
+		$st = array( 'par' => 'pu', 'inc' => '' );
+		return 'd-pu';
+	}
+	if ( preg_match( '/^([IVXLC]+)(?:-([A-Z]))?\s*[-–—]/u', $p, $m ) ) {
+		$st['inc'] = ( '' !== $st['par'] ? $st['par'] . '-' : '' ) . 'i' . tpl_romano( $m[1] ) . strtolower( $m[2] ?? '' );
+		return 'd-' . $st['inc'];
+	}
+	if ( preg_match( '/^([a-z])\)/u', $p, $m ) ) {
+		$base = '' !== $st['inc'] ? $st['inc'] : $st['par'];
+		return 'd-' . ( '' !== $base ? $base . '-' : '' ) . $m[1];
+	}
+	return '';
+}
+
 function tpl_lei_html( $texto ) {
-	$h = '';
+	$h   = '';
+	$st  = array( 'par' => '', 'inc' => '' );
+	$ids = array();
 	foreach ( preg_split( "/\n\n+/", (string) $texto ) as $p ) {
 		$p = trim( $p );
 		if ( '' === $p ) {
 			continue;
 		}
+		$id = tpl_disp_id( $p, $st );
+		if ( '' !== $id && isset( $ids[ $id ] ) ) {
+			$id = ''; // repetido (texto com dois "§ 1º", por exemplo): fica só o primeiro
+		}
+		$ids[ $id ] = 1;
+		$ia = '' !== $id ? ' id="' . esc_attr( $id ) . '"' : '';
 		$nota = '';
 		if ( preg_match( '/\s*(\((?:Artigo|Par[áa]grafo|Inciso|Al[íi]nea|Reda[çc][ãa]o|Inclu[íi]d|Acrescid|Vide)[^()]*(?:\([^()]*\)[^()]*)*\))\s*$/u', $p, $m ) ) {
 			$nota = $m[1];
 			$p    = trim( substr( $p, 0, -strlen( $m[0] ) ) );
 		}
 		if ( preg_match( '/^(Art\.\s*\d{1,3}(?:\.\d{3})*[º°]?(?:-[A-Z])?\.?|§\s*\d+[º°]?|Parágrafo único\.?|Pena(?=\s*[-–]))(.*)$/su', $p, $m ) ) {
-			$h .= '<p class="tpl-d"><strong>' . esc_html( $m[1] ) . '</strong>' . esc_html( $m[2] );
+			$h .= '<p class="tpl-d"' . $ia . '><strong>' . esc_html( $m[1] ) . '</strong>' . esc_html( $m[2] );
 		} elseif ( ! preg_match( '/[.:;,)]$/u', $p ) && mb_strlen( $p ) < 90 && ! preg_match( '/^([IVXLC]+\s*-|[a-z]\))/u', $p ) ) {
 			$h .= '<p class="tpl-rub">' . esc_html( $p );
 		} else {
-			$h .= '<p class="tpl-d' . ( preg_match( '/^[a-z]\)/u', $p ) ? ' tpl-ali' : ( preg_match( '/^[IVXLC]+\s*-/u', $p ) ? ' tpl-inc' : '' ) ) . '">' . esc_html( $p );
+			$h .= '<p class="tpl-d' . ( preg_match( '/^[a-z]\)/u', $p ) ? ' tpl-ali' : ( preg_match( '/^[IVXLC]+(?:-[A-Z])?\s*[-–—]/u', $p ) ? ' tpl-inc' : '' ) ) . '"' . $ia . '>' . esc_html( $p );
 		}
 		$h .= ( $nota ? ' <small class="tpl-nota">' . esc_html( $nota ) . '</small>' : '' ) . '</p>';
 	}

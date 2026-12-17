@@ -9,10 +9,11 @@ import re
 import sys
 from pathlib import Path
 
-TIPOS = {"contexto", "exemplo", "tabela", "texto", "nao_confunda", "memorizar", "pegadinha", "secao", "fixacao"}
+TIPOS = {"contexto", "exemplo", "tabela", "texto", "nao_confunda", "memorizar", "pegadinha", "secao"}
 ORDEM = ["contexto", "exemplo", "tabela", "texto", "nao_confunda", "memorizar", "pegadinha"]
-# Formato do modelo do art. 470 (0.59.0, Jonatan 09/12/2026): abertura, seções numeradas, questão para fixação.
-ORDEM_NOVA = ["contexto", "secao", "fixacao", "memorizar", "pegadinha"]
+# Formato do modelo do art. 470 (0.59.0, Jonatan 09/12/2026): abertura, seções numeradas, memorizar.
+# Jonatan, 17/12/2026: a questão para fixação saiu do comentário; o treino fica nas questões do app (regra 16).
+ORDEM_NOVA = ["contexto", "secao", "memorizar", "pegadinha"]
 STOP = set("a o e é de da do das dos que em no na nos nas um uma para por com se não ao à as os ou mais mas como só já ser foi sua seu lei art artigo pelo pela isso esse essa este esta quando ele ela há também mesmo".split())
 PROIBIDO = re.compile(r"\b(C/E|itens?|grátis|gratuito|QConcursos|TEC Concursos|como pode cair na)\b", re.I)
 
@@ -117,19 +118,19 @@ def confere(arq):
         for t in tipos:
             if t not in TIPOS:
                 e(f"bloco de tipo desconhecido: {t}")
-        if "secao" in tipos or "fixacao" in tipos:  # formato do modelo do art. 470 (seção 5, regra 15)
+        if "fixacao" in tipos:
+            e("questão para fixação não entra mais no comentário (regra 16): o treino fica nas questões do app")
+        if "secao" in tipos:  # formato do modelo do art. 470 (seção 5, regra 15)
             for t in tipos:
                 if t not in ORDEM_NOVA:
                     e(f"bloco '{t}' não entra no formato novo (use: {', '.join(ORDEM_NOVA)})")
             pos = [ORDEM_NOVA.index(t) for t in tipos if t in ORDEM_NOVA]
             if pos != sorted(pos):
-                e("blocos fora da ordem: contexto, secao (uma ou mais), fixacao, memorizar, pegadinha")
+                e("blocos fora da ordem: contexto, secao (uma ou mais), memorizar, pegadinha")
             if tipos[:1] != ["contexto"] or tipos.count("contexto") != 1:
                 e("o formato novo abre com um 'contexto' (o que é o instituto, em palavras simples)")
             if "secao" not in tipos:
                 e("o formato novo tem ao menos uma 'secao'")
-            if tipos.count("fixacao") != 1:
-                e("o formato novo tem uma 'fixacao' (questão para fixação)")
             for b in a.get("blocos", []):
                 if b.get("tipo") == "secao":
                     if not b.get("titulo") or not b.get("partes"):
@@ -139,10 +140,6 @@ def confere(arq):
                             e("tabela de seção maior que 4 colunas ou 8 linhas")
                         elif not isinstance(pt, (dict, str)):
                             e("parte de seção tem de ser texto ou tabela")
-                if b.get("tipo") == "fixacao":
-                    alts = b.get("alternativas", [])
-                    if not b.get("enunciado") or len(alts) not in (4, 5) or b.get("gabarito") not in "ABCDE"[:len(alts)] or not b.get("gabarito"):
-                        e("'fixacao' precisa de enunciado, 4 ou 5 alternativas e gabarito (letra)")
         else:
             for t in ("pegadinha",):
                 if t not in tipos:

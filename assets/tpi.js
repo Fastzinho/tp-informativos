@@ -1690,7 +1690,18 @@
     if (!com) throw new Error('sem comentário');
     var res = doc.querySelector('.tpl-resumo');
     var h1 = doc.querySelector('h1');
-    return { titulo: h1 ? h1.textContent.trim() : '', html: (res ? res.outerHTML : '') + com.outerHTML };
+    return { titulo: h1 ? h1.textContent.trim() : '', html: (res ? res.outerHTML : '') + com.outerHTML, doc: doc };
+  }
+  /* Jonatan, 17/12/2026: link com o dispositivo ("art. 121, § 2º, IV, do CP" => #d-p2-i4) mostra no topo
+     da gaveta o trecho citado do texto da lei, com o que vem abaixo dele (incisos do parágrafo, alíneas do inciso). */
+  function trecho(doc, hash) {
+    if (!/^#d-[a-z0-9-]+$/.test(hash || '')) return '';
+    var id = hash.slice(1), el = doc.getElementById(id);
+    if (!el || !el.closest('.tpl-lei')) return '';
+    var ps = [el], n = el.nextElementSibling;
+    while (n && n.id && n.id.indexOf(id + '-') === 0) { ps.push(n); n = n.nextElementSibling; }
+    var h = ps.map(function (p) { var c = p.cloneNode(true); c.removeAttribute('id'); return c.outerHTML; }).join('');
+    return '<section class="tpl-citado" aria-label="Trecho citado"><p class="tpl-citado__rot">Trecho citado</p>' + h + '</section>';
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-tpl-modal],a[data-tpj-modal]');
@@ -1711,15 +1722,31 @@
     pr.hidden = !link; if (link) pr.href = link;
     if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('tpc-sem-rolagem'); }
     if (typeof window.gtag === 'function') window.gtag('event', jul ? 'julgado_comentado_modal' : 'lei_comentario_modal', { url: url, origem: location.pathname });
-    (cache[url] ? Promise.resolve(cache[url]) : fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (h) { return extrai(h, jul); }))
+    var pag = url.split('#')[0], hash = a.hash || '';
+    (cache[pag] ? Promise.resolve(cache[pag]) : fetch(pag, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (h) { return extrai(h, jul); }))
       .then(function (d) {
-        cache[url] = d;
+        cache[pag] = d;
         if (d.titulo) dlg.querySelector('#tpl-gaveta-titulo').textContent = d.titulo;
         var corpo = dlg.querySelector('.tpc-gaveta__corpo');
-        corpo.innerHTML = d.html; corpo.scrollTop = 0; corpo.focus();
+        corpo.innerHTML = (!jul && d.doc ? trecho(d.doc, hash) : '') + d.html; corpo.scrollTop = 0; corpo.focus();
       })
       .catch(function () { dlg.close(); location.href = url; });
   });
+})();
+
+/* 17/12/2026: página do comentado aberta com #d-... (Ctrl+clique no link do caderno, "Abrir a página do artigo" da gaveta):
+   no painel do app o texto da lei vem recolhido; abre e rola até o dispositivo, que o CSS destaca (:target). */
+(function () {
+  function vai() {
+    var h = location.hash;
+    if (!/^#d-[a-z0-9-]+$/.test(h)) return;
+    var el = document.getElementById(h.slice(1));
+    if (!el || !el.closest('.tpl-lei')) return;
+    var det = el.closest('details');
+    if (det && !det.open) { det.open = true; el.scrollIntoView({ block: 'center' }); }
+  }
+  vai();
+  window.addEventListener('hashchange', vai);
 })();
 
 /* 0.40.0: julgados do artigo na página da lei. O chip "N julgados" do card abre a lista (<details>, que já funciona
