@@ -76,7 +76,7 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 	if ( 'leis-novas' === $path ) {
-		wp_safe_redirect( home_url( '/lei-seca/#legislacao-recente' ), 301 );
+		wp_safe_redirect( home_url( '/lei-seca/#novidades-legislativas' ), 301 );
 		exit;
 	}
 	if ( is_singular( 'lei_nova' ) ) {
@@ -497,7 +497,7 @@ function tpn_pagina( $id, $comentada = false ) {
 	}
 	$hub = get_page_by_path( 'lei-seca' );
 	if ( $hub ) {
-		$h .= '<p class="tpn-volta"><a href="' . esc_url( get_permalink( $hub ) . '#legislacao-recente' ) . '">Ver a legislação recente e as leis comentadas</a></p>';
+		$h .= '<p class="tpn-volta"><a href="' . esc_url( get_permalink( $hub ) . '#novidades-legislativas' ) . '">Ver as novidades legislativas e as leis comentadas</a></p>';
 	}
 	if ( function_exists( 'tpv_cta' ) ) {
 		$h .= tpv_cta( 'Estude a lei seca no app', 'No app você grifa, anota, responde às questões de cada artigo e o Estudo inteligente marca as revisões.', 'Abrir o app' );
@@ -559,7 +559,7 @@ add_action( 'init', function () {
 	);
 } );
 
-/* Seção "Legislação recente" na vitrine /lei-seca/ (cards no formato das leis). */
+/* Seção "Novidades legislativas" na vitrine /lei-seca/ (cards no formato das leis). */
 /* Jonatan 16/12/2026: ordem pela data da NORMA (mais recente primeiro), não pela data de publicação do post
    (normas antigas publicadas depois embaralhavam a grade). Empate: número maior primeiro. */
 function tpn_recentes( $n = -1 ) {
