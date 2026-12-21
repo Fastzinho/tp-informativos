@@ -181,6 +181,7 @@ add_action( 'init', function () {
 	}
 	update_option( 'tpn_sync_assinatura', $sig, false );
 	delete_transient( 'tpl_busca' ); // a busca da vitrine /lei-seca/ inclui as leis novas
+	delete_transient( 'tpn_indice' ); // lista das Novidades legislativas do app
 	delete_transient( 'tpn_sync_trava' );
 	if ( get_option( 'tpn_rewrite_versao' ) !== TPI_VERSION ) {
 		flush_rewrite_rules( false );
@@ -447,6 +448,56 @@ add_action( 'rest_api_init', function () {
 			header( 'X-Robots-Tag: noindex' );
 			echo implode( "\n", $linhas ) . "\n";
 			exit;
+		},
+	) );
+} );
+/* Novidades legislativas no app (Jonatan, 21/12/2026): página própria com lido/não lido, como a Jurisprudência.
+   O app lê esta lista leve (vizinha de tp/v1/lei-seca-indice) e abre a comentada no painel com ?tp_embed=1;
+   não guarda cópia, então a norma publicada pela rotina aparece no app no mesmo dia. Chave k = slug (estável). */
+function tpn_indice() {
+	$c = get_transient( 'tpn_indice' );
+	if ( is_array( $c ) ) {
+		return $c;
+	}
+	$items = array();
+	foreach ( tpn_recentes() as $p ) {
+		$d = tpn_dados( $p->ID );
+		if ( ! tpn_pronta( $d ) ) {
+			continue;
+		}
+		$destino = tpn_destino_lei_seca( $p->ID );
+		$titulo  = (string) get_post_field( 'post_title', $p->ID );
+		$alt     = array();
+		foreach ( (array) ( $d['alteradas'] ?? array() ) as $a ) {
+			if ( ! empty( $a['lei'] ) ) {
+				$alt[] = preg_replace( '/\s*\(.*\)$/u', '', (string) $a['lei'] );
+			}
+		}
+		$items[] = array(
+			'k' => sanitize_title( $d['slug'] ),
+			'n' => tpn_curto( $d ),
+			't' => false !== strpos( $titulo, ': ' ) ? substr( $titulo, strpos( $titulo, ': ' ) + 2 ) : $titulo,
+			'd' => (string) ( $d['data'] ?? '' ),
+			'p' => (string) get_the_date( 'Y-m-d', $p ), // quando entrou no site: o "novo" do app conta daqui
+			'r' => wp_strip_all_tags( (string) $d['resumo'] ),
+			's' => (string) ( $d['disciplina'] ?? '' ),
+			'a' => array_values( array_unique( $alt ) ),
+			'u' => '' !== $destino ? $destino : tpn_url_comentada( $p ),
+		);
+	}
+	set_transient( 'tpn_indice', $items, DAY_IN_SECONDS );
+	return $items;
+}
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'tp/v1', '/leis-novas-indice', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true', // só normas publicadas
+		'callback'            => function () {
+			$res = rest_ensure_response( array( 'v' => 1, 'items' => tpn_indice() ) );
+			$res->header( 'Cache-Control', 'public, max-age=3600' );
+			$res->header( 'X-LiteSpeed-Cache-Control', 'no-cache' );
+			$res->header( 'X-Robots-Tag', 'noindex' );
+			return $res;
 		},
 	) );
 } );
