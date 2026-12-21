@@ -2,6 +2,10 @@
 
 Plugin WordPress do Tchau Pobreza: informativos do STJ e do STF comentados (tribunal > edição > julgado), buscador, calendário, "marcar como lido", flashcards para o Anki e dados estruturados.
 
+## Skills e documentos (21/12/2026)
+
+Passo a passo por tipo de trabalho em `.claude/skills/` (lei-comentada, caderno, leis-novas); as regras ficam nos `LEIA-ME.md` de cada pasta e a skill só aponta. Todo PR roda `git diff --name-only origin/main...HEAD | python3 -B ferramentas/docs-do-pr.py`, que pelo mapa `docs/docs-do-pr.json` lista só os documentos que podem ter ficado defasados.
+
 ## Deploy
 
 **Deploy (desde a 0.7.21):** todo merge no `main` dispara `.github/workflows/deploy.yml`, que envia o plugin ao servidor da Hostinger por SSH (rsync), limpa o cache do LiteSpeed e mostra a versão instalada. Segredos em Settings → Secrets and variables → Actions (`HOSTINGER_HOST`, `HOSTINGER_PORT`, `HOSTINGER_USER`, `HOSTINGER_PASSWORD` ou `HOSTINGER_SSH_KEY`, e opcional `HOSTINGER_WP_PATH`). Sem os segredos, o deploy é pulado com aviso. O arquivo `.deploy-actions` gravado no servidor desliga o atualizador antigo.

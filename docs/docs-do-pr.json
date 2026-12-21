@@ -1,0 +1,15 @@
+{
+  "_leia": "Mapa caminho -> documentos para ferramentas/docs-do-pr.py. A primeira regra que casa vale: as específicas vêm antes. docs vazio = conteúdo, nada a rever.",
+  "regras": [
+    {"caminhos": ["cadernos/*.json", "lei-seca/*.json", "lei-seca/selos/*", "lei-seca/texto/*", "lei-seca/juris/*", "leis-novas/*.json", "leis-novas/fila/*", "informativos/*", "concursos/*.json", "como-estudar/*", "assets/figuras/*", "*__pycache__*"], "docs": []},
+    {"caminhos": ["docs/*", "*/LEIA-ME.md", "README.md"], "docs": []},
+    {"caminhos": [".claude/skills/*"], "docs": ["README.md"]},
+    {"caminhos": ["ferramentas/lei-seca/*", "includes/lei-seca*"], "docs": ["lei-seca/LEIA-ME.md", ".claude/skills/lei-comentada/SKILL.md"]},
+    {"caminhos": ["ferramentas/leis-novas/*", "includes/leis-novas*"], "docs": ["leis-novas/LEIA-ME.md", "docs/rotinas/leis-novas.md"]},
+    {"caminhos": ["ferramentas/conferir_lei.py", "ferramentas/juris_origem.py", "ferramentas/norma_na_lei.py", "ferramentas/repeticao.py", "ferramentas/sobreposicao.py", "ferramentas/poda*", "ferramentas/mapa_lei.py", "includes/cadernos*"], "docs": ["cadernos/LEIA-ME.md", ".claude/skills/caderno/SKILL.md"]},
+    {"caminhos": ["ferramentas/informativos/*"], "docs": ["docs/rotinas/vigia-informativos.md"]},
+    {"caminhos": ["includes/concursos*"], "docs": ["concursos/LEIA-ME.md"]},
+    {"caminhos": ["ferramentas/conferir.sh", ".github/*"], "docs": ["README.md"]},
+    {"caminhos": ["*"], "docs": ["README.md (seção do recurso mexido)"]}
+  ]
+}
