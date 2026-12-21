@@ -4,7 +4,7 @@ Plugin WordPress do Tchau Pobreza: informativos do STJ e do STF comentados (trib
 
 ## Skills e documentos (21/12/2026)
 
-Passo a passo por tipo de trabalho em `.claude/skills/` (lei-comentada, caderno, leis-novas); as regras ficam nos `LEIA-ME.md` de cada pasta e a skill só aponta. Todo PR roda `git diff --name-only origin/main...HEAD | python3 -B ferramentas/docs-do-pr.py`, que pelo mapa `docs/docs-do-pr.json` lista só os documentos que podem ter ficado defasados.
+Passo a passo por tipo de trabalho em `.claude/skills/` (lei-comentada, caderno, leis-novas); as regras ficam nos `LEIA-ME.md` de cada pasta (SEO e IA de qualquer página: `docs/seo-paginas.md`) e a skill só aponta. Todo PR roda `git diff --name-only origin/main...HEAD | python3 -B ferramentas/docs-do-pr.py`, que pelo mapa `docs/docs-do-pr.json` lista só os documentos que podem ter ficado defasados.
 
 ## Deploy
 

@@ -15,6 +15,7 @@ Disciplina e tema (slug), ou a lista de pontos que outra frente mandou (questõe
 3. Julgado: origem conferida no acervo (`python3 ferramentas/juris_origem.py --acervo /mnt/project-files/juris cadernos/<caderno>.json`); sem origem achada, fica pendente, nunca chute.
 4. Lei: `python3 ferramentas/conferir_lei.py --acervo ../tchaupobreza/codigo-fonte/public/legal` (e `--carimbar … cadernos/<caderno>.json` quando conferido).
 5. `git diff --name-only origin/main...HEAD | BASE=origin/main bash ferramentas/conferir.sh`. Esperado: "Tudo certo." (cobre JSON, sobreposição, lei do artigo, repetição).
+6a. **SEO:** confira `docs/seo-paginas.md` (indexação por mérito, resposta citável no topo, links por número). Página nova ou title novo: seção "Uma página por intenção".
 6. PR pela skill `abrir-pr` do app. Se o tema mudou por causa de questões, o PR do app do mesmo lote vai junto.
 
 ## Pare e pergunte ao Jonatan se

@@ -16,6 +16,7 @@ Lei (slug), faixa de artigos, clone do app ao lado (`../tchaupobreza/codigo-font
 3. `atualiza.py` de novo e `python3 -B ferramentas/lei-seca/confere.py`. Esperado: zero problemas.
 4. `python3 -B ferramentas/lei-seca/selos.py --gera --app ../tchaupobreza/codigo-fonte`. Esperado: zero erros.
 5. **Revisão independente** (etapa 3a): outro agente, que não escreveu, recebe lei + justificativas + teses + `confere.py --avisos` e aponta ERRO, SEM FONTE e RASO. Corrigir tudo.
+6a. **SEO:** confira `docs/seo-paginas.md` (indexação por mérito, resposta citável no topo, links por número). Página nova ou title novo: seção "Uma página por intenção".
 6. PR da leva pela skill `abrir-pr` do app (vale para os dois repositórios).
 7. **Lacunas** (etapa 5): dispositivo ou julgado do comentário sem questão vira questão no PR do app da leva (skill `produzir-questoes` de lá); ponto que falta no caderno vai ao tema (skill `caderno`).
 

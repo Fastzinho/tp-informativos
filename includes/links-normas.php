@@ -122,3 +122,31 @@ function tpln_linkar( $html ) {
 	}
 	return implode( '', $partes );
 }
+
+/*
+ * 21/12/2026 (Jonatan: linkagem de relevância para as novidades legislativas): a nota oficial do texto da lei
+ * ("(Parágrafo acrescido pela Lei nº 15.438, de 18/6/2026)", "(... pela Emenda Constitucional nº 143, de 2026)") vira
+ * link para a página comentada da norma, quando ela existe e é indexável. É o link mais relevante que a norma pode
+ * receber: o artigo alterado aponta para a lei que o alterou. Recebe o texto cru da nota e devolve HTML escapado.
+ * O texto visível não muda (o grifo do app conta caracteres do texto, não das tags).
+ */
+function tpln_nota( $nota ) {
+	$mapa = tpln_mapa();
+	$rx   = '/(Lei Complementar|Lei|Medida Provisória|Emenda Constitucional)\s+n[º°o.]*\s*(\d{1,2}\.\d{3}|\d{1,4}),\s+de\s+(?:\d{1,2}(?:º)?\s*(?:\/|de\s+\p{L}+\s+de)\s*(?:\d{1,2}\/)?\s*)?(\d{4})/u';
+	if ( ! $mapa || ! preg_match_all( $rx, $nota, $mm, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
+		return esc_html( $nota );
+	}
+	$tipos = array( 'Lei' => 'LEI', 'Lei Complementar' => 'LCP', 'Medida Provisória' => 'MPV', 'Emenda Constitucional' => 'EMC' );
+	$out   = '';
+	$pos   = 0;
+	foreach ( $mm as $m ) {
+		$url = $mapa[ tpln_chave( $tipos[ $m[1][0] ], $m[2][0], $m[3][0] ) ] ?? '';
+		if ( '' === $url ) {
+			continue;
+		}
+		$ini  = $m[0][1];
+		$out .= esc_html( substr( $nota, $pos, $ini - $pos ) ) . '<a class="tpln" href="' . esc_url( $url ) . '">' . esc_html( $m[0][0] ) . '</a>';
+		$pos  = $ini + strlen( $m[0][0] );
+	}
+	return $out . esc_html( substr( $nota, $pos ) );
+}
