@@ -818,8 +818,9 @@ function tpl_pagina_artigo( $id ) {
 	return $lat . $h . '</div>';
 }
 
+/* 21/12/2026: 'praticar' => 1 faz o app abrir as questões do artigo (não só o texto da lei). */
 function tpl_link_pratica( $lei, $unit ) {
-	return add_query_arg( array( 'lei' => $lei['id_app'] ?? '', 'art' => $unit, 'visitante' => 1 ), home_url( '/estudar/' ) );
+	return add_query_arg( array( 'lei' => $lei['id_app'] ?? '', 'art' => $unit, 'praticar' => 1, 'visitante' => 1 ), home_url( '/estudar/' ) );
 }
 function tpl_ancora( $rotulo ) {
 	return sanitize_title( str_replace( 'º', '', $rotulo ) );
