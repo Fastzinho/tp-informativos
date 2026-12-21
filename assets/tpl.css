@@ -380,3 +380,10 @@ button.tpl-selo[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px cu
 /* 17/12/2026: dispositivo aberto pela âncora (#d-p2-i4) fica destacado e não some sob o cabeçalho fixo. */
 .tpl-lei .tpl-d[id] { scroll-margin-top: 6rem; }
 .tpl-lei .tpl-d:target { background: #fff3c4; box-shadow: -.5rem 0 0 #fff3c4, .5rem 0 0 #fff3c4; border-radius: 4px; }
+/* 21/12/2026: "Como ficou o texto" na comentada da norma nova (tpn_como_ficou): artigo alterado fechado, com o que
+   a norma mudou em destaque. */
+.tpn-ficou__h { margin: 1.25rem 0 .25rem; }
+.tpn-ficou__dica { color: var(--tpi-suave); font-size: .9rem; margin: 0 0 .5rem; }
+.tpl-lei .tpn-novo { background: #fff3c4; box-shadow: -.4rem 0 0 #fff3c4, .4rem 0 0 #fff3c4; border-radius: 3px; }
+.tpn-ficou__ir { font-family: inherit !important; font-size: .9rem !important; margin-top: .8rem !important; }
+.tpl-lei .tpn-salto { color: var(--tpi-suave); margin: .2rem 0 !important; }

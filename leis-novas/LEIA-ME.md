@@ -35,7 +35,7 @@ Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex
 | `situacao` | "Em vigor", "Aguardando vigência", "MP em tramitação", "Convertida na Lei ...", "Perdeu a eficácia" |
 | `fonte` | link https oficial (Senado, Planalto, Câmara, LexML ou DOU) |
 | `lei_seca` | só lei autônoma que já tem lei seca completa: slug em `lei-seca/` (seção 6a); a página da norma vira redirecionamento |
-| `alteradas` | `[{lei, site, rotulos, mudanca}]`: `site` é o slug da lei em `lei-seca/` (vazio se não tem página); `rotulos` vira link para o artigo na lei seca |
+| `alteradas` | `[{lei, site, rotulos, mudanca}]`: `site` é o slug da lei em `lei-seca/` (vazio se não tem página); `rotulos` vira link para o artigo na lei seca e, na comentada, um cartão fechado "Como ficou o texto" com a redação atual do artigo (lida de `lei-seca/texto/<site>.json`), em destaque os dispositivos cuja nota cita esta norma; artigo com mais de 12 dispositivos mostra só o caput e os alterados (21/12/2026). Por isso confira os rótulos: rótulo errado = cartão some |
 | `texto` | gerado por `texto.py` (nunca à mão): `[{t, cit}]`, `cit` = trecho entre aspas (dispositivo alterado). Norma com mais de 6 mil caracteres aparece recolhida |
 | `blocos` | o comentário, nos mesmos blocos da lei seca (`lei-seca/LEIA-ME.md`, seção Blocos, formato novo) |
 | `disciplina` | nome exato da disciplina no app ("Direito Penal", "Direito Constitucional"...): 1º nível do baralho dos flashcards, para o Estudo inteligente |
