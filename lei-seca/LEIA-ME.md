@@ -97,6 +97,8 @@ Desde 16/12/2026 (pedido do Jonatan), o próprio comentário também ganha os li
 
 **Âncora por dispositivo (Jonatan, 17/12/2026):** cada parágrafo, inciso e alínea do texto da lei do comentado tem um id (`tpl_disp_id()`: `d-caput`, `d-p2`, `d-p2a` para o § 2º-A, `d-pu`, `d-i4`, `d-p2-i4`, `d-p2-i7-a`). O link automático que cita o dispositivo ("art. 121, § 2º, IV, do CP") leva o mesmo id no endereço (`tpla_frag()`), e a gaveta mostra no topo o trecho citado, com os incisos ou alíneas que vêm abaixo dele. Ctrl+clique abre a página já no dispositivo, destacado. Para o Google é a mesma URL (ele ignora o `#`): o ganho é de leitura, não de indexação. **Não criar URL própria por inciso:** seriam milhares de páginas finas disputando a busca do artigo. `ferramentas/links/testa-links.php` confere o esquema. Citação de dispositivo que não existe no texto da lei (ex.: § que não há) não quebra nada, só não mostra o trecho; o teste de 17/12/2026 achou 2 assim nos cadernos (erros de remissão, corrigidos).
 
+**Nota do texto da lei → norma comentada (Jonatan, 21/12/2026):** a nota oficial do dispositivo ("(Parágrafo acrescido pela Lei nº 15.438, de 18/6/2026)") vira link para a página comentada da norma, quando ela existe e é indexável (`tpln_nota()` em includes/links-normas.php), na página da lei e no comentado. O texto visível não muda, então o grifo do app segue igual.
+
 Desde a 0.51.0, a menção "art. X da LEI" no texto dos cadernos e dos informativos também vira link para o artigo comentado publicado (regras no `cadernos/LEIA-ME.md`, seção "Links automáticos no texto"). Artigo novo ganha os links no deploy seguinte.
 
 ## 9. Selos nos artigos (0.53.0, pedido do Jonatan em 06-07/12/2026)

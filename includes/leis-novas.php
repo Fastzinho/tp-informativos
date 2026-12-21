@@ -462,6 +462,12 @@ function tpn_pagina( $id, $comentada = false ) {
 		'Situação'  => esc_html( $d['situacao'] ?? '' ),
 	);
 	$h = '<div class="tpl-artigo tpn-lei">';
+	// 21/12/2026 (Jonatan, GEO): resposta citável no topo da comentada, com a data da conferência. As IAs e o trecho
+	// em destaque do Google puxam o parágrafo que responde sozinho logo no começo; antes o resumo só ia para a description.
+	if ( $comentada && ! empty( $d['resumo'] ) ) {
+		$h .= '<p class="tpn-resumo"><strong>Em resumo:</strong> ' . wp_kses_post( (string) $d['resumo'] )
+			. ( ! empty( $d['revisado_em'] ) ? ' <span class="tpn-resumo__data">(conferido com o texto oficial em ' . esc_html( tpn_data_br( $d['revisado_em'] ) ) . ')</span>' : '' ) . '</p>';
+	}
 	$h .= '<dl class="tpn-ficha">';
 	foreach ( $fich as $k => $v ) {
 		if ( '' !== $v ) {

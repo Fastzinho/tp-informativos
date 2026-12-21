@@ -28,7 +28,7 @@ Filtro errou (norma útil ignorada ou inútil marcada como alta)? Ajuste a regex
 | `slug`, `tipo` (LEI, LCP, MPV, EMC), `numero` ("15.438") | identificação |
 | `norma` | nome oficial ("Lei nº 15.438, de 18 de junho de 2026") |
 | `titulo` | title e H1. Começa pelo número como as pessoas buscam ("Lei 15.438/2026: ...") e diz o assunto |
-| `resumo` | description do Google, até 320 caracteres |
+| `resumo` | description do Google, até 320 caracteres. Desde 21/12/2026 também aparece no topo da página comentada ("Em resumo:", com a data de `revisado_em`): escreva-o para responder sozinho (o que mudou, para quem, desde quando), porque é o trecho que IAs e buscadores citam |
 | `data`, `ementa` | do vigia |
 | `vigencia` | o que diz o artigo de vigência (data da publicação, vacatio de N dias...). MP: "perde a eficácia em ... se não for convertida em lei" |
 | `situacao` | "Em vigor", "Aguardando vigência", "MP em tramitação", "Convertida na Lei ...", "Perdeu a eficácia" |
@@ -62,3 +62,13 @@ A página é só uma parte. Cada norma relevante sai resolvida no mesmo dia: tex
 
 ## 7. Conferência
 `python3 -I ferramentas/leis-novas/confere.py` com zero problemas antes do PR. No PR, o workflow roda o mesmo e testa se as fontes respondem ao GitHub.
+
+## 8. Artigo no JusBrasil (norma de peso, Jonatan, 21/12/2026)
+Norma de peso (emenda constitucional, mudança em código ou estatuto, lei muito cobrada) ganha também um artigo curto para o JusBrasil, assinado pelo Jonatan. Objetivo: tráfego e menção da marca nas respostas de IA; o link de lá não passa força de posição.
+- **Texto próprio, não cópia:** 300 a 500 palavras, cara de notícia (o que mudou, para quem, desde quando, onde foi escrito). O comentário por dispositivo, os quadros completos e as questões ficam só no site.
+- **Título de outra intenção:** "O que muda com a Lei X/AAAA: <efeito principal>" (o site fica com "Lei X/AAAA comentada"), para não disputarem a mesma busca.
+- **Marca no texto corrido** e um link para a comentada com `?utm_source=jusbrasil&utm_medium=artigo&utm_campaign=<slug>`; tags sugeridas no fim.
+- Mesma fidelidade da página (seção 5): só o que está na norma e na comentada, com os artigos citados.
+- **Arquivo:** `/mnt/project-files/jusbrasil/<slug>.md` (pasta do projeto, fora do git). O site publica primeiro, e o JusBrasil sai no mesmo dia.
+- **Publicação:** pelo navegador do Jonatan, quando ele estiver conectado. O Claude preenche o editor e só publica com o OK dele; sem navegador, avisa que o arquivo está pronto.
+- Piloto: EC 143/2026 e Lei 15.438/2026 (21/12/2026). Medir em 4 semanas: cliques com utm, impressões da comentada no Search Console e menções no Business Hub do ChatGPT.

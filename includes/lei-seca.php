@@ -472,7 +472,7 @@ function tpl_lei_html( $texto ) {
 		} else {
 			$h .= '<p class="tpl-d' . ( preg_match( '/^[a-z]\)/u', $p ) ? ' tpl-ali' : ( preg_match( '/^[IVXLC]+(?:-[A-Z])?\s*[-–—]/u', $p ) ? ' tpl-inc' : '' ) ) . '"' . $ia . '>' . esc_html( $p );
 		}
-		$h .= ( $nota ? ' <small class="tpl-nota">' . esc_html( $nota ) . '</small>' : '' ) . '</p>';
+		$h .= ( $nota ? ' <small class="tpl-nota">' . ( function_exists( 'tpln_nota' ) ? tpln_nota( $nota ) : esc_html( $nota ) ) . '</small>' : '' ) . '</p>';
 	}
 	return $h;
 }
@@ -567,7 +567,7 @@ function tpl_linhas_lei( $texto, $marcas = array() ) {
 		}
 		$h .= '<p class="' . ( $classe[ $x['kind'] ] ?? 'tpl-d' ) . '"' . $sel . '>' . ( '' !== $x['rot'] ? '<strong>' . esc_html( $x['rot'] ) . '</strong> ' : '' );
 		foreach ( $x['parts'] as $pt ) {
-			$h .= preg_match( '/^\((?=[^)]*(reda[çc][ãa]o|inclu[íi]d|acrescid|acrescentad|transformad|revogad|vide|vig[êe]ncia|nome jur[íi]dico|regulamento|vetad|renumerad|promulga|execu[çc][ãa]o suspensa|declara|convers[ãa]o|alterad|cancelad|suprimid|publicad|em vigor))/iu', $pt ) ? '<small class="tpl-nota">' . esc_html( $pt ) . '</small>' : esc_html( $pt );
+			$h .= preg_match( '/^\((?=[^)]*(reda[çc][ãa]o|inclu[íi]d|acrescid|acrescentad|transformad|revogad|vide|vig[êe]ncia|nome jur[íi]dico|regulamento|vetad|renumerad|promulga|execu[çc][ãa]o suspensa|declara|convers[ãa]o|alterad|cancelad|suprimid|publicad|em vigor))/iu', $pt ) ? '<small class="tpl-nota">' . ( function_exists( 'tpln_nota' ) ? tpln_nota( $pt ) : esc_html( $pt ) ) . '</small>' : esc_html( $pt );
 		}
 		$h .= '</p>';
 	}
