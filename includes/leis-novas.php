@@ -347,15 +347,86 @@ function tpn_texto_html( $d ) {
 	}
 	return $h;
 }
-function tpn_alteradas_html( $d ) {
+function tpn_alteradas_html( $d, $comentada = false ) {
 	if ( empty( $d['alteradas'] ) ) {
 		return '';
 	}
-	$h = '<section class="tpl-sec" id="leis-alteradas"><h2>Leis alteradas</h2><ul>';
+	$h      = '<section class="tpl-sec" id="leis-alteradas"><h2>Leis alteradas</h2><ul>';
+	$cartoes = '';
 	foreach ( (array) $d['alteradas'] as $alt ) {
 		$h .= '<li><strong>' . esc_html( $alt['lei'] ?? '' ) . '</strong>: ' . esc_html( $alt['mudanca'] ?? '' ) . ( ! empty( $alt['rotulos'] ) ? ' (' . tpn_link_alterada( $alt ) . ')' : '' ) . '</li>';
+		if ( $comentada ) {
+			$cartoes .= tpn_como_ficou( $d, $alt );
+		}
 	}
-	return $h . '</ul></section>';
+	$h .= '</ul>';
+	if ( '' !== $cartoes ) {
+		$h .= '<h3 class="tpn-ficou__h">Como ficou o texto</h3><p class="tpn-ficou__dica">A redação atual de cada artigo alterado, com o que esta norma mudou em destaque. Abra para conferir sem sair da página.</p>' . $cartoes;
+	}
+	return $h . '</section>';
+}
+/* 21/12/2026 (Jonatan: "na novidade legislativa comentada, um card com a lei seca também, pro usuário não precisar
+   trocar de página"): cada artigo alterado aparece fechado (<details>) com a redação atual, lida do texto da lei seca
+   do site (lei-seca/texto/<lei>.json, o mesmo do card do artigo). Os dispositivos cuja nota cita esta norma ganham
+   destaque. Só o artigo, nunca a lei inteira (página leve e sem repetir a lei seca). Artigo que o texto ainda não tem
+   (lei sem página, ou texto desatualizado) fica só com o link da lista acima. */
+function tpn_como_ficou( $d, $alt ) {
+	$site = sanitize_title( (string) ( $alt['site'] ?? '' ) );
+	if ( '' === $site || empty( $alt['rotulos'] ) || ! function_exists( 'tpl_texto' ) || ! function_exists( 'tpl_post_por' ) ) {
+		return '';
+	}
+	$lei = tpl_post_por( $site, 0 );
+	if ( ! $lei || 'publish' !== $lei->post_status ) {
+		return '';
+	}
+	$arts = array();
+	foreach ( (array) ( tpl_texto( $site )['partes'] ?? array() ) as $pt ) {
+		foreach ( (array) ( $pt['artigos'] ?? array() ) as $a ) {
+			$arts[ tpl_rot_norm( $a['rotulo'] ?? '' ) ] = $a;
+		}
+	}
+	$pre = array( 'LEI' => 'Lei', 'LCP' => 'Lei Complementar', 'MPV' => 'Medida Provisória', 'EMC' => 'Emenda Constitucional' );
+	$num = preg_quote( (string) ( $d['numero'] ?? '' ), '/' );
+	$re  = '' !== $num ? '/' . ( $pre[ $d['tipo'] ?? 'LEI' ] ?? 'Lei' ) . '\s+n[º°o]\s*' . $num . '(?![\d.])/iu' : '';
+	$nome = preg_replace( '/\s*\(.*\)$/u', '', (string) ( $alt['lei'] ?? '' ) );
+	$h    = '';
+	foreach ( (array) $alt['rotulos'] as $r ) {
+		$a = $arts[ tpl_rot_norm( $r ) ] ?? null;
+		if ( ! $a || empty( $a['texto'] ) || ! empty( $a['revogado'] ) ) {
+			continue;
+		}
+		$corpo = preg_replace( '/\sid="[^"]*"/', '', tpl_lei_html( $a['texto'] ) ); // os ids são da página da lei, não desta
+		if ( '' !== $re ) {
+			$corpo = preg_replace_callback(
+				'/<p class="([^"]*)"([^>]*)>(.*?)<\/p>/su',
+				function ( $m ) use ( $re ) {
+					return preg_match( $re, wp_strip_all_tags( $m[3] ) ) ? '<p class="' . $m[1] . ' tpn-novo"' . $m[2] . '>' . $m[3] . '</p>' : $m[0];
+				},
+				$corpo
+			);
+			// Artigo longo (CF art. 37, CLT...): fica o caput e os dispositivos que esta norma mudou, com "[...]" nos saltos.
+			// O artigo inteiro está a um clique, no link do fim do cartão.
+			preg_match_all( '/<p class="[^"]*"[^>]*>.*?<\/p>/su', $corpo, $ps );
+			$ps = $ps[0];
+			if ( count( $ps ) > 12 && preg_grep( '/tpn-novo/', $ps ) ) {
+				$enx  = '';
+				$pulo = false;
+				foreach ( $ps as $i => $p ) {
+					if ( 0 === $i || false !== strpos( $p, 'tpn-novo' ) ) {
+						$enx .= ( $pulo ? '<p class="tpl-d tpn-salto" aria-hidden="true">[...]</p>' : '' ) . $p;
+						$pulo = false;
+					} else {
+						$pulo = true;
+					}
+				}
+				$corpo = $enx . ( $pulo ? '<p class="tpl-d tpn-salto" aria-hidden="true">[...]</p>' : '' );
+			}
+		}
+		$h .= '<details class="tpl-lei tpl-lei--dobra tpn-ficou"><summary>' . esc_html( $r . ' ' . ( preg_match( '/^(Constitui|Lei|Consolida)/u', $nome ) ? 'da ' : 'do ' ) . $nome ) . ( ! empty( $a['rubrica'] ) ? ' · ' . esc_html( $a['rubrica'] ) : '' ) . '</summary>'
+			. $corpo
+			. '<p class="tpn-ficou__ir"><a href="' . esc_url( tpl_url_lei_art( $lei->ID, $r ) ) . '">Ver o ' . esc_html( $r ) . ' na lei seca, com questões e julgados</a></p></details>';
+	}
+	return $h;
 }
 /* 0.70.0 (Jonatan, 10/12/2026): flashcards na página comentada, no mesmo formato dos informativos.
    Campo "flashcards": [{frente, verso}] no JSON da norma. Mesma marcação (.tpi-flashcards), mesmo botão
@@ -485,7 +556,7 @@ function tpn_pagina( $id, $comentada = false ) {
 			}
 		}
 		$h .= tpn_flashcards_html( $id, $d );
-		$h .= tpn_alteradas_html( $d );
+		$h .= tpn_alteradas_html( $d, true );
 		if ( ! empty( $d['texto'] ) ) {
 			$h .= '<p class="tpn-ponte"><a href="' . esc_url( get_permalink( $id ) . '#texto-integral' ) . '">Ler o texto integral da ' . esc_html( tpn_curto( $d ) ) . ' <span aria-hidden="true">→</span></a></p>';
 		}
