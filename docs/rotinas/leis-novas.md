@@ -26,7 +26,7 @@ Roda de segunda a sexta às 9h37 de Recife, em sessão nova. O vigia sem IA (wor
    - **tp-informativos:** branch `leis-novas/AAAA-MM-DD`, título "Leis novas: <números>" (página, lei seca e cadernos juntos).
    - **tchaupobreza:** branch `lei-seca/norma-AAAA-MM-DD`, título "Lei seca: <números> (texto e questões)".
    Corpo com as duas linhas de atribuição do projeto, a lista e o motivo de cada uma. Ligar o auto-merge logo após abrir (`gh api -X PUT repos/Fastzinho/<repo>/pulls/N/ccr/auto_merge -f merge_method=merge`); 422 "clean" = mesclar direto com o check verde. **Deixar para o Jonatan** (sem auto-merge) quando houver gabarito trocado, mais de 10 itens aposentados, artigo removido ou dúvida de mérito.
-5b. **Norma de peso:** escrever o artigo do JusBrasil pela seção 8 do `leis-novas/LEIA-ME.md` em `/mnt/project-files/jusbrasil/<slug>.md` e avisar o Jonatan com o link do arquivo (publicação só com o OK dele, pelo navegador).
+5b. **Norma de peso e recente (DOU há até 3 dias; nunca da fila de 2026):** escrever o artigo do JusBrasil pela seção 8 do `leis-novas/LEIA-ME.md` em `/mnt/project-files/jusbrasil/<slug>.md` e avisar o Jonatan com o link do arquivo (publicação só com o OK dele, pelo navegador).
 6. Quando o PR do site entrar no main, a norma passa sozinha a "publicada" no estado na rodada seguinte do vigia.
 
 ## Fila de 2026 (Jonatan, 10/12/2026)
