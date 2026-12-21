@@ -131,13 +131,15 @@ def confere(arq):
                 e("o formato novo abre com um 'contexto' (o que é o instituto, em palavras simples)")
             if "secao" not in tipos:
                 e("o formato novo tem ao menos uma 'secao'")
+            # Regra 4 (21/12/2026): tabela que percorre os incisos pode ter uma linha por inciso.
+            lim = max(8, len(re.findall(r"(?m)^\s*[IVXL]+\s*[-–—]", a.get("texto", ""))))
             for b in a.get("blocos", []):
                 if b.get("tipo") == "secao":
                     if not b.get("titulo") or not b.get("partes"):
                         e("'secao' sem título ou sem partes")
                     for pt in b.get("partes", []):
-                        if isinstance(pt, dict) and (len(pt.get("colunas", [])) > 4 or len(pt.get("linhas", [])) > 8):
-                            e("tabela de seção maior que 4 colunas ou 8 linhas")
+                        if isinstance(pt, dict) and (len(pt.get("colunas", [])) > 4 or len(pt.get("linhas", [])) > lim):
+                            e(f"tabela de seção maior que 4 colunas ou {lim} linhas (8, ou uma por inciso do artigo)")
                         elif not isinstance(pt, (dict, str)):
                             e("parte de seção tem de ser texto ou tabela")
         else:
