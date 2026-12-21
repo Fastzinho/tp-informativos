@@ -102,7 +102,7 @@
     montaLido(box);
     box.classList.toggle('is-lido', lido);
     var estado = box.querySelector('.tpi-lido__estado');
-    var novoEstado = lido ? (box.getAttribute('data-tpi-tipo') === 'caderno' ? 'Tema marcado como lido.' : 'Julgado marcado como lido.') : '';
+    var novoEstado = lido ? ({ caderno: 'Tema marcado como lido.', norma: 'Norma marcada como lida.' }[box.getAttribute('data-tpi-tipo')] || 'Julgado marcado como lido.') : '';
     if (estado.textContent !== novoEstado) estado.textContent = novoEstado;
     var botao = box.querySelector('.tpi-lido__botao');
     botao.setAttribute('aria-pressed', String(lido));

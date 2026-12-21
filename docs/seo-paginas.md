@@ -8,7 +8,7 @@ Regras para quem cria ou muda página indexável (lei seca comentada, leis novas
 
 ## Indexação por mérito
 3. Só vai ao Google a página que tem conteúdo próprio: artigo comentado com 4 ou mais questões no app; página da lei com ao menos um comentado; de leis novas, só a `/comentada/` (o texto integral é noindex); tema de caderno com página própria pelo critério de `cadernos/LEIA-ME.md`. O resto fica no ar com `noindex,follow`.
-4. Tipo novo de página indexável só depois da medição de indexação (meta: metade do sitemap indexada; reavaliação 15/01/2027). Antes disso, nasce `noindex,follow`.
+4. Tipo novo de página indexável só depois da medição de indexação (meta: metade do sitemap indexada; reavaliação 15/01/2027). Antes disso, nasce `noindex,follow`. Exceção (21/12/2026): `/lei-seca/novidades-legislativas/` nasce indexável, porque substitui a seção de novidades da vitrine (é o hub das normas, com conteúdo próprio), e a vitrine passou a mostrar só as 6 mais recentes.
 5. Peso: o Google lê até 2 MB de HTML. O workflow de peso avisa acima de 1,8 MB; passou, enxugar ou dividir com 301.
 
 ## Uma página por intenção

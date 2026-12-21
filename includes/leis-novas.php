@@ -43,6 +43,8 @@ add_action( 'init', function () {
 	add_rewrite_rule( '^lei-seca/((?:lei|lc|mp|ec)-[0-9]+-[0-9]{4})/?$', 'index.php?lei_nova=$matches[1]', 'top' );
 	// 0.64.0 (Jonatan, 10/12/2026): uma página para a norma (texto integral) e outra para o comentário, como a lei seca.
 	add_rewrite_rule( '^lei-seca/((?:lei|lc|mp|ec)-[0-9]+-[0-9]{4})/comentada/?$', 'index.php?lei_nova=$matches[1]&tpn_vista=comentada', 'top' );
+	// 21/12/2026: a página "Novidades legislativas" é filha da página /lei-seca/; sem esta regra o lei_seca (hierárquico) a pegaria.
+	add_rewrite_rule( '^lei-seca/novidades-legislativas/?$', 'index.php?pagename=lei-seca/novidades-legislativas', 'top' );
 }, 20 );
 add_filter( 'query_vars', function ( $v ) {
 	$v[] = 'tpn_vista';
@@ -76,7 +78,7 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 	if ( 'leis-novas' === $path ) {
-		wp_safe_redirect( home_url( '/lei-seca/#novidades-legislativas' ), 301 );
+		wp_safe_redirect( home_url( '/lei-seca/novidades-legislativas/' ), 301 );
 		exit;
 	}
 	if ( is_singular( 'lei_nova' ) ) {
@@ -341,12 +343,53 @@ function tpn_link_alterada( $alt ) {
 	return implode( ', ', $out );
 }
 function tpn_texto_html( $d ) {
-	$h = '';
+	$h      = '';
+	$ementa = trim( (string) ( $d['ementa'] ?? '' ) );
 	foreach ( (array) ( $d['texto'] ?? array() ) as $par ) {
-		$t  = (string) ( $par['t'] ?? '' );
-		$h .= '<p' . ( ! empty( $par['cit'] ) ? ' class="tpn-cit"' : ( preg_match( '/^Art\.\s/u', $t ) ? ' class="tpn-art"' : '' ) ) . '>' . esc_html( $t ) . '</p>';
+		$t   = (string) ( $par['t'] ?? '' );
+		$htm = ( '' !== $ementa && trim( $t ) === $ementa ) ? tpn_ementa_html( $d ) : esc_html( $t );
+		$h  .= '<p' . ( ! empty( $par['cit'] ) ? ' class="tpn-cit"' : ( preg_match( '/^Art\.\s/u', $t ) ? ' class="tpn-art"' : '' ) ) . '>' . $htm . '</p>';
 	}
 	return $h;
+}
+/* 21/12/2026 (Jonatan: "oportunidade de link interno pra lei que está alterando"): na ementa ("Altera a Lei nº 9.605,
+   de 12 de fevereiro de 1998 (Lei dos Crimes Ambientais)..."), a 1ª menção de cada lei alterada que tem página publicada
+   na lei seca vira link para ela. Por script, a partir do campo "alteradas" (site): procura o nome entre parênteses,
+   o título da página da lei ou o número ("nº 9.605"). Lei sem página fica em texto. Volta o HTML já escapado. */
+function tpn_ementa_html( $d ) {
+	$ementa = (string) ( $d['ementa'] ?? '' );
+	$h      = esc_html( $ementa );
+	if ( '' === $ementa || empty( $d['alteradas'] ) || ! function_exists( 'tpl_post_por' ) ) {
+		return $h;
+	}
+	$marcas = array();
+	foreach ( (array) $d['alteradas'] as $alt ) {
+		$site = sanitize_title( (string) ( $alt['site'] ?? '' ) );
+		$lei  = '' !== $site ? tpl_post_por( $site, 0 ) : null;
+		if ( ! $lei || 'publish' !== $lei->post_status ) {
+			continue;
+		}
+		$rot   = (string) ( $alt['lei'] ?? '' );
+		$cands = array();
+		foreach ( array( $rot, (string) $lei->post_title ) as $nome ) {
+			$nome = trim( preg_replace( '/\s*[(:].*$/u', '', $nome ) );
+			if ( mb_strlen( $nome ) >= 3 && ! preg_match( '/^Lei( Complementar)? [\d.]+/u', $nome ) ) {
+				$cands[] = '/(?<![\pL\d])' . preg_quote( esc_html( $nome ), '/' ) . '(?![\pL\d])/u';
+			}
+		}
+		if ( preg_match( '/(\d{1,3}(?:\.\d{3})+|\d{3,})\s*\/\s*\d{4}/u', $rot . ' ' . $lei->post_title, $m ) ) {
+			$cands[] = '/(?<=n\x{00BA} |n\x{00BA}s |, e |, )' . preg_quote( $m[1], '/' ) . '(?![\d.])/u';
+		}
+		foreach ( $cands as $re ) {
+			if ( preg_match( $re, $h, $mm, PREG_OFFSET_CAPTURE ) ) {
+				$k            = "\x01" . count( $marcas ) . "\x01";
+				$marcas[ $k ] = '<a href="' . esc_url( get_permalink( $lei ) ) . '">' . $mm[0][0] . '</a>';
+				$h            = substr_replace( $h, $k, $mm[0][1], strlen( $mm[0][0] ) );
+				break;
+			}
+		}
+	}
+	return strtr( $h, $marcas );
 }
 function tpn_alteradas_html( $d, $comentada = false ) {
 	if ( empty( $d['alteradas'] ) ) {
@@ -579,11 +622,11 @@ function tpn_pagina( $id, $comentada = false ) {
 	$d    = tpn_dados( $id );
 	$fich = array(
 		'Norma'     => esc_html( $d['norma'] ?? '' ),
-		'Ementa'    => $comentada ? '' : esc_html( $d['ementa'] ?? '' ),
+		'Ementa'    => $comentada ? '' : tpn_ementa_html( $d ),
 		'Vigência'  => esc_html( $d['vigencia'] ?? '' ),
 		'Situação'  => esc_html( $d['situacao'] ?? '' ),
 	);
-	$h = '<div class="tpl-artigo tpn-lei">';
+	$h = '<div class="tpl-artigo tpn-lei">' . ( $comentada ? tpn_caixa_lido( $id ) : '' );
 	// 21/12/2026 (Jonatan, GEO): resposta citável no topo da comentada, com a data da conferência. As IAs e o trecho
 	// em destaque do Google puxam o parágrafo que responde sozinho logo no começo; antes o resumo só ia para a description.
 	if ( $comentada && ! empty( $d['resumo'] ) ) {
@@ -625,7 +668,7 @@ function tpn_pagina( $id, $comentada = false ) {
 	}
 	$hub = get_page_by_path( 'lei-seca' );
 	if ( $hub ) {
-		$h .= '<p class="tpn-volta"><a href="' . esc_url( get_permalink( $hub ) . '#novidades-legislativas' ) . '">Ver as novidades legislativas e as leis comentadas</a></p>';
+		$h .= '<p class="tpn-volta"><a href="' . esc_url( tpn_pagina_url() ) . '">Ver todas as novidades legislativas</a> · <a href="' . esc_url( get_permalink( $hub ) ) . '">Leis comentadas</a></p>';
 	}
 	if ( function_exists( 'tpv_cta' ) ) {
 		$h .= tpv_cta( 'Estude a lei seca no app', 'No app você grifa, anota, responde às questões de cada artigo e o Estudo inteligente marca as revisões.', 'Abrir o app' );
@@ -644,8 +687,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	wp_enqueue_style( 'tp-informativos', TPI_URL . 'assets/tpi.css', array(), TPI_VERSION );
 	wp_enqueue_style( 'tp-lei-seca', TPI_URL . 'assets/tpl.css', array( 'tp-informativos' ), TPI_VERSION );
-	// 0.70.0: tpi.js só na comentada com flashcards ("Adicionar ao app" e escolha card a card).
-	if ( tpn_comentada() && ! empty( tpn_dados( get_queried_object_id() )['flashcards'] ) ) {
+	// 0.70.0: tpi.js na comentada (flashcards). 21/12/2026: em toda comentada, pela caixa de lido do topo.
+	if ( tpn_comentada() ) {
 		$cfg = tpi_supabase();
 		wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', array(), TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ) ) );
@@ -818,4 +861,133 @@ function tpn_por_idade() {
 		}
 	}
 	return array( $rec, $ant );
+}
+
+/* ---------------------------------------------------------------------------
+ * Página "Novidades legislativas" (/lei-seca/novidades-legislativas/), Jonatan 21/12/2026: "página específica, com o
+ * lido/não lido dos cards de informativos, acessível pelo menu da lei seca". Cada norma é um card como o dos julgados
+ * (li.tpi-card[data-tpi-id]): o tpi.js põe o botão de lido e grava em tp_records (kind "informativo", id do post), o
+ * mesmo registro da caixa de lido no topo da comentada. Agrupada por ano; a vitrine /lei-seca/ mostra só as últimas e
+ * aponta para cá. Indexável: é o hub das normas (substitui a seção da vitrine), não um tipo novo de página fina.
+ * ------------------------------------------------------------------------- */
+define( 'TPN_PAGINA', 'novidades-legislativas' );
+add_action( 'init', function () {
+	if ( get_option( 'tpn_pagina_v1' ) ) {
+		return;
+	}
+	$pai = get_page_by_path( 'lei-seca' );
+	if ( ! $pai ) {
+		return;
+	}
+	if ( ! get_page_by_path( 'lei-seca/' . TPN_PAGINA ) ) {
+		wp_insert_post( array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_parent'  => $pai->ID,
+			'post_title'   => 'Novidades legislativas: leis, emendas e MPs novas comentadas',
+			'post_name'    => TPN_PAGINA,
+			'post_content' => "<!-- wp:shortcode -->\n[tp_novidades_legislativas]\n<!-- /wp:shortcode -->",
+			'post_author'  => 1,
+		) );
+	}
+	update_option( 'tpn_pagina_v1', 1, false );
+}, 41 );
+function tpn_pagina_url() {
+	$p = get_page_by_path( 'lei-seca/' . TPN_PAGINA );
+	return $p ? (string) get_permalink( $p ) : home_url( '/lei-seca/' . TPN_PAGINA . '/' );
+}
+function tpn_eh_pagina() {
+	if ( ! is_page() ) {
+		return false;
+	}
+	$p = get_post( get_queried_object_id() );
+	return $p && has_shortcode( (string) $p->post_content, 'tp_novidades_legislativas' );
+}
+/* Card no molde do julgado: linha de cima (espécie, data e disciplina), título com o assunto, "Em resumo" e chips. */
+function tpn_card_lido( $p ) {
+	$d       = tpn_dados( $p->ID );
+	$destino = tpn_destino_lei_seca( $p->ID );
+	$url     = '' !== $destino ? $destino : tpn_url_comentada( $p );
+	$titulo  = (string) get_post_field( 'post_title', $p->ID );
+	$assunto = false !== strpos( $titulo, ': ' ) ? substr( $titulo, strpos( $titulo, ': ' ) + 2 ) : $titulo;
+	$alt     = array();
+	foreach ( (array) ( $d['alteradas'] ?? array() ) as $a ) {
+		if ( ! empty( $a['lei'] ) ) {
+			$alt[] = preg_replace( '/\s*\(.*\)$/u', '', (string) $a['lei'] );
+		}
+	}
+	$h = '<li class="tpi-card tpn-card" data-tpi-id="' . esc_attr( $p->ID ) . '" data-tpi-titulo="' . esc_attr( tpn_curto( $d ) ) . '">'
+		. '<p class="tpi-card__ramo"><strong>' . esc_html( tpn_curto( $d ) ) . '</strong>'
+		. ( ! empty( $d['data'] ) ? ' · <time datetime="' . esc_attr( $d['data'] ) . '">' . esc_html( wp_date( 'd/m/Y', strtotime( $d['data'] ) ) ) . '</time>' : '' )
+		. ( ! empty( $d['disciplina'] ) ? ' · ' . esc_html( $d['disciplina'] ) : '' ) . '</p>'
+		. '<h3 class="tpi-card__titulo"><a href="' . esc_url( $url ) . '">' . esc_html( function_exists( 'mb_strtoupper' ) ? mb_strtoupper( mb_substr( $assunto, 0, 1 ) ) . mb_substr( $assunto, 1 ) : ucfirst( $assunto ) ) . '</a></h3>'
+		. ( ! empty( $d['resumo'] ) ? '<p class="tpi-card__resumo">' . esc_html( wp_strip_all_tags( (string) $d['resumo'] ) ) . '</p>' : '' );
+	if ( $alt ) {
+		$h .= '<p class="tpn-card__chips">';
+		foreach ( array_unique( $alt ) as $a ) {
+			$h .= '<span class="tpv-chip">' . esc_html( 'Altera ' . $a ) . '</span>';
+		}
+		$h .= '</p>';
+	}
+	return $h . '</li>';
+}
+add_shortcode( 'tp_novidades_legislativas', function () {
+	$por_ano = array();
+	$ids     = array();
+	foreach ( tpn_recentes() as $p ) {
+		if ( ! tpn_pronta( tpn_dados( $p->ID ) ) ) {
+			continue;
+		}
+		$por_ano[ substr( (string) ( tpn_dados( $p->ID )['data'] ?? '' ), 0, 4 ) ][] = $p;
+		$ids[] = $p->ID;
+	}
+	krsort( $por_ano );
+	$hub = get_page_by_path( 'lei-seca' );
+	$h   = '<div class="tpi-pagina tpn-novidades">'
+		. '<p class="tpn-novidades__lead">As leis, leis complementares, medidas provisórias e emendas constitucionais novas que mexem em matéria de concurso, cada uma com o que mudou, desde quando vale, o texto como ficou e as questões. Entre na sua conta para marcar as que já leu e ver quantas faltam.</p>'
+		. '<div class="tpi-progresso" data-tpi-progresso="' . esc_attr( implode( ',', $ids ) ) . '" data-tpi-nome="novidades legislativas" hidden><p class="tpi-progresso__texto"></p></div>';
+	if ( ! $por_ano ) {
+		return $h . '<p class="tpi-vazio">Ainda não há novidades comentadas.</p></div>';
+	}
+	$nav = '<nav class="tpn-novidades__anos" aria-label="Anos"><ul>';
+	$sec = '';
+	foreach ( $por_ano as $ano => $lista ) {
+		$nav .= '<li><a href="#ano-' . esc_attr( $ano ) . '">' . esc_html( $ano ) . ' <span>' . count( $lista ) . '</span></a></li>';
+		$sec .= '<section class="tpn-novidades__ano" id="ano-' . esc_attr( $ano ) . '"><h2 class="tpi-grupo">' . esc_html( 'Novidades legislativas de ' . $ano ) . '</h2><ol class="tpi-cards tpi-cards--julgados">';
+		foreach ( $lista as $p ) {
+			$sec .= tpn_card_lido( $p );
+		}
+		$sec .= '</ol></section>';
+	}
+	$h .= ( count( $por_ano ) > 1 ? $nav . '</ul></nav>' : '' ) . $sec;
+	if ( $hub ) {
+		$h .= '<p class="tpn-volta"><a href="' . esc_url( get_permalink( $hub ) ) . '">Ver todas as leis comentadas</a></p>';
+	}
+	if ( function_exists( 'tpv_cta' ) ) {
+		$h .= tpv_cta( 'Estude as novidades no app', 'No app, cada norma nova entra na Lei seca com questões, e o Estudo inteligente marca as revisões.', 'Abrir o app' );
+	}
+	return $h . '</div>';
+} );
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! tpn_eh_pagina() ) {
+		return;
+	}
+	$cfg = tpi_supabase();
+	wp_enqueue_style( 'tp-informativos', TPI_URL . 'assets/tpi.css', array(), TPI_VERSION );
+	wp_enqueue_style( 'tp-lei-seca', TPI_URL . 'assets/tpl.css', array( 'tp-informativos' ), TPI_VERSION );
+	wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', array(), TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ) ) );
+	if ( function_exists( 'tpv_assets' ) ) {
+		tpv_assets();
+	}
+}, 12 );
+add_filter( 'body_class', function ( $c ) {
+	if ( tpn_eh_pagina() ) {
+		$c[] = 'tpi-pagina';
+	}
+	return $c;
+} );
+/* Caixa de lido no topo da comentada (mesmo registro do card da página de novidades). */
+function tpn_caixa_lido( $id ) {
+	return '<div class="tpi-lido tpi-lido--topo" data-tpi-id="' . esc_attr( $id ) . '" data-tpi-tipo="norma" data-tpi-titulo="' . esc_attr( tpn_curto( tpn_dados( $id ) ) ) . '" data-tpi-montar hidden></div>';
 }

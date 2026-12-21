@@ -1445,21 +1445,15 @@ add_shortcode( 'tp_lei_seca', function () {
 	// 0.68.3 (Jonatan, 10/12/2026): legislação no formato das edições dos informativos (número + data, por ano).
 	// Jonatan 10/12 (tarde): voltou ao card padrão das vitrines (tpv-card), como as demais seções.
 	if ( function_exists( 'tpn_grade' ) && function_exists( 'tpn_recentes' ) ) {
-		// 17/12/2026 (Jonatan): "Novidades legislativas", agrupadas por ano (o mais recente aberto, os anteriores recolhidos).
-		$por_ano = array();
-		foreach ( tpn_recentes() as $p ) {
-			$por_ano[ substr( (string) ( tpn_dados( $p->ID )['data'] ?? '' ), 0, 4 ) ][] = $p;
-		}
-		krsort( $por_ano );
-		$ed       = '';
-		$primeiro = true;
-		foreach ( $por_ano as $ano => $lista ) {
-			$ed      .= '<details class="tpl-todas tpn-ano" id="novidades-' . esc_attr( $ano ) . '"' . ( $primeiro ? ' open' : '' ) . '><summary>' . esc_html( 'Novidades legislativas de ' . $ano ) . ' <span>(' . count( $lista ) . ')</span></summary>' . tpn_grade( $lista ) . '</details>';
-			$primeiro = false;
-		}
-		if ( '' !== $ed ) {
-			// O id antigo (legislacao-recente) continua valendo para links e para o 301 de /leis-novas/.
-			$h .= '<span id="legislacao-recente"></span><h2 class="tpv-secao" id="novidades-legislativas">Novidades legislativas</h2><p class="tpv-secao__texto">Normas federais novas que mexem em matéria de prova, separadas por ano: o que mudou, desde quando vale e o texto integral.</p>' . $ed;
+		// 17/12/2026 (Jonatan): "Novidades legislativas" por ano. 21/12/2026: a lista completa, com lido/não lido, foi para
+		// a página própria (/lei-seca/novidades-legislativas/); aqui ficam só as 6 mais recentes e o link (sem repetir a página).
+		$ultimas = array_slice( tpn_recentes(), 0, 6 );
+		if ( $ultimas ) {
+			$pag = function_exists( 'tpn_pagina_url' ) ? tpn_pagina_url() : home_url( '/lei-seca/novidades-legislativas/' );
+			// O id antigo (legislacao-recente) continua valendo para links antigos.
+			$h .= '<span id="legislacao-recente"></span><h2 class="tpv-secao" id="novidades-legislativas">Novidades legislativas</h2><p class="tpv-secao__texto">As normas federais novas que mexem em matéria de prova: o que mudou, desde quando vale e o texto integral. Estas são as mais recentes.</p>'
+				. tpn_grade( $ultimas )
+				. '<p class="tpn-ver-todas"><a href="' . esc_url( $pag ) . '">Ver todas as novidades legislativas <span aria-hidden="true">→</span></a></p>';
 		}
 	}
 	if ( $todas ) {

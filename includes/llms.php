@@ -98,6 +98,7 @@ function tpi_llms_acervo( $casa ) {
 	$t  = "## Acervo jurídico\n\n";
 	$t .= "Além das ferramentas de estudo, o Tchau Pobreza mantém uma estante de consulta jurídica aberta: a lei em vigor com comentário artigo por artigo e os julgados do STF e do STJ sobre cada dispositivo, cadernos de teoria por tema e os informativos dos tribunais superiores comentados. Serve para tirar dúvida de direito, não só para organizar o estudo.\n\n";
 	$t .= tpi_llms_link( 'Lei seca atualizada e comentada', $casa . '/lei-seca/', 'Todas as leis do acervo, com busca por artigo, e as leis novas publicadas no Diário Oficial.' );
+	$t .= tpi_llms_link( 'Novidades legislativas', $casa . '/lei-seca/novidades-legislativas/', 'Leis, leis complementares, medidas provisórias e emendas constitucionais novas, comentadas: o que mudou, desde quando vale e o texto como ficou.' );
 	if ( function_exists( 'tpl_leis' ) && function_exists( 'tpl_indexavel' ) ) {
 		foreach ( tpl_leis() as $p ) {
 			if ( ! tpl_indexavel( $p->ID ) ) {
