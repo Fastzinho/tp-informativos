@@ -65,11 +65,12 @@ A página é só uma parte. Cada norma relevante sai resolvida no mesmo dia: tex
 `python3 -I ferramentas/leis-novas/confere.py` com zero problemas antes do PR. No PR, o workflow roda o mesmo e testa se as fontes respondem ao GitHub.
 
 ## 8. Artigo no JusBrasil (norma de peso, Jonatan, 21/12/2026)
-Norma de peso (emenda constitucional, mudança em código ou estatuto, lei muito cobrada) ganha também um artigo curto para o JusBrasil, assinado pelo Jonatan. Objetivo: tráfego e menção da marca nas respostas de IA; o link de lá não passa força de posição.
+Norma de peso **e recente** (emenda constitucional, mudança em código ou estatuto, lei muito cobrada; publicada no Diário Oficial há no máximo 3 dias) ganha também um artigo curto para o JusBrasil, assinado pelo Jonatan. Objetivo: tráfego e menção da marca nas respostas de IA; o link de lá não passa força de posição.
 - **Texto próprio, não cópia:** 300 a 500 palavras, cara de notícia (o que mudou, para quem, desde quando, onde foi escrito). O comentário por dispositivo, os quadros completos e as questões ficam só no site.
 - **Título de outra intenção:** "O que muda com a Lei X/AAAA: <efeito principal>" (o site fica com "Lei X/AAAA comentada"), para não disputarem a mesma busca.
 - **Marca no texto corrido** e um link para a comentada com `?utm_source=jusbrasil&utm_medium=artigo&utm_campaign=<slug>`; tags sugeridas no fim.
 - Mesma fidelidade da página (seção 5): só o que está na norma e na comentada, com os artigos citados.
 - **Arquivo:** `/mnt/project-files/jusbrasil/<slug>.md` (pasta do projeto, fora do git). O site publica primeiro, e o JusBrasil sai no mesmo dia.
 - **Publicação:** pelo navegador do Jonatan, quando ele estiver conectado. O Claude preenche o editor e só publica com o OK dele; sem navegador, avisa que o arquivo está pronto.
+- **Só norma recente** (Jonatan, 21/12/2026: "pegar o hype da pesquisa"): a busca por uma lei nova acontece nos primeiros dias, e a moderação do JusBrasil leva até 7 dias úteis. Norma antiga, fila de 2026 e resolução não ganham artigo lá.
 - Piloto: EC 143/2026 e Lei 15.438/2026 (21/12/2026). Medir em 4 semanas: cliques com utm, impressões da comentada no Search Console e menções no Business Hub do ChatGPT.
