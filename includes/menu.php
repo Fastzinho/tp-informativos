@@ -24,7 +24,11 @@ function tpi_menu_itens() {
 		array( '/concursos/', 'Concursos', 1 ),
 		array( '/informativos/', 'Informativos', 2 ),
 		array( '/cadernos/', 'Cadernos', 2 ),
-		array( '/lei-seca/', 'Lei seca', 3 ),
+		// 0.7x (21/12/2026, pedido do Jonatan): "Lei seca" vira seletor expansível com as Novidades legislativas.
+		array( '/lei-seca/', 'Lei seca', 3, array(
+			array( '/lei-seca/', 'Leis comentadas' ),
+			array( '/lei-seca/novidades-legislativas/', 'Novidades legislativas' ),
+		) ),
 		array( '/como-estudar/', 'Como estudar', 3 ),
 		array( '/estudo-inteligente/', 'Como funciona', 4 ),
 	);
@@ -34,9 +38,23 @@ function tpi_menu_html() {
 	$seta  = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 	$barra = '';
 	$mais  = '';
+	$chev  = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 	foreach ( tpi_menu_itens() as $i ) {
 		list( $url, $rotulo, $prio ) = $i;
+		$subs   = isset( $i[3] ) ? $i[3] : array();
 		$secao  = '/estudo-inteligente/' === $url ? '' : ' data-secao="1"';
+		if ( $subs ) {
+			// Seletor expansível (details/summary: abre por teclado e leitor de tela sem JS).
+			$lista = '';
+			foreach ( $subs as $s ) {
+				$lista .= '<a href="' . esc_attr( $s[0] ) . '" class="tp-nav-link">' . esc_html( $s[1] ) . '</a>';
+			}
+			$barra .= '<details class="tp-nav-grupo tp-n' . $prio . '"><summary>' . esc_html( $rotulo ) . $chev . '</summary><div class="tp-nav-painel tp-nav-painel--esq">' . $lista . "</div></details>\n";
+			foreach ( $subs as $k => $s ) {
+				$mais .= '<a href="' . esc_attr( $s[0] ) . '" class="tp-nav-link tp-m' . $prio . ( $k ? ' tp-nav-sub' : '' ) . '"' . $secao . '>' . esc_html( $k ? $s[1] : $rotulo ) . "</a>\n";
+			}
+			continue;
+		}
 		$barra .= '<a href="' . esc_attr( $url ) . '" class="tp-nav-link tp-n' . $prio . '"' . $secao . '>' . esc_html( $rotulo ) . "</a>\n"; // 0.46.0: espaço entre os links (o Google juntava "InformativosCadernos" no título do sitelink); no flex, não muda o layout
 		if ( $prio > 1 ) {
 			$mais .= '<a href="' . esc_attr( $url ) . '" class="tp-nav-link tp-m' . $prio . '"' . $secao . '>' . esc_html( $rotulo ) . "</a>\n";
@@ -44,9 +62,9 @@ function tpi_menu_html() {
 	}
 	$menu = '<details class="tp-nav-mais"><summary><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>'
 		. '<div class="tp-nav-painel">' . $mais . '</div></details>';
-	$js = '<script>(function(){var d=document.querySelector(".tp-nav-mais");if(!d)return;'
-		. 'document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});'
-		. 'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})();</script>';
+	$js = '<script>(function(){var ds=document.querySelectorAll(".tp-nav details");if(!ds.length)return;'
+		. 'document.addEventListener("click",function(e){ds.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});'
+		. 'document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})})})();</script>';
 	return '<nav class="tp-nav" aria-label="Principal" data-tpi="1">' . $barra . $menu
 		. "\n" . '<a href="/estudar/" class="tp-nav-cta">Estudar' . $seta . '</a></nav>' . tpi_menu_css() . $js;
 }
@@ -55,8 +73,8 @@ function tpi_menu_css() {
 	return '<style>'
 		. 'header.wp-block-template-part{border-bottom:1px solid #e2e8e1;background:#fff}'
 		. '.tp-nav{display:flex;align-items:center;gap:4px;font-family:Manrope,system-ui,sans-serif}'
-		. '.tp-nav-link,.tp-nav-mais summary{font-size:15px;font-weight:600;letter-spacing:-.1px;color:#4c5d55;text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap;transition:color .15s,background .15s}'
-		. '.tp-nav-link:hover,.tp-nav-mais summary:hover,.tp-nav-mais[open] summary{color:#2c5748;background:#edf3ed}'
+		. '.tp-nav-link,.tp-nav-mais summary,.tp-nav-grupo summary{font-size:15px;font-weight:600;letter-spacing:-.1px;color:#4c5d55;text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap;transition:color .15s,background .15s}'
+		. '.tp-nav-link:hover,.tp-nav-mais summary:hover,.tp-nav-mais[open] summary,.tp-nav-grupo summary:hover,.tp-nav-grupo[open] summary{color:#2c5748;background:#edf3ed}'
 		. '.tp-nav-link[aria-current]{color:#2c5748;box-shadow:inset 0 -2px 0 #b9955b}'
 		. '.tp-nav-mais{position:relative;display:none}'
 		. '.tp-nav-mais summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;user-select:none}'
@@ -66,11 +84,18 @@ function tpi_menu_css() {
 		. '.tp-nav-painel .tp-nav-link{padding:12px 14px;box-shadow:none}'
 		. '.tp-nav-painel .tp-nav-link[aria-current]{background:#edf3ed}'
 		. '.tp-m2,.tp-m3,.tp-m4{display:none}'
+		. '.tp-nav-grupo{position:relative}'
+		. '.tp-nav-grupo summary{display:flex;align-items:center;gap:4px;cursor:pointer;list-style:none;user-select:none}'
+		. '.tp-nav-grupo summary::-webkit-details-marker{display:none}'
+		. '.tp-nav-grupo summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}'
+		. '.tp-nav-grupo[open] summary svg{transform:rotate(180deg)}'
+		. '.tp-nav-painel--esq{right:auto;left:0}'
+		. '.tp-nav-painel .tp-nav-sub{padding-left:28px;font-weight:500}'
 		. '.tp-nav-cta{display:inline-flex;align-items:center;gap:8px;margin-left:6px;font-size:15px;font-weight:700;letter-spacing:-.1px;color:#fff;background:#2c5748;text-decoration:none;padding:11px 18px 11px 20px;border-radius:12px;box-shadow:0 6px 16px -8px #2c574899;white-space:nowrap;transition:background .15s,transform .15s}'
 		. '.tp-nav-cta:hover{background:#1f4135;transform:translateY(-1px)}'
 		. '.tp-nav-cta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}'
 		. '.tp-nav-cta:hover svg{transform:translateX(2px)}'
-		. '.tp-nav a:focus-visible,.tp-nav-mais summary:focus-visible{outline:3px solid #b9955b;outline-offset:3px}'
+		. '.tp-nav a:focus-visible,.tp-nav details summary:focus-visible{outline:3px solid #b9955b;outline-offset:3px}'
 		// Prioridade 4 (Como funciona) vai para o Menu.
 		. '@media (max-width:1099px){.tp-n4{display:none}.tp-m4{display:block}.tp-nav-mais{display:block}}'
 		// Prioridade 3 (Lei seca, Como estudar).
