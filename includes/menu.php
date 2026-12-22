@@ -14,6 +14,7 @@
  *   Como estudar e Como funciona.
  * - Corrige a rolagem lateral entre 721 e 1023 px (o menu antigo passava da largura da tela).
  * - Fonte dos itens em 15 px em todas as larguras.
+ * - O seletor "Lei seca" abre ao passar o mouse (22/12/2026, pedido do Jonatan); toque e teclado continuam no clique.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -64,7 +65,14 @@ function tpi_menu_html() {
 		. '<div class="tp-nav-painel">' . $mais . '</div></details>';
 	$js = '<script>(function(){var ds=document.querySelectorAll(".tp-nav details");if(!ds.length)return;'
 		. 'document.addEventListener("click",function(e){ds.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});'
-		. 'document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})})})();</script>';
+		. 'document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});'
+		// Seletor com o mouse (22/12/2026): abre ao passar por cima e fecha 300 ms depois de sair. Toque e teclado seguem no clique.
+		// O clique do mouse não alterna: senão o 1º clique fecharia o que o hover acabou de abrir.
+		. 'document.querySelectorAll(".tp-nav-grupo").forEach(function(d){var t,p="",s=d.querySelector("summary");'
+		. 'd.addEventListener("pointerenter",function(e){if(e.pointerType!=="mouse")return;clearTimeout(t);d.open=true});'
+		. 'd.addEventListener("pointerleave",function(e){if(e.pointerType!=="mouse")return;t=setTimeout(function(){if(!d.querySelector(":focus-visible"))d.open=false},300)});'
+		. 's.addEventListener("pointerdown",function(e){p=e.pointerType});'
+		. 's.addEventListener("click",function(e){if(e.detail&&p==="mouse"){e.preventDefault();clearTimeout(t);d.open=true}})})})();</script>';
 	return '<nav class="tp-nav" aria-label="Principal" data-tpi="1">' . $barra . $menu
 		. "\n" . '<a href="/estudar/" class="tp-nav-cta">Estudar' . $seta . '</a></nav>' . tpi_menu_css() . $js;
 }
@@ -90,6 +98,8 @@ function tpi_menu_css() {
 		. '.tp-nav-grupo summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}'
 		. '.tp-nav-grupo[open] summary svg{transform:rotate(180deg)}'
 		. '.tp-nav-painel--esq{right:auto;left:0}'
+		// Ponte invisível no vão de 8 px entre o rótulo e o painel, para o menu não fechar no caminho do mouse.
+		. '.tp-nav-grupo .tp-nav-painel::before{content:"";position:absolute;left:0;right:0;top:-9px;height:9px}'
 		. '.tp-nav-painel .tp-nav-sub{padding-left:28px;font-weight:500}'
 		. '.tp-nav-cta{display:inline-flex;align-items:center;gap:8px;margin-left:6px;font-size:15px;font-weight:700;letter-spacing:-.1px;color:#fff;background:#2c5748;text-decoration:none;padding:11px 18px 11px 20px;border-radius:12px;box-shadow:0 6px 16px -8px #2c574899;white-space:nowrap;transition:background .15s,transform .15s}'
 		. '.tp-nav-cta:hover{background:#1f4135;transform:translateY(-1px)}'
