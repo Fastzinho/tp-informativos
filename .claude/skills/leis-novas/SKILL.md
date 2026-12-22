@@ -10,5 +10,4 @@ Siga `docs/rotinas/leis-novas.md` da main (roteiro completo, com comandos e limi
 - Sem pendência: encerre sem PR e sem mensagem (passo 1 do roteiro).
 - Artigo comentado que ficar com `revisao_pendente`: rever no mesmo PR (skill `lei-comentada`, passo 3).
 - Cadernos: skill `caderno`. Questões do app: skill `produzir-questoes` do app. PRs: skill `abrir-pr` do app.
-- Norma de peso: artigo do JusBrasil (seção 8 do `leis-novas/LEIA-ME.md`; publicar só com o OK do Jonatan, pelo navegador dele quando conectado).
 - Página "Novidades legislativas" com lido/não lido (pedido do Jonatan 21/12/2026, na fila do app): quando existir, quem a criar acrescenta o passo no roteiro `docs/rotinas/leis-novas.md`; esta skill não muda.
