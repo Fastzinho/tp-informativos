@@ -767,7 +767,7 @@ function tpi_lateral( $id, $tipo, $html ) {
 		. '<ul class="tpi-lateral__app-lista">'
 		. '<li>' . $ok . 'Flashcards dos informativos com revisão espaçada</li>'
 		. '<li class="tpi-lateral__app-extra">' . $ok . 'Lei seca e jurisprudência no mesmo lugar</li>'
-		. '<li>' . $ok . 'Progresso guardado na sua conta</li>'
+		. '<li>' . $ok . 'Experimente gratuitamente</li>'
 		. '</ul>'
 		. '<a class="tpi-lateral__app-btn" href="' . esc_url( $app_url ) . '" rel="nofollow" data-tpi-lateral-app="' . (int) $id . '"' . tpa_attr( 'informativo', 'lateral' ) . '><span class="tpi-lat-fora">Começar agora</span><span class="tpi-lat-conta">Abrir o app</span> <span aria-hidden="true">→</span></a>'
 		. '</section>';

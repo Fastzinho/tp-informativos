@@ -811,7 +811,7 @@ function tpl_pagina_artigo( $id ) {
 	$lat = tpa_lateral( array(
 		'secao'  => 'lei_seca',
 		'titulo' => $nq ? sprintf( _n( 'Treine a %d questão deste artigo', 'Treine as %d questões deste artigo', $nq ), $nq ) : 'Treine este artigo no app',
-		'itens'  => array( 'Este comentário ao lado da lei', 'Revisão no momento certo', 'Progresso guardado na sua conta' ),
+		'itens'  => array( 'Este comentário ao lado da lei', 'Revisão no momento certo', 'Experimente gratuitamente' ),
 		'url'    => ! empty( $lei['id_app'] ) && ! empty( $d['unit'] ) ? tpl_link_pratica( $lei, $d['unit'] ) : tpl_link_app(),
 		'botao'  => $nq ? 'Responder no app' : 'Abrir no app',
 	) );

@@ -316,7 +316,7 @@ add_filter( 'the_content', function ( $html ) {
 	$lat = tpa_lateral( array(
 		'secao'  => 'como_estudar',
 		'titulo' => 'Monte seu plano no app',
-		'itens'  => array( 'Plano pelo edital do seu concurso', 'O Estudo inteligente marca as revisões', 'Progresso guardado na sua conta' ),
+		'itens'  => array( 'Plano pelo edital do seu concurso', 'O Estudo inteligente marca as revisões', 'Experimente gratuitamente' ),
 		'url'    => tpv_app_url(),
 		'botao'  => 'Montar meu plano',
 	) );

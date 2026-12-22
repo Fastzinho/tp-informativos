@@ -48,7 +48,7 @@ function tpi_app_questoes_cta( $id ) {
 		. '<p class="tpi-app-cta__titulo" id="' . $t . '">Quer treinar mais este julgado?</p>'
 		. '<p>No app do Tchau Pobreza você resolve as questões deste tema, estas e as que preparamos lá dentro, com a correção na hora e o seu desempenho guardado.</p>'
 		. '<p><a class="tpi-btn" href="' . esc_url( tpi_app_questoes_url( $id ) ) . '" rel="nofollow" data-tpi-app-cta="' . (int) $id . '" data-tpi-trib="' . esc_attr( tpi_meta( $id, 'tp_tribunal' ) ) . '">Resolver as questões no app</a></p>'
-		. '<p class="tpi-app-cta__micro">Entre com o Google ou com o seu e-mail e o seu progresso fica guardado.</p>'
+		. '<p class="tpi-app-cta__micro">Experimente gratuitamente: entre com o Google ou com o seu e-mail e o seu progresso fica guardado.</p>'
 		. '</aside>';
 }
 

@@ -1159,7 +1159,7 @@ function tpc_pagina_tema( $id ) {
 		$h = tpa_lateral( array(
 			'secao'  => 'caderno',
 			'titulo' => 'Pratique este tema no app',
-			'itens'  => array( 'Questões no estilo da banca', 'Revisão espaçada do que você errar', 'Progresso guardado na sua conta' ),
+			'itens'  => array( 'Questões no estilo da banca', 'Revisão espaçada do que você errar', 'Experimente gratuitamente' ),
 			'url'    => tpc_link_praticar( $p, tpc_dados( $p->ID ) ),
 			'botao'  => 'Praticar este tema',
 		) ) . $h;

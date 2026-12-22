@@ -125,7 +125,7 @@ function tpi_llms_texto() {
 	$t .= "## Estudo inteligente\n\n";
 	$t .= "O Estudo inteligente funciona como um piloto de rota do edital: a cada dia ele diz qual tópico estudar e quanto tempo dar a ele, contando os dias até a data da prova.\n\n";
 	$t .= tpi_llms_link( 'Estudo inteligente', $casa . '/estudo-inteligente/', 'Como funciona o plano do dia.' );
-	$t .= tpi_llms_link( 'Abrir o app', $app, 'Escolha o concurso, entre com Google ou e-mail e comece.' );
+	$t .= tpi_llms_link( 'Abrir o app', $app, 'Escolha o concurso e experimente gratuitamente.' );
 
 	$t .= "\n## Questões\n\n";
 	$t .= "As questões do Tchau Pobreza são itens autorais no estilo da banca, e cada justificativa termina com uma ponte para o trecho da teoria que resolve o item.\n\n";
