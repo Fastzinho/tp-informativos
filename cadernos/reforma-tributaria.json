@@ -950,7 +950,7 @@
      {
       "nome": "Passagem internacional de ida e volta",
       "o_que_e": "Vendidos os dois trechos em conjunto, a base é a metade do valor cobrado.",
-      "atencao": "O trecho de volta começa no exterior, e no transporte de passageiros o local é o de início.",
+      "atencao": "O trecho de volta começa no exterior, e no transporte de passageiros o local é o de início. Desde 1º/1/2027 (LC 242/2026), fica ressalvada a reciprocidade do art. 80, § 1º, III: com ela, o transporte internacional inteiro é exportação.",
       "grupo": "Base de cálculo"
      },
      {
@@ -973,6 +973,12 @@
       "nome": "Alíquota-padrão",
       "o_que_e": "Na LC 214/2025, é a alíquota que cada ente fixou; as reduções dos regimes diferenciados se aplicam sobre ela.",
       "grupo": "Alíquotas"
+     },
+     {
+      "nome": "Alíquota da passagem aérea",
+      "o_que_e": "No transporte aéreo regular de passageiros, vale a alíquota da data em que a emissão do bilhete é confirmada (data do documento fiscal do pagamento), mesmo com pagamento antecipado e qualquer que seja a data do voo (art. 10-A, LC 242/2026).",
+      "atencao": "Alíquota que muda depois não gera complementação nem restituição; remarcação mantém a alíquota sobre o valor original; diferença tarifária, multa e serviço acessório cobrados depois seguem a alíquota da data da cobrança.",
+      "grupo": "Alíquotas"
      }
     ]
    },
@@ -987,7 +993,7 @@
       "<strong>Caput e § 1º.</strong> A base é o valor da operação, salvo disposição em contrário, e compreende o valor integral cobrado pelo fornecedor a qualquer título, com o que mostra o esquema.",
       "<strong>§§ 2º e 3º.</strong> Não integram a base o próprio IBS e a CBS, o IPI, os descontos incondicionais, os reembolsos por operações por conta e ordem de terceiros com documento em nome do terceiro, de 2026 a 2032 o ICMS, o ISS, o PIS e a Cofins incidentes na operação, e a contribuição de iluminação pública do art. 149-A da CF. Desconto incondicional é o que consta do documento fiscal e não depende de evento posterior, inclusive em programa de fidelidade sem cobrança do próprio fornecedor.",
       "<strong>§§ 4º a 6º.</strong> Usa-se o valor de mercado na falta de valor, em operação sem valor determinado, em valor não representado em dinheiro e entre partes relacionadas. Valor em moeda estrangeira é convertido pelo câmbio do Banco Central, conforme o regulamento. O ganho em derivativo contratado fora de condições de mercado para ocultar o valor da operação entra na base.",
-      "<strong>§§ 7º a 9º.</strong> Na devolução ou no cancelamento, a base é a da operação original. No transporte internacional de passageiros com ida e volta vendidas em conjunto, a base é a metade do valor cobrado. Na energia elétrica comprada de forma multilateral, a base é o valor da liquidação financeira apurado pela Câmara de Comercialização, na proporção dos estabelecimentos."
+      "<strong>§§ 7º a 9º.</strong> Na devolução ou no cancelamento, a base é a da operação original. No transporte internacional de passageiros com ida e volta vendidas em conjunto, a base é a metade do valor cobrado, ressalvada, desde 1º/1/2027 (LC 242/2026), a reciprocidade que torna o transporte internacional inteiro exportação (art. 80, § 1º, III). Na energia elétrica comprada de forma multilateral, a base é o valor da liquidação financeira apurado pela Câmara de Comercialização, na proporção dos estabelecimentos."
      ],
      "literalidades": [
       {
@@ -1019,7 +1025,7 @@
       }
      ],
      "conferido": {
-      "Art. 12.": "1ae895bad930"
+      "Art. 12.": "ea5e1c77d377"
      },
      "fonte": "Lei Complementar nº 214/2025, com a redação da LC 227/2026 (texto atualizado da Câmara dos Deputados)",
      "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
@@ -1114,6 +1120,13 @@
    "relacionados": [
     "incidencia-do-ibs-e-da-cbs",
     "transicao-da-reforma-tributaria"
+   ],
+   "mudancas": [
+    {
+     "em": "2026-12-22",
+     "tipo": "lei",
+     "nota": "LC 242/2026 (vigência em 1º/1/2027): alíquota da passagem aérea é a da confirmação do bilhete (art. 10-A) e a base da ida e volta internacional ganhou ressalva."
+    }
    ]
   },
   {
@@ -3899,6 +3912,12 @@
       "o_que_e": "Compra com suspensão do pagamento se, cumulativamente, for certificada no Programa OEA, tiver patrimônio líquido de pelo menos o maior valor entre R$ 1 milhão e uma vez o total dos tributos suspensos, optar pelo DTE, mantiver escrituração contábil digital e estiver em situação fiscal regular (art. 82).",
       "atencao": "A suspensão vira alíquota zero com a exportação efetiva; a exportadora paga os tributos suspensos se não exportar em 180 dias, redestinar ao mercado interno, industrializar os bens ou se houver destruição, extravio, furto ou roubo antes da exportação (§§ 4º e 5º).",
       "grupo": "Exportação"
+     },
+     {
+      "nome": "Transporte internacional de passageiros",
+      "o_que_e": "Desde 1º/1/2027 (LC 242/2026), é exportação em sua totalidade, desde que haja reciprocidade do país de destino final (art. 80, § 1º, III).",
+      "atencao": "Sem reciprocidade, segue a regra da base de cálculo: ida e volta vendidas em conjunto têm base na metade do valor cobrado (art. 12, § 8º).",
+      "grupo": "Importação"
      }
     ]
    },
@@ -3955,6 +3974,13 @@
     "principio-do-destino",
     "incidencia-do-ibs-e-da-cbs",
     "ressarcimento-e-pagamento-indevido-do-ibs-e-da-cbs"
+   ],
+   "mudancas": [
+    {
+     "em": "2026-12-22",
+     "tipo": "lei",
+     "nota": "LC 242/2026 (vigência em 1º/1/2027): transporte internacional de passageiros é exportação por inteiro quando há reciprocidade do país de destino."
+    }
    ]
   },
   {
@@ -4949,6 +4975,12 @@
       "o_que_e": "A tabela muda por novas versões do Informe Técnico 2025.002; a versão 1.40, de janeiro de 2026, por exemplo, adequou textos da cClassTrib à LC 227/2026.",
       "atencao": "Confira sempre a versão vigente no portal.",
       "grupo": "Códigos que mais caem"
+     },
+     {
+      "nome": "Resíduos de coletor incentivado (código 3)",
+      "o_que_e": "Com a LC 242/2026, desde 1º/1/2027: crédito presumido de CBS de 9,5% (antes 7%) e de IBS de 1,7% em 2029 a 17% a partir de 2033 (antes 1,3% a 13%), sobre o valor da aquisição (art. 170, § 2º).",
+      "atencao": "A venda do coletor incentivado a contribuinte do regime regular tem o IBS e a CBS diferidos, só nessa etapa (art. 170-A); encerrado o diferimento, quem recolhe é o adquirente, salvo se ele puder creditar.",
+      "grupo": "As três tabelas"
      }
     ]
    },
@@ -5000,6 +5032,13 @@
     "nao-cumulatividade-do-ibs-e-da-cbs",
     "documentos-fiscais-eletronicos-da-reforma",
     "distribuicao-do-produto-da-arrecadacao-do-ibs"
+   ],
+   "mudancas": [
+    {
+     "em": "2026-12-22",
+     "tipo": "lei",
+     "nota": "LC 242/2026 (vigência em 1º/1/2027): crédito presumido dos resíduos subiu (CBS 9,5%; IBS até 17%) e a venda do coletor incentivado ganhou diferimento."
+    }
    ]
   },
   {
@@ -5305,7 +5344,7 @@
      {
       "nome": "Hotelaria e parques",
       "o_que_e": "Hotelaria é o alojamento temporário com os serviços da hospedagem, em unidade de uso exclusivo do hóspede, em estabelecimento próprio ou imóvel residencial mobiliado (art. 278). Hotelaria, parques de diversão e temáticos têm redução de 40%: o fornecedor credita, o adquirente não (arts. 281 a 283). A empresa do regime regular que hospeda empregados em viagem a trabalho não apropria crédito da hospedagem.",
-      "atencao": "A alimentação servida pelo hotel segue o regime de bares e restaurantes (art. 280, parágrafo único).",
+      "atencao": "A alimentação servida pelo hotel segue o regime de bares e restaurantes (art. 280, parágrafo único). Exceção desde 1º/1/2027 (LC 242/2026): a vedação de crédito não alcança a hotelaria que a empresa aérea compra para tripulantes e para passageiros que a lei a obriga a hospedar (art. 283, parágrafo único).",
       "grupo": "Bares, hotelaria e turismo"
      },
      {
@@ -5315,13 +5354,13 @@
      },
      {
       "nome": "Transporte intermunicipal e interestadual",
-      "o_que_e": "Rodoviário, ferroviário e hidroviário de passageiros: redução de 40%, com crédito para o fornecedor e para o adquirente (arts. 284, § 2º, e 286). O aéreo regional, de passageiros ou de carga, também tem redução de 40% (art. 287).",
+      "o_que_e": "Rodoviário, ferroviário e hidroviário de passageiros: redução de 40%, com crédito para o fornecedor e para o adquirente (arts. 284, § 2º, e 286). O aéreo regional, de passageiros ou de carga, também tem redução de 40% (art. 287), mas, desde 1º/1/2027 (LC 242/2026), o adquirente da passagem aérea com redução não credita (art. 287, § 2º).",
       "grupo": "Transporte"
      },
      {
       "nome": "Trem e barco urbanos e metropolitanos",
       "o_que_e": "Ferroviário e hidroviário urbano, semiurbano e metropolitano: redução de 100%, com crédito vedado ao fornecedor nas compras e ao adquirente (art. 285).",
-      "atencao": "Não generalize: o adquirente do transporte intermunicipal credita; o da hotelaria e dos parques, não.",
+      "atencao": "Não generalize: o adquirente do transporte intermunicipal credita; o da hotelaria, dos parques e, desde 2027, o da passagem aérea regional com redução, não.",
       "grupo": "Transporte"
      },
      {
@@ -5329,6 +5368,12 @@
       "o_que_e": "A cooperativa pode optar, no ano anterior ao início dos efeitos ou no início das atividades, por alíquota zero na operação do associado com a cooperativa e na da cooperativa com associado do regime regular, inclusive nos serviços financeiros aos associados (art. 271).",
       "atencao": "A adesão é opcional, e não automática.",
       "grupo": "Cooperativas"
+     },
+     {
+      "nome": "Aéreo regional: quem se enquadra",
+      "o_que_e": "Desde 1º/1/2027 (LC 242/2026), o enquadramento é da empresa aérea: aquela cuja oferta de voos com origem ou destino na Amazônia Legal, no Nordeste ou em capitais regionais e centros menores do IBGE é a parcela predominante da sua capacidade doméstica (art. 284, § 1º, VIII). A redução vale para toda a malha doméstica dela (art. 287, § 1º).",
+      "atencao": "Ato conjunto do CGIBS e da RFB lista as empresas, vedada a exclusão em menos de 2 anos (§ 3º); empresa nova pode ter regra diferenciada por até 5 anos (§ 5º).",
+      "grupo": "Transporte"
      }
     ]
    },
@@ -5401,6 +5446,13 @@
     "regimes-diferenciados-do-ibs-e-da-cbs",
     "nao-cumulatividade-do-ibs-e-da-cbs",
     "sinter-e-cadastro-imobiliario-brasileiro"
+   ],
+   "mudancas": [
+    {
+     "em": "2026-12-22",
+     "tipo": "lei",
+     "nota": "LC 242/2026 (vigência em 1º/1/2027): aéreo regional por empresa, com crédito vedado ao adquirente; hotelaria da empresa aérea saiu da vedação de crédito."
+    }
    ]
   },
   {
