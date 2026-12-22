@@ -11,7 +11,7 @@
  *   avisar mudança de uma lei específica. Prometer "avise quando esta lei mudar" seria prometer o que o site não cumpre.
  * - Medição: todo botão do app com data-tpa-secao dispara no Google Analytics o evento "app_cta_clique"
  *   com secao (informativo | lei_seca | caderno | como_estudar) e local (lateral | conteudo). Sem dado pessoal.
- * - Vocabulário: sem "grátis" (regra do projeto); "Sem cadastro para começar" diz o que importa.
+ * - Vocabulário: sem "grátis" (regra do projeto). "Sem cadastro para começar" saiu em 22/12/2026 (fim do modo visitante).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -755,7 +755,7 @@ function tpi_lateral( $id, $tipo, $html ) {
 	$app_url = tpi_supabase()['appUrl'];
 	$app_url = function_exists( 'tpi_app_questoes_ligado' ) && 'julgado' === $tipo && tpi_app_questoes_ligado()
 		? tpi_app_questoes_url( $id )
-		: add_query_arg( 'visitante', 1, $app_url );
+		: $app_url; // 22/12/2026: sem modo visitante, o app pede login.
 	/* 0.60.1 (10/12/2026): o Jonatan esperava ver o app "anunciado" junto da newsletter; o link de texto ficava
 	   abaixo da dobra. Virou cartão próprio, sempre visível (o sumário encolhe e rola dentro dele).
 	   0.67.3: reposto (o PR #384 sobrescreveu este trecho com a versão antiga). */
@@ -767,7 +767,7 @@ function tpi_lateral( $id, $tipo, $html ) {
 		. '<ul class="tpi-lateral__app-lista">'
 		. '<li>' . $ok . 'Flashcards dos informativos com revisão espaçada</li>'
 		. '<li class="tpi-lateral__app-extra">' . $ok . 'Lei seca e jurisprudência no mesmo lugar</li>'
-		. '<li>' . $ok . 'Sem cadastro para começar</li>'
+		. '<li>' . $ok . 'Progresso guardado na sua conta</li>'
 		. '</ul>'
 		. '<a class="tpi-lateral__app-btn" href="' . esc_url( $app_url ) . '" rel="nofollow" data-tpi-lateral-app="' . (int) $id . '"' . tpa_attr( 'informativo', 'lateral' ) . '><span class="tpi-lat-fora">Começar agora</span><span class="tpi-lat-conta">Abrir o app</span> <span aria-hidden="true">→</span></a>'
 		. '</section>';

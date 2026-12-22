@@ -4,9 +4,8 @@
  *
  * - As questões continuam na página (conteúdo indexável). O convite entra logo depois delas, antes dos flashcards,
  *   que é quando a pessoa acabou de responder e quer treinar mais.
- * - Link: /?tp_app=1&julgado=<id do post>&visitante=1. O app abre a Jurisprudência no julgado, com as questões dele
- *   (as do site e as do app). Sem sessão, "visitante=1" entra sem cadastro (o progresso fica no navegador; a conta
- *   criada depois dispara registration_completed no app). Com sessão, o app ignora o "visitante".
+ * - Link: /?tp_app=1&julgado=<id do post>. O app abre a Jurisprudência no julgado, com as questões dele
+ *   (as do site e as do app). Sem sessão, passa pelo login (o modo visitante acabou em 22/12/2026) e volta ao julgado.
  * - Só aparece quando o app sabe abrir o julgado: o plugin do app liga com
  *   add_filter( 'tpi_app_questoes', '__return_true' ). A opção tpi_app_questoes força ("1") ou desliga ("0").
  *   Sem isso, o botão prometeria "as questões deste julgado" e cairia na tela inicial do app.
@@ -40,7 +39,7 @@ function tpi_app_questoes_ligado() {
 }
 
 function tpi_app_questoes_url( $id ) {
-	return add_query_arg( array( 'julgado' => (int) $id, 'visitante' => 1 ), tpi_supabase()['appUrl'] );
+	return add_query_arg( array( 'julgado' => (int) $id ), tpi_supabase()['appUrl'] );
 }
 
 function tpi_app_questoes_cta( $id ) {
@@ -49,7 +48,7 @@ function tpi_app_questoes_cta( $id ) {
 		. '<p class="tpi-app-cta__titulo" id="' . $t . '">Quer treinar mais este julgado?</p>'
 		. '<p>No app do Tchau Pobreza você resolve as questões deste tema, estas e as que preparamos lá dentro, com a correção na hora e o seu desempenho guardado.</p>'
 		. '<p><a class="tpi-btn" href="' . esc_url( tpi_app_questoes_url( $id ) ) . '" rel="nofollow" data-tpi-app-cta="' . (int) $id . '" data-tpi-trib="' . esc_attr( tpi_meta( $id, 'tp_tribunal' ) ) . '">Resolver as questões no app</a></p>'
-		. '<p class="tpi-app-cta__micro">Dá para começar sem cadastro e criar a conta depois, sem perder o que fez.</p>'
+		. '<p class="tpi-app-cta__micro">Entre com o Google ou com o seu e-mail e o seu progresso fica guardado.</p>'
 		. '</aside>';
 }
 

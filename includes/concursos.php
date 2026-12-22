@@ -334,8 +334,7 @@ add_filter( 'rank_math/sitemap/entry', function ( $url, $tipo, $obj ) {
 function tpcon_link_app( $c, $onde ) {
 	return add_query_arg(
 		array(
-			'plano'     => $c['plano'],
-			'visitante' => 1,
+			'plano' => $c['plano'],
 		),
 		home_url( '/estudar/' )
 	);
@@ -783,7 +782,7 @@ function tpcon_outros_cargos( $id, $c ) {
 			$irmaos[] = '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( 'Guia de estudos ' . $sigla . ': ' . ( $d['cargo'] ?? '' ) ) . '</a></li>';
 		}
 	}
-	$app = add_query_arg( array( 'orgao' => tpcon_slug_orgao( $sigla ), 'visitante' => 1 ), home_url( '/estudar/' ) );
+	$app = add_query_arg( array( 'orgao' => tpcon_slug_orgao( $sigla ) ), home_url( '/estudar/' ) );
 	return '<section class="tpcon-outros" aria-labelledby="outros-cargos"><h2 id="outros-cargos">Outros cargos · ' . esc_html( $sigla ) . '</h2>'
 		. ( $irmaos ? '<ul>' . implode( '', $irmaos ) . '</ul>' : '' )
 		. '<p><a class="tpcon-btn" data-tpcon-cta="orgao" href="' . esc_url( $app ) . '">Ver todos os cargos (' . esc_html( $sigla ) . ') no app <span aria-hidden="true">→</span></a></p></section>';
@@ -1051,7 +1050,7 @@ add_shortcode( 'tp_concursos', function ( $atts ) {
 		. '</ul>';
 	$h .= '<p class="tpv-secao__texto">Novos guias entram quando o app já tem questões para a maior parte do edital. Para montar o seu próprio checklist de qualquer concurso, veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">Edital verticalizado: o que é e como fazer o seu</a>.</p>'
 		. '<p class="tpv-secao__texto">Ainda escolhendo o concurso? Veja <a href="' . esc_url( home_url( '/como-estudar/concursos-mais-dificeis/' ) ) . '">quais são os concursos mais difíceis do Brasil</a> e <a href="' . esc_url( home_url( '/como-estudar/nota-de-corte-concurso/' ) ) . '">quanto acertar para passar (nota de corte)</a>.</p>';
-	$h .= tpv_cta( 'Seu concurso não está na lista?', 'O app tem planos para outros editais: escolha o seu e estude pelos tópicos dele, com questões e revisões agendadas.', 'Escolher meu concurso', add_query_arg( array( 'pagina' => 'concursos', 'visitante' => 1 ), tpv_app_url() ) );
+	$h .= tpv_cta( 'Seu concurso não está na lista?', 'O app tem planos para outros editais: escolha o seu e estude pelos tópicos dele, com questões e revisões agendadas.', 'Escolher meu concurso', add_query_arg( array( 'pagina' => 'concursos' ), tpv_app_url() ) );
 	return $h . '</div>';
 } );
 

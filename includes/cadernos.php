@@ -291,7 +291,7 @@ add_action( 'template_redirect', function () {
 /*
  * 0.15.4: "Praticar este tema" abre no app a prática só daquele tema (antes abria o app genérico).
  * O app acha os itens pelo índice tp/v1/cadernos-indice (campos tax e dispositivos) com o id do post.
- * visitante=1: quem não tem conta entra direto como visitante, sem a tela de login no meio.
+ * Sem visitante=1 desde 22/12/2026 (fim do modo visitante): quem não tem conta passa pelo login e volta ao tema.
  * 0.18.6: sem utm_* (link interno com UTM abre sessão nova no GA e apaga a origem real). O clique é medido pelo
  * evento caderno_praticar (tpi.js) e a origem do aluno passa a ser gravada na própria página do caderno.
  * "praticar" no JSON do tema ainda manda, para um destino escolhido à mão.
@@ -302,8 +302,7 @@ function tpc_link_praticar( $p, $t ) {
 	}
 	return add_query_arg(
 		array(
-			'tema'      => (int) $p->ID,
-			'visitante' => 1,
+			'tema' => (int) $p->ID,
 		),
 		home_url( '/estudar/' )
 	);
@@ -1160,7 +1159,7 @@ function tpc_pagina_tema( $id ) {
 		$h = tpa_lateral( array(
 			'secao'  => 'caderno',
 			'titulo' => 'Pratique este tema no app',
-			'itens'  => array( 'Questões no estilo da banca', 'Revisão espaçada do que você errar', 'Sem cadastro para começar' ),
+			'itens'  => array( 'Questões no estilo da banca', 'Revisão espaçada do que você errar', 'Progresso guardado na sua conta' ),
 			'url'    => tpc_link_praticar( $p, tpc_dados( $p->ID ) ),
 			'botao'  => 'Praticar este tema',
 		) ) . $h;
