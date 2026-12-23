@@ -20,3 +20,6 @@ Desde 30/11/2026 o hub `/como-estudar/` lista os guias pelas etapas do método (
 
 ## Title sem o nome do site (0.43.0)
 Desde 04/12/2026 o plugin grava o `rank_math_title` de cada guia igual ao `title (Rank Math)` do cabeçalho, sem " - Tchau Pobreza" no fim (o Google mostra o nome do site à parte, e o sufixo cortava metade dos títulos). Mantenha o title em até ~60 caracteres. Cada guia deve linkar, no corpo, as páginas de conteúdo do assunto (lei seca comentada, caderno da disciplina, informativos STJ/STF, páginas /concursos/), não só a página geral.
+
+## Hub de editais verticalizados (23/12/2026)
+O guia `11-edital-verticalizado.html` é também o hub de "edital verticalizado" (Jonatan escolheu no cartão; sem URL nova). Logo depois da resposta curta, o shortcode `[tp_editais_verticalizados]` (`includes/concursos.php`) lista todas as páginas /concursos/ por área, na ordem do menu. Motivo: no Google, os primeiros resultados de "edital verticalizado" são listas de editais prontos, e depois vêm os "como montar". Exceção à regra "nada de nome de concurso": vale só para a lista, que é gerada das páginas publicadas. As páginas /concursos/ seguem com "edital verticalizado <sigla>", e o guia não mira concurso nenhum.
