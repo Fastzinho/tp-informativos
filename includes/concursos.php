@@ -798,7 +798,7 @@ function tpcon_provas_anteriores( $c, $plano ) {
 		return '';
 	}
 	$np     = count( $inc['provas'] );
-	$nome   = $c['sigla'] . ' ' . $c['cargo'];
+	$ach    = $inc['achados'] ?? array();
 	$discs  = array();
 	foreach ( $plano['disciplinas'] ?? array() as $d ) {
 		$discs[ $d['id'] ] = $d['nome'];
@@ -806,30 +806,44 @@ function tpcon_provas_anteriores( $c, $plano ) {
 	$provas = array();
 	$bancas = array();
 	foreach ( $inc['provas'] as $p ) {
-		$rot      = esc_html( $p['banca'] . ' ' . $p['ano'] ) . ' (' . (int) $p['questoes'] . ' questões)';
+		$rot      = esc_html( $p['banca'] . ' ' . $p['ano'] );
 		$provas[] = ! empty( $p['url'] ) ? '<a href="' . esc_url( $p['url'] ) . '" rel="nofollow noopener" target="_blank">' . $rot . '</a>' : $rot;
 		$bancas[ $p['banca'] ] = 1;
 	}
+	$ancora = function ( $topico ) {
+		return '#d-' . esc_attr( explode( ':', $topico . ':' )[0] );
+	};
+	$cards = '';
+	if ( ! empty( $ach['banca'] ) ) {
+		$b      = $ach['banca'];
+		$cards .= '<div class="tpcon-ach"><p class="tpcon-ach-k">Na banca</p><p class="tpcon-ach-n">' . (int) $b['com'] . ' <small>de ' . (int) $b['provas'] . ' provas</small></p>'
+			. '<p>Das ' . (int) $b['provas'] . ' ' . esc_html( $b['rotulo'] ) . ' (' . (int) $b['de'] . ' a ' . (int) $b['ate'] . '), ' . (int) $b['com'] . ' cobraram <a href="' . $ancora( $b['topico'] ) . '">' . esc_html( $b['titulo'] ) . '</a>.</p></div>';
+	}
+	if ( ! empty( $ach['cargo'] ) ) {
+		$k      = $ach['cargo'];
+		$cards .= '<div class="tpcon-ach"><p class="tpcon-ach-k">No cargo</p><p class="tpcon-ach-n">' . (int) $k['questoes'] . ' <small>questões</small></p>'
+			. '<p><a href="' . $ancora( $k['topico'] ) . '">' . esc_html( $k['titulo'] ) . '</a> ' . ( (int) $k['provas'] === $np && $np > 1 ? 'caiu nas ' . $np . ' últimas provas' : 'caiu ' . (int) $k['questoes'] . ' vezes nas ' . $np . ' últimas provas' ) . ' de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ' (' . tpcon_lista_e( $provas ) . ').</p></div>';
+	}
+	if ( ! empty( $ach['geral'] ) ) {
+		$g      = $ach['geral'];
+		$cards .= '<div class="tpcon-ach"><p class="tpcon-ach-k">No edital</p><p class="tpcon-ach-n">' . (int) $g['metade'] . ' <small>tópicos</small></p>'
+			. '<p>renderam metade das ' . (int) $inc['questoes'] . ' questões. Dos ' . (int) $g['topicos'] . ' tópicos do edital, ' . (int) $g['caidos'] . ' caíram pelo menos uma vez.</p></div>';
+	}
 	$h  = '<section class="tpcon-inc" id="provas-anteriores">';
-	$h .= '<h2>O que mais caiu nas provas anteriores de ' . esc_html( $nome ) . '</h2>';
-	$h .= '<p class="tpcon-sub">Separamos pelos tópicos do edital as <b>' . (int) $inc['questoes'] . ' questões</b> das ' . ( 2 === $np ? 'duas' : $np ) . ' últimas provas deste cargo: ' . tpcon_lista_e( $provas ) . '. '
-		. 'Estes são os tópicos que mais apareceram. Com ' . $np . ' provas, a lista mostra tendência, não garantia: o peso de cada disciplina continua sendo o do edital.'
-		. ( count( $bancas ) > 1 ? ' As provas foram de bancas diferentes (' . esc_html( implode( ' e ', array_keys( $bancas ) ) ) . '), e o "caiu nas ' . $np . '" vale mais que o número sozinho.' : '' ) . '</p>';
-	$h .= '<ol class="tpcon-inc-l">';
+	$h .= '<h2>O que mais caiu nas provas anteriores</h2>';
+	$h .= '<p class="tpcon-sub">' . (int) $inc['questoes'] . ' questões das ' . ( 2 === $np ? 'duas' : $np ) . ' últimas provas de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ', separadas pelos tópicos deste edital'
+		. ( ! empty( $ach['banca'] ) ? ', mais ' . (int) $ach['banca']['provas'] . ' provas da ' . esc_html( $ach['banca']['banca'] ) . ' em cargos parecidos' : '' ) . '.</p>';
+	$h .= $cards ? '<div class="tpcon-achs">' . $cards . '</div>' : '';
+	$h .= '<details class="tpcon-inc-mais"><summary>Ver os ' . min( 10, count( $inc['assuntos'] ) ) . ' tópicos que mais caíram</summary><ol class="tpcon-inc-l">';
 	foreach ( array_slice( $inc['assuntos'], 0, 10 ) as $a ) {
 		list( $did, $cod ) = explode( ':', $a['topico'] . ':' );
-		$det = ! empty( $a['detalhe'] ) ? '<span class="tpcon-inc-det">' . ( 'principalmente' === ( $a['detalhe_tipo'] ?? '' ) ? 'Principalmente: ' : 'Por exemplo: ' ) . esc_html( implode( '; ', array_map( function ( $x ) {
-			return mb_strlen( $x ) > 80 ? rtrim( mb_substr( $x, 0, 78 ) ) . '…' : $x;
-		}, $a['detalhe'] ) ) ) . '</span>' : '';
-		$h  .= '<li><span class="tpcon-inc-n"><b>' . (int) $a['questoes'] . '</b> questões</span><div><p><a href="#d-' . esc_attr( $did ) . '">' . esc_html( tpcon_titulo_curto( $a['titulo'], $cod ) ) . '</a></p>'
-			. '<span class="tpcon-inc-disc">' . esc_html( $discs[ $did ] ?? $a['disciplina'] ) . '</span>'
-			. ( (int) $a['provas'] === $np && $np > 1 ? '<span class="tpcon-chip tpcon-chip--caiu">caiu nas ' . $np . ' provas</span>' : '' ) . $det . '</div></li>';
+		$h .= '<li><b>' . (int) $a['questoes'] . '</b><span><a href="#d-' . esc_attr( $did ) . '">' . esc_html( tpcon_titulo_curto( $a['titulo'], $cod ) ) . '</a> <em>' . esc_html( $discs[ $did ] ?? $a['disciplina'] ) . ( (int) $a['provas'] === $np && $np > 1 ? ' · nas ' . $np . ' provas' : '' ) . '</em></span></li>';
 	}
-	$h .= '</ol>';
-	$h .= '<p class="tpcon-inc-obs">Na lista do edital verticalizado logo abaixo, o selo <span class="tpcon-chip tpcon-chip--caiu">caiu 2×</span> mostra quantas questões de prova anterior cada tópico teve. '
-		. 'A separação por tópico é automática e conferida por amostra; uma questão que mistura dois assuntos conta só no principal.'
+	$h .= '</ol></details>';
+	$h .= '<p class="tpcon-inc-obs">Tendência, não garantia: com ' . $np . ' provas' . ( count( $bancas ) > 1 ? ' de bancas diferentes (' . esc_html( implode( ' e ', array_keys( $bancas ) ) ) . ')' : '' ) . ', o peso de cada disciplina continua sendo o do edital. '
+		. 'A separação por tópico é automática e conferida à mão nos destaques. No edital acima, o selo <span class="tpcon-chip tpcon-chip--caiu">caiu 2×</span> mostra quantas questões de prova anterior cada tópico teve. '
+		. '<a data-tpcon-cta="provas" href="' . esc_url( tpcon_link_app( $c, 'provas' ) ) . '">Resolver as provas anteriores no app →</a>'
 		. ( ! empty( $inc['nota'] ) ? ' ' . esc_html( $inc['nota'] ) : '' ) . '</p>';
-	$h .= '<p class="tpcon-ctas"><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="provas" href="' . esc_url( tpcon_link_app( $c, 'provas' ) ) . '">Resolver as provas anteriores no app</a></p>';
 	return $h . '</section>';
 }
 
@@ -947,10 +961,8 @@ function tpcon_pagina( $id ) {
 	}
 	$h .= '</ul>' . ( ! empty( $c['pesos_nota'] ) ? '<p class="tpcon-pesos-nota">' . esc_html( $c['pesos_nota'] ) . '</p>' : '' ) . '</div></section>';
 
-	// Guia
-	$h .= tpcon_guia( $c, $plano, $total );
-	$h .= tpcon_cronograma( $c, $plano );
-	$h .= tpcon_provas_anteriores( $c, $plano );
+	// 23/12/2026 (Jonatan: "o edital verticalizado demora muito pra chegar"): o edital, que é o que se busca, vem logo
+	// depois do resumo; provas anteriores, guia e cronograma vêm depois dele.
 	$inc = tpcon_incidencia( $c );
 
 	// Edital verticalizado
@@ -961,7 +973,7 @@ function tpcon_pagina( $id ) {
 	$h .= '</ol></nav><div class="tpcon-lista">';
 	$h .= '<h2>' . ( 'medicina' === tpcon_area( $c ) ? 'Matriz do ' . esc_html( $c['sigla'] ) . ' em checklist' : 'Edital verticalizado ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) ) . '</h2>';
 	$h .= '<p class="tpcon-so-impressao">' . esc_html( tpcon_titulo( $c ) . ' · ' . $c['edital'] ) . ' · ' . esc_html( preg_replace( '#^https?://#', '', get_permalink( $id ) ) ) . '</p>';
-	$h .= '<p class="tpcon-sub">Marque <b>T</b> quando estudar a teoria, <b>Q</b> quando resolver questões e <b>R</b> quando revisar. O texto de cada tópico é o do edital. Quer montar o seu do zero? Veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">Edital verticalizado: o que é e como fazer o seu</a>.</p>';
+	$h .= '<p class="tpcon-sub">Marque <b>T</b> quando estudar a teoria, <b>Q</b> quando resolver questões e <b>R</b> quando revisar. O texto de cada tópico é o do edital.' . ( $inc ? ' O selo <span class="tpcon-chip tpcon-chip--caiu">caiu 2×</span> conta as questões de <a href="#provas-anteriores">provas anteriores</a> no tópico.' : '' ) . ' Quer montar o seu do zero? Veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">Edital verticalizado: o que é e como fazer o seu</a>.</p>';
 	// 0.50.0: os botões dependem do tpcon.js (ficam escondidos sem JS; o Ctrl+P continua imprimindo só a lista).
 	$h .= '<div class="tpcon-baixar" id="baixar" hidden><p class="tpcon-baixar-t"><b>Baixar este edital verticalizado</b> com as suas marcações T, Q e R deste aparelho:</p>'
 		. '<div class="tpcon-baixar-b"><button type="button" class="tpcon-btn" data-tpcon-baixar="pdf" hidden>Imprimir ou salvar em PDF</button>'
@@ -1010,6 +1022,9 @@ function tpcon_pagina( $id ) {
 			. '<div class="tpcon-cols" aria-hidden="true"><span>Item</span><span>Tópico do edital</span><span class="tpcon-trq"><span>T</span><span>Q</span><span>R</span></span></div><ol class="tpcon-ts">' . $linhas . '</ol></details>';
 	}
 	$h .= '<p class="tpcon-nada" hidden>Nenhum tópico com esse filtro.</p></div></section>';
+	$h .= tpcon_provas_anteriores( $c, $plano );
+	$h .= tpcon_guia( $c, $plano, $total );
+	$h .= tpcon_cronograma( $c, $plano );
 
 	$h .= 'medicina' === tpcon_area( $c ) ? '' : tpcon_outros_cargos( $id, $c );
 	// Chamada final + fontes

@@ -89,19 +89,26 @@
 .tpcon .tpcon-banca h3 { font-size: 1.1rem; font-weight: 800; margin: .5rem 0 .4rem; }
 .tpcon .tpcon-banca p { margin: 0 0 .7rem; font-size: 1rem; line-height: 1.6; }
 
-/* O que mais caiu nas provas anteriores (0.74.0) */
-.tpcon-inc { padding-bottom: 2rem; }
+/* O que mais caiu nas provas anteriores (0.74.0; cartões "clean" a pedido do Jonatan, 23/12/2026) */
+.tpcon-inc { padding: .5rem 0 2rem; }
 .tpcon .tpcon-inc > h2 { font-size: 1.45rem; font-weight: 800; margin: 0 0 .35rem; }
-.tpcon .tpcon-inc-l { list-style: none; margin: 1rem 0 0; padding: 0; max-width: 48rem; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio); background: #fff; }
-.tpcon .tpcon-inc-l > li { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: .8rem; padding: .7rem .9rem; border-bottom: 1px solid var(--tpi-linha); margin: 0; }
-.tpcon .tpcon-inc-l > li:last-child { border-bottom: 0; }
-.tpcon-inc-n { font-size: .8rem; color: var(--tpi-suave); line-height: 1.2; }
-.tpcon-inc-n b { display: block; font-size: 1.35rem; font-weight: 800; color: var(--tpcon-caiu); }
-.tpcon .tpcon-inc-l p { margin: 0 0 .25rem; font-weight: 700; line-height: 1.35; }
-.tpcon .tpcon-inc-l p a { color: var(--tpi-tinta); text-decoration: underline; text-decoration-color: var(--tpi-linha); text-underline-offset: 3px; }
-.tpcon-inc-disc { font-size: .82rem; color: var(--tpi-suave); margin-right: .5rem; }
-.tpcon-inc-det { display: block; font-size: .85rem; color: var(--tpi-suave); margin-top: .25rem; }
-.tpcon-inc-obs { font-size: .88rem; color: var(--tpi-suave); max-width: 48rem; margin: .8rem 0 0; }
+.tpcon-achs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 1.1rem 0 0; }
+@container (min-width: 720px) { .tpcon-achs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tpcon-ach { padding: .2rem 0 0 1rem; border-left: 3px solid var(--tpcon-caiu); }
+.tpcon .tpcon-ach p { margin: 0; font-size: .95rem; line-height: 1.5; color: var(--tpi-suave); }
+.tpcon .tpcon-ach .tpcon-ach-k { font-size: .8rem; font-weight: 800; color: var(--tpcon-caiu); }
+.tpcon .tpcon-ach .tpcon-ach-n { font-size: 2.1rem; font-weight: 800; line-height: 1.1; color: var(--tpi-tinta); margin: .1rem 0 .35rem; }
+.tpcon-ach-n small { font-size: .9rem; font-weight: 700; color: var(--tpi-suave); }
+.tpcon .tpcon-ach a { color: var(--tpi-tinta); font-weight: 700; text-decoration: underline; text-decoration-color: var(--tpi-linha); text-underline-offset: 3px; }
+.tpcon-inc-mais { margin: 1.3rem 0 0; max-width: 48rem; }
+.tpcon-inc-mais summary { cursor: pointer; font-weight: 700; color: var(--tpcon-caiu); }
+.tpcon .tpcon-inc-l { margin: .6rem 0 0; padding: 0; list-style: none; }
+.tpcon .tpcon-inc-l li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: .5rem; padding: .35rem 0; margin: 0; border-bottom: 1px solid var(--tpi-linha); font-size: .93rem; }
+.tpcon-inc-l b { color: var(--tpcon-caiu); text-align: right; }
+.tpcon .tpcon-inc-l a { color: var(--tpi-tinta); text-decoration: none; }
+.tpcon .tpcon-inc-l a:hover { text-decoration: underline; }
+.tpcon-inc-l em { font-style: normal; font-size: .82rem; color: var(--tpi-suave); }
+.tpcon-inc-obs { font-size: .85rem; color: var(--tpi-suave); max-width: 48rem; margin: 1rem 0 0; }
 
 /* Cronograma pronto (0.70.0) */
 .tpcon-crono { padding-bottom: 2rem; }
