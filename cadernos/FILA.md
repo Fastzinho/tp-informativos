@@ -20,6 +20,12 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 | `dano-moral` | 1 | STJ 908: O que é dano moral coletivo |
 | `sonegados` | 1 | STJ 908: Colação e sonegados |
 
+## Direito Constitucional (`direito-constitucional`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `comunidades-quilombolas` | 1 | STJ Extra 31: Comunidades quilombolas e o art. 68 do ADCT |
+
 ## Direito Empresarial (`direito-empresarial`)
 
 | Tema (slug) | Conceitos que pedem | Onde |
@@ -79,9 +85,16 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 | `processo-estrutural` | 1 | STJ 894: Processo estrutural (plano dialógico para o protocolo da PM em manifestações) |
 | `tutela-coletiva` | 1 | STJ 909: Difusos, coletivos e individuais homogêneos |
 
+## Direito Processual Penal (`direito-processual-penal`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `exame-de-corpo-de-delito-e-pericias` | 1 | STJ Extra 31: Perito oficial (papiloscopista da PF) |
+
 ## Direito Tributário (`direito-tributario`)
 
 | Tema (slug) | Conceitos que pedem | Onde |
 |---|---|---|
-| `imposto-de-renda` | 2 | STJ 902: Lucro presumido; STJ 902: IR retido na fonte em remessa ao exterior |
+| `imposto-de-renda` | 3 | STJ 902: Lucro presumido; STJ 902: IR retido na fonte em remessa ao exterior; STJ Extra 31: ágio interno (IRPJ/CSLL) |
+| `planejamento-tributario` | 1 | STJ Extra 31: Planejamento tributário e simulação (ágio interno) |
 | `reforma-tributaria` | 1 | STF 1224: IBS e CBS |
