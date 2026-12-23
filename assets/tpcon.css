@@ -114,6 +114,9 @@
 .tpcon-crono { padding-bottom: 2rem; }
 .tpcon .tpcon-crono > h2 { font-size: 1.45rem; font-weight: 800; margin: 0 0 .35rem; }
 .tpcon-crono-rolar { overflow-x: auto; max-width: 48rem; }
+.tpcon-comparar { max-width: none; }
+.tpcon-comparar .tpcon-crono-t td { white-space: normal; }
+.tpcon-comparar .tpcon-crono-t td:nth-child(5) { white-space: nowrap; }
 .tpcon-crono-t { border-collapse: collapse; width: 100%; font-size: .95rem; background: #fff; }
 .tpcon-crono-t caption { text-align: left; font-weight: 800; font-size: .9rem; padding: 0 0 .4rem; color: var(--tpi-tinta); }
 .tpcon-crono-t th, .tpcon-crono-t td { border: 1px solid var(--tpi-linha); padding: .45rem .6rem; text-align: left; vertical-align: top; }

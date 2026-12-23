@@ -23,7 +23,7 @@ function tpcrono_editais( $so_indexaveis = true ) {
 	$out = array();
 	foreach ( get_posts( array( 'post_type' => 'concurso', 'post_status' => 'publish', 'numberposts' => 40, 'orderby' => 'title', 'order' => 'ASC' ) ) as $p ) {
 		$c = tpcon_dados( $p->ID );
-		if ( empty( $c['plano'] ) || ( $so_indexaveis && ! tpcon_indexavel( $p->ID ) ) ) {
+		if ( ( empty( $c['plano'] ) && empty( $c['edital_local'] ) ) || ( $so_indexaveis && ! tpcon_indexavel( $p->ID ) ) ) {
 			continue;
 		}
 		$out[ $p->post_name ] = array(
@@ -49,7 +49,7 @@ add_action( 'rest_api_init', function () {
 				return new WP_Error( 'tpcrono_404', 'Edital não encontrado.', array( 'status' => 404 ) );
 			}
 			$c     = tpcon_dados( $ed[ $s ]['id'] );
-			$plano = tpcon_plano( $c['plano'] );
+			$plano = tpcon_plano_c( $c );
 			// Disciplinas alternativas ("Língua Estrangeira · Inglês" / "· Espanhol") entram uma vez; sem peso na objetiva, fora.
 			$discs = array();
 			foreach ( $plano['disciplinas'] ?? array() as $d ) {
