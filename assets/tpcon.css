@@ -273,9 +273,21 @@
   .tpcon-trq input:checked { background: #2c5748; border-color: #2c5748; }
 }
 
-/* Lista de editais verticalizados no guia /como-estudar/edital-verticalizado/ (23/12/2026) */
-.tpcon-ev h3 { margin: 1.4rem 0 .5rem; }
-.tpcon-ev-lista { list-style: none; margin: 0; padding: 0; columns: 2 22rem; column-gap: 2rem; }
-.tpcon-ev-lista li { break-inside: avoid; padding: .3rem 0; border-bottom: 1px solid var(--tpi-linha); }
-.tpcon-ev-lista a { font-weight: 700; }
-.tpcon-ev-det { display: block; font-size: .85rem; color: var(--tpi-suave); }
+/* Lista de editais verticalizados no guia /como-estudar/edital-verticalizado/ (23/12/2026): tabela por área, recolhível */
+.tpcon-ev { margin: 1rem 0 1.5rem; }
+.tpcon-ev-area { border: 1px solid var(--tpi-linha, #dfe5e1); border-radius: 10px; margin: 0 0 .6rem; background: #fff; }
+.tpcon-ev-area > summary { cursor: pointer; padding: .7rem 1rem; font-weight: 800; display: flex; justify-content: space-between; gap: 1rem; }
+.tpcon-ev-n { font-weight: 600; color: var(--tpi-suave); font-size: .9rem; }
+.tpcon-ev-area[open] > summary { border-bottom: 1px solid var(--tpi-linha, #dfe5e1); }
+.tpcon-ev-area .tpcon-crono-rolar { margin: 0; }
+.tpcon-ev-t { font-size: .9rem; }
+.tpcon-ev-t th, .tpcon-ev-t td { border-left: 0; border-right: 0; }
+.tpcon-ev-t tbody th { font-weight: 600; }
+.tpcon-ev-t td:nth-child(4) { white-space: nowrap; text-align: right; }
+.tpcon-ev-t thead th:nth-child(4) { text-align: right; }
+.tpcon-ev-area > summary::-webkit-details-marker { display: none; }
+.tpcon-ev-area > summary { list-style: none; }
+.tpcon-ev-area[open] .tpcon-ev-n span { display: inline-block; transform: rotate(180deg); }
+@media (max-width: 600px) {
+  .tpcon-ev-t th:nth-child(2), .tpcon-ev-t td:nth-child(2) { display: none; }
+}

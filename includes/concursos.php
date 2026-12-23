@@ -1222,22 +1222,25 @@ add_shortcode( 'tp_editais_verticalizados', function () {
 		$c = tpcon_dados( $p->ID );
 		$por[ 'medicina' === tpcon_area( $c ) ? 'medicina' : tpcon_grupo( $c ) ][] = $p;
 	}
+	// 23/12/2026 (Jonatan): a lista corrida ficou longa demais. Vira uma tabela por área, cada área recolhível
+	// (<details>: o texto continua no HTML para o Google). Todas vêm fechadas: a lista inteira cabe numa tela.
 	$h = '<div class="tpcon-ev">';
 	foreach ( $areas as $k => $titulo ) {
 		if ( empty( $por[ $k ] ) ) {
 			continue;
 		}
-		$h .= '<h3>' . esc_html( $titulo ) . '</h3><ul class="tpcon-ev-lista">';
+		$n  = count( $por[ $k ] );
+		$h .= '<details class="tpcon-ev-area"><summary><span>' . esc_html( $titulo ) . '</span> <span class="tpcon-ev-n">' . $n . ( 1 === $n ? ' edital' : ' editais' ) . ' <span aria-hidden="true">▾</span></span></summary>'
+			. '<div class="tpcon-crono-rolar tpcon-comparar"><table class="tpcon-crono-t tpcon-ev-t"><thead><tr><th scope="col">Concurso</th><th scope="col">Banca</th><th scope="col">Prova</th><th scope="col">Tópicos</th></tr></thead><tbody>';
 		foreach ( $por[ $k ] as $p ) {
 			$c = tpcon_dados( $p->ID );
 			list( , $total ) = tpcon_cobertura( tpcon_plano_c( $c ) );
-			$quando = ( ! empty( $c['prova_data'] ) && tpcon_dias_ate( $c['prova_data'] ) >= 0 ) ? 'prova em ' . tpi_data_br( $c['prova_data'] )
-				: ( tpcon_referencia( $c ) ? 'pré-edital' : 'último edital: ' . ( $c['edital_anterior'] ?? '' ) );
-			$det = array_filter( array( $c['banca'] ?? '', $quando, $total ? $total . ' tópicos' : '' ) );
-			$h  .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( ( $c['sigla'] ?? '' ) . ' · ' . ( $c['cargo'] ?? '' ) ) . '</a>'
-				. '<span class="tpcon-ev-det">' . esc_html( implode( ' · ', $det ) ) . '</span></li>';
+			$quando = ( ! empty( $c['prova_data'] ) && tpcon_dias_ate( $c['prova_data'] ) >= 0 ) ? tpi_data_br( $c['prova_data'] )
+				: ( tpcon_referencia( $c ) ? 'Pré-edital' : 'Último edital: ' . ( $c['edital_anterior'] ?? '' ) );
+			$h .= '<tr><th scope="row"><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( ( $c['sigla'] ?? '' ) . ' · ' . ( $c['cargo'] ?? '' ) ) . '</a></th>'
+				. '<td>' . esc_html( preg_replace( '/\s*\(.*$|;.*$/u', '', (string) ( $c['banca'] ?? '' ) ) ) . '</td><td>' . esc_html( $quando ) . '</td><td>' . ( $total ? (int) $total : '' ) . '</td></tr>';
 		}
-		$h .= '</ul>';
+		$h .= '</tbody></table></div></details>';
 	}
 	return $h . '</div>';
 } );
@@ -1318,7 +1321,7 @@ function tpcon_area_linha( $p, $cfg ) {
 	$c = tpcon_dados( $p->ID );
 	list( $com, $total ) = tpcon_cobertura( tpcon_plano_c( $c ) );
 	$esc   = (string) ( $cfg['escolaridade'][ $p->post_name ] ?? '' );
-	$prova = ! empty( $c['prova_data'] ) && tpcon_dias_ate( $c['prova_data'] ) >= 0 ? tpi_data_br( $c['prova_data'] ) : 'Sem data (último edital: ' . ( $c['edital_anterior'] ?? '' ) . ')';
+	$prova = ! empty( $c['prova_data'] ) && tpcon_dias_ate( $c['prova_data'] ) >= 0 ? tpi_data_br( $c['prova_data'] ) : 'Último edital: ' . ( $c['edital_anterior'] ?? '' );
 	if ( empty( $c['prova_data'] ) && empty( $c['edital_anterior'] ) ) {
 		$prova = 'Sem data';
 	}
