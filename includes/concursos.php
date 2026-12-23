@@ -207,6 +207,13 @@ function tpcon_titulo( $c ) {
 /* Campo referencia (09/12/2026): cargo sem edital próprio nem anterior (ex.: PC-TO Oficial Investigador, cargo criado em 2025).
  * "referencia" diz em qual edital de outro órgão a página se apoia ("edital da PC-PE 2026 (Cebraspe)");
  * troca os textos de "último edital" e marca o título como pré-edital. Sai do JSON no dia do edital. */
+/* Campo lista_previsao (23/12/2026): o edital saiu, mas o plano do app ainda é o da previsão (PC-TO Oficial Investigador).
+ * A ficha já segue o edital oficial; o texto do campo avisa, no topo da ficha, que a lista de tópicos ainda é a da previsão,
+ * e a linha de fontes deixa de dizer "transcrito do edital oficial". Tirar o campo quando o plano for refeito pelo edital. */
+function tpcon_lista_previsao( $c ) {
+	return ! empty( $c['lista_previsao'] ) ? (string) $c['lista_previsao'] : '';
+}
+
 function tpcon_referencia( $c ) {
 	return ( empty( $c['ano'] ) && ! empty( $c['referencia'] ) ) ? (string) $c['referencia'] : '';
 }
@@ -826,7 +833,9 @@ function tpcon_pagina( $id ) {
 	$h .= $prox . '</div>';
 	// Ficha
 	$h .= '<aside class="tpcon-ficha" aria-label="Dados do edital"><header><h2>Ficha do edital</h2><span>conferida em ' . esc_html( tpi_data_br( $conf ) ) . '</span></header>';
-	if ( tpcon_referencia( $c ) ) {
+	if ( tpcon_lista_previsao( $c ) ) {
+		$h .= '<p class="tpcon-anterior">' . esc_html( tpcon_lista_previsao( $c ) ) . '</p>';
+	} elseif ( tpcon_referencia( $c ) ) {
 		$h .= '<p class="tpcon-anterior">Ainda não há edital da ' . esc_html( $c['sigla'] ) . '. Esta página usa como base provável o ' . esc_html( tpcon_referencia( $c ) ) . '. Quando o edital sair, esta mesma página passa a seguir o oficial.</p>';
 	} elseif ( ! empty( $c['edital_anterior'] ) ) {
 		$h .= '<p class="tpcon-anterior">Ainda não há edital novo. Esta página segue o último edital (' . esc_html( $c['edital_anterior'] ) . '), que costuma servir de base para o próximo.</p>';
@@ -929,7 +938,7 @@ function tpcon_pagina( $id ) {
 		: 'O plano de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ' é gratuito: já monta o cronograma pelo peso de cada disciplina, traz a lei seca de cada tópico e marca as revisões do dia.';
 	$h .= '<section class="tpcon-final"><div><h2>Estude por este edital no app</h2><p>' . $final . '</p></div><a class="tpcon-btn" data-tpcon-cta="final" href="' . esc_url( tpcon_link_app( $c, 'final' ) ) . '">Começar o plano</a></section>';
 	$gerado = ! empty( $plano['gerado'] ) ? tpi_data_br( substr( $plano['gerado'], 0, 10 ) ) : '';
-	$h .= '<footer class="tpcon-fontes"><p><b>Fonte:</b> ' . esc_html( $c['edital'] ) . ( ! empty( $c['retificacao'] ) ? '. ' . esc_html( $c['retificacao'] ) : '' ) . ( tpcon_referencia( $c ) ? ' Conteúdo programático montado a partir do ' . esc_html( tpcon_referencia( $c ) ) . ' e das leis do estado; a divisão em tópicos é do Tchau Pobreza.</p>' : ' Conteúdo programático transcrito do edital oficial; a divisão em tópicos é do Tchau Pobreza.</p>' )
+	$h .= '<footer class="tpcon-fontes"><p><b>Fonte:</b> ' . esc_html( $c['edital'] ) . ( ! empty( $c['retificacao'] ) ? '. ' . esc_html( $c['retificacao'] ) : '' ) . ( tpcon_lista_previsao( $c ) ? ' A lista de tópicos ainda é a da previsão feita antes do edital; confira o conteúdo programático no edital oficial. A divisão em tópicos é do Tchau Pobreza.</p>' : ( tpcon_referencia( $c ) ? ' Conteúdo programático montado a partir do ' . esc_html( tpcon_referencia( $c ) ) . ' e das leis do estado; a divisão em tópicos é do Tchau Pobreza.</p>' : ' Conteúdo programático transcrito do edital oficial; a divisão em tópicos é do Tchau Pobreza.</p>' ) )
 		. ( $gerado ? '<p>Questões e pesos contados pelo app em ' . esc_html( $gerado ) . '. Esta página não é afiliada à banca nem ao órgão.</p>' : '' ) . '</footer>';
 	// Chamada fixa no celular
 	$h .= '<div class="tpcon-fixo"><p><b>' . esc_html( $c['sigla'] . ' · ' . $c['cargo'] ) . '</b>' . ( ! empty( $c['prova_data'] ) ? '<span data-tpcon-prova-curta="' . esc_attr( $c['prova_data'] ) . '">Prova em ' . esc_html( tpi_data_br( $c['prova_data'] ) ) . '</span>' : ( tpcon_referencia( $c ) ? 'Plano pela base provável' : 'Plano pelo último edital' ) ) . '</p><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="fixo" href="' . esc_url( tpcon_link_app( $c, 'fixo' ) ) . '">Estudar no app</a></div>';
