@@ -486,6 +486,28 @@ h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800;
 .tpi-newsletter .tpi-nl-aviso a { color: #fff; }
 .tpi-newsletter-pagina { margin-top: 1.5rem; }
 .tpi-newsletter p.tpi-nl-status { margin: .7rem 0 0; font-weight: 600; color: #fff; }
+/* 0.74.0: cartão "Falta 1 passo" depois da inscrição (fundo claro para destacar dentro do bloco verde e na lateral). */
+.tpi-nl-ok { margin: .2rem 0 0; padding: 1rem 1.1rem; border-radius: var(--tpi-raio-p); border-left: 5px solid var(--tpi-areia); background: #fff; color: var(--tpi-tinta); box-shadow: 0 4px 14px rgba(20, 35, 29, .12); }
+.tpi-nl-form [hidden] { display: none !important; }
+.tpi-nl-ok:focus { outline: none; }
+.tpi-pagina .entry-content .tpi-nl-ok p, .tpi-newsletter .tpi-nl-ok p { margin: 0 0 .55rem; color: var(--tpi-tinta); line-height: 1.5; }
+.tpi-pagina .entry-content .tpi-nl-ok p:last-child, .tpi-newsletter .tpi-nl-ok p:last-child { margin-bottom: 0; }
+.tpi-pagina .entry-content .tpi-nl-ok .tpi-nl-ok__passo, .tpi-newsletter .tpi-nl-ok .tpi-nl-ok__passo { display: inline-block; margin: 0 0 .35rem; padding: .1rem .55rem; border-radius: 99px; background: var(--tpi-marca); color: var(--tpi-verde-escuro); font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.tpi-pagina .entry-content .tpi-nl-ok .tpi-nl-ok__titulo, .tpi-newsletter .tpi-nl-ok .tpi-nl-ok__titulo { margin-bottom: .4rem; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
+.tpi-pagina .entry-content .tpi-nl-ok .tpi-nl-ok__dica, .tpi-newsletter .tpi-nl-ok .tpi-nl-ok__dica { font-size: .9rem; color: var(--tpi-suave); }
+.tpi-nl-ok strong { color: var(--tpi-tinta); overflow-wrap: anywhere; }
+.tpi-nl-ok__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+.tpi-pagina .entry-content .tpi-nl-ok a.tpi-nl-ok__webmail { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1rem; border-radius: var(--tpi-raio-p); background: var(--tpi-verde); color: #fff; font-weight: 700; text-decoration: none; box-sizing: border-box; }
+.tpi-pagina .entry-content .tpi-nl-ok a.tpi-nl-ok__webmail:hover { background: var(--tpi-verde-escuro); }
+.tpi-nl-ok a.tpi-nl-ok__webmail[hidden] { display: none; }
+.tpi-nl-ok__corrigir { min-height: 44px; padding: 0; border: 0; background: none; color: var(--tpi-verde-escuro); font: inherit; font-size: .88rem; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+.tpi-lateral .tpi-nl-ok { padding: .75rem .8rem; box-shadow: none; border: 1px solid #e7dfcb; border-left: 4px solid var(--tpi-areia); }
+.tpi-pagina .entry-content .tpi-lateral .tpi-nl-ok p { margin-bottom: .45rem; font-size: .8rem; line-height: 1.4; overflow-wrap: anywhere; }
+.tpi-pagina .entry-content .tpi-lateral .tpi-nl-ok .tpi-nl-ok__titulo { font-size: .95rem; }
+.tpi-pagina .entry-content .tpi-lateral .tpi-nl-ok .tpi-nl-ok__passo { font-size: .68rem; }
+.tpi-pagina .entry-content .tpi-lateral .tpi-nl-ok .tpi-nl-ok__dica { font-size: .75rem; }
+.tpi-pagina .entry-content .tpi-lateral .tpi-nl-ok a.tpi-nl-ok__webmail { display: flex; width: 100%; justify-content: center; min-height: 40px; font-size: .85rem; }
+.tpi-lateral .tpi-nl-ok__corrigir { font-size: .78rem; min-height: 32px; }
 .tpi-nl-isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 /* Convite para entrar (visitante sem conta clicou em "Marcar como lido"). */
 .tpi-lido__convite { flex-basis: 100%; margin: 0; padding: .75rem .9rem; border-radius: var(--tpi-raio-p); background: #fbf6ea; border-left: 4px solid var(--tpi-areia); font-size: .95rem; line-height: 1.5; }

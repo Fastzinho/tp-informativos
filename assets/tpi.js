@@ -1451,6 +1451,51 @@
 
 /* 0.7.6: formulário da newsletter (Kit) envia sem sair da página. Sem JS, o POST normal leva à página de sucesso do Kit. */
 (function () {
+  /* 0.74.0: atalho para a caixa de entrada nos webmails mais comuns (a busca do Gmail inclui Spam e Promoções). */
+  var WEBMAIL = [
+    [/^(gmail|googlemail)\.com$/, 'Abrir o Gmail', 'https://mail.google.com/mail/u/0/#search/from%3Anewsletter%40tchaupobreza.com.br+in%3Aanywhere'],
+    [/^(hotmail|outlook|live|msn)\.(com|com\.br)$/, 'Abrir o Outlook', 'https://outlook.live.com/mail/0/'],
+    [/^yahoo\.(com|com\.br)$/, 'Abrir o Yahoo Mail', 'https://mail.yahoo.com/']
+  ];
+  /* 0.74.0: troca o formulário pelo cartão "Falta 1 passo" (modelo em <template>, ver tpi_nl_confirmacao_html). */
+  function mostraConfirmacao(f, aviso) {
+    var modelo = f.querySelector('template.tpi-nl-ok-modelo');
+    if (!modelo || !modelo.content || !modelo.content.firstElementChild) return false;
+    var campo = f.querySelector('input[type="email"]');
+    var email = campo ? campo.value.trim() : '';
+    var cartao = modelo.content.firstElementChild.cloneNode(true);
+    var alvo = cartao.querySelector('[data-tpi-nl-email]');
+    if (alvo) alvo.textContent = email;
+    var dominio = (email.split('@')[1] || '').toLowerCase();
+    var link = cartao.querySelector('.tpi-nl-ok__webmail');
+    for (var i = 0; link && i < WEBMAIL.length; i++) {
+      if (WEBMAIL[i][0].test(dominio)) {
+        link.textContent = WEBMAIL[i][1];
+        link.href = WEBMAIL[i][2];
+        link.hidden = false;
+        break;
+      }
+    }
+    var escondidos = f.querySelectorAll('.tpi-nl-rotulo, .tpi-nl-campos, .tpi-nl-aviso');
+    escondidos.forEach(function (el) { el.hidden = true; });
+    aviso.textContent = '';
+    aviso.hidden = true;
+    f.appendChild(cartao);
+    var corrigir = cartao.querySelector('.tpi-nl-ok__corrigir');
+    if (corrigir) {
+      corrigir.addEventListener('click', function () {
+        cartao.remove();
+        escondidos.forEach(function (el) { el.hidden = false; });
+        aviso.hidden = false;
+        var botao = f.querySelector('button[type="submit"]');
+        if (botao) botao.disabled = false;
+        if (campo) { campo.focus(); campo.select(); }
+      });
+    }
+    cartao.focus({ preventScroll: true });
+    if (cartao.getBoundingClientRect().top < 0 && !f.closest('.tpi-lateral')) cartao.scrollIntoView({ block: 'center' });
+    return true;
+  }
   document.querySelectorAll('form.tpi-nl-form').forEach(function (f) {
     f.addEventListener('submit', function (ev) {
       if (!window.fetch || !window.FormData) return;
@@ -1473,9 +1518,11 @@
             return;
           }
           if (d && d.status === 'success') {
-            f.querySelector('.tpi-nl-campos').hidden = true;
             document.dispatchEvent(new CustomEvent('tpi:newsletter-inscrito', { detail: { origem: f.getAttribute('data-origem') || '' } })); // 0.7.13: conversão (includes/medicao.php)
-            aviso.textContent = 'Quase lá! Enviamos um e-mail de confirmação de newsletter@tchaupobreza.com.br. Clique no botão dele para ativar a inscrição. Ele chega em poucos segundos; se não aparecer, olhe as abas Promoções e Spam.';
+            if (!mostraConfirmacao(f, aviso)) {
+              f.querySelector('.tpi-nl-campos').hidden = true;
+              aviso.textContent = 'Falta 1 passo: confirme no seu e-mail. Enviamos uma mensagem de newsletter@tchaupobreza.com.br; se não chegar em 2 minutos, olhe o Spam e a aba Promoções.';
+            }
           } else {
             botao.disabled = false;
             aviso.textContent = (d && d.mensagem) || 'Não deu certo. Confira o e-mail digitado e tente de novo.';
