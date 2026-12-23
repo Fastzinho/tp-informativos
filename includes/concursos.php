@@ -743,7 +743,7 @@ function tpcon_cronograma( $c, $plano ) {
 	$estudo  = $r['total_h'] - $r['rev_h'];
 	$precisa = (int) ceil( $top_sem * $r['total_h'] / max( $estudo, 1 ) );
 	if ( $precisa > $r['total_h'] ) {
-		$h .= '<p class="tpcon-crono-alerta">Com ' . $r['total_h'] . ' horas por semana, sobra menos de 1 hora para cada tópico novo. Para ver todos com calma ' . ( $r['com_data'] ? 'até a prova' : 'em ' . $r['W'] . ' semanas' ) . ', a conta pede cerca de <b>' . $precisa . ' horas por semana</b>. Sem esse tempo, comece pelos tópicos que mais caem.</p>';
+		$h .= '<p class="tpcon-crono-alerta">Com ' . $r['total_h'] . ' horas por semana, sobra menos de 1 hora para cada tópico novo. Para ver todos com calma ' . ( $r['com_data'] ? 'até a prova' : 'em ' . $r['W'] . ' semanas' ) . ', a conta pede cerca de <b>' . $precisa . ' horas por semana</b>. Sem esse tempo, comece pelos tópicos que mais caem' . ( tpcon_incidencia( $c ) ? ' (veja <a href="#provas-anteriores">o que mais caiu nas provas anteriores</a>)' : '' ) . '.</p>';
 	}
 	if ( ! empty( $c['pesos_nota'] ) ) {
 		$h .= '<p class="tpcon-pesos-nota">Os pesos por disciplina são estimados, porque o edital só dá o peso por bloco.</p>';
@@ -754,6 +754,82 @@ function tpcon_cronograma( $c, $plano ) {
 		: '';
 	$h .= '<p class="tpcon-ctas"><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="cronograma" href="' . esc_url( tpcon_link_app( $c, 'cronograma' ) ) . '">Seguir este cronograma no app</a>' . $gerador . '</p>';
 	$h .= '<p class="tpcon-crono-obs">Estuda mais ou menos horas? As proporções continuam valendo: com 28 horas por semana, dobre cada linha. O gerador monta a semana dia a dia e a lista de tópicos de cada semana com as suas horas. No app, o Estudo inteligente refaz a conta sozinho quando você perde um dia.</p>';
+	return $h . '</section>';
+}
+
+/* ---------------------------------------------------------------------------
+ * O que mais caiu nas provas anteriores (0.74.0, pedido do Jonatan em 23/12/2026)
+ * Dados em concursos/incidencia/<slug>.json (só contagens; o texto das provas não entra no repositório público).
+ * Gerados fora daqui pelo script de incidência (raio-x, ver concursos/LEIA-ME.md). Sem o arquivo, nada aparece.
+ * ------------------------------------------------------------------------- */
+function tpcon_incidencia( $c ) {
+	static $mem = array();
+	$slug = (string) ( $c['slug'] ?? '' );
+	if ( '' === $slug || ! preg_match( '/^[a-z0-9-]+$/', $slug ) ) {
+		return array();
+	}
+	if ( ! isset( $mem[ $slug ] ) ) {
+		$f            = TPCON_DIR . '/incidencia/' . $slug . '.json';
+		$d            = is_readable( $f ) ? json_decode( (string) file_get_contents( $f ), true ) : null;
+		// Regra de amostra (LEIA-ME): pelo menos 2 provas e 100 questões, senão a seção não aparece.
+		$ok           = is_array( $d ) && ( $d['plano'] ?? '' ) === ( $c['plano'] ?? '' ) && count( $d['provas'] ?? array() ) >= 2 && (int) ( $d['questoes'] ?? 0 ) >= 100;
+		$mem[ $slug ] = $ok ? $d : array();
+	}
+	return $mem[ $slug ];
+}
+
+/* Título curto do tópico do edital: até o primeiro ponto ou dois-pontos que deixe pelo menos 12 letras. Tópico que
+ * lista várias leis ("Lei nº 13.869/19 (...). Lei nº 7.492/86 ...") vira "Leis do item N do edital": cortado, ficaria
+ * só o nome da primeira lei, e as questões em geral são das outras. */
+function tpcon_titulo_curto( $t, $cod = '' ) {
+	$t = trim( (string) $t );
+	if ( '' !== $cod && preg_match_all( '/\bLei (?:Federal |Complementar )?n[º°.o]/iu', $t ) >= 2 ) {
+		return 'Leis do item ' . $cod . ' do edital';
+	}
+	if ( preg_match( '/^(.{12,}?)[.:;](\s|$)/u', $t, $m ) ) {
+		$t = $m[1];
+	}
+	return mb_strlen( $t ) > 90 ? rtrim( mb_substr( $t, 0, 88 ) ) . '…' : $t;
+}
+
+function tpcon_provas_anteriores( $c, $plano ) {
+	$inc = tpcon_incidencia( $c );
+	if ( ! $inc || empty( $inc['assuntos'] ) ) {
+		return '';
+	}
+	$np     = count( $inc['provas'] );
+	$nome   = $c['sigla'] . ' ' . $c['cargo'];
+	$discs  = array();
+	foreach ( $plano['disciplinas'] ?? array() as $d ) {
+		$discs[ $d['id'] ] = $d['nome'];
+	}
+	$provas = array();
+	$bancas = array();
+	foreach ( $inc['provas'] as $p ) {
+		$rot      = esc_html( $p['banca'] . ' ' . $p['ano'] ) . ' (' . (int) $p['questoes'] . ' questões)';
+		$provas[] = ! empty( $p['url'] ) ? '<a href="' . esc_url( $p['url'] ) . '" rel="nofollow noopener" target="_blank">' . $rot . '</a>' : $rot;
+		$bancas[ $p['banca'] ] = 1;
+	}
+	$h  = '<section class="tpcon-inc" id="provas-anteriores">';
+	$h .= '<h2>O que mais caiu nas provas anteriores de ' . esc_html( $nome ) . '</h2>';
+	$h .= '<p class="tpcon-sub">Separamos pelos tópicos do edital as <b>' . (int) $inc['questoes'] . ' questões</b> das ' . ( 2 === $np ? 'duas' : $np ) . ' últimas provas deste cargo: ' . tpcon_lista_e( $provas ) . '. '
+		. 'Estes são os tópicos que mais apareceram. Com ' . $np . ' provas, a lista mostra tendência, não garantia: o peso de cada disciplina continua sendo o do edital.'
+		. ( count( $bancas ) > 1 ? ' As provas foram de bancas diferentes (' . esc_html( implode( ' e ', array_keys( $bancas ) ) ) . '), e o "caiu nas ' . $np . '" vale mais que o número sozinho.' : '' ) . '</p>';
+	$h .= '<ol class="tpcon-inc-l">';
+	foreach ( array_slice( $inc['assuntos'], 0, 10 ) as $a ) {
+		list( $did, $cod ) = explode( ':', $a['topico'] . ':' );
+		$det = ! empty( $a['detalhe'] ) ? '<span class="tpcon-inc-det">' . ( 'principalmente' === ( $a['detalhe_tipo'] ?? '' ) ? 'Principalmente: ' : 'Por exemplo: ' ) . esc_html( implode( '; ', array_map( function ( $x ) {
+			return mb_strlen( $x ) > 80 ? rtrim( mb_substr( $x, 0, 78 ) ) . '…' : $x;
+		}, $a['detalhe'] ) ) ) . '</span>' : '';
+		$h  .= '<li><span class="tpcon-inc-n"><b>' . (int) $a['questoes'] . '</b> questões</span><div><p><a href="#d-' . esc_attr( $did ) . '">' . esc_html( tpcon_titulo_curto( $a['titulo'], $cod ) ) . '</a></p>'
+			. '<span class="tpcon-inc-disc">' . esc_html( $discs[ $did ] ?? $a['disciplina'] ) . '</span>'
+			. ( (int) $a['provas'] === $np && $np > 1 ? '<span class="tpcon-chip tpcon-chip--caiu">caiu nas ' . $np . ' provas</span>' : '' ) . $det . '</div></li>';
+	}
+	$h .= '</ol>';
+	$h .= '<p class="tpcon-inc-obs">Na lista do edital verticalizado logo abaixo, o selo <span class="tpcon-chip tpcon-chip--caiu">caiu 2×</span> mostra quantas questões de prova anterior cada tópico teve. '
+		. 'A separação por tópico é automática e conferida por amostra; uma questão que mistura dois assuntos conta só no principal.'
+		. ( ! empty( $inc['nota'] ) ? ' ' . esc_html( $inc['nota'] ) : '' ) . '</p>';
+	$h .= '<p class="tpcon-ctas"><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="provas" href="' . esc_url( tpcon_link_app( $c, 'provas' ) ) . '">Resolver as provas anteriores no app</a></p>';
 	return $h . '</section>';
 }
 
@@ -874,6 +950,8 @@ function tpcon_pagina( $id ) {
 	// Guia
 	$h .= tpcon_guia( $c, $plano, $total );
 	$h .= tpcon_cronograma( $c, $plano );
+	$h .= tpcon_provas_anteriores( $c, $plano );
+	$inc = tpcon_incidencia( $c );
 
 	// Edital verticalizado
 	$h .= '<section class="tpcon-corpo" id="edital"><nav class="tpcon-sum" aria-label="Disciplinas"><h2>Disciplinas</h2><ol>';
@@ -915,7 +993,9 @@ function tpcon_pagina( $id ) {
 			$links = $tema ? '<a href="' . esc_url( tpc_link_tema( $tema ) ) . '" title="' . esc_attr( $tema->post_title ) . '">Ler no caderno →</a>' : '';
 			$links .= $q >= $pr ? '<a href="' . esc_url( tpcon_link_app( $c, 'topico' ) ) . '" data-tpcon-cta="topico">Praticar</a>' : '';
 			$tid    = $d['id'] . ':' . ( '' !== $cod ? $cod : $j );
-			$linhas .= '<li class="tpcon-t" data-id="' . esc_attr( $tid ) . '" data-q="' . ( $q >= $pr ? 1 : 0 ) . '"><span class="tpcon-cod">' . esc_html( $cod ) . '</span><div class="tpcon-tx"><p>' . esc_html( $t['titulo'] ) . '</p><div class="tpcon-tags">' . $chip . $links . '</div></div><div class="tpcon-trq">';
+			$caiu   = ! empty( $inc['topicos'][ $d['id'] . ':' . $cod ] ) ? $inc['topicos'][ $d['id'] . ':' . $cod ] : null;
+			$selo   = $caiu ? '<span class="tpcon-chip tpcon-chip--caiu" title="' . esc_attr( (int) $caiu['q'] . ' ' . ( 1 === (int) $caiu['q'] ? 'questão' : 'questões' ) . ' em ' . (int) $caiu['p'] . ' de ' . count( $inc['provas'] ) . ' provas anteriores' ) . '">caiu ' . (int) $caiu['q'] . '×</span>' : '';
+			$linhas .= '<li class="tpcon-t" data-id="' . esc_attr( $tid ) . '" data-q="' . ( $q >= $pr ? 1 : 0 ) . '"><span class="tpcon-cod">' . esc_html( $cod ) . '</span><div class="tpcon-tx"><p>' . esc_html( $t['titulo'] ) . '</p><div class="tpcon-tags">' . $selo . $chip . $links . '</div></div><div class="tpcon-trq">';
 			foreach ( array( 'T' => 'Teoria', 'Q' => 'Questões', 'R' => 'Revisão' ) as $col => $rot ) {
 				$linhas .= '<input type="checkbox" data-c="' . $col . '" aria-label="' . esc_attr( $rot . ': ' . mb_substr( $t['titulo'], 0, 60 ) ) . '">';
 			}
