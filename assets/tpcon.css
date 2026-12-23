@@ -7,6 +7,7 @@
   --tpcon-ok: #2f7a4f; --tpcon-ok-fundo: #e3f1e8;
   --tpcon-falta: #8a5f0c; --tpcon-falta-fundo: #f7efdc;
   --tpcon-alerta: #a8432f; --tpcon-alerta-fundo: #f8e9e5;
+  --tpcon-caiu: #1f5a85; --tpcon-caiu-fundo: #e5eef6;
   --tpcon-edital: "Source Serif 4", Georgia, "Times New Roman", serif;
   color: var(--tpi-tinta);
   container-type: inline-size;
@@ -88,10 +89,34 @@
 .tpcon .tpcon-banca h3 { font-size: 1.1rem; font-weight: 800; margin: .5rem 0 .4rem; }
 .tpcon .tpcon-banca p { margin: 0 0 .7rem; font-size: 1rem; line-height: 1.6; }
 
+/* O que mais caiu nas provas anteriores (0.74.0; cartões "clean" a pedido do Jonatan, 23/12/2026) */
+.tpcon-inc { padding: .5rem 0 2rem; }
+.tpcon .tpcon-inc > h2 { font-size: 1.45rem; font-weight: 800; margin: 0 0 .35rem; }
+.tpcon-achs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 1.1rem 0 0; }
+@container (min-width: 720px) { .tpcon-achs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tpcon-ach { padding: .2rem 0 0 1rem; border-left: 3px solid var(--tpcon-caiu); }
+.tpcon .tpcon-ach p { margin: 0; font-size: .95rem; line-height: 1.5; color: var(--tpi-suave); }
+.tpcon .tpcon-ach .tpcon-ach-k { font-size: .8rem; font-weight: 800; color: var(--tpcon-caiu); }
+.tpcon .tpcon-ach .tpcon-ach-n { font-size: 2.1rem; font-weight: 800; line-height: 1.1; color: var(--tpi-tinta); margin: .1rem 0 .35rem; }
+.tpcon-ach-n small { font-size: .9rem; font-weight: 700; color: var(--tpi-suave); }
+.tpcon .tpcon-ach a { color: var(--tpi-tinta); font-weight: 700; text-decoration: underline; text-decoration-color: var(--tpi-linha); text-underline-offset: 3px; }
+.tpcon-inc-mais { margin: 1.3rem 0 0; max-width: 48rem; }
+.tpcon-inc-mais summary { cursor: pointer; font-weight: 700; color: var(--tpcon-caiu); }
+.tpcon .tpcon-inc-l { margin: .6rem 0 0; padding: 0; list-style: none; }
+.tpcon .tpcon-inc-l li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: .5rem; padding: .35rem 0; margin: 0; border-bottom: 1px solid var(--tpi-linha); font-size: .93rem; }
+.tpcon-inc-l b { color: var(--tpcon-caiu); text-align: right; }
+.tpcon .tpcon-inc-l a { color: var(--tpi-tinta); text-decoration: none; }
+.tpcon .tpcon-inc-l a:hover { text-decoration: underline; }
+.tpcon-inc-l em { font-style: normal; font-size: .82rem; color: var(--tpi-suave); }
+.tpcon-inc-obs { font-size: .85rem; color: var(--tpi-suave); max-width: 48rem; margin: 1rem 0 0; }
+
 /* Cronograma pronto (0.70.0) */
 .tpcon-crono { padding-bottom: 2rem; }
 .tpcon .tpcon-crono > h2 { font-size: 1.45rem; font-weight: 800; margin: 0 0 .35rem; }
 .tpcon-crono-rolar { overflow-x: auto; max-width: 48rem; }
+.tpcon-comparar { max-width: none; }
+.tpcon-comparar .tpcon-crono-t td { white-space: normal; }
+.tpcon-comparar .tpcon-crono-t td:nth-child(5) { white-space: nowrap; }
 .tpcon-crono-t { border-collapse: collapse; width: 100%; font-size: .95rem; background: #fff; }
 .tpcon-crono-t caption { text-align: left; font-weight: 800; font-size: .9rem; padding: 0 0 .4rem; color: var(--tpi-tinta); }
 .tpcon-crono-t th, .tpcon-crono-t td { border: 1px solid var(--tpi-linha); padding: .45rem .6rem; text-align: left; vertical-align: top; }
@@ -155,6 +180,7 @@
 .tpcon-tags a:hover { text-decoration: underline; }
 .tpcon-chip { display: inline-flex; font-weight: 700; padding: .12rem .5rem; border-radius: 6px; background: var(--tpcon-falta-fundo); color: var(--tpcon-falta); }
 .tpcon-chip--ok { background: var(--tpcon-ok-fundo); color: var(--tpcon-ok); }
+.tpcon-chip--caiu { background: var(--tpcon-caiu-fundo); color: var(--tpcon-caiu); }
 .tpcon-trq { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; text-align: center; }
 .tpcon-trq input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border: 1.5px solid var(--tpi-linha); border-radius: 6px; background: #fff; cursor: pointer; display: grid; place-items: center; margin: 0; }
 .tpcon-trq input:checked { background: var(--tpi-verde); border-color: var(--tpi-verde); }
@@ -245,4 +271,23 @@
   .tpcon-tx > p, .tpcon-grupo p { font-size: 9.5pt; line-height: 1.35; }
   .tpcon-trq input { width: 14px; height: 14px; border: 1px solid #555; border-radius: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .tpcon-trq input:checked { background: #2c5748; border-color: #2c5748; }
+}
+
+/* Lista de editais verticalizados no guia /como-estudar/edital-verticalizado/ (23/12/2026): tabela por área, recolhível */
+.tpcon-ev { margin: 1rem 0 1.5rem; }
+.tpcon-ev-area { border: 1px solid var(--tpi-linha, #dfe5e1); border-radius: 10px; margin: 0 0 .6rem; background: #fff; }
+.tpcon-ev-area > summary { cursor: pointer; padding: .7rem 1rem; font-weight: 800; display: flex; justify-content: space-between; gap: 1rem; }
+.tpcon-ev-n { font-weight: 600; color: var(--tpi-suave); font-size: .9rem; }
+.tpcon-ev-area[open] > summary { border-bottom: 1px solid var(--tpi-linha, #dfe5e1); }
+.tpcon-ev-area .tpcon-crono-rolar { margin: 0; }
+.tpcon-ev-t { font-size: .9rem; }
+.tpcon-ev-t th, .tpcon-ev-t td { border-left: 0; border-right: 0; }
+.tpcon-ev-t tbody th { font-weight: 600; }
+.tpcon-ev-t td:nth-child(4) { white-space: nowrap; text-align: right; }
+.tpcon-ev-t thead th:nth-child(4) { text-align: right; }
+.tpcon-ev-area > summary::-webkit-details-marker { display: none; }
+.tpcon-ev-area > summary { list-style: none; }
+.tpcon-ev-area[open] .tpcon-ev-n span { display: inline-block; transform: rotate(180deg); }
+@media (max-width: 600px) {
+  .tpcon-ev-t th:nth-child(2), .tpcon-ev-t td:nth-child(2) { display: none; }
 }

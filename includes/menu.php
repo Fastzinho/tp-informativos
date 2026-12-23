@@ -22,7 +22,15 @@ defined( 'ABSPATH' ) || exit;
 function tpi_menu_itens() {
 	// [ endereço, rótulo, prioridade ] — prioridade 1 nunca some; 2, 3 e 4 vão para o "Menu" nessa ordem.
 	return array(
-		array( '/concursos/', 'Concursos', 1 ),
+		// 23/12/2026 (Jonatan escolheu no cartão): "Concursos" vira seletor por área. Só Policiais tem página própria;
+		// as outras áreas levam ao trecho delas no hub. A lista acompanha tpcon_areas() (includes/concursos.php).
+		array( '/concursos/', 'Concursos', 1, array(
+			array( '/concursos/', 'Todos os concursos' ),
+			array( '/concursos/policiais/', 'Policiais' ),
+			array( '/concursos/#tribunais', 'Tribunais e MP' ),
+			array( '/concursos/#carreiras-juridicas', 'Carreiras jurídicas' ),
+			array( '/concursos/#medicina', 'Medicina' ),
+		) ),
 		array( '/informativos/', 'Informativos', 2 ),
 		array( '/cadernos/', 'Cadernos', 2 ),
 		// 0.7x (21/12/2026, pedido do Jonatan): "Lei seca" vira seletor expansível com as Novidades legislativas.
@@ -91,7 +99,7 @@ function tpi_menu_css() {
 		. '.tp-nav-painel{position:absolute;right:0;top:calc(100% + 8px);z-index:50;min-width:220px;display:flex;flex-direction:column;padding:6px;background:#fff;border:1px solid #e2e8e1;border-radius:14px;box-shadow:0 18px 40px -18px #263c3555}'
 		. '.tp-nav-painel .tp-nav-link{padding:12px 14px;box-shadow:none}'
 		. '.tp-nav-painel .tp-nav-link[aria-current]{background:#edf3ed}'
-		. '.tp-m2,.tp-m3,.tp-m4{display:none}'
+		. '.tp-m1,.tp-m2,.tp-m3,.tp-m4{display:none}' // tp-m1: seletor de prioridade 1 (Concursos) nunca sai da barra
 		. '.tp-nav-grupo{position:relative}'
 		. '.tp-nav-grupo summary{display:flex;align-items:center;gap:4px;cursor:pointer;list-style:none;user-select:none}'
 		. '.tp-nav-grupo summary::-webkit-details-marker{display:none}'

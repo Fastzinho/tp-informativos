@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.73.0
+ * Version:           0.74.0
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.73.0' );
+define( 'TPI_VERSION', '0.74.0' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -1311,7 +1311,24 @@ function tpi_kit_form_html( $origem ) {
 		. '<button type="submit" class="tpi-btn">Quero receber</button></div>'
 		. ( 'reach' === $prov ? '<div class="tpi-nl-isca" aria-hidden="true"><label>Não preencha<input type="text" name="site" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="origem" value="' . esc_attr( $origem ) . '">' : '' )
 		. '<p class="tpi-nl-aviso">Você vai receber um e-mail para confirmar a inscrição. Dá para sair a qualquer momento. Veja a <a href="' . esc_url( home_url( '/privacidade/' ) ) . '">política de privacidade</a>.</p>'
+		. '<template class="tpi-nl-ok-modelo">' . tpi_nl_confirmacao_html( true ) . '</template>'
 		. '</form>';
+}
+
+/* 0.74.0 (23/12/2026): só 2 de 5 inscritos reais tinham confirmado a dupla confirmação. Depois do cadastro, o formulário
+   vira um cartão "Falta 1 passo" com o remetente, o assunto exato do e-mail do Reach e onde procurar (Spam/Promoções).
+   O mesmo HTML serve ao JS (dentro de <template>, com o e-mail digitado em [data-tpi-nl-email]) e à /newsletter/?inscricao=ok
+   (sem JS). Se o assunto mudar no Reach (Configurações > Configurações de assinatura), troque o filtro tpi_nl_assunto. */
+function tpi_nl_confirmacao_html( $com_js ) {
+	$assunto = apply_filters( 'tpi_nl_assunto', 'Confirme sua inscrição nos informativos do STF e STJ' );
+	$para    = $com_js ? 'para <strong data-tpi-nl-email></strong> ' : '';
+	return '<div class="tpi-nl-ok" role="status" tabindex="-1">'
+		. '<p class="tpi-nl-ok__passo">Falta 1 passo</p>'
+		. '<p class="tpi-nl-ok__titulo">Confirme no seu e-mail</p>'
+		. '<p>Enviamos ' . $para . 'um e-mail de <strong>Tchau Pobreza</strong> (newsletter@tchaupobreza.com.br) com o assunto <strong>“' . esc_html( $assunto ) . '”</strong>. Clique no botão dele para ativar a inscrição.</p>'
+		. '<p class="tpi-nl-ok__dica">Não chegou em 2 minutos? Procure no <strong>Spam</strong> ou na aba <strong>Promoções</strong>. Sem a confirmação, a newsletter não é enviada.</p>'
+		. ( $com_js ? '<p class="tpi-nl-ok__acoes"><a class="tpi-nl-ok__webmail" href="#" target="_blank" rel="noopener" hidden></a><button type="button" class="tpi-nl-ok__corrigir">Digitei o e-mail errado</button></p>' : '' )
+		. '</div>';
 }
 
 add_action( 'rest_api_init', function () {
@@ -1382,7 +1399,7 @@ add_shortcode( 'tp_newsletter', function () {
 	$form = tpi_kit_form_html( 'pagina' );
 	$q    = isset( $_GET['inscricao'] ) ? sanitize_key( wp_unslash( $_GET['inscricao'] ) ) : '';
 	if ( 'ok' === $q ) {
-		$form = '<p class="tpi-nl-status" role="status">Quase lá! Enviamos um e-mail de confirmação de newsletter@tchaupobreza.com.br. Clique no botão dele para ativar a inscrição. Ele chega em poucos segundos; se não aparecer, olhe as abas Promoções e Spam.</p>';
+		$form = tpi_nl_confirmacao_html( false );
 	} elseif ( 'erro' === $q ) {
 		$form = '<p class="tpi-nl-status" role="status">Não deu certo. Confira o e-mail e tente de novo.</p>' . $form;
 	}

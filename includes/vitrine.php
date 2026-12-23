@@ -506,7 +506,7 @@ function tpv_eh_hub() {
 		return false;
 	}
 	$c = (string) get_post_field( 'post_content', get_queried_object_id() );
-	return has_shortcode( $c, 'tp_como_estudar' ) || has_shortcode( $c, 'tp_concursos' ); // 0.31.0: /concursos/ também
+	return has_shortcode( $c, 'tp_como_estudar' ) || has_shortcode( $c, 'tp_concursos' ) || has_shortcode( $c, 'tp_concursos_area' ); // 0.31.0: /concursos/ também; 23/12/2026: páginas de área
 }
 // O título do tema sai: o H1 é impresso dentro do hero.
 add_filter( 'render_block_core/post-title', function ( $html, $block ) {

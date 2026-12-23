@@ -110,6 +110,27 @@ function tpcon_plano( $id ) {
 	return $mem[ $id ] = $p;
 }
 
+/* 23/12/2026 (Jonatan: "a gente ganha cliques com edital verticalizado de PC-MG que ainda não saiu"): página com o
+ * edital completo transcrito aqui, sem plano do app ligado a ele (Receita 2026, MP-PE, TRT-23). O campo "edital_local"
+ * aponta para concursos/editais/<arquivo>.json, no mesmo formato do concursos.json do app (disciplinas, grupos, tópicos),
+ * com questões zeradas. A página esconde os selos de questões e diz, no texto de "app_texto", o que o app cobre.
+ * Quando o plano do app passar a ter este edital, tire "edital_local" e a página volta a ler o app. */
+function tpcon_sem_app( $c ) {
+	return ! empty( $c['edital_local'] );
+}
+function tpcon_plano_c( $c ) {
+	if ( ! tpcon_sem_app( $c ) ) {
+		return tpcon_plano( $c['plano'] ?? '' );
+	}
+	static $mem = array();
+	$f = TPCON_DIR . '/editais/' . basename( (string) $c['edital_local'] ) . '.json';
+	if ( ! isset( $mem[ $f ] ) ) {
+		$p          = json_decode( (string) @file_get_contents( $f ), true );
+		$mem[ $f ]  = is_array( $p ) ? array_merge( $p, array( 'gerado' => '', 'pronto' => 3 ) ) : array();
+	}
+	return $mem[ $f ];
+}
+
 function tpcon_cobertura( $plano, $sem_peso_zero = false ) {
 	$total = 0;
 	$com   = 0;
@@ -128,7 +149,8 @@ function tpcon_cobertura( $plano, $sem_peso_zero = false ) {
 
 function tpcon_indexavel( $id ) {
 	$d     = tpcon_dados( $id );
-	if ( tpcon_excecao_index( $d ) ) {
+	// 23/12/2026: edital completo transcrito com guia próprio indexa mesmo sem questões no app (a busca quer o edital verticalizado).
+	if ( tpcon_excecao_index( $d ) || ( tpcon_sem_app( $d ) && tpcon_plano_c( $d ) ) ) {
 		return true;
 	}
 	$plano = tpcon_plano( $d['plano'] ?? '' );
@@ -207,6 +229,13 @@ function tpcon_titulo( $c ) {
 /* Campo referencia (09/12/2026): cargo sem edital próprio nem anterior (ex.: PC-TO Oficial Investigador, cargo criado em 2025).
  * "referencia" diz em qual edital de outro órgão a página se apoia ("edital da PC-PE 2026 (Cebraspe)");
  * troca os textos de "último edital" e marca o título como pré-edital. Sai do JSON no dia do edital. */
+/* Campo lista_previsao (23/12/2026): o edital saiu, mas o plano do app ainda é o da previsão (PC-TO Oficial Investigador).
+ * A ficha já segue o edital oficial; o texto do campo avisa, no topo da ficha, que a lista de tópicos ainda é a da previsão,
+ * e a linha de fontes deixa de dizer "transcrito do edital oficial". Tirar o campo quando o plano for refeito pelo edital. */
+function tpcon_lista_previsao( $c ) {
+	return ! empty( $c['lista_previsao'] ) ? (string) $c['lista_previsao'] : '';
+}
+
 function tpcon_referencia( $c ) {
 	return ( empty( $c['ano'] ) && ! empty( $c['referencia'] ) ) ? (string) $c['referencia'] : '';
 }
@@ -218,7 +247,7 @@ function tpcon_titulo_seo( $c ) {
 
 function tpcon_sincroniza( $arquivo ) {
 	$c = json_decode( (string) file_get_contents( $arquivo ), true );
-	if ( ! is_array( $c ) || empty( $c['slug'] ) || empty( $c['plano'] ) || empty( $c['sigla'] ) || empty( $c['cargo'] ) ) {
+	if ( ! is_array( $c ) || empty( $c['slug'] ) || ( empty( $c['plano'] ) && empty( $c['edital_local'] ) ) || empty( $c['sigla'] ) || empty( $c['cargo'] ) ) {
 		return '';
 	}
 	$slug   = sanitize_title( $c['slug'] );
@@ -332,6 +361,9 @@ add_filter( 'rank_math/sitemap/entry', function ( $url, $tipo, $obj ) {
 /* 0.18.6: sem utm_* (link interno com UTM abre sessão nova no GA e apaga a origem real, como Google).
  * O botão clicado vai no evento concurso_cta (tpcon.js); a origem do aluno é gravada na própria página do concurso. */
 function tpcon_link_app( $c, $onde ) {
+	if ( empty( $c['plano'] ) ) { // sem plano no app (MP-PE, TRT-23): leva à escolha de concurso
+		return add_query_arg( array( 'pagina' => 'concursos' ), home_url( '/estudar/' ) );
+	}
 	return add_query_arg(
 		array(
 			'plano' => $c['plano'],
@@ -530,11 +562,11 @@ function tpcon_guia( $c, $plano, $total ) {
 			$fracas[] = '<b>' . esc_html( $d['nome'] ) . '</b>';
 		}
 	}
-	$lacuna = 'medicina' === tpcon_area( $c )
+	$lacuna = tpcon_sem_app( $c ) ? wp_kses_post( (string) ( $c['app_texto'] ?? '' ) ) : ( 'medicina' === tpcon_area( $c )
 		? 'As questões do app vêm da prova oficial do Enamed 2026 (gabarito definitivo do Inep) e cobrem as 7 áreas. Os 21 conteúdos transversais da matriz não têm questões próprias: eles caem dentro das áreas. A teoria fica no Caderno de Medicina do site.'
 		: ( $fracas
 		? 'No app, ainda há poucas questões de ' . tpcon_lista_e( $fracas ) . '. Para essas, estude pela teoria e use os tópicos abaixo como roteiro. No app, o painel do plano tem o botão “Pedir este tópico”.'
-		: 'Todas as disciplinas da objetiva já têm questões no app, então dá para estudar cada tópico com teoria e questões no mesmo dia.' );
+		: 'Todas as disciplinas da objetiva já têm questões no app, então dá para estudar cada tópico com teoria e questões no mesmo dia.' ) );
 	$passos = array(
 		array( 'Tempo', 'Quanto estudar por semana', $tempo ),
 		array( 'Ordem', 'Por onde começar', $ordem ),
@@ -735,7 +767,7 @@ function tpcon_cronograma( $c, $plano ) {
 	$estudo  = $r['total_h'] - $r['rev_h'];
 	$precisa = (int) ceil( $top_sem * $r['total_h'] / max( $estudo, 1 ) );
 	if ( $precisa > $r['total_h'] ) {
-		$h .= '<p class="tpcon-crono-alerta">Com ' . $r['total_h'] . ' horas por semana, sobra menos de 1 hora para cada tópico novo. Para ver todos com calma ' . ( $r['com_data'] ? 'até a prova' : 'em ' . $r['W'] . ' semanas' ) . ', a conta pede cerca de <b>' . $precisa . ' horas por semana</b>. Sem esse tempo, comece pelos tópicos que mais caem.</p>';
+		$h .= '<p class="tpcon-crono-alerta">Com ' . $r['total_h'] . ' horas por semana, sobra menos de 1 hora para cada tópico novo. Para ver todos com calma ' . ( $r['com_data'] ? 'até a prova' : 'em ' . $r['W'] . ' semanas' ) . ', a conta pede cerca de <b>' . $precisa . ' horas por semana</b>. Sem esse tempo, comece pelos tópicos que mais caem' . ( tpcon_incidencia( $c ) ? ' (veja <a href="#provas-anteriores">o que mais caiu nas provas anteriores</a>)' : '' ) . '.</p>';
 	}
 	if ( ! empty( $c['pesos_nota'] ) ) {
 		$h .= '<p class="tpcon-pesos-nota">Os pesos por disciplina são estimados, porque o edital só dá o peso por bloco.</p>';
@@ -746,6 +778,96 @@ function tpcon_cronograma( $c, $plano ) {
 		: '';
 	$h .= '<p class="tpcon-ctas"><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="cronograma" href="' . esc_url( tpcon_link_app( $c, 'cronograma' ) ) . '">Seguir este cronograma no app</a>' . $gerador . '</p>';
 	$h .= '<p class="tpcon-crono-obs">Estuda mais ou menos horas? As proporções continuam valendo: com 28 horas por semana, dobre cada linha. O gerador monta a semana dia a dia e a lista de tópicos de cada semana com as suas horas. No app, o Estudo inteligente refaz a conta sozinho quando você perde um dia.</p>';
+	return $h . '</section>';
+}
+
+/* ---------------------------------------------------------------------------
+ * O que mais caiu nas provas anteriores (0.74.0, pedido do Jonatan em 23/12/2026)
+ * Dados em concursos/incidencia/<slug>.json (só contagens; o texto das provas não entra no repositório público).
+ * Gerados fora daqui pelo script de incidência (raio-x, ver concursos/LEIA-ME.md). Sem o arquivo, nada aparece.
+ * ------------------------------------------------------------------------- */
+function tpcon_incidencia( $c ) {
+	static $mem = array();
+	$slug = (string) ( $c['slug'] ?? '' );
+	if ( '' === $slug || ! preg_match( '/^[a-z0-9-]+$/', $slug ) ) {
+		return array();
+	}
+	if ( ! isset( $mem[ $slug ] ) ) {
+		$f            = TPCON_DIR . '/incidencia/' . $slug . '.json';
+		$d            = is_readable( $f ) ? json_decode( (string) file_get_contents( $f ), true ) : null;
+		// Regra de amostra (LEIA-ME): pelo menos 2 provas e 100 questões, senão a seção não aparece.
+		$ok           = is_array( $d ) && ( $d['plano'] ?? '' ) === ( $c['plano'] ?? '' ) && count( $d['provas'] ?? array() ) >= 2 && (int) ( $d['questoes'] ?? 0 ) >= 100;
+		$mem[ $slug ] = $ok ? $d : array();
+	}
+	return $mem[ $slug ];
+}
+
+/* Título curto do tópico do edital: até o primeiro ponto ou dois-pontos que deixe pelo menos 12 letras. Tópico que
+ * lista várias leis ("Lei nº 13.869/19 (...). Lei nº 7.492/86 ...") vira "Leis do item N do edital": cortado, ficaria
+ * só o nome da primeira lei, e as questões em geral são das outras. */
+function tpcon_titulo_curto( $t, $cod = '' ) {
+	$t = trim( (string) $t );
+	if ( '' !== $cod && preg_match_all( '/\bLei (?:Federal |Complementar )?n[º°.o]/iu', $t ) >= 2 ) {
+		return 'Leis do item ' . $cod . ' do edital';
+	}
+	if ( preg_match( '/^(.{12,}?)[.:;](\s|$)/u', $t, $m ) ) {
+		$t = $m[1];
+	}
+	return mb_strlen( $t ) > 90 ? rtrim( mb_substr( $t, 0, 88 ) ) . '…' : $t;
+}
+
+function tpcon_provas_anteriores( $c, $plano ) {
+	$inc = tpcon_incidencia( $c );
+	if ( ! $inc || empty( $inc['assuntos'] ) ) {
+		return '';
+	}
+	$np     = count( $inc['provas'] );
+	$ach    = $inc['achados'] ?? array();
+	$discs  = array();
+	foreach ( $plano['disciplinas'] ?? array() as $d ) {
+		$discs[ $d['id'] ] = $d['nome'];
+	}
+	$provas = array();
+	$bancas = array();
+	foreach ( $inc['provas'] as $p ) {
+		$rot      = esc_html( $p['banca'] . ' ' . $p['ano'] );
+		$provas[] = ! empty( $p['url'] ) ? '<a href="' . esc_url( $p['url'] ) . '" rel="nofollow noopener" target="_blank">' . $rot . '</a>' : $rot;
+		$bancas[ $p['banca'] ] = 1;
+	}
+	$ancora = function ( $topico ) {
+		return '#d-' . esc_attr( explode( ':', $topico . ':' )[0] );
+	};
+	$cards = '';
+	if ( ! empty( $ach['banca'] ) ) {
+		$b      = $ach['banca'];
+		$cards .= '<div class="tpcon-ach"><p class="tpcon-ach-k">Na banca</p><p class="tpcon-ach-n">' . (int) $b['com'] . ' <small>de ' . (int) $b['provas'] . ' provas</small></p>'
+			. '<p>Das ' . (int) $b['provas'] . ' ' . esc_html( $b['rotulo'] ) . ' (' . (int) $b['de'] . ' a ' . (int) $b['ate'] . '), ' . (int) $b['com'] . ' cobraram <a href="' . $ancora( $b['topico'] ) . '">' . esc_html( $b['titulo'] ) . '</a>.</p></div>';
+	}
+	if ( ! empty( $ach['cargo'] ) ) {
+		$k      = $ach['cargo'];
+		$cards .= '<div class="tpcon-ach"><p class="tpcon-ach-k">No cargo</p><p class="tpcon-ach-n">' . (int) $k['questoes'] . ' <small>questões</small></p>'
+			. '<p><a href="' . $ancora( $k['topico'] ) . '">' . esc_html( $k['titulo'] ) . '</a> ' . ( (int) $k['provas'] === $np && $np > 1 ? 'caiu nas ' . $np . ' últimas provas' : 'caiu ' . (int) $k['questoes'] . ' vezes nas ' . $np . ' últimas provas' ) . ' de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ' (' . tpcon_lista_e( $provas ) . ').</p></div>';
+	}
+	if ( ! empty( $ach['geral'] ) ) {
+		$g      = $ach['geral'];
+		$cards .= '<div class="tpcon-ach"><p class="tpcon-ach-k">No edital</p><p class="tpcon-ach-n">' . (int) $g['metade'] . ' <small>tópicos</small></p>'
+			. '<p>renderam metade das ' . (int) $inc['questoes'] . ' questões. Dos ' . (int) $g['topicos'] . ' tópicos do edital, ' . (int) $g['caidos'] . ' caíram pelo menos uma vez.</p></div>';
+	}
+	$h  = '<section class="tpcon-inc" id="provas-anteriores">';
+	$h .= '<h2>O que mais caiu nas provas anteriores</h2>';
+	$h .= '<p class="tpcon-sub">' . (int) $inc['questoes'] . ' questões das ' . ( 2 === $np ? 'duas' : $np ) . ' últimas provas de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ', separadas pelos tópicos deste edital'
+		. ( ! empty( $ach['banca'] ) ? ', mais ' . (int) $ach['banca']['provas'] . ' provas da ' . esc_html( $ach['banca']['banca'] ) . ' em cargos parecidos' : '' ) . '.</p>';
+	$h .= $cards ? '<div class="tpcon-achs">' . $cards . '</div>' : '';
+	$h .= '<details class="tpcon-inc-mais"><summary>Ver os ' . min( 10, count( $inc['assuntos'] ) ) . ' tópicos que mais caíram</summary><ol class="tpcon-inc-l">';
+	foreach ( array_slice( $inc['assuntos'], 0, 10 ) as $a ) {
+		list( $did, $cod ) = explode( ':', $a['topico'] . ':' );
+		$h .= '<li><b>' . (int) $a['questoes'] . '</b><span><a href="#d-' . esc_attr( $did ) . '">' . esc_html( tpcon_titulo_curto( $a['titulo'], $cod ) ) . '</a> <em>' . esc_html( $discs[ $did ] ?? $a['disciplina'] ) . ( (int) $a['provas'] === $np && $np > 1 ? ' · nas ' . $np . ' provas' : '' ) . '</em></span></li>';
+	}
+	$h .= '</ol></details>';
+	$h .= '<p class="tpcon-inc-obs">Tendência, não garantia: com ' . $np . ' provas' . ( count( $bancas ) > 1 ? ' de bancas diferentes (' . esc_html( implode( ' e ', array_keys( $bancas ) ) ) . ')' : '' ) . ', o peso de cada disciplina continua sendo o do edital. '
+		. 'A separação por tópico é automática e conferida à mão nos destaques. No edital acima, o selo <span class="tpcon-chip tpcon-chip--caiu">caiu 2×</span> mostra quantas questões de prova anterior cada tópico teve. '
+		. '<a data-tpcon-cta="provas" href="' . esc_url( tpcon_link_app( $c, 'provas' ) ) . '">Resolver as provas anteriores no app →</a>'
+		. ( ! empty( $inc['nota'] ) ? ' ' . esc_html( $inc['nota'] ) : '' ) . '</p>';
 	return $h . '</section>';
 }
 
@@ -782,15 +904,18 @@ function tpcon_outros_cargos( $id, $c ) {
 			$irmaos[] = '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( 'Guia de estudos ' . $sigla . ': ' . ( $d['cargo'] ?? '' ) ) . '</a></li>';
 		}
 	}
+	if ( empty( $c['plano'] ) && ! $irmaos ) {
+		return ''; // órgão ainda sem plano no app (MP-PE, TRT-23): não há cargos para mostrar
+	}
 	$app = add_query_arg( array( 'orgao' => tpcon_slug_orgao( $sigla ) ), home_url( '/estudar/' ) );
 	return '<section class="tpcon-outros" aria-labelledby="outros-cargos"><h2 id="outros-cargos">Outros cargos · ' . esc_html( $sigla ) . '</h2>'
 		. ( $irmaos ? '<ul>' . implode( '', $irmaos ) . '</ul>' : '' )
-		. '<p><a class="tpcon-btn" data-tpcon-cta="orgao" href="' . esc_url( $app ) . '">Ver todos os cargos (' . esc_html( $sigla ) . ') no app <span aria-hidden="true">→</span></a></p></section>';
+		. ( empty( $c['plano'] ) ? '' : '<p><a class="tpcon-btn" data-tpcon-cta="orgao" href="' . esc_url( $app ) . '">Ver todos os cargos (' . esc_html( $sigla ) . ') no app <span aria-hidden="true">→</span></a></p>' ) . '</section>';
 }
 
 function tpcon_pagina( $id ) {
 	$c     = tpcon_dados( $id );
-	$plano = tpcon_plano( $c['plano'] ?? '' );
+	$plano = tpcon_plano_c( $c );
 	if ( ! $c || ! $plano ) {
 		return '<p>O edital deste concurso ainda está sendo preparado.</p>';
 	}
@@ -808,7 +933,7 @@ function tpcon_pagina( $id ) {
 	$h .= '<h1 class="tpcon-h1">' . str_replace( esc_html( $c['sigla'] ), '<span class="tpcon-nw">' . esc_html( $c['sigla'] ) . '</span>', esc_html( tpcon_titulo( $c ) ) ) . '<small>' . esc_html( $c['orgao'] ) . '</small></h1>';
 	$h .= 'medicina' === tpcon_area( $c )
 		? '<p class="tpcon-lede">Por onde começar, um cronograma pronto com as horas de cada área por semana e os <b>' . (int) $total . '</b> tópicos da matriz oficial em checklist, para marcar o que você já estudou, praticou e revisou. Cada área mostra quantas questões o app tem. A lista também sai em PDF e em planilha.</p>'
-		: '<p class="tpcon-lede">Por onde começar, um cronograma pronto com as horas de cada disciplina por semana até a prova e os <b>' . (int) $total . '</b> tópicos do edital em checklist, para marcar o que você já estudou, praticou e revisou. Cada tópico mostra quantas questões o app tem e qual caderno explica o assunto. A lista também sai em PDF e em planilha.</p>';
+		: '<p class="tpcon-lede">Por onde começar, um cronograma pronto com as horas de cada disciplina por semana até a prova e os <b>' . (int) $total . '</b> tópicos do edital em checklist, para marcar o que você já estudou, praticou e revisou. ' . ( tpcon_sem_app( $c ) ? 'Quando há, cada tópico leva ao caderno que explica o assunto.' : 'Cada tópico mostra quantas questões o app tem e qual caderno explica o assunto.' ) . ' A lista também sai em PDF e em planilha.</p>';
 	$h .= tpi_byline( array( array( 'conferido no edital em', $conf ) ) );
 	$h .= '<p class="tpcon-ctas"><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="topo" href="' . esc_url( $app ) . '">Estudar por este edital</a><a class="tpcon-btn" href="#como-estudar">Como estudar</a><a class="tpcon-btn" href="#baixar">Baixar PDF ou planilha</a></p>';
 	// 0.38.1: a situação do próximo concurso fica na coluna da esquerda, embaixo dos botões. Na ficha, ela
@@ -825,7 +950,9 @@ function tpcon_pagina( $id ) {
 	$h .= $prox . '</div>';
 	// Ficha
 	$h .= '<aside class="tpcon-ficha" aria-label="Dados do edital"><header><h2>Ficha do edital</h2><span>conferida em ' . esc_html( tpi_data_br( $conf ) ) . '</span></header>';
-	if ( tpcon_referencia( $c ) ) {
+	if ( tpcon_lista_previsao( $c ) ) {
+		$h .= '<p class="tpcon-anterior">' . esc_html( tpcon_lista_previsao( $c ) ) . '</p>';
+	} elseif ( tpcon_referencia( $c ) ) {
 		$h .= '<p class="tpcon-anterior">Ainda não há edital da ' . esc_html( $c['sigla'] ) . '. Esta página usa como base provável o ' . esc_html( tpcon_referencia( $c ) ) . '. Quando o edital sair, esta mesma página passa a seguir o oficial.</p>';
 	} elseif ( ! empty( $c['edital_anterior'] ) ) {
 		$h .= '<p class="tpcon-anterior">Ainda não há edital novo. Esta página segue o último edital (' . esc_html( $c['edital_anterior'] ) . '), que costuma servir de base para o próximo.</p>';
@@ -845,10 +972,12 @@ function tpcon_pagina( $id ) {
 	// Resumo: progresso + peso
 	$soma = tpcon_soma_pesos( $discs );
 	$h   .= '<section class="tpcon-resumo"><div class="tpcon-painel"><h2>Seu progresso neste edital</h2><div class="tpcon-prog" aria-live="polite"></div>'
-		. ( 'medicina' === tpcon_area( $c ) && ! $com
+		. ( tpcon_sem_app( $c )
+			? '<p class="tpcon-cob">' . wp_kses_post( (string) ( $c['app_texto'] ?? '' ) ) . '</p>'
+			: ( 'medicina' === tpcon_area( $c ) && ! $com
 			? '<p class="tpcon-cob">O app ainda não tem questões de medicina. O plano já organiza o cronograma pelo peso de cada área e marca o que você estudou.</p>'
-			: '<p class="tpcon-cob"><b>' . $com . ' de ' . $total . '</b> tópicos já têm questões no app (' . number_format_i18n( (int) ( $plano['questoes'] ?? 0 ) ) . ' questões).</p>' )
-		. '<div class="tpcon-bar"><i style="width:' . esc_attr( round( $com / max( $total, 1 ) * 100, 1 ) ) . '%"></i></div></div>';
+			: '<p class="tpcon-cob"><b>' . $com . ' de ' . $total . '</b> tópicos já têm questões no app (' . number_format_i18n( (int) ( $plano['questoes'] ?? 0 ) ) . ' questões).</p>' ) )
+		. ( tpcon_sem_app( $c ) ? '' : '<div class="tpcon-bar"><i style="width:' . esc_attr( round( $com / max( $total, 1 ) * 100, 1 ) ) . '%"></i></div>' ) . '</div>';
 	$h   .= '<div class="tpcon-painel"><h2>Peso de cada disciplina na prova</h2><div class="tpcon-pesos" role="img" aria-label="Peso de cada disciplina na prova">';
 	foreach ( $discs as $i => $d ) {
 		if ( (float) $d['peso'] > 0 ) {
@@ -861,9 +990,9 @@ function tpcon_pagina( $id ) {
 	}
 	$h .= '</ul>' . ( ! empty( $c['pesos_nota'] ) ? '<p class="tpcon-pesos-nota">' . esc_html( $c['pesos_nota'] ) . '</p>' : '' ) . '</div></section>';
 
-	// Guia
-	$h .= tpcon_guia( $c, $plano, $total );
-	$h .= tpcon_cronograma( $c, $plano );
+	// 23/12/2026 (Jonatan: "o edital verticalizado demora muito pra chegar"): o edital, que é o que se busca, vem logo
+	// depois do resumo; provas anteriores, guia e cronograma vêm depois dele.
+	$inc = tpcon_incidencia( $c );
 
 	// Edital verticalizado
 	$h .= '<section class="tpcon-corpo" id="edital"><nav class="tpcon-sum" aria-label="Disciplinas"><h2>Disciplinas</h2><ol>';
@@ -873,7 +1002,7 @@ function tpcon_pagina( $id ) {
 	$h .= '</ol></nav><div class="tpcon-lista">';
 	$h .= '<h2>' . ( 'medicina' === tpcon_area( $c ) ? 'Matriz do ' . esc_html( $c['sigla'] ) . ' em checklist' : 'Edital verticalizado ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) ) . '</h2>';
 	$h .= '<p class="tpcon-so-impressao">' . esc_html( tpcon_titulo( $c ) . ' · ' . $c['edital'] ) . ' · ' . esc_html( preg_replace( '#^https?://#', '', get_permalink( $id ) ) ) . '</p>';
-	$h .= '<p class="tpcon-sub">Marque <b>T</b> quando estudar a teoria, <b>Q</b> quando resolver questões e <b>R</b> quando revisar. O texto de cada tópico é o do edital. Quer montar o seu do zero? Veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">Edital verticalizado: o que é e como fazer o seu</a>.</p>';
+	$h .= '<p class="tpcon-sub">Marque <b>T</b> quando estudar a teoria, <b>Q</b> quando resolver questões e <b>R</b> quando revisar. O texto de cada tópico é o do edital.' . ( $inc ? ' O selo <span class="tpcon-chip tpcon-chip--caiu">caiu 2×</span> conta as questões de <a href="#provas-anteriores">provas anteriores</a> no tópico.' : '' ) . ' Quer montar o seu do zero? Veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">Edital verticalizado: o que é e como fazer o seu</a>.</p>';
 	// 0.50.0: os botões dependem do tpcon.js (ficam escondidos sem JS; o Ctrl+P continua imprimindo só a lista).
 	$h .= '<div class="tpcon-baixar" id="baixar" hidden><p class="tpcon-baixar-t"><b>Baixar este edital verticalizado</b> com as suas marcações T, Q e R deste aparelho:</p>'
 		. '<div class="tpcon-baixar-b"><button type="button" class="tpcon-btn" data-tpcon-baixar="pdf" hidden>Imprimir ou salvar em PDF</button>'
@@ -900,12 +1029,14 @@ function tpcon_pagina( $id ) {
 			if ( $tema ) {
 				$conta[ $tema->post_parent ] = ( $conta[ $tema->post_parent ] ?? 0 ) + 1;
 			}
-			$chip  = ( 'medicina' === tpcon_area( $c ) && ! $q ) ? '' : ( $q >= $pr ? '<span class="tpcon-chip tpcon-chip--ok">' . $q . ' questões no app</span>'
+			$chip  = ( ( 'medicina' === tpcon_area( $c ) || tpcon_sem_app( $c ) ) && ! $q ) ? '' : ( $q >= $pr ? '<span class="tpcon-chip tpcon-chip--ok">' . $q . ' questões no app</span>'
 				: ( $q > 0 ? '<span class="tpcon-chip">' . $q . ' ' . ( 1 === $q ? 'questão' : 'questões' ) . ', ainda pouco</span>' : '<span class="tpcon-chip">Ainda sem questões</span>' ) );
 			$links = $tema ? '<a href="' . esc_url( tpc_link_tema( $tema ) ) . '" title="' . esc_attr( $tema->post_title ) . '">Ler no caderno →</a>' : '';
 			$links .= $q >= $pr ? '<a href="' . esc_url( tpcon_link_app( $c, 'topico' ) ) . '" data-tpcon-cta="topico">Praticar</a>' : '';
 			$tid    = $d['id'] . ':' . ( '' !== $cod ? $cod : $j );
-			$linhas .= '<li class="tpcon-t" data-id="' . esc_attr( $tid ) . '" data-q="' . ( $q >= $pr ? 1 : 0 ) . '"><span class="tpcon-cod">' . esc_html( $cod ) . '</span><div class="tpcon-tx"><p>' . esc_html( $t['titulo'] ) . '</p><div class="tpcon-tags">' . $chip . $links . '</div></div><div class="tpcon-trq">';
+			$caiu   = ! empty( $inc['topicos'][ $d['id'] . ':' . $cod ] ) ? $inc['topicos'][ $d['id'] . ':' . $cod ] : null;
+			$selo   = $caiu ? '<span class="tpcon-chip tpcon-chip--caiu" title="' . esc_attr( (int) $caiu['q'] . ' ' . ( 1 === (int) $caiu['q'] ? 'questão' : 'questões' ) . ' em ' . (int) $caiu['p'] . ' de ' . count( $inc['provas'] ) . ' provas anteriores' ) . '">caiu ' . (int) $caiu['q'] . '×</span>' : '';
+			$linhas .= '<li class="tpcon-t" data-id="' . esc_attr( $tid ) . '" data-q="' . ( $q >= $pr ? 1 : 0 ) . '"><span class="tpcon-cod">' . esc_html( $cod ) . '</span><div class="tpcon-tx"><p>' . esc_html( $t['titulo'] ) . '</p><div class="tpcon-tags">' . $selo . $chip . $links . '</div></div><div class="tpcon-trq">';
 			foreach ( array( 'T' => 'Teoria', 'Q' => 'Questões', 'R' => 'Revisão' ) as $col => $rot ) {
 				$linhas .= '<input type="checkbox" data-c="' . $col . '" aria-label="' . esc_attr( $rot . ': ' . mb_substr( $t['titulo'], 0, 60 ) ) . '">';
 			}
@@ -916,19 +1047,24 @@ function tpcon_pagina( $id ) {
 		$cad_id   = $cads ? $cads[0]->ID : ( $conta ? (int) array_key_first( $conta ) : 0 );
 		$cad_link = $cad_id ? '<a href="' . esc_url( get_permalink( $cad_id ) ) . '">' . esc_html( get_the_title( $cad_id ) ) . ' →</a>' : '';
 		$h       .= '<details class="tpcon-disc" id="d-' . esc_attr( $d['id'] ) . '"' . ( $i < $abrir ? ' open' : '' ) . '><summary><h3>' . esc_html( $d['nome'] ) . '</h3><span class="tpcon-mini"><i data-tpcon-barra="' . esc_attr( $d['id'] ) . '"></i></span>'
-			. '<span class="tpcon-meta"><span>' . $n . ' tópicos</span><span>' . ( (float) $d['peso'] > 0 ? ( ! empty( $c['pesos_nota'] ) ? 'cerca de ' : 'peso ' ) . esc_html( number_format_i18n( (float) $d['peso'], fmod( (float) $d['peso'], 1 ) ? 1 : 0 ) ) . ' questões' : ( 'medicina' === tpcon_area( $c ) ? 'cai dentro das áreas' : 'sem questão objetiva' ) ) . '</span><span>' . $k . ' com questões</span>' . $cad_link . '</span></summary>'
+			. '<span class="tpcon-meta"><span>' . $n . ' tópicos</span><span>' . ( (float) $d['peso'] > 0 ? ( ! empty( $c['pesos_nota'] ) ? 'cerca de ' : 'peso ' ) . esc_html( number_format_i18n( (float) $d['peso'], fmod( (float) $d['peso'], 1 ) ? 1 : 0 ) ) . ' questões' : ( 'medicina' === tpcon_area( $c ) ? 'cai dentro das áreas' : 'sem questão objetiva' ) ) . '</span>' . ( tpcon_sem_app( $c ) ? '' : '<span>' . $k . ' com questões</span>' ) . $cad_link . '</span></summary>'
 			. '<div class="tpcon-cols" aria-hidden="true"><span>Item</span><span>Tópico do edital</span><span class="tpcon-trq"><span>T</span><span>Q</span><span>R</span></span></div><ol class="tpcon-ts">' . $linhas . '</ol></details>';
 	}
 	$h .= '<p class="tpcon-nada" hidden>Nenhum tópico com esse filtro.</p></div></section>';
+	$h .= tpcon_provas_anteriores( $c, $plano );
+	$h .= tpcon_guia( $c, $plano, $total );
+	$h .= tpcon_cronograma( $c, $plano );
 
 	$h .= 'medicina' === tpcon_area( $c ) ? '' : tpcon_outros_cargos( $id, $c );
 	// Chamada final + fontes
-	$final = 'medicina' === tpcon_area( $c )
+	$final = tpcon_sem_app( $c ) && empty( $c['plano'] )
+		? 'O app ainda não tem um plano com este edital. Enquanto isso, escolha o concurso mais parecido: ele monta o cronograma pelo peso de cada disciplina, traz a lei seca e marca as revisões do dia.'
+		: ( 'medicina' === tpcon_area( $c )
 		? 'O plano de ' . esc_html( $c['sigla'] ) . ' é gratuito: monta o cronograma pelo peso de cada área, guarda o que você já estudou e marca as revisões do dia. Traz também questões da prova oficial do Inep com comentário, ligadas ao Caderno de Medicina.'
-		: 'O plano de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ' é gratuito: já monta o cronograma pelo peso de cada disciplina, traz a lei seca de cada tópico e marca as revisões do dia.';
-	$h .= '<section class="tpcon-final"><div><h2>Estude por este edital no app</h2><p>' . $final . '</p></div><a class="tpcon-btn" data-tpcon-cta="final" href="' . esc_url( tpcon_link_app( $c, 'final' ) ) . '">Começar o plano</a></section>';
+		: 'O plano de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ' é gratuito: já monta o cronograma pelo peso de cada disciplina, traz a lei seca de cada tópico e marca as revisões do dia.' );
+	$h .= '<section class="tpcon-final"><div><h2>Estude por este edital no app</h2><p>' . $final . '</p></div><a class="tpcon-btn" data-tpcon-cta="final" href="' . esc_url( tpcon_link_app( $c, 'final' ) ) . '">' . ( empty( $c['plano'] ) ? 'Escolher no app' : 'Começar o plano' ) . '</a></section>';
 	$gerado = ! empty( $plano['gerado'] ) ? tpi_data_br( substr( $plano['gerado'], 0, 10 ) ) : '';
-	$h .= '<footer class="tpcon-fontes"><p><b>Fonte:</b> ' . esc_html( $c['edital'] ) . ( ! empty( $c['retificacao'] ) ? '. ' . esc_html( $c['retificacao'] ) : '' ) . ( tpcon_referencia( $c ) ? ' Conteúdo programático montado a partir do ' . esc_html( tpcon_referencia( $c ) ) . ' e das leis do estado; a divisão em tópicos é do Tchau Pobreza.</p>' : ' Conteúdo programático transcrito do edital oficial; a divisão em tópicos é do Tchau Pobreza.</p>' )
+	$h .= '<footer class="tpcon-fontes"><p><b>Fonte:</b> ' . esc_html( $c['edital'] ) . ( ! empty( $c['retificacao'] ) ? '. ' . esc_html( $c['retificacao'] ) : '' ) . ( tpcon_lista_previsao( $c ) ? ' A lista de tópicos ainda é a da previsão feita antes do edital; confira o conteúdo programático no edital oficial. A divisão em tópicos é do Tchau Pobreza.</p>' : ( tpcon_referencia( $c ) ? ' Conteúdo programático montado a partir do ' . esc_html( tpcon_referencia( $c ) ) . ' e das leis do estado; a divisão em tópicos é do Tchau Pobreza.</p>' : ' Conteúdo programático transcrito do edital oficial; a divisão em tópicos é do Tchau Pobreza.</p>' ) )
 		. ( $gerado ? '<p>Questões e pesos contados pelo app em ' . esc_html( $gerado ) . '. Esta página não é afiliada à banca nem ao órgão.</p>' : '' ) . '</footer>';
 	// Chamada fixa no celular
 	$h .= '<div class="tpcon-fixo"><p><b>' . esc_html( $c['sigla'] . ' · ' . $c['cargo'] ) . '</b>' . ( ! empty( $c['prova_data'] ) ? '<span data-tpcon-prova-curta="' . esc_attr( $c['prova_data'] ) . '">Prova em ' . esc_html( tpi_data_br( $c['prova_data'] ) ) . '</span>' : ( tpcon_referencia( $c ) ? 'Plano pela base provável' : 'Plano pelo último edital' ) ) . '</p><a class="tpcon-btn tpcon-btn--pri" data-tpcon-cta="fixo" href="' . esc_url( tpcon_link_app( $c, 'fixo' ) ) . '">Estudar no app</a></div>';
@@ -950,7 +1086,7 @@ add_filter( 'the_content', function ( $content ) {
  */
 function tpcon_cartao( $p ) {
 	$c     = tpcon_dados( $p->ID );
-	$plano = tpcon_plano( $c['plano'] ?? '' );
+	$plano = tpcon_plano_c( $c );
 	list( $com, $total ) = tpcon_cobertura( $plano );
 	$pct   = $total ? (int) round( 100 * $com / $total ) : 0;
 	$prova = ! empty( $c['prova_data'] ) ? tpcon_dias_ate( $c['prova_data'] ) : null;
@@ -961,7 +1097,8 @@ function tpcon_cartao( $p ) {
 		. ( $prazo ? '<span class="tpcon-cartao__prazo">' . esc_html( $prazo ) . '</span>' : '' ) . '</span>'
 		. '<span class="tpcon-cartao__titulo"><strong>' . esc_html( $c['sigla'] ?? '' ) . '</strong> · ' . esc_html( $c['cargo'] ?? '' ) . '</span>'
 		. '<span class="tpcon-cartao__data">' . esc_html( $data ) . '</span>'
-		. ( $total && ( $com || 'medicina' !== tpcon_area( $c ) ) ? '<span class="tpcon-cartao__barra" aria-hidden="true"><span style="width:' . $pct . '%"></span></span>'
+		. ( tpcon_sem_app( $c ) ? '<span class="tpcon-cartao__cob">' . (int) $total . ' tópicos do edital em checklist</span>' : '' )
+		. ( ! tpcon_sem_app( $c ) && $total && ( $com || 'medicina' !== tpcon_area( $c ) ) ? '<span class="tpcon-cartao__barra" aria-hidden="true"><span style="width:' . $pct . '%"></span></span>'
 			. '<span class="tpcon-cartao__cob">' . (int) $com . ' de ' . (int) $total . ' tópicos com questões no app</span>' : '' )
 		. '<span class="tpcon-cartao__acao">Ver o guia <span aria-hidden="true">→</span></span>'
 		. '</a></li>';
@@ -1021,21 +1158,27 @@ add_shortcode( 'tp_concursos', function ( $atts ) {
 	$h     .= '<section class="tpv-hero tpv-hero--hub"><p class="tpv-hero__olho">' . esc_html( count( $ps ) . ' guias · feitos a partir do edital oficial' ) . '</p>'
 		. '<h1 class="tpv-hero__h1">' . esc_html( get_the_title( get_queried_object_id() ) ) . '</h1>'
 		. '<!--tpv-lede-->' . $assina . '<nav class="tpv-pilulas" aria-label="Nesta página">';
-	if ( $marcada ) {
-		$h .= '<a class="tpv-pilula" href="#com-prova">Com prova marcada</a>';
+	// 23/12/2026 (Jonatan escolheu no cartão): o hub se divide por área, na ordem do seletor do menu. Dentro de cada área,
+	// a prova mais próxima vem primeiro e depois os guias pelo último edital. Só Policiais (15 guias) tem página própria.
+	$por_area = array();
+	foreach ( array_merge( $marcada, $ultimo ) as $p ) {
+		$por_area[ tpcon_grupo( tpcon_dados( $p->ID ) ) ][] = $p;
 	}
-	if ( $ultimo ) {
-		$h .= '<a class="tpv-pilula" href="#ultimo-edital">Pelo último edital</a>';
+	foreach ( tpcon_areas() as $k => $a ) {
+		if ( ! empty( $por_area[ $k ] ) ) {
+			$h .= '<a class="tpv-pilula" href="#' . esc_attr( $a['ancora'] ) . '">' . esc_html( $a['titulo'] ) . '</a>';
+		}
 	}
 	if ( $med ) {
 		$h .= '<a class="tpv-pilula" href="#medicina">Medicina</a>';
 	}
 	$h .= '<a class="tpv-pilula" href="#o-que-tem">O que tem no guia</a></nav></section>';
-	if ( $marcada ) {
-		$h .= '<h2 class="tpv-secao" id="com-prova">Com prova marcada</h2><p class="tpv-secao__texto">Edital publicado e data de prova definida. A prova mais próxima vem primeiro.</p>' . tpcon_grade( $marcada );
-	}
-	if ( $ultimo ) {
-		$h .= '<h2 class="tpv-secao" id="ultimo-edital">Pelo último edital</h2><p class="tpv-secao__texto">Ainda sem edital novo. O guia segue o último publicado, porque a maior parte do conteúdo costuma se repetir, e é atualizado quando o novo sair.</p>' . tpcon_grade( $ultimo );
+	foreach ( tpcon_areas() as $k => $a ) {
+		if ( empty( $por_area[ $k ] ) ) {
+			continue;
+		}
+		$h .= '<h2 class="tpv-secao" id="' . esc_attr( $a['ancora'] ) . '">' . esc_html( $a['titulo'] ) . '</h2><p class="tpv-secao__texto">' . $a['texto']
+			. ' Com prova marcada primeiro, pela data; depois, os guias pelo último edital, que é atualizado quando o novo sair.</p>' . tpcon_grade( $por_area[ $k ] );
 	}
 	if ( $med ) {
 		$h .= '<h2 class="tpv-secao" id="medicina">Medicina</h2><p class="tpv-secao__texto">Guias de exames médicos montados pela matriz ou edital oficial. O app organiza o cronograma e traz questões de prova oficial comentadas; a teoria fica no <a href="/cadernos/medicina/">Caderno de Medicina</a>.</p>' . tpcon_grade( $med );
@@ -1048,9 +1191,190 @@ add_shortcode( 'tp_concursos', function ( $atts ) {
 		. '<li><strong>Edital verticalizado em checklist.</strong> O conteúdo programático tópico por tópico, na redação do próprio edital, com as marcas de teoria, questões e revisão salvas no seu navegador.</li>'
 		. '<li><strong>Questões e caderno por tópico.</strong> Quantas questões o app já tem sobre cada tópico e o link para o tema no caderno, quando existe.</li>'
 		. '</ul>';
-	$h .= '<p class="tpv-secao__texto">Novos guias entram quando o app já tem questões para a maior parte do edital. Para montar o seu próprio checklist de qualquer concurso, veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">Edital verticalizado: o que é e como fazer o seu</a>.</p>'
+	$h .= '<p class="tpv-secao__texto">Novos guias entram quando o app já tem questões para a maior parte do edital. Para montar o seu próprio checklist de qualquer concurso, veja <a href="' . esc_url( home_url( '/como-estudar/edital-verticalizado/' ) ) . '">edital verticalizado: a lista por concurso e como fazer o seu</a>.</p>'
 		. '<p class="tpv-secao__texto">Ainda escolhendo o concurso? Veja <a href="' . esc_url( home_url( '/como-estudar/concursos-mais-dificeis/' ) ) . '">quais são os concursos mais difíceis do Brasil</a> e <a href="' . esc_url( home_url( '/como-estudar/nota-de-corte-concurso/' ) ) . '">quanto acertar para passar (nota de corte)</a>.</p>';
 	$h .= tpv_cta( 'Seu concurso não está na lista?', 'O app tem planos para outros editais: escolha o seu e estude pelos tópicos dele, com questões e revisões agendadas.', 'Escolher meu concurso', add_query_arg( array( 'pagina' => 'concursos' ), tpv_app_url() ) );
+	return $h . '</div>';
+} );
+
+/* Lista de editais verticalizados: [tp_editais_verticalizados]
+ * 23/12/2026 (Jonatan escolheu no cartão): o guia /como-estudar/edital-verticalizado/ vira o hub de "edital verticalizado".
+ * No Google, os 3 primeiros resultados são listas de editais prontos e depois vêm os "como montar"; uma página só
+ * atende as duas buscas, sem URL nova disputando com o guia e com /concursos/. A lista sai das páginas publicadas,
+ * por área na ordem do menu; dentro da área, prova marcada primeiro (pela data) e depois o último edital.
+ */
+add_shortcode( 'tp_editais_verticalizados', function () {
+	$ps = get_posts( array( 'post_type' => 'concurso', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+	if ( ! $ps ) {
+		return '';
+	}
+	wp_enqueue_style( 'tp-informativos', TPI_URL . 'assets/tpi.css', array(), TPI_VERSION );
+	wp_enqueue_style( 'tp-concursos', TPI_URL . 'assets/tpcon.css', array( 'tp-informativos' ), TPI_VERSION );
+	list( $marcada, $ultimo ) = tpcon_grupos( $ps );
+	$areas = array();
+	foreach ( tpcon_areas() as $k => $a ) {
+		$areas[ $k ] = $a['titulo'];
+	}
+	$areas['medicina'] = 'Medicina';
+	$por = array();
+	foreach ( array_merge( $marcada, $ultimo ) as $p ) {
+		$c = tpcon_dados( $p->ID );
+		$por[ 'medicina' === tpcon_area( $c ) ? 'medicina' : tpcon_grupo( $c ) ][] = $p;
+	}
+	// 23/12/2026 (Jonatan): a lista corrida ficou longa demais. Vira uma tabela por área, cada área recolhível
+	// (<details>: o texto continua no HTML para o Google). Todas vêm fechadas: a lista inteira cabe numa tela.
+	$h = '<div class="tpcon-ev">';
+	foreach ( $areas as $k => $titulo ) {
+		if ( empty( $por[ $k ] ) ) {
+			continue;
+		}
+		$n  = count( $por[ $k ] );
+		$h .= '<details class="tpcon-ev-area"><summary><span>' . esc_html( $titulo ) . '</span> <span class="tpcon-ev-n">' . $n . ( 1 === $n ? ' edital' : ' editais' ) . ' <span aria-hidden="true">▾</span></span></summary>'
+			. '<div class="tpcon-crono-rolar tpcon-comparar"><table class="tpcon-crono-t tpcon-ev-t"><thead><tr><th scope="col">Concurso</th><th scope="col">Banca</th><th scope="col">Prova</th><th scope="col">Tópicos</th></tr></thead><tbody>';
+		foreach ( $por[ $k ] as $p ) {
+			$c = tpcon_dados( $p->ID );
+			list( , $total ) = tpcon_cobertura( tpcon_plano_c( $c ) );
+			$quando = ( ! empty( $c['prova_data'] ) && tpcon_dias_ate( $c['prova_data'] ) >= 0 ) ? tpi_data_br( $c['prova_data'] )
+				: ( tpcon_referencia( $c ) ? 'Pré-edital' : 'Último edital: ' . ( $c['edital_anterior'] ?? '' ) );
+			$h .= '<tr><th scope="row"><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( ( $c['sigla'] ?? '' ) . ' · ' . ( $c['cargo'] ?? '' ) ) . '</a></th>'
+				. '<td>' . esc_html( preg_replace( '/\s*\(.*$|;.*$/u', '', (string) ( $c['banca'] ?? '' ) ) ) . '</td><td>' . esc_html( $quando ) . '</td><td>' . ( $total ? (int) $total : '' ) . '</td></tr>';
+		}
+		$h .= '</tbody></table></div></details>';
+	}
+	return $h . '</div>';
+} );
+
+/* ---------------------------------------------------------------------------
+ * 5b. Áreas (23/12/2026): seletor "Concursos" do menu, seções do hub e a página /concursos/policiais/
+ * ------------------------------------------------------------------------- */
+/** Áreas na ordem do menu. "pagina" = slug da página própria, filha do hub (só onde há 3+ guias e busca: Policiais). */
+function tpcon_areas() {
+	return array(
+		'policial'  => array( 'titulo' => 'Policiais', 'ancora' => 'policiais', 'pagina' => 'policiais', 'texto' => 'Polícias Civil, Militar, Federal, Rodoviária Federal e Penal. Para comparar banca, vagas, escolaridade e data de prova lado a lado, veja <a href="/concursos/policiais/">concursos policiais</a>.' ),
+		'tribunais' => array( 'titulo' => 'Tribunais e MP', 'ancora' => 'tribunais', 'pagina' => '', 'texto' => 'Cargos de servidor em tribunais, Ministério Público e Defensorias: técnico, analista, escrevente e oficial de justiça.' ),
+		'juridicas' => array( 'titulo' => 'Carreiras jurídicas', 'ancora' => 'carreiras-juridicas', 'pagina' => '', 'texto' => 'Carreiras jurídicas que exigem bacharelado em Direito: magistratura (ENAM), Ministério Público e Defensoria Pública.' ),
+		'outros'    => array( 'titulo' => 'Fiscais e outros', 'ancora' => 'outros', 'pagina' => '', 'texto' => 'Receita Federal, INSS, Detran e outros órgãos.' ),
+	);
+}
+/** Área do guia (campo "grupo" do JSON); sem o campo, cai em "outros". */
+function tpcon_grupo( $c ) {
+	$g = (string) ( $c['grupo'] ?? '' );
+	return isset( tpcon_areas()[ $g ] ) ? $g : 'outros';
+}
+/** Config da página de área: concursos/areas/<slug>.json (título, SEO, textos e escolaridade por guia). */
+function tpcon_area_cfg( $slug ) {
+	$c = json_decode( (string) @file_get_contents( TPCON_DIR . '/areas/' . basename( $slug ) . '.json' ), true );
+	return is_array( $c ) ? $c : array();
+}
+/* A página de área é filha da página /concursos/. Sem a regra abaixo, o tipo "concurso" (/concursos/<slug>/) a pegaria. */
+add_action( 'init', function () {
+	foreach ( tpcon_areas() as $a ) {
+		if ( $a['pagina'] ) {
+			add_rewrite_rule( '^concursos/(' . preg_quote( $a['pagina'], '/' ) . ')/?$', 'index.php?pagename=concursos/$matches[1]', 'top' );
+		}
+	}
+}, 20 );
+/* Cria ou atualiza a página de área quando o JSON muda (título e Rank Math vêm do JSON, como nos guias). */
+add_action( 'init', function () {
+	$hub = get_page_by_path( 'concursos' );
+	if ( ! $hub ) {
+		return;
+	}
+	foreach ( tpcon_areas() as $k => $a ) {
+		if ( ! $a['pagina'] ) {
+			continue;
+		}
+		$cfg  = tpcon_area_cfg( $a['pagina'] );
+		$hash = md5( TPI_VERSION . wp_json_encode( $cfg ) );
+		if ( ! $cfg || get_option( 'tpcon_area_' . $a['pagina'] ) === $hash ) {
+			continue;
+		}
+		$pg   = get_page_by_path( 'concursos/' . $a['pagina'] );
+		$post = array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_parent'  => $hub->ID,
+			'post_title'   => (string) $cfg['titulo'],
+			'post_name'    => $a['pagina'],
+			'post_excerpt' => (string) ( $cfg['descricao'] ?? '' ),
+			'post_content' => "<!-- wp:shortcode -->\n[tp_concursos_area grupo=\"" . $k . "\"]\n<!-- /wp:shortcode -->",
+			'post_author'  => 1,
+		);
+		if ( $pg ) {
+			$post['ID'] = $pg->ID;
+		}
+		$id = wp_insert_post( wp_slash( $post ), true );
+		if ( is_wp_error( $id ) ) {
+			continue;
+		}
+		update_post_meta( $id, 'rank_math_title', (string) ( $cfg['titulo_seo'] ?? $cfg['titulo'] ) );
+		update_post_meta( $id, 'rank_math_description', (string) ( $cfg['descricao'] ?? '' ) );
+		update_post_meta( $id, 'rank_math_focus_keyword', implode( ',', array_filter( array_merge( array( $cfg['palavra_chave'] ?? '' ), (array) ( $cfg['secundarias'] ?? array() ) ) ) ) );
+		update_option( 'tpcon_area_' . $a['pagina'], $hash, false );
+		flush_rewrite_rules( false );
+	}
+}, 42 );
+
+/** Linha da tabela comparativa da página de área. */
+function tpcon_area_linha( $p, $cfg ) {
+	$c = tpcon_dados( $p->ID );
+	list( $com, $total ) = tpcon_cobertura( tpcon_plano_c( $c ) );
+	$esc   = (string) ( $cfg['escolaridade'][ $p->post_name ] ?? '' );
+	$prova = ! empty( $c['prova_data'] ) && tpcon_dias_ate( $c['prova_data'] ) >= 0 ? tpi_data_br( $c['prova_data'] ) : 'Último edital: ' . ( $c['edital_anterior'] ?? '' );
+	if ( empty( $c['prova_data'] ) && empty( $c['edital_anterior'] ) ) {
+		$prova = 'Sem data';
+	}
+	return '<tr><th scope="row"><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( $c['sigla'] . ' · ' . $c['cargo'] ) . '</a></th>'
+		. '<td>' . esc_html( $esc ) . '</td><td>' . esc_html( $c['banca'] ?? '' ) . '</td><td>' . esc_html( $c['vagas'] ?? '' ) . '</td><td>' . esc_html( $prova ) . '</td>'
+		. '<td>' . ( tpcon_sem_app( $c ) || ! $total ? '—' : (int) round( 100 * $com / $total ) . '%' ) . '</td></tr>';
+}
+
+add_shortcode( 'tp_concursos_area', function ( $atts ) {
+	$atts  = shortcode_atts( array( 'grupo' => '' ), $atts );
+	$areas = tpcon_areas();
+	$k     = (string) $atts['grupo'];
+	if ( empty( $areas[ $k ]['pagina'] ) ) {
+		return '';
+	}
+	$cfg = tpcon_area_cfg( $areas[ $k ]['pagina'] );
+	$ps  = array_values( array_filter( get_posts( array( 'post_type' => 'concurso', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) ), function ( $p ) use ( $k ) {
+		return $k === tpcon_grupo( tpcon_dados( $p->ID ) );
+	} ) );
+	if ( ! $ps || ! $cfg ) {
+		return '';
+	}
+	list( $marcada, $ultimo ) = tpcon_grupos( $ps );
+	$conf = '';
+	foreach ( $ps as $p ) {
+		$conf = max( $conf, (string) ( tpcon_dados( $p->ID )['conferido_em'] ?? '' ) );
+	}
+	$assina = function_exists( 'tpi_byline' ) ? tpi_byline( array( array( 'editais conferidos até', $conf ) ) ) : '';
+	$h      = '<div class="tpv alignwide">';
+	$h     .= '<section class="tpv-hero tpv-hero--hub"><p class="tpv-hero__olho">' . esc_html( count( $ps ) . ' guias · ' . count( $marcada ) . ' com prova marcada' ) . '</p>'
+		. '<h1 class="tpv-hero__h1">' . esc_html( (string) $cfg['titulo'] ) . '</h1>'
+		. '<p class="tpv-hero__lede">' . wp_kses_post( (string) ( $cfg['lede'] ?? '' ) ) . '</p>' . $assina . '<nav class="tpv-pilulas" aria-label="Nesta página">'
+		. '<a class="tpv-pilula" href="#comparar">Comparar</a>'
+		. ( $marcada ? '<a class="tpv-pilula" href="#com-prova">Com prova marcada</a>' : '' )
+		. ( $ultimo ? '<a class="tpv-pilula" href="#ultimo-edital">Pelo último edital</a>' : '' )
+		. ( ! empty( $cfg['escolher'] ) ? '<a class="tpv-pilula" href="#como-escolher">Como escolher</a>' : '' )
+		. '</nav></section>';
+	$linhas = '';
+	foreach ( array_merge( $marcada, $ultimo ) as $p ) {
+		$linhas .= tpcon_area_linha( $p, $cfg );
+	}
+	$h .= '<h2 class="tpv-secao" id="comparar">Comparar os concursos</h2><p class="tpv-secao__texto">Banca, vagas e data de prova copiadas de cada edital (ou do último, quando ainda não há novo). A última coluna mostra quantos tópicos do edital já têm questões no app.</p>'
+		. '<div class="tpcon-crono-rolar tpcon-comparar"><table class="tpcon-crono-t"><thead><tr><th scope="col">Concurso</th><th scope="col">Escolaridade</th><th scope="col">Banca</th><th scope="col">Vagas</th><th scope="col">Prova</th><th scope="col">Tópicos com questões</th></tr></thead><tbody>' . $linhas . '</tbody></table></div>';
+	if ( $marcada ) {
+		$h .= '<h2 class="tpv-secao" id="com-prova">Com prova marcada</h2><p class="tpv-secao__texto">Edital publicado e data de prova definida. A prova mais próxima vem primeiro.</p>' . tpcon_grade( $marcada );
+	}
+	if ( $ultimo ) {
+		$h .= '<h2 class="tpv-secao" id="ultimo-edital">Pelo último edital</h2><p class="tpv-secao__texto">Ainda sem edital novo. O guia segue o último publicado, porque a maior parte do conteúdo costuma se repetir, e é atualizado quando o novo sair.</p>' . tpcon_grade( $ultimo );
+	}
+	if ( ! empty( $cfg['escolher'] ) ) {
+		$h .= '<h2 class="tpv-secao" id="como-escolher">Como escolher entre os concursos policiais</h2><div class="tpv-secao__texto">' . wp_kses_post( (string) $cfg['escolher'] ) . '</div>';
+	}
+	$h .= '<p class="tpv-secao__texto">Outras áreas: <a href="' . esc_url( home_url( '/concursos/' ) ) . '">todos os guias de estudo por concurso</a>.</p>';
+	$h .= tpv_cta( 'Comece pelo seu edital', 'No app, escolha o concurso e estude pelos tópicos dele, com questões, lei seca e revisões agendadas.', 'Escolher meu concurso', add_query_arg( array( 'pagina' => 'concursos' ), tpv_app_url() ) );
 	return $h . '</div>';
 } );
 
@@ -1153,7 +1477,8 @@ add_filter( 'rank_math/frontend/description', function ( $desc ) {
  * 8. Assets
  * ------------------------------------------------------------------------- */
 add_action( 'wp_enqueue_scripts', function () {
-	$hub = is_page() && has_shortcode( (string) get_post_field( 'post_content', get_queried_object_id() ), 'tp_concursos' );
+	$cont = (string) get_post_field( 'post_content', get_queried_object_id() );
+	$hub  = is_page() && ( has_shortcode( $cont, 'tp_concursos' ) || has_shortcode( $cont, 'tp_concursos_area' ) );
 	if ( ! is_singular( 'concurso' ) && ! $hub ) {
 		return;
 	}
