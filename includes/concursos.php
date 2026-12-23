@@ -1222,7 +1222,7 @@ add_shortcode( 'tp_concursos_area', function ( $atts ) {
 		$linhas .= tpcon_area_linha( $p, $cfg );
 	}
 	$h .= '<h2 class="tpv-secao" id="comparar">Comparar os concursos</h2><p class="tpv-secao__texto">Banca, vagas e data de prova copiadas de cada edital (ou do último, quando ainda não há novo). A última coluna mostra quantos tópicos do edital já têm questões no app.</p>'
-		. '<div class="tpcon-crono-rolar"><table class="tpcon-crono-t"><thead><tr><th scope="col">Concurso</th><th scope="col">Escolaridade</th><th scope="col">Banca</th><th scope="col">Vagas</th><th scope="col">Prova</th><th scope="col">Tópicos com questões</th></tr></thead><tbody>' . $linhas . '</tbody></table></div>';
+		. '<div class="tpcon-crono-rolar tpcon-comparar"><table class="tpcon-crono-t"><thead><tr><th scope="col">Concurso</th><th scope="col">Escolaridade</th><th scope="col">Banca</th><th scope="col">Vagas</th><th scope="col">Prova</th><th scope="col">Tópicos com questões</th></tr></thead><tbody>' . $linhas . '</tbody></table></div>';
 	if ( $marcada ) {
 		$h .= '<h2 class="tpv-secao" id="com-prova">Com prova marcada</h2><p class="tpv-secao__texto">Edital publicado e data de prova definida. A prova mais próxima vem primeiro.</p>' . tpcon_grade( $marcada );
 	}
