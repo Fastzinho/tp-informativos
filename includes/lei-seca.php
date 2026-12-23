@@ -751,7 +751,7 @@ function tpl_comentado_links( $h, $d ) {
 }
 
 function tpl_link_app() {
-	return add_query_arg( array( 'visitante' => 1 ), home_url( '/estudar/' ) );
+	return home_url( '/estudar/' ); // 22/12/2026: sem modo visitante.
 }
 
 function tpl_pagina_artigo( $id ) {
@@ -811,7 +811,7 @@ function tpl_pagina_artigo( $id ) {
 	$lat = tpa_lateral( array(
 		'secao'  => 'lei_seca',
 		'titulo' => $nq ? sprintf( _n( 'Treine a %d questão deste artigo', 'Treine as %d questões deste artigo', $nq ), $nq ) : 'Treine este artigo no app',
-		'itens'  => array( 'Este comentário ao lado da lei', 'Revisão no momento certo', 'Sem cadastro para começar' ),
+		'itens'  => array( 'Este comentário ao lado da lei', 'Revisão no momento certo', 'Experimente gratuitamente' ),
 		'url'    => ! empty( $lei['id_app'] ) && ! empty( $d['unit'] ) ? tpl_link_pratica( $lei, $d['unit'] ) : tpl_link_app(),
 		'botao'  => $nq ? 'Responder no app' : 'Abrir no app',
 	) );
@@ -820,7 +820,7 @@ function tpl_pagina_artigo( $id ) {
 
 /* 21/12/2026: 'praticar' => 1 faz o app abrir as questões do artigo (não só o texto da lei). */
 function tpl_link_pratica( $lei, $unit ) {
-	return add_query_arg( array( 'lei' => $lei['id_app'] ?? '', 'art' => $unit, 'praticar' => 1, 'visitante' => 1 ), home_url( '/estudar/' ) );
+	return add_query_arg( array( 'lei' => $lei['id_app'] ?? '', 'art' => $unit, 'praticar' => 1 ), home_url( '/estudar/' ) );
 }
 function tpl_ancora( $rotulo ) {
 	return sanitize_title( str_replace( 'º', '', $rotulo ) );
