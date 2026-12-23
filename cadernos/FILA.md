@@ -19,12 +19,28 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 | `contrato-de-seguro` | 1 | STJ 907: Risco predeterminado e limites da garantia |
 | `dano-moral` | 1 | STJ 908: O que é dano moral coletivo |
 | `sonegados` | 1 | STJ 908: Colação e sonegados |
+| `incorporacao-imobiliaria` | 1 | STJ Extra 32: Patrimônio de afetação |
+| `associacao-de-moradores-e-loteamento-de-acesso-controlado` | 1 | STJ Extra 32: Condomínio irregular |
 
 ## Direito Empresarial (`direito-empresarial`)
 
 | Tema (slug) | Conceitos que pedem | Onde |
 |---|---|---|
 | `recuperacao-judicial` | 1 | STJ 909: Adiantamento de contrato de câmbio (ACC) |
+| `holding-familiar` | 1 | STJ Extra 32: Holding familiar |
+| `verificacao-e-habilitacao-de-creditos` | 1 | STJ Extra 32: Quadro-geral de credores |
+
+## Direito de Família e Sucessões (`direito-de-familia-e-sucessoes`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `alienacao-parental` | 1 | STJ Extra 32: Alienação parental |
+
+## Direito do Trabalho e Processo do Trabalho (`direito-do-trabalho-e-processo-do-trabalho`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `participacao-nos-lucros-e-resultados` | 1 | STJ Extra 32: PLR |
 
 ## Direito do Consumidor (`direito-do-consumidor`)
 
