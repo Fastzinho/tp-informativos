@@ -79,9 +79,15 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 | `processo-estrutural` | 1 | STJ 894: Processo estrutural (plano dialógico para o protocolo da PM em manifestações) |
 | `tutela-coletiva` | 1 | STJ 909: Difusos, coletivos e individuais homogêneos |
 
+## Direito Processual Penal (`direito-processual-penal`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `correicao-parcial` | 1 | STJ 876: Correição parcial |
+
 ## Direito Tributário (`direito-tributario`)
 
 | Tema (slug) | Conceitos que pedem | Onde |
 |---|---|---|
-| `imposto-de-renda` | 2 | STJ 902: Lucro presumido; STJ 902: IR retido na fonte em remessa ao exterior |
+| `imposto-de-renda` | 3 | STJ 902: Lucro presumido; STJ 902: IR retido na fonte em remessa ao exterior; STJ 876: Ganho de capital |
 | `reforma-tributaria` | 1 | STF 1224: IBS e CBS |
