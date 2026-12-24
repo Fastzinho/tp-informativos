@@ -118,6 +118,7 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 | `imposto-de-renda` | 4 | STJ 902: Lucro presumido; STJ 902: IR retido na fonte em remessa ao exterior; STJ 876: Ganho de capital; STJ Extra 31: ágio interno (IRPJ/CSLL) |
 | `planejamento-tributario` | 1 | STJ Extra 31: Planejamento tributário e simulação (ágio interno) |
 | `reforma-tributaria` | 1 | STF 1224: IBS e CBS |
+| `infracoes-e-sancoes-tributarias` | 1 | STF 1203: Consunção nas multas tributárias (Tema 487) |
 
 ## Direito Constitucional (`direito-constitucional`)
 
@@ -125,3 +126,4 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 |---|---|---|
 | `educacao` | 1 | STF 1206: Liberdade de cátedra (ADPF 1.159, linguagem neutra) |
 | `comunidades-quilombolas` | 1 | STJ Extra 31: Comunidades quilombolas e o art. 68 do ADCT |
+| `povos-indigenas` | 1 | STF 1203: Marco temporal e renitente esbulho (ADC 87) |
