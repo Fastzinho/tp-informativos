@@ -115,3 +115,9 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 |---|---|---|
 | `imposto-de-renda` | 3 | STJ 902: Lucro presumido; STJ 902: IR retido na fonte em remessa ao exterior; STJ 876: Ganho de capital |
 | `reforma-tributaria` | 1 | STF 1224: IBS e CBS |
+
+## Direito Constitucional (`direito-constitucional`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `educacao` | 1 | STF 1206: Liberdade de cátedra (ADPF 1.159, linguagem neutra) |
