@@ -9,6 +9,13 @@ O link do julgado para o tema acende sozinho quando o tema for escrito **com exa
 
 Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, STF 1234–1236).
 
+## Direito Administrativo (`direito-administrativo`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `reposicao-ao-erario` | 1 | STF 1205: Irrepetibilidade de valores recebidos de boa-fé (Tema 1.289, GDASS) |
+| `anistia-politica` | 1 | STJ Extra 28: Anistia política do art. 8º do ADCT |
+
 ## Direito Civil (`direito-civil`)
 
 | Tema (slug) | Conceitos que pedem | Onde |
@@ -19,6 +26,8 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 | `contrato-de-seguro` | 1 | STJ 907: Risco predeterminado e limites da garantia |
 | `dano-moral` | 1 | STJ 908: O que é dano moral coletivo |
 | `sonegados` | 1 | STJ 908: Colação e sonegados |
+| `incorporacao-imobiliaria` | 1 | STJ Extra 32: Patrimônio de afetação |
+| `associacao-de-moradores-e-loteamento-de-acesso-controlado` | 1 | STJ Extra 32: Condomínio irregular |
 
 ## Direito Constitucional (`direito-constitucional`)
 
@@ -30,12 +39,28 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 
 | Tema (slug) | Conceitos que pedem | Onde |
 |---|---|---|
+| `acao-de-responsabilidade-do-administrador` | 1 | STJ Extra 29: Uti universi e uti singuli |
 | `recuperacao-judicial` | 1 | STJ 909: Adiantamento de contrato de câmbio (ACC) |
+| `holding-familiar` | 1 | STJ Extra 32: Holding familiar |
+| `verificacao-e-habilitacao-de-creditos` | 1 | STJ Extra 32: Quadro-geral de credores |
+
+## Direito de Família e Sucessões (`direito-de-familia-e-sucessoes`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `alienacao-parental` | 1 | STJ Extra 32: Alienação parental |
+
+## Direito do Trabalho e Processo do Trabalho (`direito-do-trabalho-e-processo-do-trabalho`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `participacao-nos-lucros-e-resultados` | 1 | STJ Extra 32: PLR |
 
 ## Direito do Consumidor (`direito-do-consumidor`)
 
 | Tema (slug) | Conceitos que pedem | Onde |
 |---|---|---|
+| `consorcio` | 1 | STJ Extra 29: Consórcio |
 | `planos-de-saude` | 2 | STJ 908: As exclusões do art. 10, VI e VII, da Lei dos Planos de Saúde; STJ 908: Rol da ANS, Lei 14.454/2022 e ADI 7.265 |
 
 ## Execução Penal (`execucao-penal`)
@@ -85,10 +110,25 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 | `processo-estrutural` | 1 | STJ 894: Processo estrutural (plano dialógico para o protocolo da PM em manifestações) |
 | `tutela-coletiva` | 1 | STJ 909: Difusos, coletivos e individuais homogêneos |
 
+## Direito Processual Penal (`direito-processual-penal`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `exame-de-corpo-de-delito-e-pericias` | 1 | STJ Extra 31: Perito oficial (papiloscopista da PF) |
+| `correicao-parcial` | 1 | STJ 876: Correição parcial |
+
 ## Direito Tributário (`direito-tributario`)
 
 | Tema (slug) | Conceitos que pedem | Onde |
 |---|---|---|
-| `imposto-de-renda` | 2 | STJ 902: Lucro presumido; STJ 902: IR retido na fonte em remessa ao exterior |
+| `imposto-de-renda` | 4 | STJ 902: Lucro presumido; STJ 902: IR retido na fonte em remessa ao exterior; STJ 876: Ganho de capital; STJ Extra 31: ágio interno (IRPJ/CSLL) |
+| `planejamento-tributario` | 1 | STJ Extra 31: Planejamento tributário e simulação (ágio interno) |
 | `reforma-tributaria` | 1 | STF 1224: IBS e CBS |
 | `infracoes-e-sancoes-tributarias` | 1 | STF 1203: Consunção nas multas tributárias (Tema 487) |
+
+## Direito Constitucional (`direito-constitucional`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `educacao` | 1 | STF 1206: Liberdade de cátedra (ADPF 1.159, linguagem neutra) |
+| `comunidades-quilombolas` | 1 | STJ Extra 31: Comunidades quilombolas e o art. 68 do ADCT |

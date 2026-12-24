@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.74.0
+ * Version:           0.75.1
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.74.0' );
+define( 'TPI_VERSION', '0.75.1' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -122,6 +122,8 @@ function tpi_register() {
 		// 0.21.0: resumo da edição e marcadores (pedido do Jonatan em 20/11/2026).
 		'tp_resumo'          => 'string',  // JSON {rotulo, tese, caso, pontos[], prova[]}; marcação inline do pipeline
 		'tp_marcadores'      => 'string',  // JSON {importante: "motivo", virada: "o que mudou, com a fonte"}; vazio = sem marcador
+		// 0.75.0: edição extraordinária do STJ (numeração própria: Edição Extraordinária n. 33 ≠ Informativo 33).
+		'tp_extra'           => 'integer', // 1 = edição extraordinária (no periódico e nos julgados); ausente = série normal
 	);
 	foreach ( $meta as $key => $type ) {
 		register_post_meta(
@@ -272,7 +274,7 @@ function tpi_reestimar_datas( $itens ) {
 	static $ancoras = null;
 	if ( null === $ancoras ) {
 		$ancoras = array();
-		$q = get_posts( array( 'post_type' => 'informativo', 'post_status' => 'publish', 'numberposts' => 50, 'meta_key' => 'tp_numero', 'orderby' => 'meta_value_num', 'order' => 'DESC', 'meta_query' => array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ) ) ) );
+		$q = get_posts( array( 'post_type' => 'informativo', 'post_status' => 'publish', 'numberposts' => 50, 'meta_key' => 'tp_numero', 'orderby' => 'meta_value_num', 'order' => 'DESC', 'meta_query' => array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ), tpi_mq_serie( false ) ) ) );
 		foreach ( $q as $p ) {
 			$t    = tpi_meta( $p->ID, 'tp_tribunal' );
 			$n    = (int) tpi_meta( $p->ID, 'tp_numero' );
@@ -342,14 +344,49 @@ function tpi_rotulo_curto( $pid ) {
 	}
 }
 
-/* 0.29.101: nome canônico da edição, usado como âncora de todo link interno que aponta para ela. */
-function tpi_nome_edicao( $pid ) {
-	return trim( 'Informativo ' . tpi_meta( $pid, 'tp_numero' ) . ' do ' . tpi_meta( $pid, 'tp_tribunal' ) );
+/* 0.75.0: edições extraordinárias do STJ têm numeração própria (n. 1 a N, desde 2023). O periódico e os julgados
+   levam tp_extra = 1 e o mesmo tp_numero do STJ ("33"); a URL é /informativos/stj/edicao-extraordinaria-33/.
+   Tudo que lista ou navega por número separa as séries: a extraordinária 33 nunca vira "Informativo 33". */
+function tpi_e_extra( $pid ) {
+	if ( 1 === (int) tpi_meta( $pid, 'tp_extra' ) ) {
+		return true;
+	}
+	$pai = 'julgado' === tpi_meta( $pid, 'tp_tipo' ) ? wp_get_post_parent_id( $pid ) : 0;
+	return $pai ? 1 === (int) tpi_meta( $pai, 'tp_extra' ) : false;
+}
+/* Cláusula de meta_query para uma série: normal (sem tp_extra ou diferente de 1) ou extraordinária. */
+function tpi_mq_serie( $extra = false ) {
+	if ( $extra ) {
+		return array( 'key' => 'tp_extra', 'value' => 1, 'compare' => '=', 'type' => 'NUMERIC' );
+	}
+	return array(
+		'relation' => 'OR',
+		array( 'key' => 'tp_extra', 'compare' => 'NOT EXISTS' ),
+		array( 'key' => 'tp_extra', 'value' => 1, 'compare' => '!=', 'type' => 'NUMERIC' ),
+	);
+}
+/* Rótulo curto do número: "Inf. 908" ou "Ed. Extra 33" (fichas, cards, Anki). */
+function tpi_inf_curto( $pid ) {
+	$num = tpi_meta( $pid, 'tp_numero' );
+	if ( ! $num && 'julgado' === tpi_meta( $pid, 'tp_tipo' ) ) {
+		$num = tpi_meta( wp_get_post_parent_id( $pid ), 'tp_numero' );
+	}
+	return $num ? ( tpi_e_extra( $pid ) ? 'Ed. Extra ' : 'Inf. ' ) . $num : '';
 }
 
-/* Página de informativo correspondente a um número, se existir. */
-function tpi_periodico_por_numero( $tribunal, $numero ) {
-	$q = get_posts( array( 'post_type' => 'informativo', 'numberposts' => 1, 'post_status' => 'publish', 'meta_query' => array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ), array( 'key' => 'tp_tribunal', 'value' => $tribunal ), array( 'key' => 'tp_numero', 'value' => (int) $numero ) ) ) );
+/* 0.29.101: nome canônico da edição, usado como âncora de todo link interno que aponta para ela. */
+function tpi_nome_edicao( $pid ) {
+	$pref = tpi_e_extra( $pid ) ? 'Edição Extraordinária ' : 'Informativo ';
+	return trim( $pref . tpi_meta( $pid, 'tp_numero' ) . ' do ' . tpi_meta( $pid, 'tp_tribunal' ) );
+}
+/* "do Informativo 908 do STJ" / "da Edição Extraordinária 33 do STJ" (concordância nas frases). */
+function tpi_do_edicao( $pid ) {
+	return ( tpi_e_extra( $pid ) ? 'da ' : 'do ' ) . tpi_nome_edicao( $pid );
+}
+
+/* Página de informativo correspondente a um número, se existir (série normal, salvo $extra). */
+function tpi_periodico_por_numero( $tribunal, $numero, $extra = false ) {
+	$q = get_posts( array( 'post_type' => 'informativo', 'numberposts' => 1, 'post_status' => 'publish', 'meta_query' => array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ), array( 'key' => 'tp_tribunal', 'value' => $tribunal ), array( 'key' => 'tp_numero', 'value' => (int) $numero ), tpi_mq_serie( $extra ) ) ) );
 	return $q ? $q[0] : null;
 }
 
@@ -520,8 +557,9 @@ function tpi_edicoes_vizinhas( $id ) {
 	$trib = tpi_meta( $id, 'tp_tribunal' );
 	$num  = (int) tpi_meta( $id, 'tp_numero' );
 	$base = array( 'post_type' => 'informativo', 'numberposts' => 1, 'post_status' => 'publish', 'meta_key' => 'tp_numero', 'orderby' => 'meta_value_num' );
-	$mq   = function ( $cmp ) use ( $trib, $num ) {
-		return array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ), array( 'key' => 'tp_tribunal', 'value' => $trib ), array( 'key' => 'tp_numero', 'value' => $num, 'compare' => $cmp, 'type' => 'NUMERIC' ) );
+	$extra = tpi_e_extra( $id ); // 0.75.0: extraordinária navega só entre extraordinárias; normal, só entre normais
+	$mq    = function ( $cmp ) use ( $trib, $num, $extra ) {
+		return array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ), array( 'key' => 'tp_tribunal', 'value' => $trib ), array( 'key' => 'tp_numero', 'value' => $num, 'compare' => $cmp, 'type' => 'NUMERIC' ), tpi_mq_serie( $extra ) );
 	};
 	$ant = get_posts( $base + array( 'order' => 'DESC', 'meta_query' => $mq( '<' ) ) );
 	$pro = get_posts( $base + array( 'order' => 'ASC', 'meta_query' => $mq( '>' ) ) );
@@ -537,7 +575,7 @@ function tpi_nav_vizinhos( $ant, $pro, $rotulo, $tipo ) {
 		if ( ! $pid ) {
 			return '<span class="tpi-vizinhos__vazio" aria-hidden="true"></span>';
 		}
-		$nome = ( 'edicao' === $tipo && 'periodico' === tpi_meta( $pid, 'tp_tipo' ) ) ? 'Informativo ' . tpi_meta( $pid, 'tp_numero' ) . ' do ' . tpi_meta( $pid, 'tp_tribunal' ) : get_the_title( $pid );
+		$nome = ( 'edicao' === $tipo && 'periodico' === tpi_meta( $pid, 'tp_tipo' ) ) ? tpi_nome_edicao( $pid ) : get_the_title( $pid );
 		return '<a class="tpi-vizinhos__' . $classe . '" href="' . esc_url( get_permalink( $pid ) ) . '"' . ( 'ant' === $classe ? ' rel="prev"' : ' rel="next"' ) . '><span class="tpi-vizinhos__dir">' . $dir . '</span><span class="tpi-vizinhos__nome">' . esc_html( $nome ) . '</span></a>';
 	};
 	$d = 'edicao' === $tipo ? array( '← Edição anterior', 'Próxima edição →' ) : array( '← Julgado anterior', 'Próximo julgado →' );
@@ -552,9 +590,11 @@ function tpi_link_edicao( $id, $total ) {
 		return '';
 	}
 	$data = tpi_data_br( tpi_meta( $pai, 'tp_data_publicacao' ) );
-	$txt  = $total > 1 ? 'Este julgado é um dos ' . (int) $total . ' do ' : 'Este julgado é do ';
+	$ext  = tpi_e_extra( $pai );
+	$art  = $ext ? 'da ' : 'do ';
+	$txt  = $total > 1 ? 'Este julgado é um dos ' . (int) $total . ' ' . $art : 'Este julgado é ' . $art;
 	return '<p class="tpi-link-edicao">' . esc_html( $txt ) . '<a href="' . esc_url( get_permalink( $pai ) ) . '">' . esc_html( tpi_nome_edicao( $pai ) ) . '</a>'
-		. ( $data ? esc_html( ', divulgado em ' . $data ) : '' ) . '. A página da edição reúne todos eles.</p>';
+		. ( $data ? esc_html( ( $ext ? ', divulgada em ' : ', divulgado em ' ) . $data ) : '' ) . '. A página da edição reúne todos eles.</p>';
 }
 
 function tpi_resumo_edicao( $id ) {
@@ -562,10 +602,10 @@ function tpi_resumo_edicao( $id ) {
 	$fonte = tpi_meta( $id, 'tp_fonte_url' );
 	$itens = array();
 	if ( $data ) {
-		$itens[] = 'Divulgado em <time datetime="' . esc_attr( tpi_meta( $id, 'tp_data_publicacao' ) ) . '">' . esc_html( $data ) . '</time>';
+		$itens[] = ( tpi_e_extra( $id ) ? 'Divulgada em' : 'Divulgado em' ) . ' <time datetime="' . esc_attr( tpi_meta( $id, 'tp_data_publicacao' ) ) . '">' . esc_html( $data ) . '</time>';
 	}
 	if ( $fonte ) {
-		$itens[] = '<a href="' . esc_url( $fonte ) . '" rel="noopener" target="_blank">Informativo oficial do ' . esc_html( tpi_meta( $id, 'tp_tribunal' ) ) . '<span class="tpi-sr"> (abre em nova aba)</span></a>';
+		$itens[] = '<a href="' . esc_url( $fonte ) . '" rel="noopener" target="_blank">' . ( tpi_e_extra( $id ) ? 'Edição oficial' : 'Informativo oficial' ) . ' do ' . esc_html( tpi_meta( $id, 'tp_tribunal' ) ) . '<span class="tpi-sr"> (abre em nova aba)</span></a>';
 	}
 	return $itens ? '<p class="tpi-resumo-edicao">' . implode( '<span aria-hidden="true"> · </span>', $itens ) . '</p>' : '';
 }
@@ -967,7 +1007,7 @@ function tpi_lista_teses( $hub_id ) {
 
 function tpi_ficha_julgado( $id ) {
 	$linhas = array(
-		'Informativo'        => trim( tpi_meta( $id, 'tp_tribunal' ) . ' ' . tpi_meta( $id, 'tp_numero' ) ),
+		'Informativo'        => tpi_e_extra( $id ) ? trim( tpi_meta( $id, 'tp_tribunal' ) . ', Edição Extraordinária ' . tpi_meta( $id, 'tp_numero' ) ) : trim( tpi_meta( $id, 'tp_tribunal' ) . ' ' . tpi_meta( $id, 'tp_numero' ) ),
 		'Órgão julgador'     => tpi_meta( $id, 'tp_orgao' ),
 		'Relator(a)'         => tpi_meta( $id, 'tp_relator' ),
 		'Processo'           => tpi_meta( $id, 'tp_processo' ),
@@ -1015,7 +1055,7 @@ function tpi_fonte_julgado( $id ) {
 	if ( ! $fonte ) {
 		return '';
 	}
-	return '<section class="tpi-fonte" aria-labelledby="tpi-fonte-titulo"><h2 id="tpi-fonte-titulo">Fonte oficial</h2><p>Texto integral da nota no ' . esc_html( tpi_meta( $id, 'tp_tribunal' ) ) . ': <a href="' . esc_url( $fonte ) . '" rel="noopener" target="_blank">' . esc_html( trim( 'Informativo ' . tpi_meta( $id, 'tp_numero' ) . ', ' . tpi_meta( $id, 'tp_processo' ), ', ' ) ) . '</a> (abre em nova aba).</p></section>';
+	return '<section class="tpi-fonte" aria-labelledby="tpi-fonte-titulo"><h2 id="tpi-fonte-titulo">Fonte oficial</h2><p>Texto integral da nota no ' . esc_html( tpi_meta( $id, 'tp_tribunal' ) ) . ': <a href="' . esc_url( $fonte ) . '" rel="noopener" target="_blank">' . esc_html( trim( ( tpi_e_extra( $id ) ? 'Edição Extraordinária ' : 'Informativo ' ) . tpi_meta( $id, 'tp_numero' ) . ', ' . tpi_meta( $id, 'tp_processo' ), ', ' ) ) . '</a> (abre em nova aba).</p></section>';
 }
 
 function tpi_lista_julgados( $periodico_id ) {
@@ -1257,8 +1297,8 @@ function tpi_resumo_blocos( $periodico_id, $filhos ) {
 	$data  = tpi_data_br( tpi_meta( $periodico_id, 'tp_data_publicacao' ) );
 	$autor = tpi_autor();
 	$html  = '<section class="tpr-resumo" id="tpr-resumo" role="tabpanel" aria-labelledby="tpr-tab-resumo">';
-	$html .= '<h2 class="tpr-cab">Resumo do Informativo ' . esc_html( $num . ' do ' . $trib ) . '</h2>';
-	$html .= '<p class="tpr-sub">' . esc_html( trim( ( $data ? 'Divulgado em ' . $data . ' · ' : '' ) . count( $filhos ) . ' julgados · Tchau Pobreza, por ' . ( $autor['nome'] ?? 'Jonatan Ramos' ) ) ) . '</p>';
+	$html .= '<h2 class="tpr-cab">Resumo ' . esc_html( tpi_do_edicao( $periodico_id ) ) . '</h2>';
+	$html .= '<p class="tpr-sub">' . esc_html( trim( ( $data ? ( tpi_e_extra( $periodico_id ) ? 'Divulgada em ' : 'Divulgado em ' ) . $data . ' · ' : '' ) . count( $filhos ) . ' julgados · Tchau Pobreza, por ' . ( $autor['nome'] ?? 'Jonatan Ramos' ) ) ) . '</p>';
 	$html .= '<div class="tpr-topo"><p class="tpr-intro">A edição inteira em uma tela: a tese, o caso, o porquê e o que cai em prova. O comentário completo, com questões e flashcards, está no link do fim de cada bloco.</p>'
 		. '<button type="button" class="tpr-imprimir" data-tpr-imprimir>Imprimir ou salvar em PDF</button></div>';
 	$html .= tpi_legenda_marcadores();
@@ -1273,7 +1313,7 @@ function tpi_resumo_blocos( $periodico_id, $filhos ) {
 		$blocos .= tpi_resumo_bloco( $f, $r, $quem, $rid, '<a href="' . esc_url( get_permalink( $f ) ) . '">Ler o comentário completo, com questões e flashcards</a>', tpi_botao_lido( $f->ID, true ), get_permalink( $f ) ); // 0.47.0: o título do bloco também abre o julgado.
 	}
 	$html .= $blocos; // 0.29.102: o índice virou cards no topo da edição (tpi_indice_cards), visível nas duas abas.
-	$html .= '<p class="tpr-rodape">Resumo do Informativo ' . esc_html( $num . ' do ' . $trib ) . ' · ' . esc_html( preg_replace( '#^https?://#', '', get_permalink( $periodico_id ) ) ) . '</p>';
+	$html .= '<p class="tpr-rodape">Resumo ' . esc_html( tpi_do_edicao( $periodico_id ) ) . ' · ' . esc_html( preg_replace( '#^https?://#', '', get_permalink( $periodico_id ) ) ) . '</p>';
 	return $html . '</section>';
 }
 
@@ -1486,6 +1526,7 @@ function tpi_calendario_pendentes( $trib = '' ) {
 	if ( $trib ) {
 		$meta[] = array( 'key' => 'tp_tribunal', 'value' => $trib );
 	}
+	$meta[] = tpi_mq_serie( false ); // 0.75.0: extraordinárias não entram no calendário
 	foreach ( get_posts( array( 'post_type' => 'informativo', 'numberposts' => -1, 'meta_query' => $meta ) ) as $p ) {
 		$k = tpi_meta( $p->ID, 'tp_tribunal' ) . '-' . (int) tpi_meta( $p->ID, 'tp_numero' );
 		if ( 'previsto' !== tpi_meta( $p->ID, 'tp_status' ) ) {
@@ -1593,6 +1634,14 @@ function tpi_edicoes_grade( $trib, $q, $anos = 0, $nivel = 'h4' ) {
 		$por_ano[ $data ? substr( $data, 0, 4 ) : get_the_date( 'Y', $p ) ][] = array( $p, $prev, $data );
 	}
 	krsort( $por_ano );
+	// 0.75.0: dentro do ano, ordem de data (mais nova primeiro), para a extraordinária entrar no mês em que saiu
+	// em vez de cair depois da menor edição normal. Nas normais a ordem não muda (número e data andam juntos).
+	foreach ( $por_ano as &$lista_ano ) {
+		usort( $lista_ano, function ( $x, $y ) {
+			return strcmp( (string) $y[2], (string) $x[2] ) ?: ( (int) tpi_meta( $y[0]->ID, 'tp_numero' ) <=> (int) tpi_meta( $x[0]->ID, 'tp_numero' ) );
+		} );
+	}
+	unset( $lista_ano );
 	if ( $anos > 0 ) {
 		$por_ano = array_slice( $por_ano, 0, $anos, true );
 	}
@@ -1605,11 +1654,12 @@ function tpi_edicoes_grade( $trib, $q, $anos = 0, $nivel = 'h4' ) {
 			$filhos = $prev ? array() : get_posts( array( 'post_type' => 'informativo', 'post_parent' => $p->ID, 'numberposts' => 100, 'fields' => 'ids' ) );
 			$n      = count( $filhos );
 			$quando = $data ? wp_date( 'd/m', strtotime( $data ) ) : '';
-			$ul    .= '<li class="tpi-edicao' . ( $prev ? ' is-previsto' : '' ) . '"' . ( $n ? ' data-tpi-ids="' . esc_attr( implode( ',', $filhos ) ) . '"' : '' ) . '><a href="' . esc_url( get_permalink( $p ) ) . '">'
-				. '<span class="tpi-edicao__num">' . esc_html( $num ) . '</span>'
+			$ext    = tpi_e_extra( $p->ID );
+			$ul    .= '<li class="tpi-edicao' . ( $prev ? ' is-previsto' : '' ) . ( $ext ? ' is-extra' : '' ) . '"' . ( $n ? ' data-tpi-ids="' . esc_attr( implode( ',', $filhos ) ) . '"' : '' ) . '><a href="' . esc_url( get_permalink( $p ) ) . '">'
+				. '<span class="tpi-edicao__num">' . ( $ext ? '<span class="tpi-edicao__extra">Extra</span>' : '' ) . esc_html( $num ) . '</span>'
 				. '<span class="tpi-edicao__info">' . ( $prev ? 'prevista ' : '' ) . ( $data ? '<time datetime="' . esc_attr( $data ) . '">' . esc_html( $quando ) . '</time>' : '' ) . '</span>'
 				. ( $n ? '<span class="tpi-edicao__lidos" hidden></span>' : '' )
-				. '<span class="tpi-sr"> (Informativo ' . esc_html( $num ) . ' do ' . esc_html( $trib ) . ( $n ? ', ' . sprintf( _n( '%d julgado', '%d julgados', $n ), $n ) : '' ) . ')</span></a></li>';
+				. '<span class="tpi-sr"> (' . esc_html( tpi_nome_edicao( $p->ID ) ) . ( $n ? ', ' . sprintf( _n( '%d julgado', '%d julgados', $n ), $n ) : '' ) . ')</span></a></li>';
 		}
 		$ul  .= '</ul>';
 		$tit  = '<' . $nivel . ' class="tpi-edicoes__ano">' . esc_html( $ano ) . '</' . $nivel . '>';
@@ -1668,7 +1718,7 @@ function tpi_hub_tribunal( $trib ) {
 	return ( $p && 'publish' === $p->post_status && 'tribunal' === tpi_meta( $p->ID, 'tp_tipo' ) ) ? $p : null;
 }
 function tpi_ultimo_periodico( $trib ) {
-	$q = get_posts( array( 'post_type' => 'informativo', 'post_status' => 'publish', 'numberposts' => 5, 'meta_key' => 'tp_numero', 'orderby' => 'meta_value_num', 'order' => 'DESC', 'meta_query' => array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ), array( 'key' => 'tp_tribunal', 'value' => strtoupper( $trib ) ) ) ) );
+	$q = get_posts( array( 'post_type' => 'informativo', 'post_status' => 'publish', 'numberposts' => 5, 'meta_key' => 'tp_numero', 'orderby' => 'meta_value_num', 'order' => 'DESC', 'meta_query' => array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ), array( 'key' => 'tp_tribunal', 'value' => strtoupper( $trib ) ), tpi_mq_serie( false ) ) ) );
 	foreach ( $q as $p ) {
 		if ( 'previsto' !== tpi_meta( $p->ID, 'tp_status' ) ) {
 			return $p;
@@ -1735,7 +1785,7 @@ function tpi_edicoes_coluna_proximos( $limite = 6 ) {
 /* Últimos periódicos: [tp_ultimos tribunal="" limite="6"] */
 add_shortcode( 'tp_ultimos', function ( $atts ) {
 	$a    = shortcode_atts( array( 'tribunal' => '', 'limite' => 6 ), $atts );
-	$meta = array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ) );
+	$meta = array( array( 'key' => 'tp_tipo', 'value' => 'periodico' ), tpi_mq_serie( false ) ); // 0.75.0: ordem por número só vale na série normal
 	if ( $a['tribunal'] ) {
 		$meta[] = array( 'key' => 'tp_tribunal', 'value' => strtoupper( $a['tribunal'] ) );
 	}
@@ -1880,7 +1930,7 @@ function tpi_card_cfg() {
 			'kind'  => 'informativo',
 			'deck'  => ( $ramo && ! is_wp_error( $ramo ) ? $ramo->name . '::' : '' ) . 'Informativos',
 			'title' => $p->post_title,
-			'label' => $trib && $num ? $trib . ', Inf. ' . $num : '',
+			'label' => $trib && $num ? $trib . ', ' . tpi_inf_curto( $id ) : '',
 			'url'   => get_permalink( $p ),
 		);
 	}
@@ -1934,7 +1984,13 @@ function tpi_limpa_card( $s ) {
 }
 /* 0.16.11: o verso ganha "(STJ, Inf. 909)" para o card dizer de onde veio no Anki/app, mas só se o texto ainda
    não citar o informativo (vários já terminam com "(STJ, AgRg no HC ..., Inf. 909)" e a fonte saía em dobro). */
-function tpi_verso_com_fonte( $verso, $trib, $num ) {
+function tpi_verso_com_fonte( $verso, $trib, $num, $extra = false ) {
+	if ( $extra ) { // 0.75.0: edição extraordinária
+		if ( '' !== (string) $num && preg_match( '/\bExtra(?:ordin[áa]ria)?\s*(?:n\.\s*)?' . preg_quote( (string) $num, '/' ) . '\b/iu', $verso ) ) {
+			return $verso;
+		}
+		return $verso . ' (' . $trib . ', Ed. Extra ' . $num . ')';
+	}
 	if ( '' !== (string) $num && preg_match( '/\bInf(?:ormativo|\.)?\s*' . preg_quote( (string) $num, '/' ) . '\b/iu', $verso ) ) {
 		return $verso;
 	}
@@ -1961,7 +2017,7 @@ function tpi_uuid_card( $post_id, $frente ) {
 function tpi_cards_app( $id ) {
 	$trib = tpi_meta( $id, 'tp_tribunal' );
 	$num  = tpi_meta( $id, 'tp_numero' );
-	$tag  = strtolower( $trib ) . '_inf' . $num;
+	$tag  = strtolower( $trib ) . ( tpi_e_extra( $id ) ? '_extra' : '_inf' ) . $num;
 	$out  = array();
 	foreach ( tpi_posts_de_cards( $id ) as $p ) {
 		if ( ! $p ) {
@@ -1983,7 +2039,7 @@ function tpi_cards_app( $id ) {
 				'id'     => 'card:' . tpi_uuid_card( $p->ID, '' !== $base ? $base : $frente ),
 				'type'   => $ce ? 'ce' : 'basic',
 				'front'  => $frente,
-				'back'   => tpi_verso_com_fonte( $verso, $trib, $num ),
+				'back'   => tpi_verso_com_fonte( $verso, $trib, $num, tpi_e_extra( $id ) ),
 				'deck'   => $deck,
 				'tags'   => array( $tag ),
 				'source' => array( 'kind' => 'informativo', 'guid' => 'tpi:' . $p->ID, 'title' => get_the_title( $p ), 'label' => $trib . ', Inf. ' . $num, 'url' => get_permalink( $p ) ),
@@ -2067,23 +2123,24 @@ add_action( 'rest_api_init', function () {
 					$s = preg_replace( '/\*\*?(.+?)\*\*?/u', '$1', (string) $s );
 					return trim( preg_replace( '/[\t\r\n]+/', ' ', $s ) );
 				};
-				$linhas = array( '#separator:tab', '#html:false', '#deck:Tchau Pobreza::Informativos ' . $trib . '::' . $trib . ' ' . $num, '#tags column:3' );
+				$extra  = tpi_e_extra( $id );
+				$linhas = array( '#separator:tab', '#html:false', '#deck:Tchau Pobreza::Informativos ' . $trib . '::' . $trib . ( $extra ? ' Extra ' : ' ' ) . $num, '#tags column:3' );
 				// 0.16.10: ?c=0,2,3 leva só os cards escolhidos (índices em tp_flashcards; vale para o julgado).
 				$so = null;
 				if ( 'periodico' !== tpi_meta( $id, 'tp_tipo' ) && preg_match( '/^\d+(,\d+)*$/', (string) $r['c'] ) ) {
 					$so = array_flip( array_map( 'intval', explode( ',', $r['c'] ) ) );
 				}
 				foreach ( $posts as $p ) {
-					$tag = strtolower( $trib ) . '_inf' . $num;
+					$tag = strtolower( $trib ) . ( $extra ? '_extra' : '_inf' ) . $num;
 					foreach ( tpi_cards_de( $p->ID ) as $i => $c ) {
 						if ( null !== $so && ! isset( $so[ $i ] ) ) {
 							continue;
 						}
-						$verso    = tpi_verso_com_fonte( tpi_verso_ce( $limpa( $c['verso'] ?? '' ), tpi_card_ce( $c ) ), $trib, $num );
+						$verso    = tpi_verso_com_fonte( tpi_verso_ce( $limpa( $c['verso'] ?? '' ), tpi_card_ce( $c ) ), $trib, $num, $extra );
 						$linhas[] = $limpa( $c['frente'] ?? '' ) . "\t" . $verso . "\t" . $tag;
 					}
 				}
-				$nome = sanitize_file_name( 'flashcards-' . strtolower( $trib ) . '-' . $num . ( 'periodico' === tpi_meta( $id, 'tp_tipo' ) ? '' : '-' . get_post_field( 'post_name', $id ) ) . '.txt' );
+				$nome = sanitize_file_name( 'flashcards-' . strtolower( $trib ) . ( $extra ? '-extra-' : '-' ) . $num . ( 'periodico' === tpi_meta( $id, 'tp_tipo' ) ? '' : '-' . get_post_field( 'post_name', $id ) ) . '.txt' );
 				header( 'Content-Type: text/plain; charset=utf-8' );
 				header( 'Content-Disposition: attachment; filename="' . $nome . '"' );
 				header( 'X-Robots-Tag: noindex' );
@@ -2172,7 +2229,7 @@ function tpi_card_julgado( $f ) {
 		$ramo = implode( ', ', wp_list_pluck( tpi_topicos_de( $f, $rp->term_id ), 'name' ) );
 	}
 	$trib  = tpi_meta( $f->ID, 'tp_tribunal' );
-	$html  = '<li class="tpi-card tpi-resultado" data-tpi-id="' . esc_attr( $f->ID ) . '"><p class="tpi-card__ramo"><span class="tpi-trib tpi-trib--' . esc_attr( strtolower( $trib ) ) . '">' . esc_html( $trib ) . '</span> Informativo ' . esc_html( tpi_meta( $f->ID, 'tp_numero' ) ) . ( $ramo ? '<span class="tpi-card__sep" aria-hidden="true"></span>' . esc_html( $ramo ) : '' ) . '</p>';
+	$html  = '<li class="tpi-card tpi-resultado" data-tpi-id="' . esc_attr( $f->ID ) . '"><p class="tpi-card__ramo"><span class="tpi-trib tpi-trib--' . esc_attr( strtolower( $trib ) ) . '">' . esc_html( $trib ) . '</span> ' . esc_html( ( tpi_e_extra( $f->ID ) ? 'Edição Extraordinária ' : 'Informativo ' ) . tpi_meta( $f->ID, 'tp_numero' ) ) . ( $ramo ? '<span class="tpi-card__sep" aria-hidden="true"></span>' . esc_html( $ramo ) : '' ) . '</p>';
 	$html .= '<h3 class="tpi-card__titulo"><a href="' . esc_url( get_permalink( $f ) ) . '">' . esc_html( get_the_title( $f ) ) . '</a></h3>';
 	if ( $f->post_excerpt ) {
 		$html .= '<p class="tpi-card__resumo">' . esc_html( wp_trim_words( $f->post_excerpt, 38 ) ) . '</p>';

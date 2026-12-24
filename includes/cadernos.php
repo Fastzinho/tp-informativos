@@ -1001,7 +1001,7 @@ function tpc_julgados_por_tema() {
 					$m[ $tid ][] = array(
 						'u' => get_permalink( $id ),
 						't' => get_the_title( $id ),
-						'q' => trim( $trib . ( $num ? ' · Informativo ' . $num : '' ) ),
+						'q' => trim( $trib . ( $num ? ( function_exists( 'tpi_e_extra' ) && tpi_e_extra( $id ) ? ' · Edição Extraordinária ' : ' · Informativo ' ) . $num : '' ) ),
 					);
 				}
 			}

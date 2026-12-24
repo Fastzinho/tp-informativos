@@ -899,3 +899,6 @@ h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800;
  .tpi-pagina .tpi-gabarito>summary{list-style:none;font-weight:700}
  .tpi-pagina .tpi-gabarito>summary::-webkit-details-marker{display:none}
 }
+/* 0.75.0: edição extraordinária do STJ na grade (numeração própria): selo "Extra" acima do número. */
+.tpi-edicao__extra { display: block; font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--tpi-suave); line-height: 1.1; }
+.tpi-edicoes__lista--grade .tpi-edicao.is-extra a { border-style: dashed; }
