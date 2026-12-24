@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.75.0
+ * Version:           0.75.1
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.75.0' );
+define( 'TPI_VERSION', '0.75.1' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -1313,7 +1313,7 @@ function tpi_resumo_blocos( $periodico_id, $filhos ) {
 		$blocos .= tpi_resumo_bloco( $f, $r, $quem, $rid, '<a href="' . esc_url( get_permalink( $f ) ) . '">Ler o comentário completo, com questões e flashcards</a>', tpi_botao_lido( $f->ID, true ), get_permalink( $f ) ); // 0.47.0: o título do bloco também abre o julgado.
 	}
 	$html .= $blocos; // 0.29.102: o índice virou cards no topo da edição (tpi_indice_cards), visível nas duas abas.
-	$html .= '<p class="tpr-rodape">Resumo do Informativo ' . esc_html( $num . ' do ' . $trib ) . ' · ' . esc_html( preg_replace( '#^https?://#', '', get_permalink( $periodico_id ) ) ) . '</p>';
+	$html .= '<p class="tpr-rodape">Resumo ' . esc_html( tpi_do_edicao( $periodico_id ) ) . ' · ' . esc_html( preg_replace( '#^https?://#', '', get_permalink( $periodico_id ) ) ) . '</p>';
 	return $html . '</section>';
 }
 
