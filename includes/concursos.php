@@ -114,7 +114,8 @@ function tpcon_plano( $id ) {
  * edital completo transcrito aqui, sem plano do app ligado a ele (Receita 2026, MP-PE, TRT-23). O campo "edital_local"
  * aponta para concursos/editais/<arquivo>.json, no mesmo formato do concursos.json do app (disciplinas, grupos, tópicos),
  * com questões zeradas. A página esconde os selos de questões e diz, no texto de "app_texto", o que o app cobre.
- * Quando o plano do app passar a ter este edital, tire "edital_local" e a página volta a ler o app. */
+ * Quando o plano do app passar a ter este edital e 60% dos tópicos com questões, tire "edital_local" e a página volta a
+ * ler o app (antes disso, tirar o campo manda a página para noindex). */
 function tpcon_sem_app( $c ) {
 	return ! empty( $c['edital_local'] );
 }
