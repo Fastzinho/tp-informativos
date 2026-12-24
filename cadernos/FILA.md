@@ -24,12 +24,14 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 
 | Tema (slug) | Conceitos que pedem | Onde |
 |---|---|---|
+| `acao-de-responsabilidade-do-administrador` | 1 | STJ Extra 29: Uti universi e uti singuli |
 | `recuperacao-judicial` | 1 | STJ 909: Adiantamento de contrato de câmbio (ACC) |
 
 ## Direito do Consumidor (`direito-do-consumidor`)
 
 | Tema (slug) | Conceitos que pedem | Onde |
 |---|---|---|
+| `consorcio` | 1 | STJ Extra 29: Consórcio |
 | `planos-de-saude` | 2 | STJ 908: As exclusões do art. 10, VI e VII, da Lei dos Planos de Saúde; STJ 908: Rol da ANS, Lei 14.454/2022 e ADI 7.265 |
 
 ## Execução Penal (`execucao-penal`)
