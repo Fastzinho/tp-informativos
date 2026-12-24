@@ -16346,6 +16346,334 @@
    ]
   },
   {
+   "slug": "criptografia-algoritmos-modos-e-troca-de-chaves",
+   "titulo": "Criptografia: algoritmos, modos de operação e troca de chaves (Diffie-Hellman e Signal)",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir das normas e documentos técnicos de referência (NIST, RFCs da IETF, FIPS 202 e documentação do MITRE ATT&CK)",
+   "tax": [
+    "info.criptografia.algoritmos",
+    "info.criptografia.modos-operacao",
+    "info.criptografia.troca-chaves"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "modos de operação",
+    "Diffie-Hellman",
+    "protocolo Signal",
+    "cifra de fluxo",
+    "sigilo futuro"
+   ],
+   "palavras": [
+    "aes",
+    "rijndael",
+    "des",
+    "3des",
+    "idea",
+    "blowfish",
+    "twofish",
+    "rc4",
+    "rsa",
+    "ecc",
+    "curvas elipticas",
+    "ecb",
+    "cbc",
+    "cfb",
+    "ofb",
+    "ctr",
+    "gcm",
+    "aead",
+    "vetor de inicializacao",
+    "iv",
+    "nonce",
+    "dhe",
+    "ecdhe",
+    "forward secrecy",
+    "x3dh",
+    "double ratchet",
+    "whatsapp",
+    "ponta a ponta"
+   ],
+   "resumo": "Na cifra <strong>simétrica de bloco</strong>, o <strong>AES</strong> cifra blocos de 128 bits com chaves de 128, 192 ou 256 bits (10, 12 ou 14 rodadas); o <strong>DES</strong> tem bloco de 64 bits e chave de 56; o <strong>3DES</strong> aplica o DES três vezes e chega a cerca de 112 bits efetivos (ataque do encontro no meio), mas foi descontinuado pelo bloco de 64 bits; <strong>IDEA</strong> usa bloco de 64 e chave de 128; <strong>Blowfish</strong>, bloco de 64 e chave de 32 a 448; <strong>Twofish</strong>, bloco de 128 e chave de até 256. O <strong>RC4</strong> é cifra de <strong>fluxo</strong>, quebrou o WEP e foi proibido no TLS (RFC 7465). No lado <strong>assimétrico</strong>, o <strong>RSA</strong> depende da fatoração de primos grandes e serve para cifrar e assinar; a <strong>ECC</strong> depende do logaritmo discreto em curvas elípticas e usa chaves menores (256 bits ECC equivalem a cerca de 3072 RSA). O <strong>modo de operação</strong> decide como os blocos se encadeiam: o ECB vaza padrões; o CBC encadeia por XOR com IV imprevisível (não secreto); o CTR permite paralelismo e acesso aleatório, mas nunca pode repetir o nonce; o GCM soma autenticação ao CTR (AEAD). O <strong>Diffie-Hellman</strong> gera um segredo comum sem que a chave trafegue, mas não autentica as partes; o efêmero (DHE, ECDHE) dá sigilo futuro. O <strong>Signal</strong> (também no WhatsApp) usa X3DH, que funciona com o destinatário desconectado, e Double Ratchet, que troca a chave a cada mensagem.",
+   "esquema": {
+    "rotulo": "algoritmos e modos que caem",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>AES</strong></td><td>bloco de 128 bits; chave 128, 192 ou 256</td><td>o bloco não muda com a chave; mudam as rodadas</td></tr><tr><td><strong>3DES</strong></td><td>DES três vezes (cifra, decifra, cifra)</td><td>cerca de 112 bits efetivos, não 168</td></tr><tr><td><strong>RC4</strong></td><td>cifra de fluxo (keystream por XOR)</td><td>quebrou o WEP; proibido no TLS</td></tr><tr><td><strong>RSA × ECC</strong></td><td>fatoração × logaritmo discreto em curvas</td><td>ECC: mesma segurança com chave menor</td></tr><tr><td><strong>ECB</strong></td><td>cada bloco cifrado sozinho</td><td>blocos iguais geram cifrados iguais</td></tr><tr><td><strong>CBC</strong></td><td>XOR com o cifrado anterior; IV no primeiro</td><td>cifragem sequencial; decifragem paralela; IV imprevisível, não secreto</td></tr><tr><td><strong>CFB × OFB</strong></td><td>cifra de bloco usada como fluxo</td><td>só o CFB realimenta com o cifrado; no OFB o keystream não depende do texto</td></tr><tr><td><strong>CTR e GCM</strong></td><td>contador por bloco; GCM soma autenticação</td><td>nonce nunca repete; GCM é AEAD (TLS 1.3)</td></tr><tr><td><strong>Diffie-Hellman</strong></td><td>acordo de chaves por valores públicos</td><td>não autentica: homem no meio; DHE/ECDHE dão sigilo futuro</td></tr><tr><td><strong>Signal</strong></td><td>X3DH + Double Ratchet</td><td>destinatário pode estar desconectado; chave nova por mensagem; servidor não lê</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "O envelope digital (chave de sessão cifrada com a chave pública do destinatário) não é Diffie-Hellman: no DH a chave nunca trafega.",
+    "O RSA cifra e assina; na prática cifra só a chave de sessão por desempenho, não por limitação.",
+    "Reutilizar chave e nonce no CTR permite cancelar o keystream por XOR dos dois cifrados e revela o XOR dos textos claros.",
+    "No Signal, o servidor guarda só chaves públicas pré-publicadas e repassa mensagens cifradas; as chaves de sessão ficam nos aparelhos."
+   ],
+   "pegadinha": {
+    "afirmacao": "Por usar três chaves de 56 bits, o 3DES oferece 168 bits de segurança efetiva.",
+    "gabarito": "E",
+    "explicacao": "O ataque do encontro no meio reduz a segurança efetiva do 3DES a cerca de 112 bits."
+   }
+  },
+  {
+   "slug": "hashes-e-ataques-criptograficos",
+   "titulo": "Hashes criptográficos (MD5, SHA-1, SHA-2, SHA-3) e ataques criptográficos",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir das normas e documentos técnicos de referência (NIST, RFCs da IETF, FIPS 202 e documentação do MITRE ATT&CK)",
+   "tax": [
+    "info.criptografia.hashes",
+    "info.criptografia.ataques"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "função hash",
+    "colisão",
+    "paradoxo do aniversário",
+    "ataque de canal lateral",
+    "texto escolhido",
+    "rainbow table"
+   ],
+   "palavras": [
+    "md5",
+    "sha-1",
+    "sha1",
+    "sha-2",
+    "sha-256",
+    "sha-512",
+    "sha-3",
+    "keccak",
+    "esponja",
+    "merkle-damgard",
+    "extensao de comprimento",
+    "pre-imagem",
+    "segunda pre-imagem",
+    "shattered",
+    "bcrypt",
+    "scrypt",
+    "argon2",
+    "pbkdf2",
+    "sal",
+    "salt",
+    "forca bruta",
+    "criptoanalise",
+    "texto conhecido",
+    "texto cifrado escolhido",
+    "man-in-the-middle",
+    "homem no meio",
+    "arco-iris"
+   ],
+   "resumo": "A <strong>função hash</strong> gera resumo de tamanho fixo, sem chave e sem volta: não é cifra. Ela precisa resistir à <strong>pré-imagem</strong> (achar entrada para um resumo dado), à <strong>segunda pré-imagem</strong> (achar outra entrada com o mesmo resumo de uma entrada dada) e à <strong>colisão</strong> (achar quaisquer duas entradas com o mesmo resumo). Pelo <strong>paradoxo do aniversário</strong>, colisão em n bits custa cerca de 2 elevado a n/2: um hash de 128 bits dá só uns 64 bits contra colisão. O <strong>MD5</strong> (128 bits) tem colisões práticas desde 2004; o <strong>SHA-1</strong> (160 bits), desde 2017 (SHAttered). A família <strong>SHA-2</strong> reúne SHA-224, SHA-256, SHA-384 e SHA-512. O <strong>SHA-3</strong> (Keccak) usa construção esponja, não Merkle-Damgård, e não sofre extensão de comprimento. Senha se guarda com sal por usuário e função lenta (bcrypt, scrypt, Argon2, PBKDF2). Nos <strong>ataques</strong>: força bruta testa todas as chaves (cada bit dobra o trabalho); criptoanálise busca atalho matemático; no texto conhecido o atacante tem pares que não escolheu; no texto escolhido ele escolhe o claro e obtém o cifrado; no cifrado escolhido obtém a decifragem do que escolhe. O <strong>canal lateral</strong> mede tempo, energia, emissão ou som da implementação. O <strong>homem no meio</strong> se passa por cada parte e cai diante da autenticação, não de chave maior. Tabelas arco-íris caem diante do sal.",
+   "esquema": {
+    "rotulo": "hashes e ataques lado a lado",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>MD5</strong></td><td>128 bits; Merkle-Damgård</td><td>colisão prática desde 2004</td></tr><tr><td><strong>SHA-1</strong></td><td>160 bits</td><td>colisão prática em 2017 (SHAttered)</td></tr><tr><td><strong>SHA-2</strong></td><td>SHA-224, 256, 384 e 512</td><td>SHA-512 é SHA-2, não SHA-3</td></tr><tr><td><strong>SHA-3</strong></td><td>Keccak, esponja (FIPS 202)</td><td>sem extensão de comprimento</td></tr><tr><td><strong>Texto conhecido × escolhido</strong></td><td>pares obtidos × pares que o atacante escolhe</td><td>escolhido é mais forte</td></tr><tr><td><strong>Canal lateral</strong></td><td>mede a implementação</td><td>defesa no hardware e no código, não no algoritmo</td></tr><tr><td><strong>Homem no meio</strong></td><td>intercepta e retransmite</td><td>barrado por autenticação das partes</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Colisão: o atacante escolhe as duas entradas. Segunda pré-imagem: a primeira entrada é dada.",
+    "Hash rápido é ruim para senha: favorece quem testa bilhões de tentativas por segundo.",
+    "Força bruta e criptoanálise não são sinônimos."
+   ],
+   "pegadinha": {
+    "afirmacao": "Um hash de 128 bits oferece 128 bits de resistência a colisões.",
+    "gabarito": "E",
+    "explicacao": "Pelo paradoxo do aniversário, a resistência a colisão é de cerca de 64 bits (2 elevado a n/2)."
+   }
+  },
+  {
+   "slug": "blockchain-e-criptomoedas",
+   "titulo": "Blockchain e criptomoedas: encadeamento por hash, consenso e tipos de rede",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir das normas e documentos técnicos de referência (NIST, RFCs da IETF, FIPS 202 e documentação do MITRE ATT&CK)",
+   "tax": [
+    "info.blockchain"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "blockchain",
+    "prova de trabalho",
+    "prova de participação",
+    "contrato inteligente",
+    "ataque de 51%"
+   ],
+   "palavras": [
+    "livro-razao distribuido",
+    "dlt",
+    "bitcoin",
+    "ethereum",
+    "proof of work",
+    "proof of stake",
+    "mineracao",
+    "validadores",
+    "arvore de merkle",
+    "raiz de merkle",
+    "permissionado",
+    "pseudonimo",
+    "smart contract"
+   ],
+   "resumo": "O <strong>blockchain</strong> é um livro-razão distribuído em que cada bloco guarda transações e o <strong>hash do bloco anterior</strong>: mudar um bloco antigo muda o hash dele e quebra todos os seguintes. As transações do bloco são resumidas numa <strong>árvore de Merkle</strong>, cuja raiz fica no cabeçalho e permite provar uma transação sem baixar o bloco inteiro. A imutabilidade prática vem do encadeamento somado ao <strong>consenso</strong>: na <strong>prova de trabalho</strong> (Bitcoin) mineradores gastam processamento; na <strong>prova de participação</strong> (Ethereum desde 2022) validadores bloqueiam moedas como garantia. Quem controla a maioria do poder de consenso pode reescrever o histórico recente (<strong>ataque de 51%</strong>). Há redes públicas sem permissão e redes <strong>permissionadas</strong>, restritas a participantes autorizados, que continuam sendo blockchain. O Bitcoin é <strong>pseudônimo</strong>, não anônimo: os endereços ficam no registro público e podem ser rastreados. <strong>Contratos inteligentes</strong> são programas gravados na cadeia que se executam quando as condições ocorrem.",
+   "esquema": {
+    "rotulo": "o que garante o quê",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Hash do bloco anterior</strong></td><td>encadeia os blocos</td><td>alteração fica evidente e cara</td></tr><tr><td><strong>Árvore de Merkle</strong></td><td>resume as transações</td><td>prova de inclusão sem baixar tudo</td></tr><tr><td><strong>Prova de trabalho × participação</strong></td><td>processamento × moedas em garantia</td><td>Bitcoin × Ethereum (desde 2022)</td></tr><tr><td><strong>Ataque de 51%</strong></td><td>maioria do consenso</td><td>reescreve histórico recente</td></tr><tr><td><strong>Pública × permissionada</strong></td><td>qualquer um × só autorizados</td><td>as duas são blockchain</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Imutabilidade não vem só do hash: depende do consenso.",
+    "Pseudônimo não é anônimo: corretoras e análise da cadeia identificam donos de endereços."
+   ],
+   "pegadinha": {
+    "afirmacao": "Transações em Bitcoin são anônimas e não podem ser rastreadas.",
+    "gabarito": "E",
+    "explicacao": "O Bitcoin é pseudônimo: endereços e valores ficam públicos e podem ser ligados a pessoas."
+   }
+  },
+  {
+   "slug": "protocolos-de-seguranca-ipsec-dnssec-spf-dkim-dmarc",
+   "titulo": "Protocolos de segurança em redes e e-mail: IPsec, DNSSEC, SPF, DKIM e DMARC",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir das normas e documentos técnicos de referência (NIST, RFCs da IETF, FIPS 202 e documentação do MITRE ATT&CK)",
+   "tax": [
+    "infra.protocolos-seguranca"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "IPsec",
+    "DNSSEC",
+    "SPF",
+    "DKIM",
+    "DMARC"
+   ],
+   "palavras": [
+    "ah",
+    "esp",
+    "modo transporte",
+    "modo tunel",
+    "ike",
+    "ikev2",
+    "sa",
+    "associacao de seguranca",
+    "nat-t",
+    "rrsig",
+    "dnskey",
+    "ds",
+    "nsec",
+    "cadeia de confianca",
+    "envenenamento de cache",
+    "dot",
+    "doh",
+    "mail from",
+    "return-path",
+    "domainkey",
+    "alinhamento",
+    "p=reject",
+    "quarantine",
+    "spoofing de e-mail"
+   ],
+   "resumo": "O <strong>IPsec</strong> protege o IP na camada de rede. O <strong>AH</strong> dá integridade, autenticação da origem e antirrepetição, mas não cifra e não convive com NAT; o <strong>ESP</strong> cifra e pode também autenticar. No <strong>modo transporte</strong> protege-se a carga e mantém-se o cabeçalho original (host a host); no <strong>modo túnel</strong> o pacote inteiro vai dentro de outro (VPN entre gateways). O IKE (IKEv2) negocia as SA nas portas UDP 500 e 4500. O <strong>DNSSEC</strong> assina as respostas do DNS numa cadeia de confiança que parte da raiz: garante origem e integridade e combate o envenenamento de cache, mas <strong>não cifra</strong> (sigilo é do DoT e do DoH). No e-mail, os três registros ficam no DNS e nenhum cifra: o <strong>SPF</strong> lista os servidores autorizados e confere o remetente do envelope (MAIL FROM), não o From visível; o <strong>DKIM</strong> assina a mensagem com a chave privada do emissor, e a pública fica em seletor._domainkey; o <strong>DMARC</strong> exige alinhamento do SPF ou do DKIM com o From, diz o que fazer na falha (none, quarantine, reject) e pede relatórios.",
+   "esquema": {
+    "rotulo": "cada protocolo e sua garantia",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>AH</strong></td><td>integridade e origem, sem cifra</td><td>não atravessa NAT</td></tr><tr><td><strong>ESP</strong></td><td>confidencialidade (+ integridade opcional)</td><td>atravessa NAT com UDP 4500</td></tr><tr><td><strong>Transporte × túnel</strong></td><td>só a carga × pacote inteiro</td><td>host a host × gateway a gateway</td></tr><tr><td><strong>DNSSEC</strong></td><td>assinaturas e cadeia de confiança</td><td>não cifra; sigilo é DoT/DoH</td></tr><tr><td><strong>SPF</strong></td><td>lista servidores autorizados</td><td>confere o MAIL FROM, não o From</td></tr><tr><td><strong>DKIM</strong></td><td>assinatura com chave privada do emissor</td><td>chave pública no DNS; não cifra</td></tr><tr><td><strong>DMARC</strong></td><td>política e alinhamento</td><td>none, quarantine ou reject</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Passar no SPF não impede From falso: é o DMARC que exige alinhamento.",
+    "O DKIM não usa a chave pública do destinatário: assina com a privada do emissor."
+   ],
+   "pegadinha": {
+    "afirmacao": "Com DNSSEC, as consultas DNS passam a ser cifradas e terceiros não veem os domínios acessados.",
+    "gabarito": "E",
+    "explicacao": "O DNSSEC só assina: garante integridade e origem. Esconder as consultas é papel do DoT e do DoH."
+   }
+  },
+  {
+   "slug": "sniffers-e-traffic-shaping",
+   "titulo": "Monitoramento e análise de tráfego: sniffers e traffic shaping",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir das normas e documentos técnicos de referência (NIST, RFCs da IETF, FIPS 202 e documentação do MITRE ATT&CK)",
+   "tax": [
+    "infra.monitoramento-trafego"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "sniffer",
+    "modo promíscuo",
+    "traffic shaping",
+    "traffic policing",
+    "espelhamento de porta"
+   ],
+   "palavras": [
+    "wireshark",
+    "tcpdump",
+    "libpcap",
+    "modo monitor",
+    "span",
+    "tap",
+    "arp spoofing",
+    "token bucket",
+    "leaky bucket",
+    "balde de fichas",
+    "balde furado",
+    "qos",
+    "policiamento"
+   ],
+   "resumo": "O <strong>sniffer</strong> captura e decodifica os pacotes da interface (Wireshark, tcpdump). Em rede cabeada a placa fica em <strong>modo promíscuo</strong>; em Wi-Fi, em modo monitor. Num <strong>switch</strong> cada porta só recebe o próprio tráfego, então a captura completa pede <strong>espelhamento de porta (SPAN)</strong> ou <strong>TAP</strong>; o atacante recorre a ARP spoofing. O sniffer é <strong>passivo</strong> e serve ao diagnóstico e aos IDS de rede, mas também rouba credenciais em protocolos sem cifra (Telnet, FTP, HTTP). A <strong>modelagem de tráfego (traffic shaping)</strong> guarda em fila o que excede a taxa e libera aos poucos (balde de fichas, balde furado), suavizando o tráfego à custa de atraso. O <strong>policiamento (traffic policing)</strong> descarta ou remarca o excesso na hora, sem fila. Os dois são ferramentas de QoS.",
+   "esquema": {
+    "rotulo": "captura e controle de vazão",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Modo promíscuo</strong></td><td>placa aceita quadros de outros destinos</td><td>em Wi-Fi: modo monitor</td></tr><tr><td><strong>SPAN ou TAP</strong></td><td>copiam o tráfego para a porta do analisador</td><td>em switch, só promíscuo não basta</td></tr><tr><td><strong>Shaping</strong></td><td>excesso vai para fila</td><td>suaviza; gera atraso</td></tr><tr><td><strong>Policing</strong></td><td>excesso descartado ou remarcado</td><td>sem fila</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Sniffer não é ferramenta só maliciosa: é base de diagnóstico e de IDS."
+   ],
+   "pegadinha": {
+    "afirmacao": "No traffic shaping, o excesso é descartado na hora, sem fila.",
+    "gabarito": "E",
+    "explicacao": "Isso é traffic policing. O shaping guarda o excesso em fila e libera aos poucos."
+   }
+  },
+  {
+   "slug": "mitre-attack-e-ameacas-persistentes-avancadas",
+   "titulo": "MITRE ATT&CK e ameaças persistentes avançadas (APT)",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir das normas e documentos técnicos de referência (NIST, RFCs da IETF, FIPS 202 e documentação do MITRE ATT&CK)",
+   "tax": [
+    "infra.mitre-attack-apt"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "MITRE ATT&CK",
+    "ameaça persistente avançada",
+    "tática",
+    "técnica",
+    "Cyber Kill Chain"
+   ],
+   "palavras": [
+    "att&ck",
+    "attack",
+    "apt",
+    "apt28",
+    "taticas",
+    "tecnicas",
+    "subtecnicas",
+    "procedimentos",
+    "ttp",
+    "enterprise",
+    "mobile",
+    "ics",
+    "kill chain",
+    "lockheed martin",
+    "t1566",
+    "threat hunting",
+    "inteligencia de ameacas",
+    "movimentacao lateral",
+    "persistencia"
+   ],
+   "resumo": "O <strong>MITRE ATT&CK</strong> é uma base pública de <strong>táticas</strong> e <strong>técnicas</strong> de adversários, montada a partir de ataques reais, com matrizes <strong>Enterprise</strong>, <strong>Mobile</strong> e <strong>ICS</strong>. A <strong>tática</strong> é o objetivo (o porquê): a matriz Enterprise tem <strong>14</strong>, de Reconhecimento e Desenvolvimento de Recursos a Acesso Inicial, Persistência, Escalada de Privilégios, Evasão de Defesas, Movimentação Lateral, Comando e Controle, Exfiltração e Impacto. A <strong>técnica</strong> é o como, com subtécnicas e identificadores (T1566, phishing); o <strong>procedimento</strong> é o uso concreto por um grupo. A base também descreve grupos (APT28) e softwares. Ao contrário da <strong>Cyber Kill Chain</strong> da Lockheed Martin, de sete fases em sequência, o ATT&CK não impõe ordem linear. A <strong>APT</strong> é um adversário com muitos recursos, muitas vezes estatal, que escolhe o alvo, entra com técnica sofisticada e fica escondido por meses para espionar ou sabotar. Difere do malware oportunista em massa, e a defesa pede detecção de comportamento, caça a ameaças e inteligência de ameaças, porque assinatura de antivírus raramente basta.",
+   "esquema": {
+    "rotulo": "tática, técnica e procedimento",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Tática</strong></td><td>objetivo (porquê)</td><td>14 na Enterprise; ex.: Acesso Inicial, Persistência</td></tr><tr><td><strong>Técnica</strong></td><td>meio (como)</td><td>IDs como T1566 (phishing)</td></tr><tr><td><strong>Procedimento</strong></td><td>uso concreto por um grupo</td><td>ex.: como o APT28 faz</td></tr><tr><td><strong>ATT&CK × Kill Chain</strong></td><td>matriz sem ordem × 7 fases em sequência</td><td>Kill Chain é da Lockheed Martin</td></tr><tr><td><strong>APT</strong></td><td>alvo escolhido, discrição, meses</td><td>não é campanha em massa</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Phishing é técnica (do Acesso Inicial), não tática.",
+    "O ATT&CK cobre também Mobile e ICS, não só Windows."
+   ],
+   "pegadinha": {
+    "afirmacao": "A matriz Enterprise do ATT&CK tem sete fases sequenciais.",
+    "gabarito": "E",
+    "explicacao": "Sete fases em sequência é a Cyber Kill Chain. O ATT&CK Enterprise tem 14 táticas sem ordem obrigatória."
+   }
+  },
+  {
    "slug": "prevencao-e-tratamento-de-incidentes",
    "titulo": "Prevenção e tratamento de incidentes de segurança da informação",
    "grupo": "Infraestrutura e Segurança",
