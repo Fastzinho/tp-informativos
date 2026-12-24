@@ -9,6 +9,12 @@ O link do julgado para o tema acende sozinho quando o tema for escrito **com exa
 
 Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, STF 1234–1236).
 
+## Direito Administrativo (`direito-administrativo`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `anistia-politica` | 1 | STJ Extra 28: Anistia política do art. 8º do ADCT |
+
 ## Direito Civil (`direito-civil`)
 
 | Tema (slug) | Conceitos que pedem | Onde |
