@@ -29,12 +29,6 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 | `incorporacao-imobiliaria` | 1 | STJ Extra 32: Patrimônio de afetação |
 | `associacao-de-moradores-e-loteamento-de-acesso-controlado` | 1 | STJ Extra 32: Condomínio irregular |
 
-## Direito Constitucional (`direito-constitucional`)
-
-| Tema (slug) | Conceitos que pedem | Onde |
-|---|---|---|
-| `povos-indigenas` | 1 | STF 1203: Marco temporal e renitente esbulho (ADC 87) |
-
 ## Direito Empresarial (`direito-empresarial`)
 
 | Tema (slug) | Conceitos que pedem | Onde |
@@ -132,3 +126,4 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 |---|---|---|
 | `educacao` | 1 | STF 1206: Liberdade de cátedra (ADPF 1.159, linguagem neutra) |
 | `comunidades-quilombolas` | 1 | STJ Extra 31: Comunidades quilombolas e o art. 68 do ADCT |
+| `povos-indigenas` | 1 | STF 1203: Marco temporal e renitente esbulho (ADC 87) |
