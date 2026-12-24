@@ -20,6 +20,12 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 | `dano-moral` | 1 | STJ 908: O que é dano moral coletivo |
 | `sonegados` | 1 | STJ 908: Colação e sonegados |
 
+## Direito Constitucional (`direito-constitucional`)
+
+| Tema (slug) | Conceitos que pedem | Onde |
+|---|---|---|
+| `povos-indigenas` | 1 | STF 1203: Marco temporal e renitente esbulho (ADC 87) |
+
 ## Direito Empresarial (`direito-empresarial`)
 
 | Tema (slug) | Conceitos que pedem | Onde |
@@ -85,3 +91,4 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 |---|---|---|
 | `imposto-de-renda` | 2 | STJ 902: Lucro presumido; STJ 902: IR retido na fonte em remessa ao exterior |
 | `reforma-tributaria` | 1 | STF 1224: IBS e CBS |
+| `infracoes-e-sancoes-tributarias` | 1 | STF 1203: Consunção nas multas tributárias (Tema 487) |
