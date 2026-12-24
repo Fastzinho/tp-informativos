@@ -71,9 +71,10 @@
 
 /* Página da lei */
 .tpl-cont { color: var(--tpi-suave); }
-.tpl-lista { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .4rem; }
-.tpl-lista a { display: flex; gap: .6rem; align-items: baseline; padding: .6rem .8rem; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio-p); text-decoration: none; color: var(--tpi-tinta); background: #fff; min-height: 44px; }
-.tpl-lista strong { color: var(--tpi-verde); white-space: nowrap; }
+/* 24/12/2026: as regras antigas da lista de artigos (.tpl-lista como lista de cartões) saíram. A página da lei não usa
+   mais essa classe, e ela vale hoje só para as listas do comentário (tpl_md), onde transformava a citação
+   "art. X" (a.tpl-cita) num cartão de largura total e tirava os marcadores da lista. */
+.tpl-lista strong { color: var(--tpi-verde); }
 
 /* Painel do app (?tp_embed=1) */
 .tpl-kicker { margin: 0; font-size: .8rem; font-weight: 800; color: #8a6a35; }
@@ -100,8 +101,6 @@
 .tpl-top i { display: block; height: 8px; border-radius: 4px; background: var(--tpi-areia); min-width: 4px; }
 .tpl-top b { font-size: .85rem; color: var(--tpi-suave); white-space: nowrap; }
 .tpl-grupo { margin-top: 1.25rem; }
-.tpl-lista small { display: block; font-size: .8rem; color: var(--tpi-suave); margin-top: .15rem; }
-.tpl-lista span { min-width: 0; }
 .tpl-sumario { margin: 1rem 0; padding: .7rem 1rem; border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio-p); background: #fff; }
 .tpl-sumario summary { cursor: pointer; font-weight: 700; color: var(--tpi-verde); min-height: 28px; }
 .tpl-sumario ol { margin: .5rem 0 0; padding-left: 1.2rem; }
