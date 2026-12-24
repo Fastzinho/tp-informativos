@@ -13,6 +13,7 @@ Situação em 10/11/2026: 76 conceitos marcados em 43 julgados (STJ 907–909, S
 
 | Tema (slug) | Conceitos que pedem | Onde |
 |---|---|---|
+| `reposicao-ao-erario` | 1 | STF 1205: Irrepetibilidade de valores recebidos de boa-fé (Tema 1.289, GDASS) |
 | `anistia-politica` | 1 | STJ Extra 28: Anistia política do art. 8º do ADCT |
 
 ## Direito Civil (`direito-civil`)
