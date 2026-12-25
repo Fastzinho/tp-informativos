@@ -905,13 +905,15 @@ function tpcon_outros_cargos( $id, $c ) {
 			$irmaos[] = '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( 'Guia de estudos ' . $sigla . ': ' . ( $d['cargo'] ?? '' ) ) . '</a></li>';
 		}
 	}
-	if ( empty( $c['plano'] ) && ! $irmaos ) {
+	/* "plano_parecido" (25/12/2026, TRT-23): o botão abre o plano de outro órgão com edital quase igual (TRT-4); o órgão
+	 * desta página não tem cargos no app, então o link "Ver todos os cargos" não aparece. */
+	if ( ( empty( $c['plano'] ) || ! empty( $c['plano_parecido'] ) ) && ! $irmaos ) {
 		return ''; // órgão ainda sem plano no app (MP-PE, TRT-23): não há cargos para mostrar
 	}
 	$app = add_query_arg( array( 'orgao' => tpcon_slug_orgao( $sigla ) ), home_url( '/estudar/' ) );
 	return '<section class="tpcon-outros" aria-labelledby="outros-cargos"><h2 id="outros-cargos">Outros cargos · ' . esc_html( $sigla ) . '</h2>'
 		. ( $irmaos ? '<ul>' . implode( '', $irmaos ) . '</ul>' : '' )
-		. ( empty( $c['plano'] ) ? '' : '<p><a class="tpcon-btn" data-tpcon-cta="orgao" href="' . esc_url( $app ) . '">Ver todos os cargos (' . esc_html( $sigla ) . ') no app <span aria-hidden="true">→</span></a></p>' ) . '</section>';
+		. ( empty( $c['plano'] ) || ! empty( $c['plano_parecido'] ) ? '' : '<p><a class="tpcon-btn" data-tpcon-cta="orgao" href="' . esc_url( $app ) . '">Ver todos os cargos (' . esc_html( $sigla ) . ') no app <span aria-hidden="true">→</span></a></p>' ) . '</section>';
 }
 
 function tpcon_pagina( $id ) {
