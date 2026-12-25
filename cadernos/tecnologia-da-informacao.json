@@ -16346,6 +16346,795 @@
    ]
   },
   {
+   "slug": "criptografia-algoritmos-modos-e-troca-de-chaves",
+   "titulo": "Criptografia: algoritmos, modos de operação e troca de chaves (Diffie-Hellman e Signal)",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir das normas e documentos técnicos de referência (NIST, RFCs da IETF, FIPS 202 e documentação do MITRE ATT&CK)",
+   "tax": [
+    "info.criptografia.algoritmos",
+    "info.criptografia.modos-operacao",
+    "info.criptografia.troca-chaves"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "modos de operação",
+    "Diffie-Hellman",
+    "protocolo Signal",
+    "cifra de fluxo",
+    "sigilo futuro"
+   ],
+   "palavras": [
+    "aes",
+    "rijndael",
+    "des",
+    "3des",
+    "idea",
+    "blowfish",
+    "twofish",
+    "rc4",
+    "rsa",
+    "ecc",
+    "curvas elipticas",
+    "ecb",
+    "cbc",
+    "cfb",
+    "ofb",
+    "ctr",
+    "gcm",
+    "aead",
+    "vetor de inicializacao",
+    "iv",
+    "nonce",
+    "dhe",
+    "ecdhe",
+    "forward secrecy",
+    "x3dh",
+    "double ratchet",
+    "whatsapp",
+    "ponta a ponta"
+   ],
+   "resumo": "Na cifra <strong>simétrica de bloco</strong>, o <strong>AES</strong> cifra blocos de 128 bits com chaves de 128, 192 ou 256 bits (10, 12 ou 14 rodadas); o <strong>DES</strong> tem bloco de 64 bits e chave de 56; o <strong>3DES</strong> aplica o DES três vezes e chega a cerca de 112 bits efetivos (ataque do encontro no meio), mas foi descontinuado pelo bloco de 64 bits; <strong>IDEA</strong> usa bloco de 64 e chave de 128; <strong>Blowfish</strong>, bloco de 64 e chave de 32 a 448; <strong>Twofish</strong>, bloco de 128 e chave de até 256. O <strong>RC4</strong> é cifra de <strong>fluxo</strong>, quebrou o WEP e foi proibido no TLS (RFC 7465). No lado <strong>assimétrico</strong>, o <strong>RSA</strong> depende da fatoração de primos grandes e serve para cifrar e assinar; a <strong>ECC</strong> depende do logaritmo discreto em curvas elípticas e usa chaves menores (256 bits ECC equivalem a cerca de 3072 RSA). O <strong>modo de operação</strong> decide como os blocos se encadeiam: o ECB vaza padrões; o CBC encadeia por XOR com IV imprevisível (não secreto); o CTR permite paralelismo e acesso aleatório, mas nunca pode repetir o nonce; o GCM soma autenticação ao CTR (AEAD). O <strong>Diffie-Hellman</strong> gera um segredo comum sem que a chave trafegue, mas não autentica as partes; o efêmero (DHE, ECDHE) dá sigilo futuro. O <strong>Signal</strong> (também no WhatsApp) usa X3DH, que funciona com o destinatário desconectado, e Double Ratchet, que troca a chave a cada mensagem.",
+   "esquema": {
+    "rotulo": "algoritmos e modos que caem",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>AES</strong></td><td>bloco de 128 bits; chave 128, 192 ou 256</td><td>o bloco não muda com a chave; mudam as rodadas</td></tr><tr><td><strong>3DES</strong></td><td>DES três vezes (cifra, decifra, cifra)</td><td>cerca de 112 bits efetivos, não 168</td></tr><tr><td><strong>RC4</strong></td><td>cifra de fluxo (keystream por XOR)</td><td>quebrou o WEP; proibido no TLS</td></tr><tr><td><strong>RSA × ECC</strong></td><td>fatoração × logaritmo discreto em curvas</td><td>ECC: mesma segurança com chave menor</td></tr><tr><td><strong>ECB</strong></td><td>cada bloco cifrado sozinho</td><td>blocos iguais geram cifrados iguais</td></tr><tr><td><strong>CBC</strong></td><td>XOR com o cifrado anterior; IV no primeiro</td><td>cifragem sequencial; decifragem paralela; IV imprevisível, não secreto</td></tr><tr><td><strong>CFB × OFB</strong></td><td>cifra de bloco usada como fluxo</td><td>só o CFB realimenta com o cifrado; no OFB o keystream não depende do texto</td></tr><tr><td><strong>CTR e GCM</strong></td><td>contador por bloco; GCM soma autenticação</td><td>nonce nunca repete; GCM é AEAD (TLS 1.3)</td></tr><tr><td><strong>Diffie-Hellman</strong></td><td>acordo de chaves por valores públicos</td><td>não autentica: homem no meio; DHE/ECDHE dão sigilo futuro</td></tr><tr><td><strong>Signal</strong></td><td>X3DH + Double Ratchet</td><td>destinatário pode estar desconectado; chave nova por mensagem; servidor não lê</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "O envelope digital (chave de sessão cifrada com a chave pública do destinatário) não é Diffie-Hellman: no DH a chave nunca trafega.",
+    "O RSA cifra e assina; na prática cifra só a chave de sessão por desempenho, não por limitação.",
+    "Reutilizar chave e nonce no CTR permite cancelar o keystream por XOR dos dois cifrados e revela o XOR dos textos claros.",
+    "No Signal, o servidor guarda só chaves públicas pré-publicadas e repassa mensagens cifradas; as chaves de sessão ficam nos aparelhos."
+   ],
+   "pegadinha": {
+    "afirmacao": "Por usar três chaves de 56 bits, o 3DES oferece 168 bits de segurança efetiva.",
+    "gabarito": "E",
+    "explicacao": "O ataque do encontro no meio reduz a segurança efetiva do 3DES a cerca de 112 bits."
+   }
+  },
+  {
+   "slug": "hashes-e-ataques-criptograficos",
+   "titulo": "Hashes criptográficos (MD5, SHA-1, SHA-2, SHA-3) e ataques criptográficos",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir das normas e documentos técnicos de referência (NIST, RFCs da IETF, FIPS 202 e documentação do MITRE ATT&CK)",
+   "tax": [
+    "info.criptografia.hashes",
+    "info.criptografia.ataques"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "função hash",
+    "colisão",
+    "paradoxo do aniversário",
+    "ataque de canal lateral",
+    "texto escolhido",
+    "rainbow table"
+   ],
+   "palavras": [
+    "md5",
+    "sha-1",
+    "sha1",
+    "sha-2",
+    "sha-256",
+    "sha-512",
+    "sha-3",
+    "keccak",
+    "esponja",
+    "merkle-damgard",
+    "extensao de comprimento",
+    "pre-imagem",
+    "segunda pre-imagem",
+    "shattered",
+    "bcrypt",
+    "scrypt",
+    "argon2",
+    "pbkdf2",
+    "sal",
+    "salt",
+    "forca bruta",
+    "criptoanalise",
+    "texto conhecido",
+    "texto cifrado escolhido",
+    "man-in-the-middle",
+    "homem no meio",
+    "arco-iris"
+   ],
+   "resumo": "A <strong>função hash</strong> gera resumo de tamanho fixo, sem chave e sem volta: não é cifra. Ela precisa resistir à <strong>pré-imagem</strong> (achar entrada para um resumo dado), à <strong>segunda pré-imagem</strong> (achar outra entrada com o mesmo resumo de uma entrada dada) e à <strong>colisão</strong> (achar quaisquer duas entradas com o mesmo resumo). Pelo <strong>paradoxo do aniversário</strong>, colisão em n bits custa cerca de 2 elevado a n/2: um hash de 128 bits dá só uns 64 bits contra colisão. O <strong>MD5</strong> (128 bits) tem colisões práticas desde 2004; o <strong>SHA-1</strong> (160 bits), desde 2017 (SHAttered). A família <strong>SHA-2</strong> reúne SHA-224, SHA-256, SHA-384 e SHA-512. O <strong>SHA-3</strong> (Keccak) usa construção esponja, não Merkle-Damgård, e não sofre extensão de comprimento. Senha se guarda com sal por usuário e função lenta (bcrypt, scrypt, Argon2, PBKDF2). Nos <strong>ataques</strong>: força bruta testa todas as chaves (cada bit dobra o trabalho); criptoanálise busca atalho matemático; no texto conhecido o atacante tem pares que não escolheu; no texto escolhido ele escolhe o claro e obtém o cifrado; no cifrado escolhido obtém a decifragem do que escolhe. O <strong>canal lateral</strong> mede tempo, energia, emissão ou som da implementação. O <strong>homem no meio</strong> se passa por cada parte e cai diante da autenticação, não de chave maior. Tabelas arco-íris caem diante do sal.",
+   "esquema": {
+    "rotulo": "hashes e ataques lado a lado",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>MD5</strong></td><td>128 bits; Merkle-Damgård</td><td>colisão prática desde 2004</td></tr><tr><td><strong>SHA-1</strong></td><td>160 bits</td><td>colisão prática em 2017 (SHAttered)</td></tr><tr><td><strong>SHA-2</strong></td><td>SHA-224, 256, 384 e 512</td><td>SHA-512 é SHA-2, não SHA-3</td></tr><tr><td><strong>SHA-3</strong></td><td>Keccak, esponja (FIPS 202)</td><td>sem extensão de comprimento</td></tr><tr><td><strong>Texto conhecido × escolhido</strong></td><td>pares obtidos × pares que o atacante escolhe</td><td>escolhido é mais forte</td></tr><tr><td><strong>Canal lateral</strong></td><td>mede a implementação</td><td>defesa no hardware e no código, não no algoritmo</td></tr><tr><td><strong>Homem no meio</strong></td><td>intercepta e retransmite</td><td>barrado por autenticação das partes</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Colisão: o atacante escolhe as duas entradas. Segunda pré-imagem: a primeira entrada é dada.",
+    "Hash rápido é ruim para senha: favorece quem testa bilhões de tentativas por segundo.",
+    "Força bruta e criptoanálise não são sinônimos."
+   ],
+   "pegadinha": {
+    "afirmacao": "Um hash de 128 bits oferece 128 bits de resistência a colisões.",
+    "gabarito": "E",
+    "explicacao": "Pelo paradoxo do aniversário, a resistência a colisão é de cerca de 64 bits (2 elevado a n/2)."
+   }
+  },
+  {
+   "slug": "blockchain-e-criptomoedas",
+   "titulo": "Blockchain e criptomoedas: encadeamento por hash, consenso e tipos de rede",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir das normas e documentos técnicos de referência (NIST, RFCs da IETF, FIPS 202 e documentação do MITRE ATT&CK)",
+   "tax": [
+    "info.blockchain"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "blockchain",
+    "prova de trabalho",
+    "prova de participação",
+    "contrato inteligente",
+    "ataque de 51%"
+   ],
+   "palavras": [
+    "livro-razao distribuido",
+    "dlt",
+    "bitcoin",
+    "ethereum",
+    "proof of work",
+    "proof of stake",
+    "mineracao",
+    "validadores",
+    "arvore de merkle",
+    "raiz de merkle",
+    "permissionado",
+    "pseudonimo",
+    "smart contract"
+   ],
+   "resumo": "O <strong>blockchain</strong> é um livro-razão distribuído em que cada bloco guarda transações e o <strong>hash do bloco anterior</strong>: mudar um bloco antigo muda o hash dele e quebra todos os seguintes. As transações do bloco são resumidas numa <strong>árvore de Merkle</strong>, cuja raiz fica no cabeçalho e permite provar uma transação sem baixar o bloco inteiro. A imutabilidade prática vem do encadeamento somado ao <strong>consenso</strong>: na <strong>prova de trabalho</strong> (Bitcoin) mineradores gastam processamento; na <strong>prova de participação</strong> (Ethereum desde 2022) validadores bloqueiam moedas como garantia. Quem controla a maioria do poder de consenso pode reescrever o histórico recente (<strong>ataque de 51%</strong>). Há redes públicas sem permissão e redes <strong>permissionadas</strong>, restritas a participantes autorizados, que continuam sendo blockchain. O Bitcoin é <strong>pseudônimo</strong>, não anônimo: os endereços ficam no registro público e podem ser rastreados. <strong>Contratos inteligentes</strong> são programas gravados na cadeia que se executam quando as condições ocorrem.",
+   "esquema": {
+    "rotulo": "o que garante o quê",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Hash do bloco anterior</strong></td><td>encadeia os blocos</td><td>alteração fica evidente e cara</td></tr><tr><td><strong>Árvore de Merkle</strong></td><td>resume as transações</td><td>prova de inclusão sem baixar tudo</td></tr><tr><td><strong>Prova de trabalho × participação</strong></td><td>processamento × moedas em garantia</td><td>Bitcoin × Ethereum (desde 2022)</td></tr><tr><td><strong>Ataque de 51%</strong></td><td>maioria do consenso</td><td>reescreve histórico recente</td></tr><tr><td><strong>Pública × permissionada</strong></td><td>qualquer um × só autorizados</td><td>as duas são blockchain</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Imutabilidade não vem só do hash: depende do consenso.",
+    "Pseudônimo não é anônimo: corretoras e análise da cadeia identificam donos de endereços."
+   ],
+   "pegadinha": {
+    "afirmacao": "Transações em Bitcoin são anônimas e não podem ser rastreadas.",
+    "gabarito": "E",
+    "explicacao": "O Bitcoin é pseudônimo: endereços e valores ficam públicos e podem ser ligados a pessoas."
+   }
+  },
+  {
+   "slug": "protocolos-de-seguranca-ipsec-dnssec-spf-dkim-dmarc",
+   "titulo": "Protocolos de segurança em redes e e-mail: IPsec, DNSSEC, SPF, DKIM e DMARC",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir das normas e documentos técnicos de referência (NIST, RFCs da IETF, FIPS 202 e documentação do MITRE ATT&CK)",
+   "tax": [
+    "infra.protocolos-seguranca"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "IPsec",
+    "DNSSEC",
+    "SPF",
+    "DKIM",
+    "DMARC"
+   ],
+   "palavras": [
+    "ah",
+    "esp",
+    "modo transporte",
+    "modo tunel",
+    "ike",
+    "ikev2",
+    "sa",
+    "associacao de seguranca",
+    "nat-t",
+    "rrsig",
+    "dnskey",
+    "ds",
+    "nsec",
+    "cadeia de confianca",
+    "envenenamento de cache",
+    "dot",
+    "doh",
+    "mail from",
+    "return-path",
+    "domainkey",
+    "alinhamento",
+    "p=reject",
+    "quarantine",
+    "spoofing de e-mail"
+   ],
+   "resumo": "O <strong>IPsec</strong> protege o IP na camada de rede. O <strong>AH</strong> dá integridade, autenticação da origem e antirrepetição, mas não cifra e não convive com NAT; o <strong>ESP</strong> cifra e pode também autenticar. No <strong>modo transporte</strong> protege-se a carga e mantém-se o cabeçalho original (host a host); no <strong>modo túnel</strong> o pacote inteiro vai dentro de outro (VPN entre gateways). O IKE (IKEv2) negocia as SA nas portas UDP 500 e 4500. O <strong>DNSSEC</strong> assina as respostas do DNS numa cadeia de confiança que parte da raiz: garante origem e integridade e combate o envenenamento de cache, mas <strong>não cifra</strong> (sigilo é do DoT e do DoH). No e-mail, os três registros ficam no DNS e nenhum cifra: o <strong>SPF</strong> lista os servidores autorizados e confere o remetente do envelope (MAIL FROM), não o From visível; o <strong>DKIM</strong> assina a mensagem com a chave privada do emissor, e a pública fica em seletor._domainkey; o <strong>DMARC</strong> exige alinhamento do SPF ou do DKIM com o From, diz o que fazer na falha (none, quarantine, reject) e pede relatórios.",
+   "esquema": {
+    "rotulo": "cada protocolo e sua garantia",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>AH</strong></td><td>integridade e origem, sem cifra</td><td>não atravessa NAT</td></tr><tr><td><strong>ESP</strong></td><td>confidencialidade (+ integridade opcional)</td><td>atravessa NAT com UDP 4500</td></tr><tr><td><strong>Transporte × túnel</strong></td><td>só a carga × pacote inteiro</td><td>host a host × gateway a gateway</td></tr><tr><td><strong>DNSSEC</strong></td><td>assinaturas e cadeia de confiança</td><td>não cifra; sigilo é DoT/DoH</td></tr><tr><td><strong>SPF</strong></td><td>lista servidores autorizados</td><td>confere o MAIL FROM, não o From</td></tr><tr><td><strong>DKIM</strong></td><td>assinatura com chave privada do emissor</td><td>chave pública no DNS; não cifra</td></tr><tr><td><strong>DMARC</strong></td><td>política e alinhamento</td><td>none, quarantine ou reject</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Passar no SPF não impede From falso: é o DMARC que exige alinhamento.",
+    "O DKIM não usa a chave pública do destinatário: assina com a privada do emissor."
+   ],
+   "pegadinha": {
+    "afirmacao": "Com DNSSEC, as consultas DNS passam a ser cifradas e terceiros não veem os domínios acessados.",
+    "gabarito": "E",
+    "explicacao": "O DNSSEC só assina: garante integridade e origem. Esconder as consultas é papel do DoT e do DoH."
+   }
+  },
+  {
+   "slug": "sniffers-e-traffic-shaping",
+   "titulo": "Monitoramento e análise de tráfego: sniffers e traffic shaping",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir das normas e documentos técnicos de referência (NIST, RFCs da IETF, FIPS 202 e documentação do MITRE ATT&CK)",
+   "tax": [
+    "infra.monitoramento-trafego"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "sniffer",
+    "modo promíscuo",
+    "traffic shaping",
+    "traffic policing",
+    "espelhamento de porta"
+   ],
+   "palavras": [
+    "wireshark",
+    "tcpdump",
+    "libpcap",
+    "modo monitor",
+    "span",
+    "tap",
+    "arp spoofing",
+    "token bucket",
+    "leaky bucket",
+    "balde de fichas",
+    "balde furado",
+    "qos",
+    "policiamento"
+   ],
+   "resumo": "O <strong>sniffer</strong> captura e decodifica os pacotes da interface (Wireshark, tcpdump). Em rede cabeada a placa fica em <strong>modo promíscuo</strong>; em Wi-Fi, em modo monitor. Num <strong>switch</strong> cada porta só recebe o próprio tráfego, então a captura completa pede <strong>espelhamento de porta (SPAN)</strong> ou <strong>TAP</strong>; o atacante recorre a ARP spoofing. O sniffer é <strong>passivo</strong> e serve ao diagnóstico e aos IDS de rede, mas também rouba credenciais em protocolos sem cifra (Telnet, FTP, HTTP). A <strong>modelagem de tráfego (traffic shaping)</strong> guarda em fila o que excede a taxa e libera aos poucos (balde de fichas, balde furado), suavizando o tráfego à custa de atraso. O <strong>policiamento (traffic policing)</strong> descarta ou remarca o excesso na hora, sem fila. Os dois são ferramentas de QoS.",
+   "esquema": {
+    "rotulo": "captura e controle de vazão",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Modo promíscuo</strong></td><td>placa aceita quadros de outros destinos</td><td>em Wi-Fi: modo monitor</td></tr><tr><td><strong>SPAN ou TAP</strong></td><td>copiam o tráfego para a porta do analisador</td><td>em switch, só promíscuo não basta</td></tr><tr><td><strong>Shaping</strong></td><td>excesso vai para fila</td><td>suaviza; gera atraso</td></tr><tr><td><strong>Policing</strong></td><td>excesso descartado ou remarcado</td><td>sem fila</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Sniffer não é ferramenta só maliciosa: é base de diagnóstico e de IDS."
+   ],
+   "pegadinha": {
+    "afirmacao": "No traffic shaping, o excesso é descartado na hora, sem fila.",
+    "gabarito": "E",
+    "explicacao": "Isso é traffic policing. O shaping guarda o excesso em fila e libera aos poucos."
+   }
+  },
+  {
+   "slug": "mitre-attack-e-ameacas-persistentes-avancadas",
+   "titulo": "MITRE ATT&CK e ameaças persistentes avançadas (APT)",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir das normas e documentos técnicos de referência (NIST, RFCs da IETF, FIPS 202 e documentação do MITRE ATT&CK)",
+   "tax": [
+    "infra.mitre-attack-apt"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "MITRE ATT&CK",
+    "ameaça persistente avançada",
+    "tática",
+    "técnica",
+    "Cyber Kill Chain"
+   ],
+   "palavras": [
+    "att&ck",
+    "attack",
+    "apt",
+    "apt28",
+    "taticas",
+    "tecnicas",
+    "subtecnicas",
+    "procedimentos",
+    "ttp",
+    "enterprise",
+    "mobile",
+    "ics",
+    "kill chain",
+    "lockheed martin",
+    "t1566",
+    "threat hunting",
+    "inteligencia de ameacas",
+    "movimentacao lateral",
+    "persistencia"
+   ],
+   "resumo": "O <strong>MITRE ATT&CK</strong> é uma base pública de <strong>táticas</strong> e <strong>técnicas</strong> de adversários, montada a partir de ataques reais, com matrizes <strong>Enterprise</strong>, <strong>Mobile</strong> e <strong>ICS</strong>. A <strong>tática</strong> é o objetivo (o porquê): a matriz Enterprise tem <strong>14</strong>, de Reconhecimento e Desenvolvimento de Recursos a Acesso Inicial, Persistência, Escalada de Privilégios, Evasão de Defesas, Movimentação Lateral, Comando e Controle, Exfiltração e Impacto. A <strong>técnica</strong> é o como, com subtécnicas e identificadores (T1566, phishing); o <strong>procedimento</strong> é o uso concreto por um grupo. A base também descreve grupos (APT28) e softwares. Ao contrário da <strong>Cyber Kill Chain</strong> da Lockheed Martin, de sete fases em sequência, o ATT&CK não impõe ordem linear. A <strong>APT</strong> é um adversário com muitos recursos, muitas vezes estatal, que escolhe o alvo, entra com técnica sofisticada e fica escondido por meses para espionar ou sabotar. Difere do malware oportunista em massa, e a defesa pede detecção de comportamento, caça a ameaças e inteligência de ameaças, porque assinatura de antivírus raramente basta.",
+   "esquema": {
+    "rotulo": "tática, técnica e procedimento",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Tática</strong></td><td>objetivo (porquê)</td><td>14 na Enterprise; ex.: Acesso Inicial, Persistência</td></tr><tr><td><strong>Técnica</strong></td><td>meio (como)</td><td>IDs como T1566 (phishing)</td></tr><tr><td><strong>Procedimento</strong></td><td>uso concreto por um grupo</td><td>ex.: como o APT28 faz</td></tr><tr><td><strong>ATT&CK × Kill Chain</strong></td><td>matriz sem ordem × 7 fases em sequência</td><td>Kill Chain é da Lockheed Martin</td></tr><tr><td><strong>APT</strong></td><td>alvo escolhido, discrição, meses</td><td>não é campanha em massa</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Phishing é técnica (do Acesso Inicial), não tática.",
+    "O ATT&CK cobre também Mobile e ICS, não só Windows."
+   ],
+   "pegadinha": {
+    "afirmacao": "A matriz Enterprise do ATT&CK tem sete fases sequenciais.",
+    "gabarito": "E",
+    "explicacao": "Sete fases em sequência é a Cyber Kill Chain. O ATT&CK Enterprise tem 14 táticas sem ordem obrigatória."
+   }
+  },
+  {
+   "slug": "analise-de-malware-e-engenharia-reversa",
+   "titulo": "Análise de malware (estática e dinâmica) e engenharia reversa",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir de documentação técnica de referência (IEEE, NIST, CIS, The Tor Project, SQLite, SonarSource)",
+   "tax": [
+    "infra.analise-malware",
+    "infra.engenharia-reversa"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "análise estática",
+    "análise dinâmica",
+    "sandbox",
+    "packer",
+    "engenharia reversa",
+    "descompilador",
+    "depurador"
+   ],
+   "palavras": [
+    "upx",
+    "ofuscacao",
+    "polimorfico",
+    "metamorfico",
+    "entropia",
+    "ghidra",
+    "ida",
+    "x64dbg",
+    "windbg",
+    "gdb",
+    "assembly",
+    "eip",
+    "esp",
+    "breakpoint",
+    "bytecode",
+    "isdebuggerpresent",
+    "anti-vm"
+   ],
+   "resumo": "A análise estática examina o arquivo sem executá-lo: hashes, strings, cabeçalho do executável (PE no Windows, ELF no Linux), funções importadas e o código desmontado. A análise dinâmica executa a amostra em ambiente controlado e isolado, como uma sandbox ou máquina virtual sem acesso à rede de produção, e observa o comportamento: processos criados, chaves de registro, arquivos alterados e conexões de rede. Malware evasivo tenta perceber que está numa máquina virtual ou sandbox e, nesse caso, fica inativo ou adia a ação. A ofuscação (renomear símbolos, inserir código inútil, cifrar strings) atrapalha sobretudo a análise estática. O compactador de executável (packer), como o UPX, comprime ou cifra o programa e acrescenta um pequeno trecho que o descompacta na memória na hora da execução; entropia alta e poucas funções importadas indicam compactação, e a saída é descompactar ou extrair o código da memória durante a execução. O malware polimórfico muda a cifragem a cada infecção; o metamórfico reescreve o próprio código. O desmontador (disassembler) converte código de máquina em linguagem assembly; o descompilador tenta reconstruir um código de alto nível (pseudocódigo parecido com C), aproximado e sem os nomes originais de variáveis nem os comentários. O Ghidra, da NSA, gratuito, e o IDA fazem as duas coisas. O depurador (debugger), como x64dbg, WinDbg ou GDB, executa o programa passo a passo, com pontos de parada (breakpoints) e inspeção de registradores e memória, e por isso é ferramenta de análise dinâmica. A linguagem assembly usa mnemônicos (MOV, PUSH, CALL, JMP, CMP) e depende da arquitetura do processador (x86, x86-64, ARM); no x86, o registrador EIP (RIP no 64 bits) aponta a próxima instrução e o ESP (RSP), o topo da pilha. Programas Java e .NET, compilados para bytecode, são descompilados com resultado muito mais fiel que o código nativo. Técnicas antidepuração, como a chamada IsDebuggerPresent do Windows, fazem o malware mudar de comportamento quando percebe o depurador.",
+   "esquema": {
+    "rotulo": "o que cai",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Estática</strong></td><td>sem executar: hash, strings, cabeçalho, importações</td><td>ofuscação atrapalha mais esta</td></tr><tr><td><strong>Dinâmica</strong></td><td>executa em sandbox isolada</td><td>malware evasivo detecta a sandbox</td></tr><tr><td><strong>Packer</strong></td><td>comprime ou cifra; descompacta na memória</td><td>entropia alta, poucas importações</td></tr><tr><td><strong>Desmontador × descompilador</strong></td><td>código de máquina → assembly × pseudocódigo</td><td>descompilado é aproximado, sem nomes nem comentários</td></tr><tr><td><strong>Depurador</strong></td><td>passo a passo, breakpoints, registradores</td><td>é análise dinâmica</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Polimórfico muda a cifragem; metamórfico reescreve o próprio código.",
+    "Assembly depende da arquitetura: x86 não roda em ARM.",
+    "Bytecode Java e .NET descompila com resultado bem mais fiel que código nativo."
+   ],
+   "pegadinha": {
+    "afirmacao": "O descompilador recupera o código-fonte original com nomes e comentários.",
+    "gabarito": "E",
+    "explicacao": "O resultado é pseudocódigo aproximado; nomes e comentários se perdem na compilação nativa."
+   }
+  },
+  {
+   "slug": "comutacao-e-elementos-de-interconexao",
+   "titulo": "Técnicas de comunicação, comutação (circuitos, pacotes e células) e elementos de interconexão de redes",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir de documentação técnica de referência (IEEE, NIST, CIS, The Tor Project, SQLite, SonarSource)",
+   "tax": [
+    "info.comutacao",
+    "info.equipamentos-rede"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "comutação de circuitos",
+    "comutação de pacotes",
+    "domínio de colisão",
+    "domínio de broadcast",
+    "switch",
+    "roteador"
+   ],
+   "palavras": [
+    "simplex",
+    "half-duplex",
+    "full-duplex",
+    "datagrama",
+    "circuito virtual",
+    "atm",
+    "celula",
+    "store-and-forward",
+    "hub",
+    "repetidor",
+    "ponte",
+    "bridge",
+    "gateway",
+    "switch camada 3",
+    "vlan"
+   ],
+   "resumo": "Quanto ao sentido, a transmissão é simplex (um sentido só, como a TV aberta), half-duplex (os dois sentidos, um de cada vez, como o rádio comunicador) ou full-duplex (os dois ao mesmo tempo, como o telefone). Na comutação de circuitos, um caminho dedicado é reservado entre as pontas durante toda a comunicação, com fases de estabelecimento, transferência e desconexão: a banda é garantida e o atraso constante, mas o recurso fica ocioso nos silêncios; é o modelo da telefonia tradicional. Na comutação de pacotes, a mensagem é dividida em pacotes que compartilham os enlaces, armazenados e retransmitidos em cada nó (store-and-forward), sem reserva prévia: o uso é eficiente, mas o atraso varia e pode haver congestionamento. No datagrama (como o IP), cada pacote segue rota própria e pode chegar fora de ordem; no circuito virtual, a rota é definida no início e todos os pacotes a seguem. Na comutação de células, os pacotes têm tamanho fixo e pequeno: no ATM, 53 bytes, sendo 5 de cabeçalho e 48 de carga, o que dá atraso previsível. O repetidor regenera o sinal para vencer a distância e atua na camada física. O hub também é da camada física: repete o que recebe em uma porta para todas as outras, e todas as estações ficam num só domínio de colisão. A ponte (bridge) atua na camada de enlace, aprende endereços MAC e separa domínios de colisão. O switch é uma ponte multiporta: encaminha o quadro só para a porta do MAC de destino, cada porta é um domínio de colisão, mas, sem VLAN, todas as portas estão no mesmo domínio de broadcast. O roteador atua na camada de rede, encaminha pacotes pelo endereço IP e separa domínios de broadcast. O gateway liga redes de arquiteturas ou protocolos diferentes, fazendo a tradução, e pode atuar até a camada de aplicação. O switch de camada 3 acumula a função de roteamento.",
+   "esquema": {
+    "rotulo": "o que cai",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Circuitos</strong></td><td>caminho dedicado reservado</td><td>banda garantida, atraso constante, ociosidade</td></tr><tr><td><strong>Pacotes</strong></td><td>enlaces compartilhados, sem reserva</td><td>eficiente, atraso variável, congestionamento</td></tr><tr><td><strong>Células (ATM)</strong></td><td>tamanho fixo de 53 bytes</td><td>atraso previsível</td></tr><tr><td><strong>Hub e repetidor</strong></td><td>camada física</td><td>um só domínio de colisão</td></tr><tr><td><strong>Ponte e switch</strong></td><td>camada de enlace (MAC)</td><td>separam colisão; não broadcast (sem VLAN)</td></tr><tr><td><strong>Roteador</strong></td><td>camada de rede (IP)</td><td>separa broadcast</td></tr><tr><td><strong>Gateway</strong></td><td>traduz protocolos</td><td>até a camada de aplicação</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Datagrama: cada pacote com rota própria, pode chegar fora de ordem. Circuito virtual: rota fixada no início."
+   ],
+   "pegadinha": {
+    "afirmacao": "Cada porta de um switch é um domínio de broadcast separado, mesmo sem VLAN.",
+    "gabarito": "E",
+    "explicacao": "Cada porta é domínio de colisão; o broadcast só se separa com roteador ou VLAN."
+   }
+  },
+  {
+   "slug": "tecnologias-de-acesso-ethernet-wifi-bluetooth-celular",
+   "titulo": "Tecnologias de acesso: Ethernet, padrões 802.11, Bluetooth e redes celulares",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir de documentação técnica de referência (IEEE, NIST, CIS, The Tor Project, SQLite, SonarSource)",
+   "tax": [
+    "info.tecnologias-acesso"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "Ethernet",
+    "Wi-Fi",
+    "Bluetooth",
+    "5G"
+   ],
+   "palavras": [
+    "802.3",
+    "802.11",
+    "csma/cd",
+    "csma/ca",
+    "802.11a",
+    "802.11b",
+    "802.11g",
+    "802.11n",
+    "802.11ac",
+    "802.11ax",
+    "wi-fi 6",
+    "wi-fi 6e",
+    "mimo",
+    "ofdma",
+    "piconet",
+    "ble",
+    "lte",
+    "4g",
+    "network slicing",
+    "fatiamento"
+   ],
+   "resumo": "A Ethernet (IEEE 802.3) é a tecnologia das redes locais cabeadas; no modo half-duplex usa o CSMA/CD, que detecta colisões, e no full-duplex com switch não há colisão. O Wi-Fi (IEEE 802.11) usa o CSMA/CA, que procura evitar colisões, porque o rádio não consegue transmitir e ouvir ao mesmo tempo. Padrões: 802.11b (2,4 GHz, 11 Mbps), 802.11a (5 GHz, 54 Mbps), 802.11g (2,4 GHz, 54 Mbps), 802.11n ou Wi-Fi 4 (2,4 e 5 GHz, com MIMO), 802.11ac ou Wi-Fi 5 (5 GHz) e 802.11ax ou Wi-Fi 6 (2,4 e 5 GHz, com OFDMA; o Wi-Fi 6E acrescenta 6 GHz). O Bluetooth opera em 2,4 GHz, forma redes pessoais (PAN) em piconets com um dispositivo mestre e até sete escravos ativos, e o Bluetooth Low Energy reduz o consumo para sensores e vestíveis. Nas redes celulares, o 4G (LTE) é totalmente IP, e o 5G traz baixa latência, banda larga móvel aprimorada, comunicação massiva de máquinas e fatiamento de rede (network slicing).",
+   "esquema": {
+    "rotulo": "o que cai",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Ethernet 802.3</strong></td><td>CSMA/CD no half-duplex</td><td>full-duplex com switch: sem colisão</td></tr><tr><td><strong>Wi-Fi 802.11</strong></td><td>CSMA/CA</td><td>a: 5 GHz; b e g: 2,4 GHz</td></tr><tr><td><strong>Wi-Fi 5 × 6</strong></td><td>802.11ac × 802.11ax</td><td>6 usa OFDMA; 6E soma 6 GHz</td></tr><tr><td><strong>Bluetooth</strong></td><td>2,4 GHz, PAN</td><td>piconet: 1 mestre e até 7 escravos ativos</td></tr><tr><td><strong>5G</strong></td><td>baixa latência</td><td>fatiamento de rede</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "O rádio não transmite e ouve ao mesmo tempo: por isso o Wi-Fi evita colisões em vez de detectá-las."
+   ],
+   "pegadinha": {
+    "afirmacao": "O 802.11a opera em 2,4 GHz.",
+    "gabarito": "E",
+    "explicacao": "O 802.11a opera em 5 GHz; 2,4 GHz é do 802.11b e do 802.11g."
+   }
+  },
+  {
+   "slug": "rede-tor-e-servicos-onion",
+   "titulo": "Redes de anonimato: Tor e serviços onion",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir de documentação técnica de referência (IEEE, NIST, CIS, The Tor Project, SQLite, SonarSource)",
+   "tax": [
+    "infra.rede-tor"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "Tor",
+    "roteamento em camadas",
+    "serviço onion"
+   ],
+   "palavras": [
+    "the onion router",
+    "rele de entrada",
+    "guarda",
+    "rele de saida",
+    "circuito",
+    ".onion",
+    "correlacao de trafego",
+    "deep web",
+    "dark web"
+   ],
+   "resumo": "O Tor (The Onion Router) dá anonimato por roteamento em camadas, como as de uma cebola. O cliente monta um circuito com três relés, de entrada (guarda), do meio e de saída, e cifra a mensagem em três camadas; cada relé retira uma camada e só conhece o relé anterior e o seguinte, de modo que nenhum deles sabe ao mesmo tempo quem é a origem e qual é o destino. O relé de saída vê o conteúdo em claro quando o destino não usa TLS (HTTPS). Os serviços onion (endereços .onion) ficam dentro da rede e escondem também o servidor. O anonimato não é absoluto: correlação de tráfego entre entrada e saída, relés de saída maliciosos e erros do usuário podem identificá-lo.",
+   "esquema": {
+    "rotulo": "o que cai",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Circuito</strong></td><td>três relés: entrada, meio, saída</td><td>cifra em três camadas</td></tr><tr><td><strong>Cada relé</strong></td><td>conhece só o anterior e o seguinte</td><td>ninguém vê origem e destino juntos</td></tr><tr><td><strong>Relé de saída</strong></td><td>tira a última camada</td><td>vê em claro se o site não usa HTTPS</td></tr><tr><td><strong>Serviço onion</strong></td><td>dentro da rede</td><td>esconde também o servidor</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Anonimato não é absoluto: correlação de tráfego e relés maliciosos identificam usuários."
+   ],
+   "pegadinha": {
+    "afirmacao": "No Tor, o tráfego de um site HTTP comum fica cifrado até o servidor de destino.",
+    "gabarito": "E",
+    "explicacao": "O relé de saída tira a última camada; sem HTTPS, o conteúdo segue em claro dali ao servidor."
+   }
+  },
+  {
+   "slug": "servicos-de-nuvem-armazenamento-bancos-e-redes",
+   "titulo": "Serviços de nuvem: armazenamento de objetos, bloco e arquivos, bancos gerenciados e redes virtuais",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir de documentação técnica de referência (IEEE, NIST, CIS, The Tor Project, SQLite, SonarSource)",
+   "tax": [
+    "infra.servicos-nuvem"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "armazenamento de objetos",
+    "armazenamento em bloco",
+    "banco de dados gerenciado",
+    "VPC",
+    "CDN"
+   ],
+   "palavras": [
+    "s3",
+    "blob",
+    "ebs",
+    "efs",
+    "nfs",
+    "smb",
+    "dbaas",
+    "rds",
+    "balanceador de carga",
+    "load balancer",
+    "rede privada virtual",
+    "grupo de seguranca"
+   ],
+   "resumo": "Os provedores oferecem servidores virtuais (máquinas virtuais, típico da IaaS), armazenamento, bancos de dados gerenciados, redes e software como serviço. No armazenamento de objetos (como Amazon S3 e Azure Blob), cada objeto reúne dados, metadados e um identificador único e é acessado por API sobre HTTP; escala quase sem limite e serve para backups, mídia e data lakes, mas não é montado como disco pelo sistema operacional. No armazenamento em bloco (como os volumes EBS), o volume é anexado à máquina virtual como um disco, com baixa latência, próprio para sistemas operacionais e bancos de dados. O armazenamento de arquivos oferece um sistema de arquivos compartilhado (NFS ou SMB) para várias máquinas. No banco de dados gerenciado (DBaaS), o provedor cuida de instalação, atualização, backup e alta disponibilidade, e o cliente cuida do esquema, dos dados e das consultas. Nas redes, a nuvem privada virtual (VPC) é uma rede isolada logicamente dentro do provedor, com sub-redes, tabelas de rotas e grupos de segurança; o balanceador de carga distribui as requisições; a CDN replica conteúdo em servidores próximos do usuário.",
+   "esquema": {
+    "rotulo": "o que cai",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Objetos</strong></td><td>dados + metadados + ID; API HTTP</td><td>backup, mídia, data lake; não é disco</td></tr><tr><td><strong>Bloco</strong></td><td>volume anexado como disco</td><td>SO e bancos; baixa latência</td></tr><tr><td><strong>Arquivos</strong></td><td>NFS ou SMB compartilhado</td><td>várias máquinas nas mesmas pastas</td></tr><tr><td><strong>DBaaS</strong></td><td>provedor cuida da plataforma</td><td>cliente cuida do esquema e dos dados</td></tr><tr><td><strong>VPC</strong></td><td>rede isolada logicamente</td><td>não é data center físico exclusivo</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "CDN aproxima o conteúdo do usuário; balanceador distribui as requisições."
+   ],
+   "pegadinha": {
+    "afirmacao": "O disco do sistema operacional de uma VM deve usar armazenamento de objetos.",
+    "gabarito": "E",
+    "explicacao": "Disco de sistema pede armazenamento em bloco; objeto é acessado por API, não montado como disco."
+   }
+  },
+  {
+   "slug": "sistemas-de-arquivos-fat32-exfat-ntfs-ext-xfs",
+   "titulo": "Sistemas de arquivos: FAT32, exFAT, NTFS, EXT3, EXT4 e XFS",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir de documentação técnica de referência (IEEE, NIST, CIS, The Tor Project, SQLite, SonarSource)",
+   "tax": [
+    "info.sistemas-operacionais.sistemas-arquivos"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "sistema de arquivos",
+    "journaling",
+    "inode",
+    "MFT"
+   ],
+   "palavras": [
+    "fat32",
+    "exfat",
+    "ntfs",
+    "ext3",
+    "ext4",
+    "xfs",
+    "ads",
+    "fluxo alternativo",
+    "acl",
+    "efs",
+    "extents",
+    "metadados",
+    "pericia"
+   ],
+   "resumo": "O FAT32 não aceita arquivo maior que 4 GB e não tem permissões nem journaling. O exFAT, feito para pendrives e cartões, aceita arquivos bem maiores que 4 GB e é lido por Windows e macOS, mas também não tem journaling. O NTFS, padrão do Windows, tem journaling, permissões por listas de controle de acesso (ACL), cotas, compressão e criptografia (EFS); os metadados de cada arquivo ficam na MFT (Master File Table), e os fluxos alternativos de dados (ADS) permitem anexar conteúdo escondido a um arquivo. O EXT3 é o EXT2 com journaling. O EXT4 usa extents, aceita arquivos de até 16 TiB e volumes de até 1 EiB, é compatível com o EXT3 e grava datas com precisão de nanossegundos. O XFS, criado pela SGI, é de 64 bits, com journaling e alto desempenho para arquivos grandes, padrão do Red Hat Enterprise Linux desde a versão 7, e não pode ser reduzido depois de criado. Nos sistemas EXT, o inode guarda permissões, dono, tamanho, datas e ponteiros para os blocos, mas não o nome, que fica na entrada do diretório.",
+   "esquema": {
+    "rotulo": "o que cai",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>FAT32</strong></td><td>sem permissões nem journaling</td><td>arquivo máximo de 4 GB</td></tr><tr><td><strong>exFAT</strong></td><td>mídias flash</td><td>arquivos > 4 GB; sem journaling</td></tr><tr><td><strong>NTFS</strong></td><td>journaling, ACL, EFS, MFT</td><td>ADS esconde conteúdo</td></tr><tr><td><strong>EXT3 × EXT4</strong></td><td>EXT2 + journaling × extents</td><td>EXT4: 16 TiB por arquivo, 1 EiB por volume</td></tr><tr><td><strong>XFS</strong></td><td>64 bits, journaling, RHEL 7+</td><td>não pode ser reduzido</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "O inode não guarda o nome do arquivo: o nome fica na entrada do diretório."
+   ],
+   "pegadinha": {
+    "afirmacao": "O exFAT tem journaling e ACL, como o NTFS.",
+    "gabarito": "E",
+    "explicacao": "O exFAT não tem journaling nem ACL; aceita apenas arquivos maiores que 4 GB."
+   }
+  },
+  {
+   "slug": "sqlite-banco-de-dados-embarcado",
+   "titulo": "SGBD embarcado: SQLite",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir de documentação técnica de referência (IEEE, NIST, CIS, The Tor Project, SQLite, SonarSource)",
+   "tax": [
+    "dados.sqlite"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "SQLite",
+    "banco de dados embarcado"
+   ],
+   "palavras": [
+    "embarcado",
+    "serverless",
+    "arquivo unico",
+    "acid",
+    "wal",
+    "afinidade de tipo",
+    "strict",
+    "grant",
+    "android",
+    "ios",
+    "pericia digital"
+   ],
+   "resumo": "O SQLite é um SGBD relacional embarcado: uma biblioteca que roda dentro do processo da aplicação, sem servidor separado e sem configuração. O banco inteiro fica num único arquivo, que pode ser copiado entre plataformas. Ele tem transações ACID, aceita a maior parte do SQL padrão e usa tipagem dinâmica (afinidade de tipo), salvo nas tabelas declaradas STRICT. Não tem gestão de usuários nem comandos GRANT e REVOKE: o acesso é o do arquivo. Permite muitos leitores, mas um escritor por vez; o modo WAL deixa leitores trabalharem enquanto alguém escreve. Está em Android, iOS, navegadores e aplicativos de mensagem, o que faz dos seus arquivos fonte importante de evidência na perícia digital. É de domínio público.",
+   "esquema": {
+    "rotulo": "o que cai",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Arquitetura</strong></td><td>biblioteca no processo da aplicação</td><td>sem servidor e sem configuração</td></tr><tr><td><strong>Armazenamento</strong></td><td>um único arquivo</td><td>fonte de evidência em celulares</td></tr><tr><td><strong>Concorrência</strong></td><td>vários leitores, um escritor</td><td>WAL libera leitura durante escrita</td></tr><tr><td><strong>Tipos</strong></td><td>afinidade de tipo</td><td>rejeição só em tabelas STRICT</td></tr><tr><td><strong>Acesso</strong></td><td>sem usuários nem GRANT</td><td>o acesso é o do arquivo</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Embarcado não perde ACID: o SQLite tem transações completas."
+   ],
+   "pegadinha": {
+    "afirmacao": "O SQLite controla acesso com GRANT e REVOKE.",
+    "gabarito": "E",
+    "explicacao": "Não há gestão de usuários: quem lê o arquivo lê o banco."
+   }
+  },
+  {
+   "slug": "tradutores-e-qualidade-de-codigo-sonarqube",
+   "titulo": "Tradutores (montadores, compiladores, ligadores, interpretadores) e qualidade de código com SonarQube",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir de documentação técnica de referência (IEEE, NIST, CIS, The Tor Project, SQLite, SonarSource)",
+   "tax": [
+    "dev.tradutores",
+    "dev.sonarqube"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "compilador",
+    "interpretador",
+    "ligador",
+    "SonarQube",
+    "Quality Gate",
+    "análise estática"
+   ],
+   "palavras": [
+    "montador",
+    "assembler",
+    "linker",
+    "loader",
+    "carregador",
+    "bytecode",
+    "jit",
+    "ligacao estatica",
+    "ligacao dinamica",
+    "dll",
+    "analise lexica",
+    "analise sintatica",
+    "code smell",
+    "security hotspot",
+    "divida tecnica",
+    "cobertura",
+    "sonarlint"
+   ],
+   "resumo": "O montador (assembler) traduz assembly em código de máquina, quase instrução por instrução. O compilador traduz o programa de alto nível inteiro para código objeto antes da execução, passando por análise léxica (tokens), sintática (árvore), semântica, geração de código intermediário, otimização e geração de código; erros de sintaxe aparecem na compilação. O ligador (linker) junta os módulos objeto e as bibliotecas, resolve as referências externas e gera o executável; na ligação estática o código da biblioteca é copiado para o executável, e na dinâmica (DLL, .so) a biblioteca é carregada na carga ou na execução. O carregador (loader) põe o executável na memória. O interpretador executa o código-fonte instrução por instrução, sem gerar executável: é mais portável e mais lento. O Java é híbrido: o compilador gera bytecode, que a máquina virtual Java interpreta ou compila na hora (JIT). O SonarQube faz inspeção contínua da qualidade do código por análise estática, sem executar o programa, em dezenas de linguagens. Aponta bugs, vulnerabilidades, code smells (problemas de manutenibilidade), pontos sensíveis de segurança (security hotspots, que pedem revisão humana) e código duplicado, e estima a dívida técnica em tempo. A cobertura de testes aparece no painel, mas vem de relatórios de ferramentas de teste: o SonarQube não executa os testes. O Quality Gate é o conjunto de condições, como cobertura mínima e nenhum bug novo, que aprova ou reprova a análise e pode barrar o pipeline de integração contínua; a abordagem recomendada aplica as condições ao código novo. O SonarQube for IDE (antigo SonarLint) leva as regras para o editor do desenvolvedor.",
+   "esquema": {
+    "rotulo": "o que cai",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Montador</strong></td><td>assembly → máquina</td><td>quase 1 para 1</td></tr><tr><td><strong>Compilador</strong></td><td>programa inteiro antes da execução</td><td>léxica → sintática → semântica → código</td></tr><tr><td><strong>Ligador × carregador</strong></td><td>junta módulos × põe na memória</td><td>estática copia a biblioteca; dinâmica carrega na execução</td></tr><tr><td><strong>Interpretador</strong></td><td>instrução por instrução</td><td>Java é híbrido (bytecode + JVM/JIT)</td></tr><tr><td><strong>SonarQube</strong></td><td>análise estática</td><td>não executa testes; importa cobertura</td></tr><tr><td><strong>Quality Gate</strong></td><td>condições de aprovação</td><td>barra o pipeline; foco no código novo</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "Security hotspot pede revisão humana; não é vulnerabilidade confirmada."
+   ],
+   "pegadinha": {
+    "afirmacao": "O SonarQube executa os testes para medir a cobertura.",
+    "gabarito": "E",
+    "explicacao": "Ele importa os relatórios das ferramentas de teste; não executa testes."
+   }
+  },
+  {
+   "slug": "cis-controls-e-nist-cybersecurity-framework",
+   "titulo": "Frameworks de segurança cibernética: CIS Controls v8 e NIST Cybersecurity Framework 2.0",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir de documentação técnica de referência (IEEE, NIST, CIS, The Tor Project, SQLite, SonarSource)",
+   "tax": [
+    "infra.frameworks-ciberseguranca"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "CIS Controls",
+    "NIST Cybersecurity Framework",
+    "grupos de implementação"
+   ],
+   "palavras": [
+    "cis v8",
+    "ig1",
+    "ig2",
+    "ig3",
+    "salvaguardas",
+    "nist csf",
+    "csf 2.0",
+    "governar",
+    "identificar",
+    "proteger",
+    "detectar",
+    "responder",
+    "recuperar",
+    "perfil atual",
+    "perfil alvo",
+    "tiers"
+   ],
+   "resumo": "Os CIS Controls, na versão 8, são 18 controles priorizados, divididos em salvaguardas, que começam pelo inventário dos ativos corporativos e do software. As salvaguardas se agrupam em três Grupos de Implementação: o IG1 é a higiene cibernética básica, que toda organização deveria ter, e o IG2 e o IG3 somam medidas para organizações mais expostas. O NIST Cybersecurity Framework, na versão 2.0 (2024), tem seis funções: Governar, que é a novidade, Identificar, Proteger, Detectar, Responder e Recuperar; a versão 1.1 tinha só as cinco últimas. As funções se desdobram em categorias e subcategorias, e a organização compara o perfil atual com o perfil-alvo. Os níveis de implementação (Tiers) vão de 1 a 4: parcial, informado por riscos, repetível e adaptativo. O CSF é voluntário e não tem certificação, ao contrário da ISO/IEC 27001.",
+   "esquema": {
+    "rotulo": "o que cai",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>CIS Controls v8</strong></td><td>18 controles, salvaguardas</td><td>começa pelo inventário de ativos e software</td></tr><tr><td><strong>IG1</strong></td><td>higiene cibernética básica</td><td>ponto de partida de toda organização</td></tr><tr><td><strong>NIST CSF 2.0</strong></td><td>6 funções</td><td>Governar é a novidade de 2024</td></tr><tr><td><strong>Perfis</strong></td><td>atual × alvo</td><td>definidos pela organização</td></tr><tr><td><strong>Tiers</strong></td><td>1 a 4</td><td>parcial, informado por riscos, repetível, adaptativo</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "O CSF é voluntário e não tem certificação; a ISO/IEC 27001 tem."
+   ],
+   "pegadinha": {
+    "afirmacao": "Os CIS Controls v8 têm 20 controles.",
+    "gabarito": "E",
+    "explicacao": "São 18 controles na versão 8."
+   }
+  },
+  {
+   "slug": "biometria-fisiologica-e-comportamental",
+   "titulo": "Biometria fisiológica e comportamental: face, íris, voz e impressão digital",
+   "grupo": "Infraestrutura e Segurança",
+   "base": "Texto próprio do Tchau Pobreza a partir de documentação técnica de referência (IEEE, NIST, CIS, The Tor Project, SQLite, SonarSource)",
+   "tax": [
+    "infra.biometria"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "biometria",
+    "taxa de falsa aceitação",
+    "detecção de vivacidade"
+   ],
+   "palavras": [
+    "far",
+    "frr",
+    "eer",
+    "cer",
+    "iris",
+    "retina",
+    "impressao digital",
+    "reconhecimento facial",
+    "voz",
+    "dinamica de digitacao",
+    "liveness",
+    "template",
+    "dado sensivel"
+   ],
+   "resumo": "A biometria autentica pelo que a pessoa é. A fisiológica mede traços do corpo, como impressão digital, face, íris, retina e geometria da mão; a comportamental mede o modo de agir, como dinâmica de digitação, assinatura dinâmica, modo de andar e uso do mouse. A voz mistura as duas. A íris tem padrão muito estável ao longo da vida e alta precisão; a retina usa os vasos do fundo do olho e é mais invasiva. A taxa de falsa aceitação (FAR) mede impostores aceitos e a de falsa rejeição (FRR) mede titulares recusados: subir o limiar de exigência reduz a FAR e aumenta a FRR, e o ponto em que se igualam (EER ou CER) serve para comparar sistemas, melhor quanto menor. A detecção de vivacidade (liveness) combate fraudes com foto, máscara ou dedo de silicone. O sistema guarda um modelo matemático (template), não a imagem, mas o traço não pode ser trocado como uma senha. Na LGPD, o dado biométrico é dado pessoal sensível.",
+   "esquema": {
+    "rotulo": "o que cai",
+    "html": "<table><thead><tr><th>Item</th><th>Como funciona</th><th>Ponto que cai</th></tr></thead><tbody><tr><td><strong>Fisiológica × comportamental</strong></td><td>traço do corpo × modo de agir</td><td>voz mistura as duas</td></tr><tr><td><strong>Íris × retina</strong></td><td>anel colorido × vasos do fundo do olho</td><td>retina é mais invasiva</td></tr><tr><td><strong>FAR × FRR</strong></td><td>impostor aceito × titular recusado</td><td>limiar mais rigoroso: FAR cai, FRR sobe</td></tr><tr><td><strong>EER</strong></td><td>FAR = FRR</td><td>menor é melhor</td></tr><tr><td><strong>Liveness</strong></td><td>pessoa real diante do sensor</td><td>barra foto, máscara, silicone</td></tr></tbody></table>"
+   },
+   "detalhes": [
+    "O traço biométrico não se troca como senha; na LGPD é dado pessoal sensível."
+   ],
+   "pegadinha": {
+    "afirmacao": "Limiar mais rigoroso reduz FAR e FRR ao mesmo tempo.",
+    "gabarito": "E",
+    "explicacao": "FAR cai e FRR sobe: as taxas andam em sentidos opostos."
+   }
+  },
+  {
    "slug": "prevencao-e-tratamento-de-incidentes",
    "titulo": "Prevenção e tratamento de incidentes de segurança da informação",
    "grupo": "Infraestrutura e Segurança",
