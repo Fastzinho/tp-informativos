@@ -144,3 +144,39 @@ if (typeof document !== 'undefined') (function () {
   document.addEventListener('focusin', function (e) { if (!e.target.closest('.tpv-busca')) abre(false); });
   input.addEventListener('focus', render);
 })();
+
+/* Favoritos na vitrine dos cadernos (26/12/2026). A ordem inicial é aplicada pelo script logo depois da lista
+   (cadernos.php, [tp_cadernos]); aqui fica o clique: grava no navegador, sobe ou devolve o card ao lugar. */
+if (typeof document !== 'undefined') (function () {
+  var u = document.querySelector('[data-tpv-favs]');
+  if (!u) return;
+  var CH = 'tpv-cadernos-fav';
+  var aviso = document.querySelector('[data-tpv-fav-aviso]');
+  function le() { try { var f = JSON.parse(localStorage.getItem(CH) || '[]'); return Array.isArray(f) ? f : []; } catch (e) { return []; } }
+  /* data-tpv-i = posição na ordem da vitrine (servidor); quem sai dos favoritos volta ao seu lugar. */
+  function arruma(f) {
+    var lis = [].slice.call(u.children);
+    lis.sort(function (a, b) {
+      var fa = f.indexOf(a.getAttribute('data-tpv-fav')) !== -1 ? 0 : 1, fb = f.indexOf(b.getAttribute('data-tpv-fav')) !== -1 ? 0 : 1;
+      return fa - fb || (+a.getAttribute('data-tpv-i')) - (+b.getAttribute('data-tpv-i'));
+    });
+    lis.forEach(function (li) { u.appendChild(li); });
+  }
+  u.addEventListener('click', function (e) {
+    var b = e.target.closest('.tpv-fav');
+    if (!b) return;
+    var li = b.closest('[data-tpv-fav]'), slug = li.getAttribute('data-tpv-fav');
+    var f = le(), on = f.indexOf(slug) === -1;
+    f = f.filter(function (s) { return s !== slug; });
+    if (on) f.push(slug);
+    try { localStorage.setItem(CH, JSON.stringify(f)); } catch (er) {}
+    li.classList.toggle('is-fav', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var nome = (li.querySelector('.tpv-card__titulo') || {}).textContent || '';
+    arruma(f);
+    b.focus({ preventScroll: true });
+    if (on) li.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (aviso) aviso.textContent = on ? nome + ' favoritado: aparece primeiro.' : nome + ' saiu dos favoritos.';
+    if (typeof window.gtag === 'function') window.gtag('event', 'caderno_favoritar', { caderno: slug, favorito: on ? 1 : 0 });
+  });
+})();
