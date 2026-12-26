@@ -1201,6 +1201,7 @@ add_shortcode( 'tp_cadernos', function () {
 	$cards = '';
 	$busca = array();
 	$total = 0;
+	$pos   = 0;
 	foreach ( $discs as $p ) {
 		$d      = tpc_dados( $p->ID );
 		$temas  = tpc_temas( $p->ID );
@@ -1219,7 +1220,9 @@ add_shortcode( 'tp_cadernos', function () {
 			}
 		}
 		$desc   = wp_strip_all_tags( (string) ( $d['descricao'] ?? '' ) );
-		$cards .= '<li class="tpv-card tpi-edicao"' . ( $ids ? ' data-tpi-ids="' . esc_attr( implode( ',', $ids ) ) . '"' : '' ) . '>'
+		// 26/12/2026: estrela de favorito (botão irmão do link, porque botão dentro de <a> é HTML inválido). Sem JS fica escondida.
+		$cards .= '<li class="tpv-card tpi-edicao" data-tpv-fav="' . esc_attr( $p->post_name ) . '" data-tpv-i="' . (int) $pos++ . '"' . ( $ids ? ' data-tpi-ids="' . esc_attr( implode( ',', $ids ) ) . '"' : '' ) . '>'
+			. '<button type="button" class="tpv-fav" aria-pressed="false" aria-label="' . esc_attr( 'Favoritar ' . $nome ) . '" title="Favoritar: aparece primeiro" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.7 6.3.9-4.55 4.43 1.07 6.27L12 17.13 6.38 20.1l1.07-6.27L2.9 9.4l6.3-.9z"/></svg></button>'
 			. '<a class="tpv-card__link" href="' . esc_url( get_permalink( $p ) ) . '">'
 			. '<span class="tpv-card__topo"><span class="tpv-card__selo">' . esc_html( sprintf( _n( '%d tema', '%d temas', count( $ids ) ), count( $ids ) ) ) . '</span>'
 			. ( $ids ? '<span class="tpi-edicao__lidos" hidden></span>' : '' ) . '</span>'
@@ -1244,7 +1247,14 @@ add_shortcode( 'tp_cadernos', function () {
 	$h .= '<h2 class="tpv-secao">Disciplinas</h2>'
 		. '<p class="tpv-secao__texto">Os cadernos são escritos a partir da lei em vigor, da jurisprudência do STF e do STJ e de questões de provas reais, e servem para todos os cargos que cobram a disciplina. Cada afirmação errada que costuma aparecer em prova vem ao lado da versão correta. Quando a lei muda, o tema é conferido de novo, e a data de atualização aparece no topo de cada caderno.</p>'
 		. '<p class="tpv-secao__texto">Use a busca acima para ir direto a um tema ou abra a disciplina para ler na ordem. No app, cada questão tem o botão "Rever teoria", que abre o tema certo do caderno.</p>'
-		. '<ul class="tpv-grade">' . $cards . '</ul>';
+		. '<ul class="tpv-grade" data-tpv-favs>' . $cards . '</ul>'
+		// 26/12/2026: favoritos sobem para o topo só no navegador do aluno (o HTML do Google segue na ordem da vitrine).
+		// Roda logo depois da lista, antes da pintura, para a grade não pular. O clique fica em assets/tpv.js.
+		. '<p class="screen-reader-text" role="status" data-tpv-fav-aviso></p>'
+		. '<script>(function(){var u=document.querySelector("[data-tpv-favs]"),f=[];try{f=JSON.parse(localStorage.getItem("tpv-cadernos-fav")||"[]")}catch(e){}'
+		. 'if(!u||!Array.isArray(f))return;var lis=[].slice.call(u.children);'
+		. 'lis.forEach(function(li){var b=li.querySelector(".tpv-fav");if(b)b.hidden=false;var on=f.indexOf(li.getAttribute("data-tpv-fav"))!==-1;li.classList.toggle("is-fav",on);if(b)b.setAttribute("aria-pressed",on?"true":"false")});'
+		. 'lis.filter(function(li){return li.classList.contains("is-fav")}).reverse().forEach(function(li){u.insertBefore(li,u.firstChild)});})();</script>';
 	$h .= tpv_ponte_guias( array( 'como-estudar-lei-seca', 'como-estudar-jurisprudencia', 'como-estudar-por-questoes' ), 'Como usar os cadernos no seu estudo' );
 	$h .= tpv_cta( 'Transforme o caderno em plano de estudo', 'Escolha o seu concurso e o Tchau Pobreza monta o cronograma pelo edital, com questões e revisões agendadas.', 'Começar pelo meu edital' );
 	return $h . '</div>';

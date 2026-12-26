@@ -190,3 +190,16 @@
   .tpv-hero--hub .tpv-pilulas { gap: .4rem; }
   .tpv-hero--hub .tpv-pilula { min-height: 34px; padding: .3rem .75rem; font-size: .84rem; }
 }
+
+/* Favoritos na vitrine dos cadernos (26/12/2026): estrela no canto do card; o favorito sobe para o topo. */
+.tpv-card[data-tpv-fav] { position: relative; }
+.tpv-fav { position: absolute; top: .6rem; right: .6rem; z-index: 1; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--tpv-suave); cursor: pointer; }
+.tpv-fav svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.tpv-fav:hover { color: #9a7433; background: var(--tpv-nevoa); }
+.tpv-fav:focus-visible { outline: 3px solid var(--tpv-verde); outline-offset: 0; }
+.tpv-fav[aria-pressed="true"] { color: #9a7433; } /* dourado escurecido: 4:1 no branco (WCAG 1.4.11) */
+.tpv-fav[aria-pressed="true"] svg { fill: currentColor; }
+.tpv-card[data-tpv-fav]:has(.tpv-fav:not([hidden])) .tpv-card__topo { padding-right: 2.6rem; }
+.tpv-card.is-fav .tpv-card__link { border-color: var(--tpv-areia); }
+.tpv-card.is-fav.is-lido .tpv-card__link { box-shadow: inset 4px 0 0 var(--tpv-verde); }
+.tpv .screen-reader-text { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
