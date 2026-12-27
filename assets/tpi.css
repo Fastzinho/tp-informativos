@@ -916,3 +916,8 @@ h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800;
 .tpi-hubt-teses li a { font-weight: 600; color: var(--tpi-tinta); }
 .tpi-hubt-meta { display: block; margin-top: .25rem; font-size: .85rem; color: var(--tpi-suave); }
 .tpi-hubt-app { margin-top: 1.5rem; }
+.tpi-hubt-ultima { margin: .25rem 0 0; }
+.tpi-hubt-ultima summary { cursor: pointer; font-weight: 700; color: var(--tpi-verde); min-height: 44px; display: inline-flex; align-items: center; }
+.tpi-hubt-ultima ul { list-style: none; padding: 0; margin: .25rem 0 0; display: grid; gap: .45rem; }
+.tpi-pagina .entry-content .tpi-hubt-ultima li, .tpi-hubt-ultima li { margin: 0; padding: .55rem .8rem; border-left: 3px solid var(--tpi-areia); background: var(--tpi-nevoa); border-radius: var(--tpi-raio-p); }
+.tpi-hubt-ultima li a { font-weight: 600; color: var(--tpi-tinta); }

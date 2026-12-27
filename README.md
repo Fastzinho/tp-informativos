@@ -28,7 +28,7 @@ Antes da 0.7.21, o site se atualizava pelo próprio WordPress (`includes/atualiz
 
 ## Hubs de tribunal (0.76.0)
 
-`/informativos/stj/` e `/informativos/stf/` (`tp_tipo = tribunal`) miram "informativo stj" e "informativo stf". Além do índice de edições e dos cards das últimas, `includes/hub-tribunal.php` monta, só com os julgados publicados (cache de 12 h, limpo ao salvar informativo): abertura curta com a última e a próxima edição (antes do índice, que continua no alto), teses vinculantes recentes (regra de `tpi_vinculante`, pela data da edição), matérias com a contagem do tribunal (levam à busca filtrada, que é noindex), convite ao app, texto-guia próprio de cada tribunal e a newsletter. O título do bloco de teses não diz "o que mais cai": o dado é o rito, não a cobrança em prova.
+`/informativos/stj/` e `/informativos/stf/` (`tp_tipo = tribunal`) miram "informativo stj" e "informativo stf". Além do índice de edições e dos cards das últimas, `includes/hub-tribunal.php` monta, só com os julgados publicados (cache de 12 h, limpo ao salvar informativo): abertura curta com a última e a próxima edição e, num `<details>`, todas as teses da última (antes do índice, que continua no alto), teses vinculantes recentes (regra de `tpi_vinculante`, pela data da edição), matérias com a contagem do tribunal (levam à busca filtrada, que é noindex), convite ao app, texto-guia próprio de cada tribunal e a newsletter. O título do bloco de teses não diz "o que mais cai": o dado é o rito, não a cobrança em prova.
 
 ## Cobertura retroativa (0.7)
 
