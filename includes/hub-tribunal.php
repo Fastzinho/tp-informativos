@@ -94,10 +94,22 @@ function tpi_hubt_abertura( $trib ) {
 	$h   .= '<p>Todas as edições do Informativo ' . $trib . ' (' . $nome . ') comentadas para concursos'
 		. ( $d['total'] >= 50 ? ', com ' . number_format_i18n( $d['total'] ) . ' julgados explicados' : '' )
 		. '. Cada julgado traz a tese, o comentário, questões no estilo FGV e Cebraspe e flashcards.</p>';
-	$ult = tpi_ultimo_periodico( $trib );
+	$ult   = tpi_ultimo_periodico( $trib );
 	$fatos = array();
+	$lista = '';
 	if ( $ult ) {
-		$n     = count( get_posts( array( 'post_type' => 'informativo', 'post_status' => 'publish', 'post_parent' => $ult->ID, 'posts_per_page' => -1, 'fields' => 'ids', 'no_found_rows' => true ) ) );
+		$filhos = get_posts( array( 'post_type' => 'informativo', 'post_status' => 'publish', 'post_parent' => $ult->ID, 'posts_per_page' => 100, 'orderby' => 'menu_order date', 'order' => 'ASC', 'no_found_rows' => true ) );
+		$n      = count( $filhos );
+		// 27/12/2026 (Jonatan escolheu, a partir de um brief): todas as teses da última edição à vista no topo, sem empurrar
+		// os quadrados para baixo (pedido de 09/12). <details> fechado: o texto já vem no HTML e o Google lê.
+		if ( $n ) {
+			$itens = '';
+			foreach ( $filhos as $f ) {
+				$r      = function_exists( 'tpi_ramo_principal' ) ? tpi_ramo_principal( $f ) : null;
+				$itens .= '<li><a href="' . esc_url( get_permalink( $f ) ) . '">' . esc_html( get_the_title( $f ) ) . '</a>' . ( $r ? ' <span class="tpi-hubt-meta">' . esc_html( $r->name ) . '</span>' : '' ) . '</li>';
+			}
+			$lista = '<details class="tpi-hubt-ultima"><summary>Ver as ' . $n . ' teses do Informativo ' . esc_html( tpi_meta( $ult->ID, 'tp_numero' ) ) . '</summary><ul>' . $itens . '</ul></details>';
+		}
 		$data  = tpi_meta( $ult->ID, 'tp_data_publicacao' );
 		$fatos[] = '<strong>Último:</strong> <a href="' . esc_url( get_permalink( $ult ) ) . '">Informativo ' . esc_html( tpi_meta( $ult->ID, 'tp_numero' ) ) . '</a>'
 			. ( $data ? ', divulgado em ' . esc_html( tpi_data_br( $data ) ) : '' ) . ( $n ? ', ' . $n . ' julgados' : '' );
@@ -109,7 +121,7 @@ function tpi_hubt_abertura( $trib ) {
 	if ( $fatos ) {
 		$h .= '<p class="tpi-hubt-fatos">' . implode( ' <span aria-hidden="true">·</span> ', $fatos ) . '</p>';
 	}
-	return $h . '</div>';
+	return $h . $lista . '</div>';
 }
 
 /* 2. Teses vinculantes recentes. */
@@ -147,7 +159,8 @@ function tpi_hubt_materias( $trib ) {
 	// Convite fora da <section class="tpi-ramos">: lá dentro o estilo dos botões de matéria (.tpi-ramos a, fundo branco)
 	// pintava o botão de branco sobre branco (texto só aparecia no hover, visto pelo Jonatan em 27/12/2026).
 	// Mesma porta do botão "Estudar" do menu (?tp_app=1 é bloqueado no robots.txt).
-	$attr = function_exists( 'tpa_attr' ) ? tpa_attr( 'informativo', 'conteudo' ) : '';
+	// local "hub": separa no Analytics o convite do hub dos convites dos julgados.
+	$attr = function_exists( 'tpa_attr' ) ? tpa_attr( 'informativo', 'hub' ) : '';
 	$h   .= '<div class="tpi-app-cta tpi-hubt-app"><p class="tpi-app-cta__titulo">Treine a jurisprudência do ' . $trib . ' com questões</p>'
 		. '<p>No app você resolve as questões de jurisprudência do ' . $trib . ', com a correção na hora e o seu desempenho guardado.</p>'
 		. '<p><a class="tpi-btn" href="' . esc_url( home_url( '/estudar/' ) ) . '" rel="nofollow"' . $attr . '>Experimente gratuitamente</a></p></div>';

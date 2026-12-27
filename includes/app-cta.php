@@ -10,7 +10,8 @@
  * - Sem newsletter aqui: a lista atual é uma só ("Newsletter informativos", STJ e STF às quartas) e não sabe
  *   avisar mudança de uma lei específica. Prometer "avise quando esta lei mudar" seria prometer o que o site não cumpre.
  * - Medição: todo botão do app com data-tpa-secao dispara no Google Analytics o evento "app_cta_clique"
- *   com secao (informativo | lei_seca | caderno | como_estudar) e local (lateral | conteudo). Sem dado pessoal.
+ *   com secao (informativo | lei_seca | caderno | como_estudar) e local (lateral | conteudo | hub = convite dos hubs
+ *   /informativos/stj/ e /stf/, desde 0.76.2). Sem dado pessoal.
  * - Vocabulário (22/12/2026, fim do modo visitante): chamadas para o app usam "Experimente gratuitamente" (decisão do
  *   Jonatan, docs/decisoes/produto.md do app). Sem prazo de teste nem preço até o plano pago existir.
  */
