@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.75.1
+ * Version:           0.75.2
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.75.1' );
+define( 'TPI_VERSION', '0.75.2' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -1680,14 +1680,19 @@ add_shortcode( 'tp_edicoes', function ( $atts ) {
 	foreach ( array( 'STJ', 'STF' ) as $trib ) {
 		$q     = tpi_edicoes_publicadas( $trib );
 		$hid   = 'tpi-ed-' . strtolower( $trib );
-		$html .= '<section class="tpi-edicoes__col" aria-labelledby="' . $hid . '"><h3 id="' . $hid . '" class="tpi-edicoes__trib"><span class="tpi-trib tpi-trib--' . strtolower( $trib ) . '">' . $trib . '</span> ' . ( 'STJ' === $trib ? 'Superior Tribunal de Justiça' : 'Supremo Tribunal Federal' ) . '</h3>';
+		$hub   = tpi_hub_tribunal( $trib );
+		$nome  = 'STJ' === $trib ? 'Superior Tribunal de Justiça' : 'Supremo Tribunal Federal';
+		// 27/12/2026 (pedido do Jonatan): o título da coluna é onde a pessoa espera clicar; leva ao hub do tribunal.
+		if ( $hub && get_queried_object_id() !== $hub->ID ) {
+			$nome = '<a href="' . esc_url( get_permalink( $hub ) ) . '">' . $nome . '</a>';
+		}
+		$html .= '<section class="tpi-edicoes__col" aria-labelledby="' . $hid . '"><h3 id="' . $hid . '" class="tpi-edicoes__trib"><span class="tpi-trib tpi-trib--' . strtolower( $trib ) . '">' . $trib . '</span> ' . $nome . '</h3>';
 		if ( ! $q ) {
 			$html .= '<p class="tpi-vazio">As primeiras edições comentadas do ' . $trib . ' entram aqui. Veja as próximas datas no calendário.</p></section>';
 			continue;
 		}
 		$html .= tpi_edicoes_grade( $trib, $q, (int) $a['anos'] );
 		// 0.39.1: o hub geral não linkava os hubs de tribunal, que são as páginas que miram "informativo stj/stf".
-		$hub = tpi_hub_tribunal( $trib );
 		if ( $hub && get_queried_object_id() !== $hub->ID ) {
 			$html .= '<p class="tpi-edicoes__mais"><a href="' . esc_url( get_permalink( $hub ) ) . '">Todas as edições do Informativo ' . $trib . ' comentado</a></p>';
 		}

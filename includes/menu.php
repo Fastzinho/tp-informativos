@@ -31,7 +31,13 @@ function tpi_menu_itens() {
 			array( '/concursos/#carreiras-juridicas', 'Carreiras jurídicas' ),
 			array( '/concursos/#medicina', 'Medicina' ),
 		) ),
-		array( '/informativos/', 'Informativos', 2 ),
+		// 27/12/2026 (pedido do Jonatan): "Informativos" vira seletor com os hubs de tribunal, que miram "informativo stj"
+		// e "informativo stf" e só tinham link no rodapé e no corpo das páginas. As URLs são as mesmas (nada de página nova).
+		array( '/informativos/', 'Informativos', 2, array(
+			array( '/informativos/', 'Todos os informativos' ),
+			array( '/informativos/stj/', 'Informativo STJ' ),
+			array( '/informativos/stf/', 'Informativo STF' ),
+		) ),
 		array( '/cadernos/', 'Cadernos', 2 ),
 		// 0.7x (21/12/2026, pedido do Jonatan): "Lei seca" vira seletor expansível com as Novidades legislativas.
 		array( '/lei-seca/', 'Lei seca', 3, array(

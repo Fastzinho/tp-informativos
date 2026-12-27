@@ -407,6 +407,8 @@ ul.tpi-proximos { list-style: none; padding: 0; margin: 0; }
 @media (min-width: 760px) { .tpi-edicoes { grid-template-columns: 1fr 1fr; } }
 .tpi-edicoes__col { border: 1px solid var(--tpi-linha); border-radius: var(--tpi-raio); padding: 1rem 1.1rem 1.1rem; background: #fff; }
 .tpi-hub h3.tpi-edicoes__trib, h3.tpi-edicoes__trib { margin: 0 0 .5rem; font-size: 1rem; font-weight: 700; }
+.tpi-edicoes__trib a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tpi-edicoes__trib a:hover { color: #2c5748; }
 h4.tpi-edicoes__ano { margin: .9rem 0 .4rem; font-size: .8rem; font-weight: 800; letter-spacing: .06em; color: var(--tpi-suave); }
 .tpi-edicoes__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
 .tpi-edicoes__lista li { margin: 0; }
