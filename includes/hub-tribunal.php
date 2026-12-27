@@ -143,13 +143,15 @@ function tpi_hubt_materias( $trib ) {
 		$url = add_query_arg( array( 'tribunal' => strtolower( $trib ), 'ramo' => $slug ), $hub );
 		$h  .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $r['nome'] ) . ' <span class="tpi-ramos__n">' . (int) $r['n'] . '</span></a></li>';
 	}
-	$h .= '</ul>';
+	$h .= '</ul></section>';
+	// Convite fora da <section class="tpi-ramos">: lá dentro o estilo dos botões de matéria (.tpi-ramos a, fundo branco)
+	// pintava o botão de branco sobre branco (texto só aparecia no hover, visto pelo Jonatan em 27/12/2026).
 	// Mesma porta do botão "Estudar" do menu (?tp_app=1 é bloqueado no robots.txt).
 	$attr = function_exists( 'tpa_attr' ) ? tpa_attr( 'informativo', 'conteudo' ) : '';
 	$h   .= '<div class="tpi-app-cta tpi-hubt-app"><p class="tpi-app-cta__titulo">Treine a jurisprudência do ' . $trib . ' com questões</p>'
 		. '<p>No app você resolve as questões de jurisprudência do ' . $trib . ', com a correção na hora e o seu desempenho guardado.</p>'
 		. '<p><a class="tpi-btn" href="' . esc_url( home_url( '/estudar/' ) ) . '" rel="nofollow"' . $attr . '>Experimente gratuitamente</a></p></div>';
-	return $h . '</section>';
+	return $h;
 }
 
 /* 4. Texto-guia próprio do tribunal, no fim da página. */
