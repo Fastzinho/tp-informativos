@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TP Informativos
  * Description: Informativos STF/STJ comentados: tipo de conteúdo hierárquico (tribunal > periódico > julgado), calendário, "marcar como lido", dados estruturados e campos para automação via REST API.
- * Version:           0.75.2
+ * Version:           0.76.0
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Tchau Pobreza
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TPI_VERSION', '0.75.2' );
+define( 'TPI_VERSION', '0.76.0' );
 define( 'TPI_ARQUIVO', __FILE__ );
 require_once __DIR__ . '/includes/dominio.php';
 require_once __DIR__ . '/includes/llms.php';
@@ -23,6 +23,7 @@ require_once __DIR__ . '/includes/atualizador.php';
 require_once __DIR__ . '/includes/medicao.php';
 require_once __DIR__ . '/includes/ramos.php';
 require_once __DIR__ . '/includes/cadernos.php';
+require_once __DIR__ . '/includes/hub-tribunal.php';
 require_once __DIR__ . '/includes/lei-seca.php';
 require_once __DIR__ . '/includes/lei-seca-selos.php';
 require_once __DIR__ . '/includes/leis-novas.php';
@@ -723,6 +724,12 @@ function tpi_wrap_content( $content ) {
 		$ini = strpos( $content, '<ol class="tpi-cards">' );
 		$cab = '<h2 id="tpi-ultimas-edicoes" class="tpi-ultimas__titulo">Últimas edições comentadas</h2>';
 		$content = false === $ini ? $indice . $content : substr( $content, 0, $ini ) . $indice . $cab . substr( $content, $ini );
+		// 0.76.0 (27/12/2026): abertura curta antes do índice; teses vinculantes, matérias, guia e newsletter depois (includes/hub-tribunal.php).
+		$trib = strtoupper( (string) tpi_meta( $id, 'tp_tribunal' ) );
+		if ( in_array( $trib, array( 'STJ', 'STF' ), true ) && ! tpi_embed_app() ) {
+			$content = tpi_hubt_abertura( $trib ) . $content;
+			$pos    .= tpi_hubt_teses( $trib ) . tpi_hubt_materias( $trib ) . tpi_hubt_guia( $trib ) . tpi_newsletter_cta();
+		}
 	}
 
 	if ( in_array( $tipo, array( 'periodico', 'julgado', 'teses', 'teses_hub' ), true ) ) {

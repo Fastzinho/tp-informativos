@@ -26,6 +26,10 @@ Antes da 0.7.21, o site se atualizava pelo próprio WordPress (`includes/atualiz
 
 `.github/workflows/vigia-informativos.yml` roda `ferramentas/informativos/vigia.py` de hora em hora (10h23–21h23 de Recife, seg a qua), sem IA: compara o site com a fonte oficial do STF e do STJ e grava as pendências em `estado.json` no branch `vigia-informativos` (texto extraído das edições novas em `edicoes/`). Uma rotina do Claude lê esse estado 3x por dia e só acorda a produção quando há novidade. Roteiro: `docs/rotinas/vigia-informativos.md`.
 
+## Hubs de tribunal (0.76.0)
+
+`/informativos/stj/` e `/informativos/stf/` (`tp_tipo = tribunal`) miram "informativo stj" e "informativo stf". Além do índice de edições e dos cards das últimas, `includes/hub-tribunal.php` monta, só com os julgados publicados (cache de 12 h, limpo ao salvar informativo): abertura curta com a última e a próxima edição (antes do índice, que continua no alto), teses vinculantes recentes (regra de `tpi_vinculante`, pela data da edição), matérias com a contagem do tribunal (levam à busca filtrada, que é noindex), convite ao app, texto-guia próprio de cada tribunal e a newsletter. O título do bloco de teses não diz "o que mais cai": o dado é o rito, não a cobrança em prova.
+
 ## Cobertura retroativa (0.7)
 
 - `tp_tipo = teses_hub` e `teses`: hub e edições do Jurisprudência em Teses do STJ (`/informativos/stj/jurisprudencia-em-teses/edicao-NNN-tema/`) e grupos de teses de repercussão geral do STF (`/informativos/stf/teses-de-repercussao-geral/<assunto>/`). Uma página por edição.
