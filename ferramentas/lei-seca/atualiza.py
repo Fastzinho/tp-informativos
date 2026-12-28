@@ -322,8 +322,23 @@ def estrutura(units, doc=None):
     return partes
 
 
+def ancora(rotulo):
+    """Mesma âncora do site (tpl_ancora: sanitize_title sem o º): "Art. 6º" -> "art-6", "Art. 1.337" -> "art-1-337"."""
+    t = unicodedata.normalize("NFKD", rotulo.replace("º", "").lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def link_comentado(doc, art):
+    """Link relativo à página da lei. Lei curta ("formato": "pagina_unica", Jonatan 28/12/2026): a página única da
+    norma, aberta só no artigo (?a=) e na âncora dele; código e lei longa: a página do artigo."""
+    if doc.get("formato") == "pagina_unica":
+        a = ancora(art["rotulo"])
+        return f"comentada/?a={a}#{a}"
+    return art["slug"]
+
+
 def gera_texto(doc, units, por, jl, destino, prec=None, com=None):
-    comentados = {x["unit"]: x["slug"] for x in doc.get("artigos", []) if x.get("resumo") and not x.get("revisao_pendente")}
+    comentados = {x["unit"]: link_comentado(doc, x) for x in doc.get("artigos", []) if x.get("resumo") and not x.get("revisao_pendente")}
     nomes = doc.get("titulos", {})  # nome dos títulos que a lei não traz no texto (ex.: Título I da Parte Geral do CP)
     out, mapa, usados, teses = [], {}, set(), {}
     for p in estrutura(units, doc):

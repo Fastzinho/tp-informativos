@@ -9,6 +9,8 @@ Regras: `lei-seca/LEIA-ME.md` (seção 4 = fluxo, 5 = escrita, 9 = selos). Esta 
 ## Entrada
 Lei (slug), faixa de artigos, clone do app ao lado (`../tchaupobreza/codigo-fonte`). No app, gere antes `public/juris-links.json` (`node --experimental-strip-types scripts/juris-links/build.ts`): não está no git e sem ele os julgados saem vazios.
 
+Lei curta (resolução, lei de poucos artigos): página única da norma, `"formato": "pagina_unica"` e objeto `comentada` (LEIA-ME, seção 3). Código e lei longa: uma página por artigo.
+
 ## Passos
 0. **Dossiê do grupo** (seção 4, etapa 0) e portfólio de cobrança (regra 16c). Saída: por artigo, o que entra no comentário, o que vai ao caderno e o julgado que falta na base do app (vai num PR do app antes da leva).
 1. `python3 -B ferramentas/lei-seca/atualiza.py lei-seca/<lei>.json --app ../tchaupobreza/codigo-fonte --novos <faixa>`. Esperado: esqueleto dos artigos novos, sem revogados.
