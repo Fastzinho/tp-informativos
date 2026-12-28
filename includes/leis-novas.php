@@ -183,7 +183,7 @@ add_action( 'init', function () {
 	}
 	update_option( 'tpn_sync_assinatura', $sig, false );
 	delete_transient( 'tpl_busca' ); // a busca da vitrine /lei-seca/ inclui as leis novas
-	delete_transient( 'tpn_indice' ); // lista das Novidades legislativas do app
+	delete_transient( 'tpn_indice_v2' ); // lista das Novidades legislativas do app
 	delete_transient( 'tpn_sync_trava' );
 	if ( get_option( 'tpn_rewrite_versao' ) !== TPI_VERSION ) {
 		flush_rewrite_rules( false );
@@ -569,7 +569,7 @@ add_action( 'rest_api_init', function () {
    O app lê esta lista leve (vizinha de tp/v1/lei-seca-indice) e abre a comentada no painel com ?tp_embed=1;
    não guarda cópia, então a norma publicada pela rotina aparece no app no mesmo dia. Chave k = slug (estável). */
 function tpn_indice() {
-	$c = get_transient( 'tpn_indice' );
+	$c = get_transient( 'tpn_indice_v2' );
 	if ( is_array( $c ) ) {
 		return $c;
 	}
@@ -589,6 +589,9 @@ function tpn_indice() {
 		}
 		$items[] = array(
 			'k' => sanitize_title( $d['slug'] ),
+			// 28/12/2026: id do post = o lido do site (tp_records "informativo:<i>", card das Novidades e caixa da comentada).
+			// O app junta com o lido dele (reviewPreferences/leisNovas): lido num lado vale como lido nos dois.
+			'i' => (int) $p->ID,
 			'n' => tpn_curto( $d ),
 			't' => false !== strpos( $titulo, ': ' ) ? substr( $titulo, strpos( $titulo, ': ' ) + 2 ) : $titulo,
 			'd' => (string) ( $d['data'] ?? '' ),
@@ -599,7 +602,7 @@ function tpn_indice() {
 			'u' => '' !== $destino ? $destino : tpn_url_comentada( $p ),
 		);
 	}
-	set_transient( 'tpn_indice', $items, DAY_IN_SECONDS );
+	set_transient( 'tpn_indice_v2', $items, DAY_IN_SECONDS );
 	return $items;
 }
 add_action( 'rest_api_init', function () {
