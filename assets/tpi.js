@@ -728,15 +728,15 @@
   }
   /* Operações: recebem o que está no banco e devolvem {marks, note}; null = nada a fazer. */
   function limpa(m) { return { i: m.i, l: m.l, s: m.s, e: m.e, q: m.q, c: m.c }; }
-  function opAdd(ranges, c) {
+  function opAdd(ranges, c, anc) {
     return function (marks, note, textos) {
       var add = G.rangesToMarks(textos, ranges, c); if (!add.length) return null;
-      var a = G.anchor(marks, textos);
+      var a = (anc || G.anchor)(marks, textos);
       return { marks: G.addMarks(a.placed.map(limpa), add).concat(a.lost), note: note };
     };
   }
-  function opMarks(fn) {
-    return function (marks, note, textos) { var a = G.anchor(marks, textos); return { marks: fn(a.placed.map(limpa)).concat(a.lost), note: note }; };
+  function opMarks(fn, anc) {
+    return function (marks, note, textos) { var a = (anc || G.anchor)(marks, textos); return { marks: fn(a.placed.map(limpa)).concat(a.lost), note: note }; };
   }
   /* Troca o trecho igual a `velho` (vazio = acrescenta). Se ele não existe mais no banco, não grava por cima. */
   function opNota(velho, novo) {
@@ -745,6 +745,222 @@
       if (velho) { i = segs.indexOf(velho); if (i < 0) return null; }
       return { marks: marks, note: G.replaceSeg(note, i, novo) };
     };
+  }
+
+  /* 0.9x (28/12/2026, Jonatan: "adicionar os recursos de anotação nos cadernos"): grifo, sublinhado e nota também no
+     tema do caderno, com a mesma barra e as mesmas regras (tplg.js). O que muda é só onde mora e como o texto se divide:
+     - Registro próprio por tema: tp_records kind "settings", id "caderno-marcas:<id do post do tema>" (o mesmo id do
+       "Marcar como lido", que fica em outro registro: desmarcar o lido apaga aquele registro, nunca os grifos).
+       Sem SQL: "settings" já existe e o app ignora ids que não conhece. Mesmo formato do grifo da lei ({i,l,s,e,q,c}
+       e a nota com «citação»), então o app pode listar tudo no Meu caderno sem conversão.
+     - As "linhas" são os blocos de texto do tema (parágrafo, item, célula...), na ordem da página. O texto do caderno é
+       revisado sempre: a âncora é o trecho (q). Se o bloco mudou de lugar, anchor() acha o trecho no bloco mais
+       próximo; se o trecho sumiu, o grifo continua guardado e aparece no fim do tema como "trecho que mudou", com
+       opção de descartar. A nota cuja citação sumiu vai para o fim do tema, nunca se perde.
+     - Dentro do app (?tp_embed=1) a barra também aparece; o "Card" vai para o app (postMessage), que liga o card ao
+       tema do edital. App antigo, sem esse aviso: a barra fica sem "Card" e acima do trecho (o botão do app é embaixo). */
+  var CAD = { on: false, reg: {}, appCard: false, dentroApp: window.top !== window || document.body.classList.contains('tp-embed') };
+  var CAD_PREFIXO = 'caderno-marcas:', CAD_MAX_BYTES = 90000;
+  var CAD_BLOCO = 'p, li, td, th, dt, dd, h3, h4, h5, h6, figcaption, blockquote, .tpc-macete, .tpc-literal > q';
+  var CAD_FORA = '.tpc-tema__topo, .tpi-lido, .tpc-cta, .tpc-rel, .tpc-ponte, summary, nav, form, button, .tpl-minha-nota, .tpl-nota-form, .tpl-grifo-aviso, .tpc-minhas, .tpi-sr';
+  function ehCad(art) { return !!art && art.classList.contains('tpc-tema'); }
+  function idCad(art) { return art.getAttribute('data-tpc-gid') || ''; }
+  function temasCad() { return [].slice.call(document.querySelectorAll('article.tpc-tema[data-tpc-gid]')); }
+  function blocosCad(art) {
+    return [].slice.call(art.querySelectorAll(CAD_BLOCO)).filter(function (b) {
+      return !b.closest(CAD_FORA) && !b.querySelector(CAD_BLOCO);
+    });
+  }
+  /* Âncora do caderno, mais cautelosa que a da lei (o texto do caderno é revisado o tempo todo e repete muito as mesmas
+     expressões). Fora do lugar gravado, o trecho só muda de bloco quando há prova boa de que é o mesmo:
+     - na mesma posição dentro do bloco, a até 15 blocos de distância (parágrafo novo antes dele só desloca o índice);
+     - ou aparece uma vez só no tema e tem 20+ caracteres;
+     - ou é longo (40+ caracteres): vai para a ocorrência mais próxima.
+     Fora disso ("reclusão", "dolo" repetidos) vira "trecho que mudou" e fica guardado: melhor mostrar à parte que
+     grifar a frase errada. */
+  function anchorCad(marks, lines) {
+    var placed = [], lost = [];
+    marks.forEach(function (m) {
+      var at = lines[m.l];
+      if (at !== undefined && at.slice(m.s, m.e) === m.q) { placed.push(m); return; }
+      var achados = [];
+      lines.forEach(function (t, k) { var j = -1; while ((j = t.indexOf(m.q, j + 1)) >= 0) achados.push({ l: k, s: j }); });
+      achados.sort(function (a, b) { return Math.abs(a.l - m.l) - Math.abs(b.l - m.l) || Math.abs(a.s - m.s) - Math.abs(b.s - m.s); });
+      var mesma = achados.filter(function (a) { return a.s === m.s && Math.abs(a.l - m.l) <= 15; });
+      var x = mesma.length ? mesma[0] : (achados.length === 1 && m.q.length >= 20) || (achados.length && m.q.length >= 40) ? achados[0] : null;
+      if (!x) { lost.push(m); return; }
+      placed.push({ i: m.i, l: x.l, s: x.s, e: x.s + m.q.length, q: m.q, c: m.c, moved: true });
+    });
+    return { placed: placed, lost: lost };
+  }
+  function ancDe(art) { return ehCad(art) ? anchorCad : G.anchor; }
+  /* Citação da nota única no tema: a nota fica embaixo do 1º bloco que contém a citação, então um trecho repetido
+     ("reclusão de 2 a 12 anos" no resumo e na lei) ganha palavras vizinhas até aparecer num bloco só. */
+  function citacaoCad(textos, r) {
+    var t = textos[r.l]; if (t === undefined) return '';
+    var x = G.trimRange(t, r.s, r.e), s = x.s, e = x.e;
+    function n(v) { return String(v).replace(/[\s\u00a0]+/g, ' ').trim().toLowerCase(); }
+    function vezes(q) { var k = n(q), c = 0; textos.forEach(function (b) { if (n(b).indexOf(k) >= 0) c++; }); return c; }
+    for (var passo = 0; passo < 40 && vezes(t.slice(s, e)) > 1 && (e - s) < 200; passo++) {
+      if (e < t.length) { e++; while (e < t.length && !/\s/.test(t[e])) e++; }
+      else if (s > 0) { s--; while (s > 0 && !/\s/.test(t[s - 1])) s--; }
+      else break;
+    }
+    return t.slice(s, e).replace(/\s+/g, ' ').trim();
+  }
+  /* Adaptadores: a barra, a nota e o clique servem à lei e ao caderno pelas mesmas funções. */
+  function linhasAlvo(art) { return ehCad(art) ? blocosCad(art) : linhasDe(art); }
+  function textosAlvo(art) { return ehCad(art) ? blocosCad(art).map(function (b) { return b.textContent; }) : textosDe(art); }
+  function pintaAlvo(art) { return ehCad(art) ? pintaCad(art) : pintaGrifos(art); }
+  function salvaAlvo(art, op) { return ehCad(art) ? salvaCad(art, op) : salvaGrifo(art, op); }
+  function registroAlvo(art) { return ehCad(art) ? (CAD.reg[idCad(art)] || {}) : registroLei(art.getAttribute('data-tpl-unit')); }
+  function fimAlvo(art) { return ehCad(art) ? caixaCad(art) : art.querySelector('.tpl-linhas'); }
+
+  /* Onde entra a nota de um bloco: logo depois dele; numa tabela, depois da tabela (div entre células quebra a grade). */
+  function depoisDe(b) { return b.closest('.tpc-rolagem') || b.closest('table') || b; }
+  function caixaCad(art) {
+    var c = art.querySelector(':scope > .tpc-minhas');
+    if (!c) {
+      c = document.createElement('div'); c.className = 'tpc-minhas';
+      var fim = art.querySelector(':scope > .tpc-lido--fim, :scope > .tpc-cta');
+      if (fim) art.insertBefore(c, fim); else art.appendChild(c);
+    }
+    return c;
+  }
+  function tiraMarcas(art) {
+    [].forEach.call(art.querySelectorAll('mark.tpl-mk'), function (m) {
+      var pai = m.parentNode; if (!pai) return;
+      while (m.firstChild) pai.insertBefore(m.firstChild, m);
+      pai.removeChild(m); pai.normalize();
+    });
+    [].forEach.call(art.querySelectorAll('.tpl-minha-nota, .tpl-nota-form, .tpc-minhas'), function (el) { el.parentNode.removeChild(el); });
+  }
+  function pintaCad(art) {
+    if (!G) return;
+    tiraMarcas(art);
+    if (semSessao) return;
+    var r = registroAlvo(art), bs = blocosCad(art), textos = bs.map(function (b) { return b.textContent; });
+    var a = anchorCad(G.sanitizeMarks(Array.isArray(r.marks) ? r.marks : []), textos);
+    a.placed.filter(G.isUnderline).forEach(function (m) {
+      pintaTrecho(bs[m.l], m.s, m.e, function () { var el = document.createElement('mark'); el.className = 'tpl-mk u'; el.setAttribute('data-mark', m.i); el.title = 'Sublinhado. Toque para remover'; return el; });
+    });
+    a.placed.filter(function (m) { return !G.isUnderline(m); }).forEach(function (m) {
+      pintaTrecho(bs[m.l], m.s, m.e, function () { var el = document.createElement('mark'); el.className = 'tpl-mk c' + m.c; el.setAttribute('data-mark', m.i); el.title = 'Grifo ' + (G.MARK_COLOR_NAMES[m.c] || 'colorido').toLowerCase() + '. Toque para trocar a cor ou remover'; return el; });
+    });
+    G.placeNote(r.note || '', textos).forEach(function (g, k) {
+      if (!g.text.trim()) return;
+      var x = G.splitSeg(g.text), q = x.quote && g.line >= 0 && x.rest && G.coversLine(x.quote, textos[g.line]) ? '' : x.quote;
+      var el = document.createElement('div'); el.className = 'tpl-minha-nota'; el.tabIndex = 0; el.setAttribute('role', 'button');
+      el.setAttribute('data-seg', String(k)); el.title = 'Editar anotação';
+      if (q) { var qq = document.createElement('q'); qq.textContent = q.length > 90 ? q.slice(0, 87) + '…' : q; el.appendChild(qq); el.appendChild(document.createTextNode(x.rest ? ' ' : '')); }
+      el.appendChild(document.createTextNode(x.rest));
+      el.setAttribute('aria-label', 'Sua anotação' + (q ? ' sobre «' + q + '»' : '') + ': ' + x.rest + '. Editar');
+      var ref = g.line >= 0 && bs[g.line] ? depoisDe(bs[g.line]) : null;
+      if (ref) ref.parentNode.insertBefore(el, ref.nextSibling); else caixaCad(art).appendChild(el);
+    });
+    /* Grifo cujo trecho saiu do texto na revisão: guardado e mostrado aqui, para a pessoa não perder o que marcou. */
+    if (a.lost.length) {
+      var box = document.createElement('div'); box.className = 'tpc-grifo-perdido';
+      var t = document.createElement('p'); t.textContent = a.lost.length === 1 ? 'Um trecho que você grifou mudou na revisão deste tema:' : a.lost.length + ' trechos que você grifou mudaram na revisão deste tema:';
+      var ul = document.createElement('ul'), vistos = {};
+      a.lost.forEach(function (m) { if (vistos[m.i]) return; vistos[m.i] = 1; var li = document.createElement('li'); li.textContent = '«' + m.q + '»'; ul.appendChild(li); });
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'tpc-grifo-perdido__x'; bt.textContent = 'Descartar estes grifos';
+      bt.addEventListener('click', function () { salvaCad(art, function (marks, note, tx) { var b2 = anchorCad(marks, tx); return b2.lost.length ? { marks: b2.placed.map(limpa), note: note } : null; }); });
+      box.appendChild(t); box.appendChild(ul); box.appendChild(bt); caixaCad(art).appendChild(box);
+    }
+    var cx = art.querySelector(':scope > .tpc-minhas'); if (cx && !cx.firstChild) cx.parentNode.removeChild(cx);
+  }
+  /* Mede como o Postgres (texto do jsonb, com espaço depois de ":" e ","): ~5% a mais que o JSON.stringify. */
+  function bytesCad(d) { var s = JSON.stringify(d); try { return Math.ceil(new TextEncoder().encode(s).length * 1.08); } catch (e) { return Math.ceil(s.length * 1.2); } }
+  function salvaCad(art, op) {
+    var id = idCad(art), textos = textosAlvo(art), rid = encodeURIComponent(CAD_PREFIXO + id);
+    if (!id) return;
+    var antes = Object.assign({}, registroAlvo(art));
+    var depois = op(G.sanitizeMarks(antes.marks || []), antes.note || '', textos);
+    if (!depois) return;
+    CAD.reg[id] = Object.assign({}, antes, depois); pintaCad(art); avisoGrifo(art, '');
+    var lido = art.querySelector('.tpc-lido[data-tpi-id]');
+    function gravar(s) {
+      if (!s) throw new Error('sessao');
+      return api(s, 'tp_records?select=data&kind=eq.settings&id=eq.' + rid).then(function (linhas) {
+        if (!Array.isArray(linhas)) throw new Error('leitura');
+        var atual = (linhas[0] && linhas[0].data) || null;
+        var d = atual ? Object.assign({}, atual) : { v: 1, tema: Number(id) };
+        var novo = op(G.sanitizeMarks(d.marks || []), typeof d.note === 'string' ? d.note : '', textos);
+        if (!novo) throw new Error('mudou');
+        d.marks = G.sanitizeMarks(novo.marks); d.note = String(novo.note || '');
+        d.tema = Number(id); d.em = new Date().toISOString();
+        if (lido) { d.titulo = lido.getAttribute('data-tpi-titulo') || ''; d.url = lido.getAttribute('data-tpi-url') || ''; }
+        var fim = function () { CAD.reg[id] = { marks: d.marks, note: d.note }; pintaCad(art); return s; };
+        /* Tudo apagado: o registro sai do banco (não fica um vazio por tema). */
+        if (!d.marks.length && !d.note.trim()) return atual ? api(s, 'tp_records?kind=eq.settings&id=eq.' + rid, { method: 'DELETE' }).then(fim) : fim();
+        if (bytesCad(d) > CAD_MAX_BYTES) throw new Error('grande');
+        return api(s, 'tp_records?on_conflict=user_id,id', {
+          method: 'POST',
+          headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify({ user_id: s.user.id, id: CAD_PREFIXO + id, kind: 'settings', data: d })
+        }).then(fim);
+      });
+    }
+    return sessao().then(function (s) {
+      return gravar(s).catch(function (err) {
+        if (String(err && err.message) !== 'jwt') throw err;
+        sessaoP = renovar(s).catch(function () { return null; });
+        return sessaoP.then(gravar);
+      });
+    }).then(function (s) {
+      try { localStorage.setItem('tchau-records-changed:' + s.user.id, String(Date.now())); } catch (e) {}
+      if (typeof window.gtag === 'function') window.gtag('event', 'caderno_grifo', { tema: id, dentro_app: CAD.dentroApp ? 1 : 0 });
+    }).catch(function (err) {
+      if (window.console) console.error('[tp-informativos] falha ao salvar grifo/nota do caderno:', err && err.message);
+      CAD.reg[id] = antes; pintaCad(art);
+      var m = String(err && err.message);
+      avisoGrifo(art, m === 'sessao' || m === 'jwt' ? 'Sua sessão expirou. Entre de novo e tente outra vez.'
+        : m === 'mudou' ? 'Esta anotação mudou em outro aparelho. Recarregue a página e tente de novo.'
+        : m === 'grande' ? 'Este tema chegou ao limite de grifos e anotações. Apague alguma para continuar.'
+        : 'Não foi possível salvar. Tente de novo.' + detalhe(err));
+    });
+  }
+  function carregarCad(s) {
+    if (!CAD.on) return;
+    var ids = temasCad().map(idCad), grupos = [];
+    for (var k = 0; k < ids.length; k += 40) grupos.push(ids.slice(k, k + 40));
+    var ler = function (s) {
+      return Promise.all(grupos.map(function (g) {
+        var lista = g.map(function (x) { return '"' + CAD_PREFIXO + x + '"'; }).join(',');
+        return api(s, 'tp_records?select=id,marks:data->marks,note:data->>note&kind=eq.settings&id=in.(' + encodeURIComponent(lista) + ')');
+      }));
+    };
+    ler(s).catch(function (err) {
+      if (String(err && err.message) !== 'jwt') throw err;
+      sessaoP = renovar(s).catch(function () { return null; });
+      return sessaoP.then(function (n) { if (!n) throw err; return ler(n); });
+    }).then(function (res) {
+      res.forEach(function (linhas) { (linhas || []).forEach(function (l) { CAD.reg[l.id.slice(CAD_PREFIXO.length)] = { marks: l.marks || [], note: l.note || '' }; }); });
+      temasCad().forEach(function (art) { var r = CAD.reg[idCad(art)]; if (r && ((r.marks && r.marks.length) || r.note)) pintaCad(art); });
+    }).catch(function (err) { if (window.console) console.error('[tp-informativos] grifos do caderno:', err && err.message); });
+  }
+  if (G && ORIGINAL) {
+    [].forEach.call(document.querySelectorAll('article.tpc-tema:not(.tpc-tema--curto)'), function (art) {
+      var b = art.querySelector('.tpc-lido[data-tpi-id]');
+      if (b) { art.setAttribute('data-tpc-gid', b.getAttribute('data-tpi-id')); art.classList.add('tpc-grifavel'); CAD.on = true; }
+    });
+    if (CAD.on) document.documentElement.setAttribute('data-tpc-grifo', '1');
+  }
+  /* O app novo marca o documento do iframe (data-tp-app-card) quando sabe receber o card do trecho. */
+  function appRecebeCard() { return CAD.dentroApp && document.documentElement.hasAttribute('data-tp-app-card'); }
+  /* Card do trecho no caderno: fora do app, a janela do site (a mesma do botão "Criar card"); no app, o card do app. */
+  function cardCad(art, st) {
+    var texto = String(st.texto || '').replace(/[ \t\u00a0]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim().slice(0, 6000);
+    var h = art.querySelector('.tpc-tema__titulo'), titulo = ((h && h.firstChild && h.firstChild.textContent) || document.title || '').trim();
+    fechaBarra(true);
+    if (!texto) return;
+    if (CAD.dentroApp) {
+      if (appRecebeCard()) try { window.parent.postMessage({ tp: 'card-trecho', text: texto, title: titulo }, location.origin); } catch (e) {}
+      return;
+    }
+    var cfg = C.card || {};
+    CARD.abre({ type: 'basic', front: '', back: texto, deck: cfg.deck || 'Geral', source: { kind: 'free', title: titulo }, origem: 'caderno' }, null);
   }
 
   /* Barra única de grifo: aparece ao selecionar texto de um artigo ou ao tocar num grifo. Visitante vê a barra e,
@@ -764,15 +980,18 @@
       if (acao === 'cor') {
         var c = Number(b.getAttribute('data-c'));
         try { localStorage.setItem(COR_CH, String(c)); } catch (er) {}
-        if (st.modo === 'sel') salvaGrifo(art, opAdd(st.ranges, c));
-        else if (st.hl) salvaGrifo(art, opMarks(function (ms) { return G.recolorMark(ms, st.hl.id, c); }));
-        else if (st.ul) salvaGrifo(art, opMarks(function (ms) { return G.copyMark(ms, st.ul, c); }));
+        if (st.modo === 'sel') salvaAlvo(art, opAdd(st.ranges, c, ancDe(art)));
+        else if (st.hl) salvaAlvo(art, opMarks(function (ms) { return G.recolorMark(ms, st.hl.id, c); }, ancDe(art)));
+        else if (st.ul) salvaAlvo(art, opMarks(function (ms) { return G.copyMark(ms, st.ul, c); }, ancDe(art)));
       } else if (acao === 'sub') {
-        if (st.modo === 'sel') salvaGrifo(art, opAdd(st.ranges, G.UNDERLINE));
-        else if (st.ul) salvaGrifo(art, opMarks(function (ms) { return G.removeMark(ms, st.ul); }));
-        else if (st.hl) salvaGrifo(art, opMarks(function (ms) { return G.copyMark(ms, st.hl.id, G.UNDERLINE); }));
+        if (st.modo === 'sel') salvaAlvo(art, opAdd(st.ranges, G.UNDERLINE, ancDe(art)));
+        else if (st.ul) salvaAlvo(art, opMarks(function (ms) { return G.removeMark(ms, st.ul); }, ancDe(art)));
+        else if (st.hl) salvaAlvo(art, opMarks(function (ms) { return G.copyMark(ms, st.hl.id, G.UNDERLINE); }, ancDe(art)));
       } else if (acao === 'rem') {
-        salvaGrifo(art, opMarks(function (ms) { if (st.hl) ms = G.removeMark(ms, st.hl.id); if (st.ul) ms = G.removeMark(ms, st.ul); return ms; }));
+        salvaAlvo(art, opMarks(function (ms) { if (st.hl) ms = G.removeMark(ms, st.hl.id); if (st.ul) ms = G.removeMark(ms, st.ul); return ms; }, ancDe(art)));
+      } else if (acao === 'card' && ehCad(art)) {
+        cardCad(art, st);
+        return;
       } else if (acao === 'card') {
         var tx = textosDe(art), frente = G.clozeDeLinhas ? G.clozeDeLinhas(tx, st.ranges) : '';
         var rot = ((art.querySelector('h4 .tpi-sr') || {}).textContent || '').replace(/\s*·\s*$/, '').trim();
@@ -783,8 +1002,9 @@
         return;
       } else if (acao === 'nota') {
         var q = st.texto.trim().replace(/\s+/g, ' ');
+        if (ehCad(art) && st.ranges.length) q = citacaoCad(textosAlvo(art), st.ranges[0]) || q;
         fechaBarra(true);
-        abreNota(art, '', q, G.findLine(q, textosDe(art)));
+        abreNota(art, '', q, G.findLine(q, textosAlvo(art)));
         return;
       }
       fechaBarra(true);
@@ -808,14 +1028,16 @@
     h += '<button type="button" class="tpl-gbar__sub' + (subOn ? ' on' : '') + '" data-a="sub" aria-label="' + rs + '" title="' + rs + '"' + (st.modo === 'mark' ? ' aria-pressed="' + subOn + '"' : '') + '>S</button><span class="tpl-gbar__sep" aria-hidden="true"></span>';
     h += st.modo === 'sel'
       ? '<button type="button" data-a="nota" aria-label="Anotar sobre o trecho" title="Anotar sobre o trecho">✍<span>Nota</span></button>'
-        + '<button type="button" data-a="card" aria-label="Criar flashcard do trecho" title="Criar flashcard do trecho">▤<span>Card</span></button>'
+        + (!ehCad(st.art) || !CAD.dentroApp || appRecebeCard() ? '<button type="button" data-a="card" aria-label="Criar flashcard do trecho" title="Criar flashcard do trecho">▤<span>Card</span></button>' : '')
       : '<button type="button" data-a="rem" aria-label="Remover destaque" title="Remover destaque">✕<span>Remover</span></button>';
     BAR.innerHTML = h;
     BAR.setAttribute('aria-label', st.modo === 'sel' ? 'Grifar o trecho selecionado' : 'Destaque');
     BAR.hidden = false; BAR.style.visibility = 'hidden'; BAR.style.left = '0px'; BAR.style.top = '0px';
     var w = BAR.offsetWidth, hh = BAR.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
     /* No toque, a barra vai abaixo do trecho para não brigar com o menu do sistema (copiar, selecionar tudo). */
-    var baixo = grosso() || rect.top - hh - 10 < 70, y = baixo ? rect.bottom + 10 : rect.top - hh - 10;
+    /* Caderno no app antigo: o botão "Criar card deste trecho" do app fica embaixo do trecho, então a barra vai em cima. */
+    var acima = st.modo === 'sel' && ehCad(st.art) && CAD.dentroApp && !appRecebeCard() && rect.top - hh - 10 >= 8;
+    var baixo = !acima && (grosso() || rect.top - hh - 10 < 70), y = baixo ? rect.bottom + 10 : rect.top - hh - 10;
     if (baixo && y + hh > vh - 8) y = Math.max(8, rect.top - hh - 10);
     BAR.style.left = Math.min(vw - w - 8, Math.max(8, rect.left + rect.width / 2 - w / 2)) + 'px';
     BAR.style.top = y + 'px'; BAR.style.visibility = '';
@@ -827,9 +1049,13 @@
     if (!sel || !sel.rangeCount || sel.isCollapsed) return fora();
     var r = sel.getRangeAt(0), ini = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement;
     var caixa = ini && ini.closest && ini.closest('.tpl-linhas'), art = caixa && caixa.closest('article.tpl-art[data-tpl-unit]');
-    if (!caixa || !art || !caixa.contains(r.endContainer)) return fora();
+    if (!caixa || !art || !caixa.contains(r.endContainer)) {
+      /* Tema do caderno: a seleção começa num bloco de texto e termina no mesmo tema. */
+      art = CAD.on && ini && ini.closest ? ini.closest('article.tpc-tema[data-tpc-gid]') : null;
+      if (!art || ini.closest(CAD_FORA) || !art.contains(r.endContainer)) return fora();
+    }
     var ranges = [];
-    linhasDe(art).forEach(function (p, l) {
+    linhasAlvo(art).forEach(function (p, l) {
       if (!r.intersectsNode(p)) return;
       var len = p.textContent.length;
       var s = p.contains(r.startContainer) ? posicao(p, r.startContainer, r.startOffset) : 0;
@@ -841,8 +1067,8 @@
   }
   /* Formulário da anotação: no lugar do trecho (editar) ou abaixo do dispositivo da citação (nova). */
   function editaNota(el) {
-    var art = el.closest('article.tpl-art[data-tpl-unit]'); if (!art) return;
-    var segs = G.splitNote(registroLei(art.getAttribute('data-tpl-unit')).note || ''), velho = segs[Number(el.getAttribute('data-seg'))];
+    var art = el.closest('article.tpl-art[data-tpl-unit], article.tpc-tema[data-tpc-gid]'); if (!art) return;
+    var segs = G.splitNote(registroAlvo(art).note || ''), velho = segs[Number(el.getAttribute('data-seg'))];
     if (velho === undefined) return;
     var x = G.splitSeg(velho);
     abreNota(art, velho, x.quote, -2, el, x.rest);
@@ -857,23 +1083,23 @@
     var ta = f.querySelector('textarea'); ta.value = semente || '';
     ta.placeholder = quote ? 'Sua anotação sobre este trecho' : 'Sua anotação sobre este artigo';
     if (noLugar) noLugar.parentNode.replaceChild(f, noLugar);
-    else { var ps = linhasDe(art), ref = linha >= 0 ? ps[linha] : null; if (ref) ref.parentNode.insertBefore(f, ref.nextSibling); else art.querySelector('.tpl-linhas').appendChild(f); }
+    else { var ps = linhasAlvo(art), ref = linha >= 0 ? ps[linha] : null; if (ref && ehCad(art)) ref = depoisDe(ref); if (ref) ref.parentNode.insertBefore(f, ref.nextSibling); else fimAlvo(art).appendChild(f); }
     ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
-    function fecha() { pintaGrifos(art); }
+    function fecha() { pintaAlvo(art); }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (semSessao) { if (!abreLogin(ta, { geral: true })) location.href = linkAppDeVolta(); return; }
       var novo = G.joinSeg(quote || '', ta.value);
       if (!velho && !novo) { fecha(); return; }
-      salvaGrifo(art, opNota(velho, novo));
+      salvaAlvo(art, opNota(velho, novo));
     });
     f.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-a]'); if (!b) return;
-      if (b.getAttribute('data-a') === 'apagar') salvaGrifo(art, opNota(velho, '')); else fecha();
+      if (b.getAttribute('data-a') === 'apagar') salvaAlvo(art, opNota(velho, '')); else fecha();
     });
     f.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); fecha(); } });
   }
-  if (G && ORIGINAL && document.querySelector('.tpl-linhas')) {
+  if (G && ORIGINAL && (document.querySelector('.tpl-linhas') || CAD.on)) {
     var tSel = 0;
     document.addEventListener('selectionchange', function () { clearTimeout(tSel); tSel = setTimeout(leSelecao, grosso() ? 250 : 60); });
     document.addEventListener('click', function (e) {
@@ -881,7 +1107,8 @@
       var m = e.target.closest && e.target.closest('mark.tpl-mk');
       var sel = window.getSelection && window.getSelection();
       if (m && (!sel || sel.isCollapsed) && !semSessao) {
-        var art = m.closest('article.tpl-art[data-tpl-unit]');
+        var art = m.closest('article.tpl-art[data-tpl-unit], article.tpc-tema[data-tpc-gid]');
+        if (art && ehCad(art) && e.target.closest('a[href]')) art = null; /* grifo num link do caderno: o link vale */
         var hl = e.target.closest('mark.tpl-mk:not(.u)'), ul = e.target.closest('mark.tpl-mk.u');
         if (art) {
           mostraBarra({ modo: 'mark', art: art, hl: hl ? { id: hl.getAttribute('data-mark'), c: Number((hl.className.match(/c(\d)/) || [0, 0])[1]) } : null, ul: ul ? ul.getAttribute('data-mark') : null }, m.getBoundingClientRect());
@@ -982,7 +1209,7 @@
     }
 
     /* Caderno e julgado: botão junto da seleção. */
-    var FORA = 'input, textarea, select, button, nav, form, .tpk-card, .tpk-btn, .tpl-gbar, .tpl-linhas, .tpc-sumario, .tpi-dialogo, dialog';
+    var FORA = 'input, textarea, select, button, nav, form, .tpk-card, .tpk-btn, .tpl-gbar, .tpl-linhas, .tpc-sumario, .tpi-dialogo, dialog, .tpc-grifavel';
     function escopo(no) {
       var el = no && (no.nodeType === 1 ? no : no.parentElement);
       if (!el || !el.closest || el.closest(FORA)) return null;
@@ -1036,6 +1263,7 @@
 
   function carregar(s) {
     carregarLei(s);
+    carregarCad(s);
     /* 0.16.0: traz também quando foi lido (data.readAt; sem ele, a criação do registro), para o selo "Atualizado". */
     var ler = function (s) { return api(s, 'tp_records?select=id,r:data->>readAt,c:created_at&kind=eq.' + KIND + '&limit=5000'); };
     return ler(s).catch(function (err) {
