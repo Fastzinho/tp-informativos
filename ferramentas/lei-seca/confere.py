@@ -94,6 +94,32 @@ def texto_blocos(a):
     return " ".join(out)
 
 
+def confere_unica(d):
+    """Lei curta em página única (seção 3): a página tem título, resumo (description), abertura e fecho opcionais."""
+    erros = []
+    c = d.get("comentada") or {}
+    pronto = any(a.get("resumo") for a in d.get("artigos", []))
+    if pronto and not c.get("resumo"):
+        erros.append("página única: falta 'comentada.resumo' (description da página)")
+    if palavras(c.get("resumo", "")) > 80:
+        erros.append(f"página única: resumo com {palavras(c['resumo'])} palavras (máximo 80)")
+    if pronto and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c.get("revisado_em", "")):
+        erros.append("página única: falta 'comentada.revisado_em' (AAAA-MM-DD)")
+    for k in ("abertura", "fecho"):
+        for b in c.get(k, []):
+            if b.get("tipo") not in ("contexto", "secao", "memorizar"):
+                erros.append(f"página única: bloco '{b.get('tipo')}' em '{k}' (use contexto, secao ou memorizar)")
+            for pt in b.get("partes", []):
+                if isinstance(pt, dict) and len(pt.get("colunas", [])) > 5:
+                    erros.append(f"página única: tabela de '{k}' com mais de 5 colunas")
+        m = PROIBIDO.search(texto_blocos({"blocos": c.get(k, [])}))
+        if m:
+            erros.append(f"página única: vocabulário proibido em '{k}': '{m.group(0)}'")
+        for tipo, n, trib in citacoes(texto_blocos({"blocos": c.get(k, [])})):
+            erros.append(f"página única: cita {tipo} {n} em '{k}'; citação numerada vai no artigo, com o julgado no 'juris' (regra 12)")
+    return erros
+
+
 def confere(arq):
     erros = []
     d = json.loads(Path(arq).read_text(encoding="utf-8"))
@@ -101,6 +127,11 @@ def confere(arq):
         if not d.get(k) and not (k == "artigos" and isinstance(d.get(k), list)):
             erros.append(f"falta '{k}' na lei")
     vistos = set()
+    unica = d.get("formato") == "pagina_unica"
+    if d.get("formato") not in (None, "pagina_unica"):
+        erros.append(f"formato desconhecido: {d.get('formato')} (só 'pagina_unica', para lei curta)")
+    if unica:
+        erros += confere_unica(d)
     for a in d.get("artigos", []):
         r = a.get("rotulo", "?")
         e = lambda m: erros.append(f"{r}: {m}")
@@ -120,7 +151,16 @@ def confere(arq):
                 e(f"bloco de tipo desconhecido: {t}")
         if "fixacao" in tipos:
             e("questão para fixação não entra mais no comentário (regra 16): o treino fica nas questões do app")
-        if "secao" in tipos:  # formato do modelo do art. 470 (seção 5, regra 15)
+        if unica:  # página única (lei curta): o artigo é uma seção da página; abertura e seções curtas bastam
+            for t in tipos:
+                if t not in ORDEM_NOVA:
+                    e(f"bloco '{t}' não entra na página única (use: {', '.join(ORDEM_NOVA)})")
+            pos = [ORDEM_NOVA.index(t) for t in tipos if t in ORDEM_NOVA]
+            if pos != sorted(pos):
+                e("blocos fora da ordem: contexto, secao (uma ou mais), memorizar, pegadinha")
+            if not tipos:
+                e("artigo sem blocos")
+        elif "secao" in tipos:  # formato do modelo do art. 470 (seção 5, regra 15)
             for t in tipos:
                 if t not in ORDEM_NOVA:
                     e(f"bloco '{t}' não entra no formato novo (use: {', '.join(ORDEM_NOVA)})")
@@ -160,8 +200,8 @@ def confere(arq):
         if palavras(a["resumo"]) > 80:
             e(f"resumo com {palavras(a['resumo'])} palavras (máximo 80)")
         n = palavras(texto_blocos(a))
-        if n < 60:  # sem teto desde 04/12/2026 (seção 5, regra 1): o critério é cobertura
-            e(f"comentário com {n} palavras (mínimo 60)")
+        if n < (20 if unica else 60):  # sem teto desde 04/12/2026 (seção 5, regra 1): o critério é cobertura
+            e(f"comentário com {n} palavras (mínimo {20 if unica else 60})")
         for b in a["blocos"]:
             if b.get("tipo") in ("tabela", "nao_confunda") and (len(b.get("colunas", [])) > 4 or len(b.get("linhas", [])) > 5):
                 e("tabela maior que 4 colunas ou 5 linhas")

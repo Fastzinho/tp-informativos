@@ -70,6 +70,30 @@ function tpl_eh_lei( $id ) {
 function tpl_tipo( $id ) {
 	return (string) get_post_meta( $id, 'tpl_tipo', true );
 }
+/*
+ * 28/12/2026 (Jonatan, cartão): formato do comentado pelo tamanho da norma. Lei curta ("formato": "pagina_unica" no
+ * JSON) tem uma página só, /lei-seca/<lei>/comentada/, com uma seção por artigo (âncora #art-N); código e lei longa
+ * seguem com uma página por artigo. O índice do app e os cards da lei apontam para comentada/?a=art-N#art-N: com "a",
+ * a página mostra só aquele artigo (painel do app e gaveta do site) e fica fora do Google (canônico na página inteira).
+ */
+function tpl_eh_unica( $lei ) {
+	return 'pagina_unica' === ( $lei['formato'] ?? '' );
+}
+function tpl_eh_comentada( $id ) {
+	return 'comentada' === tpl_tipo( $id );
+}
+function tpl_url_com( $permalink, $rotulo ) {
+	$anc = tpl_ancora( $rotulo );
+	return add_query_arg( 'a', $anc, $permalink ) . '#' . $anc;
+}
+/* Link relativo do chip "Comentado" (atualiza.py): "art-N-comentado" ganha a barra; "comentada/?a=art-N#art-N" não. */
+function tpl_href_com( $rel ) {
+	return false !== strpbrk( (string) $rel, '?#' ) ? (string) $rel : $rel . '/';
+}
+function tpl_sel_artigo() {
+	return isset( $_GET['a'] ) ? sanitize_title( wp_unslash( (string) $_GET['a'] ) ) : ''; // phpcs:ignore
+}
+
 function tpl_filhos( $lei_id, $tipo ) {
 	return get_posts( array( 'post_type' => 'lei_seca', 'post_parent' => $lei_id, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC', 'meta_key' => 'tpl_tipo', 'meta_value' => $tipo ) );
 }
@@ -96,6 +120,9 @@ function tpl_indexavel( $id ) {
 	}
 	$d   = tpl_dados( $id );
 	$lei = tpl_dados( wp_get_post_parent_id( $id ) );
+	if ( tpl_eh_comentada( $id ) && is_singular( 'lei_seca' ) && get_queried_object_id() === (int) $id && '' !== tpl_sel_artigo() ) {
+		return false; // um artigo só (?a=): o canônico é a página inteira
+	}
 	if ( ( isset( $d['indexar'] ) && false === $d['indexar'] ) || ( isset( $lei['indexar'] ) && false === $lei['indexar'] ) ) {
 		return false;
 	}
@@ -237,17 +264,34 @@ function tpl_sincroniza( $arquivo ) {
 	if ( ! $lei_id ) {
 		return false;
 	}
-	$vistos = array();
+	$vistos  = array();
+	$unica   = tpl_eh_unica( $c );
+	$prontos = array();
 	foreach ( array_values( $artigos ) as $i => $a ) {
 		if ( empty( $a['slug'] ) || empty( $a['rotulo'] ) ) {
 			continue;
 		}
 		$pronto = ! empty( $a['resumo'] ) && empty( $a['revisao_pendente'] );
+		if ( $unica ) {
+			if ( $pronto ) {
+				$prontos[] = $a; // lei curta: os artigos vão para a página única, sem página própria
+			}
+			continue;
+		}
 		$slug   = sanitize_title( $a['slug'] );
 		if ( $pronto ) {
 			$vistos[] = $slug;
 		}
 		tpl_upsert( $slug, $lei_id, tpl_titulo_artigo( $a, $c ), $a['resumo'] ?? '', $i + 1, 'artigo', $a, $pronto ? 'publish' : 'draft' );
+	}
+	if ( $unica ) {
+		$com   = (array) ( $c['comentada'] ?? array() );
+		$dados = array_merge( $com, array( 'artigos' => $prontos, 'questoes' => 0 ) );
+		foreach ( $prontos as $a ) {
+			$dados['questoes'] += (int) ( $a['questoes'] ?? 0 );
+		}
+		$ok_pg = $prontos && ! empty( $com['resumo'] );
+		tpl_upsert( 'comentada', $lei_id, (string) ( $com['titulo'] ?? ( ( $c['norma'] ?? $c['lei'] ) . ' comentada' ) ), $com['resumo'] ?? '', 0, 'comentada', $dados, $ok_pg ? 'publish' : 'draft' );
 	}
 	// 0.35.0: a lei inteira fica numa página só (como o caderno); as antigas páginas por Título saem do ar e
 	// redirecionam para a âncora do Título (tpl_redireciona_parte).
@@ -395,7 +439,10 @@ add_action( 'wp_head', function () {
 		'inLanguage'          => 'pt-BR',
 		'isAccessibleForFree' => true,
 	);
-	if ( ! tpl_eh_lei( $id ) ) {
+	if ( tpl_eh_comentada( $id ) ) {
+		$lei          = tpl_dados( wp_get_post_parent_id( $id ) );
+		$art['about'] = array( '@type' => 'Legislation', 'name' => (string) ( $lei['norma'] ?? '' ), 'legislationIdentifier' => (string) ( $lei['id_app'] ?? '' ) );
+	} elseif ( ! tpl_eh_lei( $id ) ) {
 		$lei          = tpl_dados( wp_get_post_parent_id( $id ) );
 		$art['about'] = array( '@type' => 'Legislation', 'name' => ( $lei['norma'] ?? '' ) . ', ' . ( $d['rotulo'] ?? '' ), 'legislationIdentifier' => $d['unit'] ?? '' );
 	}
@@ -818,6 +865,88 @@ function tpl_pagina_artigo( $id ) {
 	return $lat . $h . '</div>';
 }
 
+/* Comentário de um artigo da página única; $sub desce os títulos um nível (h2 -> h3), porque lá o artigo é o h2. */
+function tpl_com_artigo( $a, $sub ) {
+	$h = tpl_comentado( $a );
+	return $sub ? str_replace( array( '<h2', '</h2>' ), array( '<h3', '</h3>' ), $h ) : $h;
+}
+function tpl_blocos_soltos( $blocos ) {
+	$h = '';
+	foreach ( (array) $blocos as $b ) {
+		$h .= tpl_bloco( $b );
+	}
+	return function_exists( 'tpln_linkar' ) ? tpln_linkar( $h ) : $h;
+}
+/* 28/12/2026: página única da lei curta comentada (/lei-seca/<lei>/comentada/). Ver tpl_eh_unica(). */
+function tpl_pagina_comentada( $id ) {
+	$p      = get_post( $id );
+	$d      = tpl_dados( $id );
+	$lei_id = (int) $p->post_parent;
+	$lei    = tpl_dados( $lei_id );
+	$arts   = (array) ( $d['artigos'] ?? array() );
+	$url    = get_permalink( $id );
+	$sel    = tpl_sel_artigo();
+	$um     = null;
+	foreach ( $arts as $a ) {
+		if ( '' !== $sel && tpl_ancora( $a['rotulo'] ) === $sel ) {
+			$um = $a;
+		}
+	}
+	$tit_art = function ( $a ) use ( $lei ) {
+		return $a['rotulo'] . ' ' . tpl_prep( $lei ) . ( $lei['sigla'] ?? '' ) . ( ! empty( $a['tema'] ) ? ' · ' . $a['tema'] : '' );
+	};
+	$texto = function ( $a, $dobra ) {
+		$t = tpl_lei_html( $a['texto'] ?? '' );
+		if ( ! $dobra ) {
+			return $t;
+		}
+		// Página inteira: vários artigos, então os ids de dispositivo (d-caput...) sairiam repetidos.
+		return '<details class="tpl-lei tpl-lei--dobra"><summary>Texto do ' . esc_html( $a['rotulo'] ) . '</summary>' . preg_replace( '/ id="d-[a-z0-9-]+"/', '', $t ) . '</details>';
+	};
+	// Um artigo só (?a=art-N): painel do app, gaveta do site e link compartilhado. Fora do Google.
+	if ( $um ) {
+		if ( tpl_eh_embed() ) {
+			return '<div class="tpl tpl-embed-wrap"><p class="tpl-kicker">Artigo comentado</p><h1 class="tpl-h1">' . esc_html( $tit_art( $um ) ) . '</h1>'
+				. '<details class="tpl-lei tpl-lei--dobra"><summary>Texto da lei</summary>' . tpl_lei_html( $um['texto'] ?? '' ) . '</details>'
+				. '<div class="tpl-com">' . tpl_com_artigo( $um, false ) . '</div></div>';
+		}
+		return '<div class="tpl"><p class="tpl-trilha"><a href="' . esc_url( get_permalink( $lei_id ) ) . '">' . esc_html( get_the_title( $lei_id ) ) . '</a> › <a href="' . esc_url( $url . '#' . $sel ) . '">' . esc_html( get_the_title( $id ) ) . '</a></p>'
+			. '<p class="tpl-kicker">' . esc_html( $tit_art( $um ) ) . '</p>'
+			. '<section class="tpl-lei" aria-label="Texto da lei">' . tpl_lei_html( $um['texto'] ?? '' ) . tpl_fonte( $lei ) . '</section>'
+			. '<div class="tpl-com"><h2 class="tpl-h2">Comentário</h2>' . tpl_com_artigo( $um, false ) . '</div>'
+			. '<p class="tpl-caderno"><a href="' . esc_url( $url . '#' . $sel ) . '">Ver a norma comentada inteira</a></p></div>';
+	}
+	$h  = '<div class="tpl tpl-unica">';
+	$h .= '<p class="tpl-trilha"><a href="' . esc_url( get_permalink( $lei_id ) ) . '">' . esc_html( get_the_title( $lei_id ) ) . '</a> › Comentada</p>';
+	$h .= tpi_byline( array( array( 'atualizado em', get_the_modified_date( 'Y-m-d', $id ) ), array( 'conferido com o texto em vigor em', (string) ( $d['revisado_em'] ?? '' ) ) ) );
+	$h .= '<div class="tpl-com">' . tpl_blocos_soltos( $d['abertura'] ?? array() ) . '</div>';
+	$h .= '<nav class="tpl-sumario-com" aria-label="Artigos comentados"><p class="tpl-rot">Artigos comentados</p><ol>';
+	foreach ( $arts as $a ) {
+		$h .= '<li><a href="#' . esc_attr( tpl_ancora( $a['rotulo'] ) ) . '"><b>' . esc_html( $a['rotulo'] ) . '</b>' . ( ! empty( $a['tema'] ) ? ' ' . esc_html( $a['tema'] ) : '' ) . '</a></li>';
+	}
+	$h .= '</ol></nav>';
+	foreach ( $arts as $a ) {
+		$anc = tpl_ancora( $a['rotulo'] );
+		$nq  = (int) ( $a['questoes'] ?? 0 );
+		$h  .= '<section class="tpl-art-com" id="' . esc_attr( $anc ) . '" aria-labelledby="' . esc_attr( $anc ) . '-h"><h2 id="' . esc_attr( $anc ) . '-h">' . esc_html( $a['rotulo'] . ( ! empty( $a['tema'] ) ? ' · ' . $a['tema'] : '' ) ) . '</h2>'
+			. $texto( $a, true )
+			. '<div class="tpl-com">' . tpl_com_artigo( $a, true ) . '</div>'
+			. ( $nq && ! empty( $lei['id_app'] ) ? '<p class="tpl-art-com__app"><a href="' . esc_url( tpl_link_pratica( $lei, $a['unit'] ) ) . '" rel="nofollow"' . tpa_attr( 'lei_seca', 'conteudo' ) . '>' . esc_html( sprintf( _n( 'Praticar %d questão deste artigo no app', 'Praticar %d questões deste artigo no app', $nq ), $nq ) ) . '</a></p>' : '' )
+			. '</section>';
+	}
+	$h .= '<div class="tpl-com">' . tpl_blocos_soltos( $d['fecho'] ?? array() ) . '</div>';
+	$h .= '<footer class="tpc-rodape">' . tpl_fonte( $lei ) . '<p><a href="' . esc_url( get_permalink( $lei_id ) ) . '">Ler a norma inteira com as questões de cada artigo</a></p></footer>';
+	$h .= tpv_cta_lei();
+	$lat = tpa_lateral( array(
+		'secao'  => 'lei_seca',
+		'titulo' => $d['questoes'] ? sprintf( _n( 'Treine a %d questão desta norma', 'Treine as %d questões desta norma', (int) $d['questoes'] ), (int) $d['questoes'] ) : 'Treine esta norma no app',
+		'itens'  => array( 'Este comentário ao lado da lei', 'Revisão no momento certo', 'Experimente gratuitamente' ),
+		'url'    => ! empty( $lei['id_app'] ) ? add_query_arg( 'lei', $lei['id_app'], home_url( '/estudar/' ) ) : tpl_link_app(),
+		'botao'  => 'Abrir no app',
+	) );
+	return $lat . $h . '</div>';
+}
+
 /* 21/12/2026: 'praticar' => 1 faz o app abrir as questões do artigo (não só o texto da lei). */
 function tpl_link_pratica( $lei, $unit ) {
 	return add_query_arg( array( 'lei' => $lei['id_app'] ?? '', 'art' => $unit, 'praticar' => 1 ), home_url( '/estudar/' ) );
@@ -920,7 +1049,7 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
 	// tinha 3,8 MB, 1,2 MB só de SVG repetido, e o Googlebot lê os primeiros 2 MB. O link de praticar do modal vem do
 	// botão Praticar do mesmo card (tpi.js), não de um atributo repetido no chip.
 	$chips = ( $a['julgados'] ? ( $jj ? '<button type="button" class="tpl-chip-jj" aria-controls="jj-' . esc_attr( $anc ) . '" aria-expanded="false"><span>' . esc_html( $nj ) . '</span></button>' : '<span class="tpl-chip-jjs" title="Jurisprudência sobre o artigo">' . esc_html( $nj ) . '</span>' ) : '' )
-		. ( $a['comentado'] ? '<a class="tpl-chip-com" href="' . esc_attr( $a['comentado'] ) . '/" data-tpl-modal><span>Comentado</span><span class="tpi-sr"> · ' . esc_html( $a['rotulo'] ) . ' comentado</span></a>' : '' );
+		. ( $a['comentado'] ? '<a class="tpl-chip-com" href="' . esc_attr( tpl_href_com( $a['comentado'] ) ) . '" data-tpl-modal><span>Comentado</span><span class="tpi-sr"> · ' . esc_html( $a['rotulo'] ) . ' comentado</span></a>' : '' );
 	// 0.36.3: "Praticar" vira botãozinho no canto direito do card, como no app (pedido do Jonatan em 01/12/2026).
 	// 0.71.0: o endereço do app (o mesmo para todos os cards, muda só o artigo), o rel e o rótulo completo para leitor
 	// de tela são montados pelo tpi.js a partir do data-tpl-unit do card e do data-tpl-pratica da página. O app só
@@ -1059,7 +1188,7 @@ function tpl_mais_cobrados( $tx, $lei_id ) {
 	$h = '<nav class="tpl-cobrados" aria-label="Artigos mais cobrados"><p class="tpl-cobrados__rot">Mais cobrados nas questões</p><ul>';
 	foreach ( $top as $t ) {
 		$com = ! empty( $t['comentado'] );
-		$url = $com ? trailingslashit( get_permalink( $lei_id ) ) . $t['comentado'] . '/' : '#' . tpl_ancora( $t['rotulo'] );
+		$url = $com ? trailingslashit( get_permalink( $lei_id ) ) . tpl_href_com( $t['comentado'] ) : '#' . tpl_ancora( $t['rotulo'] );
 		$h  .= '<li><a href="' . esc_url( $url ) . '"' . ( $com ? ' data-tpl-modal' : '' ) . ' title="' . esc_attr( $t['rubrica'] ?? '' ) . '"><b>' . esc_html( $t['rotulo'] ) . '</b><span>' . esc_html( tpl_n( $t['questoes'], 'questão', 'questões' ) ) . '</span></a></li>';
 	}
 	return $h . '</ul></nav>';
@@ -1074,6 +1203,9 @@ add_filter( 'the_content', function ( $content ) {
 		return $content;
 	}
 	$id = get_the_ID();
+	if ( 'comentada' === tpl_tipo( $id ) ) {
+		return tpl_pagina_comentada( $id );
+	}
 	return 'lei' === tpl_tipo( $id ) ? tpl_pagina_lei( $id ) : tpl_pagina_artigo( $id );
 }, 20 );
 
@@ -1179,13 +1311,21 @@ function tpl_por_unit() {
 	$leis = array();
 	foreach ( get_posts( array( 'post_type' => 'lei_seca', 'post_status' => 'publish', 'post_parent__not_in' => array( 0 ), 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) ) as $p ) {
 		$d = tpl_dados( $p->ID );
-		if ( empty( $d['unit'] ) || empty( $d['rotulo'] ) ) {
-			continue;
-		}
 		if ( ! isset( $leis[ $p->post_parent ] ) ) {
 			$leis[ $p->post_parent ] = tpl_dados( $p->post_parent );
 		}
 		$lei = $leis[ $p->post_parent ];
+		if ( tpl_eh_comentada( $p->ID ) ) {
+			foreach ( (array) ( $d['artigos'] ?? array() ) as $a ) {
+				if ( ! empty( $a['unit'] ) && ! empty( $a['rotulo'] ) ) {
+					$out[ $a['unit'] ] = array( 'u' => tpl_url_com( get_permalink( $p ), $a['rotulo'] ), 'r' => $a['rotulo'] . ' ' . tpl_prep( $lei ) . ( $lei['sigla'] ?? '' ) );
+				}
+			}
+			continue;
+		}
+		if ( empty( $d['unit'] ) || empty( $d['rotulo'] ) ) {
+			continue;
+		}
 		$out[ $d['unit'] ] = array(
 			'u' => get_permalink( $p ),
 			'r' => $d['rotulo'] . ' ' . tpl_prep( $lei ) . ( $lei['sigla'] ?? '' ),
@@ -1203,6 +1343,23 @@ function tpl_indice() {
 	$items = array();
 	foreach ( get_posts( array( 'post_type' => 'lei_seca', 'post_status' => 'publish', 'post_parent__not_in' => array( 0 ), 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) ) as $p ) {
 		$d = tpl_dados( $p->ID );
+		if ( tpl_eh_comentada( $p->ID ) ) {
+			foreach ( (array) ( $d['artigos'] ?? array() ) as $a ) {
+				if ( empty( $a['unit'] ) || empty( $a['rotulo'] ) ) {
+					continue;
+				}
+				$lei     = tpl_dados( $p->post_parent );
+				$items[] = array(
+					'n' => $a['unit'],
+					'r' => $a['revisao'] ?? '',
+					'i' => (int) $p->ID,
+					'u' => tpl_url_com( get_permalink( $p ), $a['rotulo'] ),
+					't' => tpl_titulo_artigo( $a, $lei ),
+					'm' => $a['tema'] ?? '',
+				);
+			}
+			continue;
+		}
 		if ( empty( $d['unit'] ) ) {
 			continue;
 		}
