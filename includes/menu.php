@@ -15,6 +15,8 @@
  * - Corrige a rolagem lateral entre 721 e 1023 px (o menu antigo passava da largura da tela).
  * - Fonte dos itens em 15 px em todas as larguras.
  * - O seletor "Lei seca" abre ao passar o mouse (22/12/2026, pedido do Jonatan); toque e teclado continuam no clique.
+ * - Seletores em botão dividido (28/12/2026, Jonatan: "o botão de lei seca não funciona"): o nome leva ao hub e a seta
+ *   abre a lista. Antes o nome era o próprio <summary>, então o clique nunca navegava (Concursos, Informativos, Lei seca).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -64,7 +66,10 @@ function tpi_menu_html() {
 			foreach ( $subs as $s ) {
 				$lista .= '<a href="' . esc_attr( $s[0] ) . '" class="tp-nav-link">' . esc_html( $s[1] ) . '</a>';
 			}
-			$barra .= '<details class="tp-nav-grupo tp-n' . $prio . '"><summary>' . esc_html( $rotulo ) . $chev . '</summary><div class="tp-nav-painel tp-nav-painel--esq">' . $lista . "</div></details>\n";
+			// 28/12/2026: botão dividido. O nome é link para o hub (antes era o <summary> e o clique só abria a lista);
+			// a seta ao lado é o <summary> que abre e fecha a lista. No toque e no teclado são duas ações distintas.
+			$barra .= '<div class="tp-nav-grupo tp-n' . $prio . '"><a href="' . esc_attr( $url ) . '" class="tp-nav-link tp-nav-rotulo"' . $secao . '>' . esc_html( $rotulo ) . '</a>'
+				. '<details><summary aria-label="' . esc_attr( 'Abrir a lista de ' . $rotulo ) . '">' . $chev . '</summary><div class="tp-nav-painel tp-nav-painel--esq">' . $lista . "</div></details></div>\n";
 			foreach ( $subs as $k => $s ) {
 				$mais .= '<a href="' . esc_attr( $s[0] ) . '" class="tp-nav-link tp-m' . $prio . ( $k ? ' tp-nav-sub' : '' ) . '"' . $secao . '>' . esc_html( $k ? $s[1] : $rotulo ) . "</a>\n";
 			}
@@ -82,9 +87,10 @@ function tpi_menu_html() {
 		. 'document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});'
 		// Seletor com o mouse (22/12/2026): abre ao passar por cima e fecha 300 ms depois de sair. Toque e teclado seguem no clique.
 		// O clique do mouse não alterna: senão o 1º clique fecharia o que o hover acabou de abrir.
-		. 'document.querySelectorAll(".tp-nav-grupo").forEach(function(d){var t,p="",s=d.querySelector("summary");'
-		. 'd.addEventListener("pointerenter",function(e){if(e.pointerType!=="mouse")return;clearTimeout(t);d.open=true});'
-		. 'd.addEventListener("pointerleave",function(e){if(e.pointerType!=="mouse")return;t=setTimeout(function(){if(!d.querySelector(":focus-visible"))d.open=false},300)});'
+		// O hover vale para o grupo inteiro (nome + seta); o clique no nome segue o link.
+		. 'document.querySelectorAll(".tp-nav-grupo").forEach(function(g){var t,p="",d=g.querySelector("details"),s=d.querySelector("summary");'
+		. 'g.addEventListener("pointerenter",function(e){if(e.pointerType!=="mouse")return;clearTimeout(t);d.open=true});'
+		. 'g.addEventListener("pointerleave",function(e){if(e.pointerType!=="mouse")return;t=setTimeout(function(){if(!d.querySelector(":focus-visible"))d.open=false},300)});'
 		. 's.addEventListener("pointerdown",function(e){p=e.pointerType});'
 		. 's.addEventListener("click",function(e){if(e.detail&&p==="mouse"){e.preventDefault();clearTimeout(t);d.open=true}})})})();</script>';
 	return '<nav class="tp-nav" aria-label="Principal" data-tpi="1">' . $barra . $menu
@@ -96,7 +102,7 @@ function tpi_menu_css() {
 		. 'header.wp-block-template-part{border-bottom:1px solid #e2e8e1;background:#fff}'
 		. '.tp-nav{display:flex;align-items:center;gap:4px;font-family:Manrope,system-ui,sans-serif}'
 		. '.tp-nav-link,.tp-nav-mais summary,.tp-nav-grupo summary{font-size:15px;font-weight:600;letter-spacing:-.1px;color:#4c5d55;text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap;transition:color .15s,background .15s}'
-		. '.tp-nav-link:hover,.tp-nav-mais summary:hover,.tp-nav-mais[open] summary,.tp-nav-grupo summary:hover,.tp-nav-grupo[open] summary{color:#2c5748;background:#edf3ed}'
+		. '.tp-nav-link:hover,.tp-nav-mais summary:hover,.tp-nav-mais[open] summary,.tp-nav-grupo summary:hover,.tp-nav-grupo [open] summary{color:#2c5748;background:#edf3ed}'
 		. '.tp-nav-link[aria-current]{color:#2c5748;box-shadow:inset 0 -2px 0 #b9955b}'
 		. '.tp-nav-mais{position:relative;display:none}'
 		. '.tp-nav-mais summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;user-select:none}'
@@ -106,11 +112,15 @@ function tpi_menu_css() {
 		. '.tp-nav-painel .tp-nav-link{padding:12px 14px;box-shadow:none}'
 		. '.tp-nav-painel .tp-nav-link[aria-current]{background:#edf3ed}'
 		. '.tp-m1,.tp-m2,.tp-m3,.tp-m4{display:none}' // tp-m1: seletor de prioridade 1 (Concursos) nunca sai da barra
-		. '.tp-nav-grupo{position:relative}'
-		. '.tp-nav-grupo summary{display:flex;align-items:center;gap:4px;cursor:pointer;list-style:none;user-select:none}'
+		// Grupo = nome (link) + seta (summary). O painel se posiciona pelo grupo, não pelo details.
+		. '.tp-nav-grupo{position:relative;display:flex;align-items:center}'
+		. '.tp-nav-grupo .tp-nav-rotulo{padding-right:2px;border-radius:10px 0 0 10px}'
+		. '.tp-nav-grupo summary{display:flex;align-items:center;justify-content:center;padding:12px 9px 12px 3px;border-radius:0 10px 10px 0;cursor:pointer;list-style:none;user-select:none}'
+		. '.tp-nav-grupo:hover .tp-nav-rotulo,.tp-nav-grupo:has([open]) .tp-nav-rotulo{color:#2c5748;background:#edf3ed}'
+		. '.tp-nav-grupo:hover summary{color:#2c5748;background:#edf3ed}'
 		. '.tp-nav-grupo summary::-webkit-details-marker{display:none}'
 		. '.tp-nav-grupo summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}'
-		. '.tp-nav-grupo[open] summary svg{transform:rotate(180deg)}'
+		. '.tp-nav-grupo [open] summary svg{transform:rotate(180deg)}'
 		. '.tp-nav-painel--esq{right:auto;left:0}'
 		// Ponte invisível no vão de 8 px entre o rótulo e o painel, para o menu não fechar no caminho do mouse.
 		. '.tp-nav-grupo .tp-nav-painel::before{content:"";position:absolute;left:0;right:0;top:-9px;height:9px}'
