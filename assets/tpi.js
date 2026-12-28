@@ -653,7 +653,7 @@
       pintaTrecho(ps[m.l], m.s, m.e, function () { var el = document.createElement('mark'); el.className = 'tpl-mk u'; el.setAttribute('data-mark', m.i); el.title = 'Sublinhado. Toque para remover'; return el; });
     });
     ok.filter(function (m) { return !G.isUnderline(m); }).forEach(function (m) {
-      pintaTrecho(ps[m.l], m.s, m.e, function () { var el = document.createElement('mark'); el.className = 'tpl-mk c' + m.c; el.setAttribute('data-mark', m.i); el.title = 'Grifo ' + G.MARK_COLORS[m.c].toLowerCase() + '. Toque para trocar a cor ou remover'; return el; });
+      pintaTrecho(ps[m.l], m.s, m.e, function () { var el = document.createElement('mark'); el.className = 'tpl-mk c' + m.c; el.setAttribute('data-mark', m.i); el.title = 'Grifo ' + (G.MARK_COLOR_NAMES[m.c] || 'colorido').toLowerCase() + '. Toque para trocar a cor ou remover'; return el; });
     });
     /* Anotação: cada «citação» abaixo do dispositivo de onde saiu; o resto no fim do artigo. */
     var caixa = art.querySelector('.tpl-linhas');
