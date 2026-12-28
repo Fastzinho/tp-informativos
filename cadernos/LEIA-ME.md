@@ -191,3 +191,9 @@ Julgado do `juris` sem `url` ganha "Ver julgado comentado" quando o número do p
 
 ## Julgados recentes no tema (0.49.0)
 O tema mostra "Julgados recentes" com até 5 julgados comentados (mais novos primeiro) cujo conteúdo traz `[tp_caderno tema="<disciplina>#<tema>"]` apontando para ele (`tpc_julgados_recentes()`). Nada a preencher no caderno: o vínculo nasce no julgado (campo `caderno` do conceito no render.py). Âncora = título do julgado; rótulo = tribunal e número do informativo.
+
+## Grifo e anotação do aluno (pedido do Jonatan em 28/12/2026)
+O aluno com conta grifa (3 cores), sublinha e anota trechos do tema, no site e no tema aberto dentro do app, com a mesma barra da lei seca (`assets/tplg.js` + `tpi.js`, bloco `CAD`). Fica num registro por tema: `tp_records` kind `settings`, id `caderno-marcas:<id do post do tema>`, separado do "Marcar como lido".
+- O grifo guarda o trecho (`q`), o bloco e a posição. Revisar o texto não apaga nada: trecho que sumiu ou ficou ambíguo (curto e repetido) aparece no fim do tema como "trecho que mudou", até o aluno descartar. Por isso, ao reescrever, prefira mexer no que está errado a reescrever o parágrafo inteiro.
+- O id do post é o contrato (o mesmo do lido): não apague e recrie o post de um tema; mudar de caderno pela regra de "Mudar um tema de caderno" mantém o post.
+- Visitante vê a barra e recebe o convite para entrar. Dentro do app, o botão Card da barra abre o card do app (postMessage `card-trecho`); app antigo fica com o botão dele.

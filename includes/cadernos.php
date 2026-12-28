@@ -1434,7 +1434,14 @@ add_action( 'wp_enqueue_scripts', function () {
 		tpv_assets();
 	}
 	$cfg = tpi_supabase();
-	wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', array(), TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	// 28/12/2026: grifo, sublinhado e nota no tema do caderno (Jonatan: "os recursos de anotação nos cadernos").
+	// As regras são as da lei seca (tplg.js, ~4 KB gzip), antes do tpi.js; também no tema aberto dentro do app (?tp_embed=1).
+	$dep = array();
+	if ( is_singular( 'caderno' ) ) {
+		wp_enqueue_script( 'tp-lei-grifos', TPI_URL . 'assets/tplg.js', array(), TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		$dep = array( 'tp-lei-grifos' );
+	}
+	wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', $dep, TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ), 'card' => tpi_card_cfg() ) );
 }, 11 );
 
