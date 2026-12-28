@@ -951,6 +951,8 @@ function tpl_pagina_comentada( $id ) {
 			. '</section>';
 	}
 	$h .= '<div class="tpl-com">' . tpl_blocos_soltos( $d['fecho'] ?? array() ) . '</div>';
+	// 28/12/2026: "Marcar a norma inteira como lida" (tpi.js, pintaNorma), com desfazer. Chega vazia; só com 2+ artigos.
+	$h .= count( $arts ) > 1 ? '<div class="tpi-lido tpl-lido-norma" hidden></div>' : '';
 	$h .= '<footer class="tpc-rodape">' . tpl_fonte( $lei ) . '<p><a href="' . esc_url( get_permalink( $lei_id ) ) . '">Ler a norma inteira com as questões de cada artigo</a></p></footer>';
 	$h .= tpv_cta_lei();
 	$lat = tpa_lateral( array(
