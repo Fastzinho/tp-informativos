@@ -800,6 +800,17 @@ function tpl_comentado_links( $h, $d ) {
 	return $h;
 }
 
+/* 28/12/2026 (Jonatan: "as leis comentadas também refletirem isso"): caixa "Marcar como lido" do artigo comentado. Chega
+   vazia e o tpi.js monta (caixasLeiCom). Grava o MESMO registro "law:<unit>" do card da página da lei e do "Já li" do app, na
+   redação comentada (revisao): ler o comentário marca o artigo como lido na Lei seca e no Meu plano do app. $topo = botão
+   compacto; sem ele, a caixa "Terminou a leitura?" do fim. */
+function tpl_caixa_lido( $a, $topo = false ) {
+	if ( empty( $a['unit'] ) ) {
+		return '';
+	}
+	return '<div class="tpi-lido tpl-lido-com' . ( $topo ? ' tpi-lido--topo' : '' ) . '" data-tpl-unit="' . esc_attr( $a['unit'] ) . '" data-tpl-rev="' . esc_attr( $a['revisao'] ?? '' ) . '" data-tpl-rotulo="' . esc_attr( $a['rotulo'] ?? '' ) . '" hidden></div>';
+}
+
 function tpl_link_app() {
 	return home_url( '/estudar/' ); // 22/12/2026: sem modo visitante.
 }
@@ -820,7 +831,7 @@ function tpl_pagina_artigo( $id ) {
 		// e o "Em resumo", que repetiam a lei e o próprio comentário. O texto da lei fica recolhido no topo.
 		return '<div class="tpl tpl-embed-wrap"><p class="tpl-kicker">Artigo comentado</p><h1 class="tpl-h1">' . esc_html( $d['rotulo'] . ' ' . tpl_prep( $lei ) . $lei['sigla'] ) . ( ! empty( $d['tema'] ) ? ' · ' . esc_html( $d['tema'] ) : '' ) . '</h1>'
 			. $sbox . '<details class="tpl-lei tpl-lei--dobra"><summary>Texto da lei' . ( ! empty( $d['rubrica'] ) ? ' · ' . esc_html( $d['rubrica'] ) : '' ) . '</summary>' . tpl_lei_html( $d['texto'] ?? '' ) . '</details>'
-			. '<div class="tpl-com">' . tpl_comentado( $d ) . '</div></div>';
+			. '<div class="tpl-com">' . tpl_comentado( $d ) . '</div>' . tpl_caixa_lido( $d ) . '</div>';
 	}
 	$irmaos = tpl_artigos( $p->post_parent );
 	$pos    = 0;
@@ -840,7 +851,8 @@ function tpl_pagina_artigo( $id ) {
 	$h .= tpi_byline( array( array( 'atualizado em', get_the_modified_date( 'Y-m-d', $id ) ), array( 'conferido com o texto em vigor em', (string) ( $d['revisado_em'] ?? '' ) ) ) );
 	$h .= '<section class="tpl-lei" aria-label="Texto da lei"><p class="tpl-rot">Texto da lei' . ( ! empty( $d['rubrica'] ) ? ' · ' . esc_html( $d['rubrica'] ) : '' ) . '</p>' . tpl_lei_html( $d['texto'] ?? '' )
 		. tpl_fonte( $lei ) . '</section>' . $sbox;
-	$h .= '<div class="tpl-com"><h2 class="tpl-h2">Comentário</h2>' . tpl_comentado( $d ) . '</div>';
+	$h .= tpl_caixa_lido( $d, true );
+	$h .= '<div class="tpl-com"><h2 class="tpl-h2">Comentário</h2>' . tpl_comentado( $d ) . '</div>' . tpl_caixa_lido( $d );
 	// 0.43.0: o tema do caderno que trata deste artigo (campo "dispositivos"), no lugar de só /cadernos/.
 	$temas = function_exists( 'tpc_temas_por_unit' ) ? tpc_temas_por_unit( $d['unit'] ?? '' ) : array();
 	if ( $temas ) {
@@ -911,12 +923,12 @@ function tpl_pagina_comentada( $id ) {
 		if ( tpl_eh_embed() ) {
 			return '<div class="tpl tpl-embed-wrap"><p class="tpl-kicker">Artigo comentado</p><h1 class="tpl-h1">' . esc_html( $tit_art( $um ) ) . '</h1>'
 				. '<details class="tpl-lei tpl-lei--dobra"><summary>Texto da lei</summary>' . tpl_lei_html( $um['texto'] ?? '' ) . '</details>'
-				. '<div class="tpl-com">' . tpl_com_artigo( $um, false ) . '</div></div>';
+				. '<div class="tpl-com">' . tpl_com_artigo( $um, false ) . '</div>' . tpl_caixa_lido( $um ) . '</div>';
 		}
 		return '<div class="tpl"><p class="tpl-trilha"><a href="' . esc_url( get_permalink( $lei_id ) ) . '">' . esc_html( get_the_title( $lei_id ) ) . '</a> › <a href="' . esc_url( $url . '#' . $sel ) . '">' . esc_html( get_the_title( $id ) ) . '</a></p>'
 			. '<p class="tpl-kicker">' . esc_html( $tit_art( $um ) ) . '</p>'
 			. '<section class="tpl-lei" aria-label="Texto da lei">' . tpl_lei_html( $um['texto'] ?? '' ) . tpl_fonte( $lei ) . '</section>'
-			. '<div class="tpl-com"><h2 class="tpl-h2">Comentário</h2>' . tpl_com_artigo( $um, false ) . '</div>'
+			. '<div class="tpl-com"><h2 class="tpl-h2">Comentário</h2>' . tpl_com_artigo( $um, false ) . '</div>' . tpl_caixa_lido( $um )
 			. '<p class="tpl-caderno"><a href="' . esc_url( $url . '#' . $sel ) . '">Ver a norma comentada inteira</a></p></div>';
 	}
 	$h  = '<div class="tpl tpl-unica">';
@@ -934,6 +946,7 @@ function tpl_pagina_comentada( $id ) {
 		$h  .= '<section class="tpl-art-com" id="' . esc_attr( $anc ) . '" aria-labelledby="' . esc_attr( $anc ) . '-h"><h2 id="' . esc_attr( $anc ) . '-h">' . esc_html( $a['rotulo'] . ( ! empty( $a['tema'] ) ? ' · ' . $a['tema'] : '' ) ) . '</h2>'
 			. $texto( $a, true )
 			. '<div class="tpl-com">' . tpl_com_artigo( $a, true ) . '</div>'
+			. tpl_caixa_lido( $a, true )
 			. ( $nq && ! empty( $lei['id_app'] ) ? '<p class="tpl-art-com__app"><a href="' . esc_url( tpl_link_pratica( $lei, $a['unit'] ) ) . '" rel="nofollow"' . tpa_attr( 'lei_seca', 'conteudo' ) . '>' . esc_html( sprintf( _n( 'Praticar %d questão deste artigo no app', 'Praticar %d questões deste artigo no app', $nq ), $nq ) ) . '</a></p>' : '' )
 			. '</section>';
 	}

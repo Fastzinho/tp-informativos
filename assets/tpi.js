@@ -273,6 +273,38 @@
      lido do Estudo inteligente (ie); só read e revision mudam. Sem conta, o clique abre o convite para entrar. */
   var LEI = { lidos: {}, pendente: '' };
   function cardsLei() { return document.querySelectorAll('article.tpl-art[data-tpl-unit]'); }
+  /* 28/12/2026 (Jonatan: "as leis comentadas também refletirem isso"): caixa "Marcar como lido" na página do artigo
+     comentado e em cada artigo da lei curta comentada (página única). Grava o MESMO registro "law:<unit>" do card da
+     página da lei e do "Já li" do app: ler o comentário marca o artigo como lido na Lei seca e no Meu plano do app. */
+  function caixasLeiCom() { return document.querySelectorAll('.tpl-lido-com[data-tpl-unit]'); }
+  function pintaLeiCom() {
+    caixasLeiCom().forEach(function (box) {
+      var lido = leiLido(box);
+      var r = LEI.lidos[box.getAttribute('data-tpl-unit')];
+      var mudou = !semSessao && !!r && !!r.read && !lido;
+      var b = box.querySelector('.tpi-lido__botao');
+      if (!b) {
+        var rot = box.getAttribute('data-tpl-rotulo') || 'este artigo';
+        box.innerHTML = (box.classList.contains('tpi-lido--topo') ? '' : '<p class="tpi-lido__pergunta">Terminou a leitura?</p>')
+          + '<p class="tpi-lido__estado tpi-sr" role="status"></p>'
+          + '<button type="button" class="tpi-lido__botao" aria-pressed="false">' + ICONE_UM + ICONE_DOIS
+          + '<span class="tpi-lido__acao" aria-hidden="true">Marcar como lido</span></button>';
+        b = box.querySelector('.tpi-lido__botao');
+        b.setAttribute('aria-label', 'Marcar ' + rot + ' como lido');
+      }
+      box.hidden = false;
+      box.classList.toggle('is-lido', lido);
+      b.setAttribute('aria-pressed', String(lido));
+      b.title = semSessao ? 'Marcar como lido: entre na sua conta para salvar o que já leu'
+        : lido ? 'Lido. Clique para desmarcar'
+        : mudou ? 'A redação deste artigo mudou depois da sua leitura. Clique para marcar como lido de novo'
+        : 'Marcar como lido';
+      var ac = box.querySelector('.tpi-lido__acao'), t = lido ? 'Lido' : 'Marcar como lido';
+      if (ac.textContent !== t) ac.textContent = t;
+      var est = box.querySelector('.tpi-lido__estado'), te = lido ? 'Artigo marcado como lido.' : '';
+      if (est.textContent !== te) est.textContent = te;
+    });
+  }
   function leiLido(art) {
     var r = LEI.lidos[art.getAttribute('data-tpl-unit')];
     return !semSessao && !!r && !!r.read && r.revision === art.getAttribute('data-tpl-rev');
@@ -299,6 +331,7 @@
         : mudou ? 'A redação deste artigo mudou depois da sua leitura. Clique para marcar como lido de novo'
         : 'Marcar como lido';
     });
+    pintaLeiCom();
     pintaFiltroLei();
   }
   /* 0.40.0: filtro Todos / Não lidos / Lidos na página da lei (pedido do Jonatan em 03/12/2026), no desenho do
@@ -396,7 +429,7 @@
   }
   window.addEventListener('hashchange', mostraAlvoLei);
   function carregarLei(s) {
-    var cards = cardsLei();
+    var cards = Array.prototype.slice.call(cardsLei()).concat(Array.prototype.slice.call(caixasLeiCom()));
     if (!cards.length) return;
     var pref = {};
     cards.forEach(function (a) { pref[a.getAttribute('data-tpl-unit').split('-art-')[0]] = 1; });
@@ -416,16 +449,17 @@
       pintaLei();
       pintaGrifosTodos();
       if (LEI.pendente) { /* entrou pelo convite do lido: conclui o clique que a pessoa já tinha dado */
-        var art = document.querySelector('article.tpl-art[data-tpl-unit="' + LEI.pendente.replace(/[^\w.-]/g, '') + '"]');
+        var pu = LEI.pendente.replace(/[^\w.-]/g, '');
+        var art = document.querySelector('article.tpl-art[data-tpl-unit="' + pu + '"], .tpl-lido-com[data-tpl-unit="' + pu + '"]');
         LEI.pendente = '';
-        if (art && !leiLido(art)) { var b = art.querySelector('.tpl-lido'); if (b) b.click(); }
+        if (art && !leiLido(art)) { var b = art.querySelector('.tpl-lido, .tpi-lido__botao'); if (b) b.click(); }
       }
     }).catch(function (err) { if (window.console) console.error('[tp-informativos] lido da lei:', err && err.message); pintaLei(); });
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('.tpl-lido');
+    var b = e.target.closest('.tpl-lido, .tpl-lido-com .tpi-lido__botao');
     if (!b) return;
-    var art = b.closest('article.tpl-art[data-tpl-unit]');
+    var art = b.closest('article.tpl-art[data-tpl-unit], .tpl-lido-com[data-tpl-unit]');
     if (!art || art.getAttribute('aria-busy') === 'true') return;
     var unit = art.getAttribute('data-tpl-unit'), rev = art.getAttribute('data-tpl-rev') || '';
     if (semSessao) {
@@ -459,6 +493,8 @@
     }).then(function (s) {
       /* O app aberto em outra aba relê os registros (mesmo aviso que o app usa entre abas). */
       try { localStorage.setItem('tchau-records-changed:' + s.user.id, String(Date.now())); } catch (e) {}
+      /* Dentro do painel do app (Meu plano, Lei seca): o ✓ do chip vale na hora, como no tema do caderno. */
+      if (window.parent !== window) try { window.parent.postMessage({ tp: 'lido', id: 'law:' + unit, lido: novo, em: novo ? new Date().toISOString() : '' }, location.origin); } catch (e) {}
       if (typeof window.gtag === 'function') window.gtag('event', 'lei_lido', { unit: unit, lido: novo ? 1 : 0 });
     }).catch(function (err) {
       if (window.console) console.error('[tp-informativos] falha ao salvar o lido da lei:', err && err.message);
@@ -1384,7 +1420,7 @@
     var botao = entendi || e.target.closest('.tpi-lido__botao, .tpi-card__lido');
     if (!botao) return;
     var box = botao.closest('[data-tpi-id]');
-    if (box.getAttribute('aria-busy') === 'true') return;
+    if (!box || box.getAttribute('aria-busy') === 'true') return; /* caixa do artigo comentado: handler do lido da lei */
     if (semSessao) {
       guardaPendente(box.getAttribute('data-tpi-id'));
       if (abreLogin(botao)) return;
