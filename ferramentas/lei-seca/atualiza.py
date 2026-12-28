@@ -120,8 +120,10 @@ def numero(rotulo):
 
 def rotulo_de(label):
     """Rótulo do artigo sem o ponto final. A fonte da Câmara escreve um artigo do CC sem o ponto de milhar
-    ("Art. 1337."); aqui ele volta a "Art. 1.337", senão o --novos não o acha e a página o pula."""
+    ("Art. 1337."); aqui ele volta a "Art. 1.337", senão o --novos não o acha e a página o pula.
+    Os atos do CNJ trazem "Art. 1o" no lugar de "Art. 1º"; aqui o º volta."""
     r = label.rstrip(".")
+    r = re.sub(r"^Art\. ([1-9])o(?=$|-)", r"Art. \1º", r)  # atos do CNJ: "Art. 1o" (º perdido na cópia)
     return re.sub(r"^Art\. (\d)(\d{3})(?!\d)", r"Art. \1.\2", r)
 
 

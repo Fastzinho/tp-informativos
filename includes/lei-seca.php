@@ -397,6 +397,9 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
 	if ( tpl_eh_lei( $id ) ) {
 		return get_the_title( $id ) . ' com questões e jurisprudência por artigo';
 	}
+	if ( tpl_eh_comentada( $id ) ) {
+		return get_the_title( $id ); // o título já traz o tema entre parênteses
+	}
 	$d = tpl_dados( $id );
 	return get_the_title( $id ) . ( ! empty( $d['tema'] ) ? ': ' . $d['tema'] : '' );
 } );
@@ -920,11 +923,11 @@ function tpl_pagina_comentada( $id ) {
 	$h .= '<p class="tpl-trilha"><a href="' . esc_url( get_permalink( $lei_id ) ) . '">' . esc_html( get_the_title( $lei_id ) ) . '</a> › Comentada</p>';
 	$h .= tpi_byline( array( array( 'atualizado em', get_the_modified_date( 'Y-m-d', $id ) ), array( 'conferido com o texto em vigor em', (string) ( $d['revisado_em'] ?? '' ) ) ) );
 	$h .= '<div class="tpl-com">' . tpl_blocos_soltos( $d['abertura'] ?? array() ) . '</div>';
-	$h .= '<nav class="tpl-sumario-com" aria-label="Artigos comentados"><p class="tpl-rot">Artigos comentados</p><ol>';
+	$h .= '<nav class="tpl-sumario-com" aria-label="Artigos comentados"><p class="tpl-rot">Artigos comentados</p><ul>';
 	foreach ( $arts as $a ) {
-		$h .= '<li><a href="#' . esc_attr( tpl_ancora( $a['rotulo'] ) ) . '"><b>' . esc_html( $a['rotulo'] ) . '</b>' . ( ! empty( $a['tema'] ) ? ' ' . esc_html( $a['tema'] ) : '' ) . '</a></li>';
+		$h .= '<li><a href="#' . esc_attr( tpl_ancora( $a['rotulo'] ) ) . '"><b>' . esc_html( str_replace( 'Art. ', "Art.\u{00A0}", $a['rotulo'] ) ) . '</b><span>' . esc_html( $a['tema'] ?? '' ) . '</span></a></li>';
 	}
-	$h .= '</ol></nav>';
+	$h .= '</ul></nav>';
 	foreach ( $arts as $a ) {
 		$anc = tpl_ancora( $a['rotulo'] );
 		$nq  = (int) ( $a['questoes'] ?? 0 );
