@@ -304,7 +304,112 @@
       var est = box.querySelector('.tpi-lido__estado'), te = lido ? 'Artigo marcado como lido.' : '';
       if (est.textContent !== te) est.textContent = te;
     });
+    pintaNorma();
   }
+  /* 28/12/2026: "Marcar a norma inteira como lida" no fim da lei curta em página única (21 a 39 artigos um a um cansa, e o ✓
+     da norma no Meu plano do app só sai com todos). Grava os mesmos registros law:<unit> de cada artigo, de uma vez, mantendo
+     grifos, nota, estrela e o lido do IE. Com tudo lido, o botão desmarca a norma. "Desfazer" volta cada artigo ao que era antes
+     do último clique (quem já tinha lido o art. 3 continua com ele lido). */
+  var NORMA = { antes: null };
+  function caixasNorma() { return Array.prototype.slice.call(document.querySelectorAll('.tpl-unica .tpl-lido-com[data-tpl-unit]')); }
+  function pintaNorma() {
+    var box = document.querySelector('.tpl-lido-norma');
+    var arts = caixasNorma();
+    if (!box || arts.length < 2) return;
+    var n = arts.filter(leiLido).length, todos = n === arts.length;
+    if (!box.querySelector('.tpi-lido__botao')) {
+      box.innerHTML = '<p class="tpi-lido__pergunta"></p><p class="tpi-lido__estado tpi-sr" role="status"></p>'
+        + '<button type="button" class="tpi-lido__botao tpl-lido-norma__botao" aria-pressed="false">' + ICONE_UM + ICONE_DOIS
+        + '<span class="tpi-lido__acao" aria-hidden="true"></span></button>'
+        + '<button type="button" class="tpi-lido__entendi tpl-lido-norma__desfazer" hidden>Desfazer</button>'
+        + '<p class="tpi-lido__erro" role="status"></p>';
+    }
+    box.hidden = false;
+    box.classList.toggle('is-lido', todos && !semSessao);
+    var b = box.querySelector('.tpl-lido-norma__botao');
+    b.setAttribute('aria-pressed', String(todos && !semSessao));
+    var acao = semSessao || !todos ? 'Marcar a norma inteira como lida' : 'Norma lida';
+    b.setAttribute('aria-label', semSessao || !todos ? 'Marcar os ' + arts.length + ' artigos como lidos' : 'Norma lida. Clique para desmarcar os ' + arts.length + ' artigos');
+    b.title = semSessao ? 'Entre na sua conta para salvar o que já leu' : todos ? 'Clique para desmarcar todos os artigos' : 'Marca os ' + arts.length + ' artigos como lidos';
+    box.querySelector('.tpi-lido__acao').textContent = acao;
+    box.querySelector('.tpi-lido__pergunta').textContent = semSessao ? 'Terminou a norma?' : n + ' de ' + arts.length + ' artigos lidos';
+    box.querySelector('.tpl-lido-norma__desfazer').hidden = !NORMA.antes || semSessao;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.tpl-lido-norma__botao, .tpl-lido-norma__desfazer');
+    if (!b) return;
+    var box = b.closest('.tpl-lido-norma');
+    if (!box || box.getAttribute('aria-busy') === 'true') return;
+    if (semSessao) { if (!abreLogin(b)) location.href = linkAppDeVolta(); return; }
+    var arts = caixasNorma(), desfazer = b.classList.contains('tpl-lido-norma__desfazer');
+    var alvo = {}, antesNovo = null;
+    if (desfazer) {
+      if (!NORMA.antes) return;
+      alvo = NORMA.antes;
+    } else {
+      var todos = arts.every(leiLido);
+      antesNovo = {};
+      arts.forEach(function (a) {
+        var u = a.getAttribute('data-tpl-unit'), r = LEI.lidos[u];
+        antesNovo[u] = r && r.read ? { read: true, revision: r.revision || '' } : null;
+        alvo[u] = todos ? null : { read: true, revision: a.getAttribute('data-tpl-rev') || '' };
+      });
+    }
+    var units = Object.keys(alvo).filter(function (u) {
+      var r = LEI.lidos[u], t = alvo[u];
+      return t ? !(r && r.read && r.revision === t.revision) : !!(r && r.read);
+    });
+    if (!units.length) { NORMA.antes = null; pintaLei(); return; }
+    var velho = {};
+    units.forEach(function (u) {
+      velho[u] = LEI.lidos[u];
+      var t = alvo[u];
+      LEI.lidos[u] = Object.assign({}, LEI.lidos[u] || {}, t ? { read: true, revision: t.revision } : { read: false });
+    });
+    pintaLei();
+    box.setAttribute('aria-busy', 'true');
+    var erro = box.querySelector('.tpi-lido__erro'); if (erro) erro.textContent = '';
+    function gravar(s) {
+      if (!s) throw new Error('sessao');
+      var ids = units.map(function (u) { return '"law:' + u + '"'; }).join(',');
+      return api(s, 'tp_records?select=id,data&kind=eq.law&id=in.(' + encodeURIComponent(ids) + ')').then(function (linhas) {
+        var tem = {};
+        (linhas || []).forEach(function (l) { tem[l.id] = l.data || {}; });
+        var corpo = units.map(function (u) {
+          var d = Object.assign({ star: false, note: '' }, tem['law:' + u] || {}), t = alvo[u];
+          d.law = u;
+          if (t) { d.read = true; d.revision = t.revision; } else d.read = false;
+          return { user_id: s.user.id, id: 'law:' + u, kind: 'law', data: d };
+        });
+        return api(s, 'tp_records?on_conflict=user_id,id', {
+          method: 'POST',
+          headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify(corpo)
+        }).then(function () { return s; });
+      });
+    }
+    sessao().then(function (s) {
+      return Promise.resolve(gravar(s)).catch(function (err) {
+        if (String(err && err.message) !== 'jwt' || !s) throw err;
+        sessaoP = renovar(s).catch(function () { return null; });
+        return sessaoP.then(gravar);
+      });
+    }).then(function (s) {
+      NORMA.antes = desfazer ? null : antesNovo;
+      try { localStorage.setItem('tchau-records-changed:' + s.user.id, String(Date.now())); } catch (e) {}
+      if (window.parent !== window) units.forEach(function (u) {
+        try { window.parent.postMessage({ tp: 'lido', id: 'law:' + u, lido: !!alvo[u], em: alvo[u] ? new Date().toISOString() : '' }, location.origin); } catch (e) {}
+      });
+      if (typeof window.gtag === 'function') window.gtag('event', 'lei_norma_lida', { n: units.length, desfazer: desfazer ? 1 : 0 });
+      pintaLei();
+      var f = box.querySelector(desfazer ? '.tpl-lido-norma__botao' : '.tpl-lido-norma__desfazer'); if (f && !f.hidden) f.focus();
+    }).catch(function (err) {
+      if (window.console) console.error('[tp-informativos] falha ao salvar a norma lida:', err && err.message);
+      units.forEach(function (u) { LEI.lidos[u] = velho[u]; });
+      pintaLei();
+      if (erro) erro.textContent = String(err && err.message) === 'sessao' || String(err && err.message) === 'jwt' ? 'Sua sessão expirou. Entre de novo e tente outra vez.' : 'Não foi possível salvar. Tente de novo.' + detalhe(err);
+    }).finally(function () { box.removeAttribute('aria-busy'); });
+  });
   function leiLido(art) {
     var r = LEI.lidos[art.getAttribute('data-tpl-unit')];
     return !semSessao && !!r && !!r.read && r.revision === art.getAttribute('data-tpl-rev');
@@ -469,6 +574,7 @@
     }
     var antes = LEI.lidos[unit];
     var novo = !leiLido(art);
+    NORMA.antes = null; /* o "Desfazer" da norma inteira vale só até o próximo clique num artigo */
     LEI.lidos[unit] = Object.assign({}, antes || {}, { read: novo, revision: rev }); pintaLei(); /* resposta imediata; desfaz se falhar */
     art.setAttribute('aria-busy', 'true');
     var rid = encodeURIComponent('law:' + unit);
