@@ -10,6 +10,11 @@
   'use strict';
   var UNDERLINE = 3, MAX_MARKS = 60, MAX_QUOTE = 600;
   var MARK_COLORS = ['Amarelo', 'Verde', 'Azul'];
+  /* Vermelho (28/12/2026, Jonatan: "Falta uma cor vermelha"): código 4, depois do sublinhado, igual ao app
+     (codigo-fonte/src/lib/law-marks.ts). Etapa 1: aceitar e mostrar, para o site não apagar ao gravar o grifo
+     vermelho feito no app. O botão na barra só entra na etapa 2, junto com o MARK_RED_ON do app. */
+  var RED = 4, MAX_COLOR = 4;
+  var MARK_COLOR_NAMES = { 0: 'Amarelo', 1: 'Verde', 2: 'Azul', 4: 'Vermelho' };
   function isUnderline(m) { return m.c === UNDERLINE; }
   function layer(c) { return c === UNDERLINE ? 1 : 0; }
   function int(v, max) { return typeof v === 'number' && Math.floor(v) === v && v >= 0 && v <= max; }
@@ -20,7 +25,7 @@
     var out = [], seen = {};
     for (var n = 0; n < v.length; n++) {
       var m = v[n];
-      if (!m || typeof m.i !== 'string' || !/^[a-z0-9]{1,16}$/i.test(m.i) || !int(m.l, 2000) || !int(m.s, 100000) || !int(m.e, 100000) || m.e <= m.s || !int(m.c, UNDERLINE) || typeof m.q !== 'string' || !m.q.trim()) continue;
+      if (!m || typeof m.i !== 'string' || !/^[a-z0-9]{1,16}$/i.test(m.i) || !int(m.l, 2000) || !int(m.s, 100000) || !int(m.e, 100000) || m.e <= m.s || !int(m.c, MAX_COLOR) || typeof m.q !== 'string' || !m.q.trim()) continue;
       var key = m.i + ':' + m.l; if (seen[key]) continue; seen[key] = 1;
       out.push({ i: m.i, l: m.l, s: m.s, e: m.e, q: m.q.slice(0, MAX_QUOTE), c: m.c });
       if (out.length >= MAX_MARKS) break;
@@ -155,7 +160,7 @@
   }
 
   var API = {
-    UNDERLINE: UNDERLINE, MAX_MARKS: MAX_MARKS, MAX_QUOTE: MAX_QUOTE, MARK_COLORS: MARK_COLORS, isUnderline: isUnderline,
+    UNDERLINE: UNDERLINE, MAX_MARKS: MAX_MARKS, MAX_QUOTE: MAX_QUOTE, MARK_COLORS: MARK_COLORS, MARK_COLOR_NAMES: MARK_COLOR_NAMES, RED: RED, MAX_COLOR: MAX_COLOR, isUnderline: isUnderline,
     sanitizeMarks: sanitizeMarks, anchor: anchor, addMarks: addMarks, removeMark: removeMark, recolorMark: recolorMark,
     copyMark: copyMark, newMarkId: newMarkId, pieces: pieces, trimRange: trimRange, rangesToMarks: rangesToMarks,
     splitNote: splitNote, quoteOf: quoteOf, findLine: findLine, placeNote: placeNote, replaceSeg: replaceSeg,

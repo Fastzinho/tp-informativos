@@ -59,8 +59,8 @@ assert.deepEqual(sanitizeMarks('nada'),[]);
  const cp=copyMark(g,'g',UNDERLINE);assert.equal(cp.length,2);assert.ok(cp.some(x=>x.c===UNDERLINE&&x.q==='Pena - reclusão'&&x.i!=='g'));
  const rc=recolorMark([{i:'u',l:1,s:7,e:15,q:'reclusão',c:UNDERLINE},{i:'h',l:1,s:0,e:9,q:'Pena - re',c:1}],'u',2);
  assert.deepEqual(rc.map(x=>[x.i,x.s,x.e,x.c]),[['h',0,7,1],['u',7,15,2]]);
- // Gravação aceita o sublinhado e recusa estilo desconhecido.
- assert.deepEqual(sanitizeMarks([{i:'u',l:0,s:0,e:1,q:'x',c:UNDERLINE},{i:'z',l:0,s:0,e:1,q:'x',c:4}]).map(x=>x.i),['u']);
+ // Gravação aceita o sublinhado e o vermelho (4, desde 28/12/2026, igual ao app) e recusa estilo desconhecido.
+ assert.deepEqual(sanitizeMarks([{i:'u',l:0,s:0,e:1,q:'x',c:UNDERLINE},{i:'z',l:0,s:0,e:1,q:'x',c:4},{i:'w',l:0,s:0,e:1,q:'x',c:5}]).map(x=>x.i),['u','z']);
 }
 
 }
