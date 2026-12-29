@@ -75,7 +75,7 @@ function tpln_texto( $s, &$ctx ) {
 /* Só nós de texto fora de título, link, citação literal, Certo/Errado (o link poderia entregar a resposta) e rodapés.
    Mesma lógica de pilha do tpla_linkar(). */
 function tpln_linkar( $html ) {
-	if ( '' === $html || ! preg_match( '/\b(?:Lei|LC|MP|EC|Emenda)\b/', $html ) ) {
+	if ( '' === $html || ! preg_match( '/\b(?:Lei|LC|MP|Medida|EC|Emenda)\b/', $html ) ) {
 		return $html;
 	}
 	$mapa = tpln_mapa();

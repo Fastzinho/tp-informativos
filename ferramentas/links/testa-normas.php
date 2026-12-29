@@ -19,6 +19,7 @@ $casos = [
  ['<h3>Lei 15.438/2026</h3><div class="tpc-ce"><p>Lei 15.438/2026</p></div><p>Lei 15.438/2026</p>', 1],
  ['<a href="/x">Lei 15.438/2026</a>', 0],
  ['A Lei 115.438/2026 não existe.', 0],
+ ['A Medida Provisória nº 1.405/2026, de 03/12/2026 (<a href="https://www.planalto.gov.br/x">texto oficial no Planalto</a>), criou cargos.', 1],
 ];
 $ok=true;
 foreach ($casos as [$h,$esp]) { $r=tpln_linkar($h); $n=substr_count($r,'class="tpl-cita tpln"'); if($n!==$esp){$ok=false; echo "FALHOU ($n!=$esp): $r\n";} }
@@ -28,3 +29,9 @@ foreach (glob("$R/cadernos/*.json") as $f) { $j=json_decode(file_get_contents($f
   foreach ($j['temas'] as $t) { $r=tpln_linkar('<div class="tpc-30s"><p>'.($t['resumo']??'').'</p></div>');
     if(preg_match_all('/<a class="tpl-cita tpln" href="([^"]*)">(.*?)<\/a>/u',$r,$mm)) foreach($mm[1] as $k=>$u){ $tot++; echo "$j[slug]#$t[slug]: {$mm[2][$k]} -> $u\n"; } } }
 echo "links nos resumos: $tot\n";
+// 29/12/2026: páginas de concurso (situação do próximo concurso) e página de área ("Como escolher").
+$tc=0;
+foreach (array_merge(glob("$R/concursos/*.json"),glob("$R/concursos/areas/*.json")) as $f) { $j=json_decode(file_get_contents($f),true);
+  $h=(string)($j['escolher']??''); foreach ($j['proximo']['itens']??[] as $it) $h.='<li><b>'.$it[0].':</b> '.$it[1].'</li>';
+  if(preg_match_all('/<a class="tpl-cita tpln" href="([^"]*)">(.*?)<\/a>/u',tpln_linkar($h),$mm)) foreach($mm[1] as $k=>$u){ $tc++; echo basename($f,'.json').": {$mm[2][$k]} -> $u\n"; } }
+echo "links nos concursos: $tc\n";
