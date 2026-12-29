@@ -64,5 +64,16 @@ A página é só uma parte. Cada norma relevante sai resolvida no mesmo dia: tex
 ## 7. Conferência
 `python3 -I ferramentas/leis-novas/confere.py` com zero problemas antes do PR. No PR, o workflow roda o mesmo e testa se as fontes respondem ao GitHub.
 
-## 8. Artigo no JusBrasil (encerrado)
-Piloto de 21/12/2026 (EC 143/2026 e Lei 15.438/2026) encerrado pelo Jonatan em 22/12/2026: o JusBrasil tirou do artigo publicado o link para o site. Norma nova não ganha mais artigo lá.
+## 8. Artigo no JusBrasil (norma de peso; retomado pelo Jonatan em 29/12/2026)
+Norma de peso **e recente** (emenda constitucional, mudança em código ou estatuto, lei muito cobrada; publicada no Diário Oficial há no máximo 3 dias) ganha também um artigo curto para o JusBrasil, assinado pelo Jonatan.
+- **Por que, mesmo com nofollow:** o JusBrasil marca os links como nofollow e a moderação pode tirá-los (tirou no artigo da EC 143/2026, em 22/12/2026). O objetivo não é passar força de posição: é a **menção da marca** nas respostas de IA, que leem o JusBrasil, e o tráfego de quem busca a lei nova.
+- **Funcionar sem o link:** o nome **Tchau Pobreza** e o domínio `tchaupobreza.com.br` vão no texto corrido da seção final ("Para estudar a lei a fundo"), de forma natural, para a menção sobreviver se a moderação tirar o link.
+- **Âncora sem número de lei:** o JusBrasil transforma "Lei X/AAAA" em link automático para a legislação dele e pica a âncora. Use algo como "idade máxima na PM, comentada no Tchau Pobreza".
+- **Um link só**, para a comentada, com `?utm_source=jusbrasil&utm_medium=artigo&utm_campaign=<slug>`; tags sugeridas no fim.
+- **Texto próprio, não cópia:** 300 a 500 palavras, cara de notícia (o que mudou, para quem, desde quando, onde foi escrito). O comentário por dispositivo, os quadros completos e as questões ficam só no site.
+- **Título de outra intenção:** "O que muda com a Lei X/AAAA: <efeito principal>" (o site fica com "Lei X/AAAA: <efeito>" e a comentada), para não disputarem a mesma busca.
+- Mesma fidelidade da página (seção 5): só o que está na norma e na comentada, com os artigos citados.
+- **Arquivo:** fora do git, na pasta do projeto (`jusbrasil/<slug>.md`). O site publica primeiro, e o JusBrasil sai no mesmo dia.
+- **Publicação:** pelo navegador do Jonatan, logado no JusBrasil. O Claude preenche o editor e só publica com o OK dele; sem navegador, avisa que o arquivo está pronto.
+- **Dá para editar depois de publicado:** erro ou link retirado se corrige no próprio artigo, sem apagar e republicar.
+- **Só norma recente:** a busca por uma lei nova acontece nos primeiros dias, e a moderação leva até 7 dias úteis. Norma antiga, fila de 2026 e resolução não ganham artigo lá.
