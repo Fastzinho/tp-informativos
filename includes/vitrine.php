@@ -542,3 +542,23 @@ add_action( 'init', function () {
 	}
 	update_option( 'tpv_sobre_title_v1', $p ? 'feito' : 'sem-pagina', false );
 }, 63 );
+
+/*
+ * 29/12/2026: /imprensa/ não recebia link de nenhuma página (só do llms.txt). A página /sobre/ é editada no painel, então o
+ * link entra na hora de montar, logo abaixo do título "Para imprensa e parceiros". Se o painel já tiver o link, ou se o
+ * título mudar, nada é acrescentado.
+ */
+function tpv_sobre_imprensa( $html ) {
+	if ( false !== strpos( $html, '/imprensa/' ) ) {
+		return $html;
+	}
+	$link = '<p>Foto, logo, dados do Raio-X do Cebraspe e sugestões de pauta estão na página de <a href="/imprensa/">material para imprensa</a>.</p>';
+	$novo = preg_replace( '~<h2\b[^>]*>\s*Para imprensa e parceiros\s*</h2>~u', '$0' . $link, $html, 1 );
+	return null === $novo ? $html : $novo;
+}
+add_filter( 'the_content', function ( $html ) {
+	if ( ! is_page( 'sobre' ) || ! in_the_loop() || ! is_main_query() || get_the_ID() !== get_queried_object_id() ) {
+		return $html;
+	}
+	return tpv_sobre_imprensa( $html );
+}, 20 );

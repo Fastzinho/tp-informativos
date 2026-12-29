@@ -588,6 +588,13 @@ function tpcon_guia( $c, $plano, $total ) {
 	return $h . tpcon_links_prova( $c ) . '</section>';
 }
 
+/* 29/12/2026: norma nova citada pelo número ("Lei 15.598/2026", "Medida Provisória nº 1.405/2026") na situação do próximo
+ * concurso e no "Como escolher" da página de área vira link para a página comentada (includes/links-normas.php). Só
+ * para norma publicada e indexável; o que já é link (ex.: o texto oficial no Planalto) fica como está. */
+function tpcon_links_normas( $html ) {
+	return function_exists( 'tpln_linkar' ) ? tpln_linkar( $html ) : $html;
+}
+
 /* 16/12/2026 (auditoria do GSC, Jonatan "sim"): os guias de prova estavam na posição 7-8 do Google e as páginas de
  * concurso não os linkavam (só 7 de 12 do Cebraspe, à mão no banca_texto). A linha sai sozinha, sem repetir link que
  * o banca_texto já tem: nota de corte em toda página fora da medicina; Cebraspe e "deixar em branco" quando a banca é Cebraspe. */
@@ -951,6 +958,7 @@ function tpcon_pagina( $id ) {
 			$prox .= '<li><b>' . esc_html( $it[0] ?? '' ) . ':</b> ' . wp_kses_post( $it[1] ?? '' ) . '</li>';
 		}
 		$prox .= '</ul></div>';
+		$prox  = tpcon_links_normas( $prox ); // 29/12/2026: "Lei 15.598/2026", "MP nº 1.405/2026" → página comentada
 	}
 	$h .= $prox . '</div>';
 	// Ficha
@@ -1376,7 +1384,7 @@ add_shortcode( 'tp_concursos_area', function ( $atts ) {
 		$h .= '<h2 class="tpv-secao" id="ultimo-edital">Pelo último edital</h2><p class="tpv-secao__texto">Ainda sem edital novo. O guia segue o último publicado, porque a maior parte do conteúdo costuma se repetir, e é atualizado quando o novo sair.</p>' . tpcon_grade( $ultimo );
 	}
 	if ( ! empty( $cfg['escolher'] ) ) {
-		$h .= '<h2 class="tpv-secao" id="como-escolher">Como escolher entre os concursos policiais</h2><div class="tpv-secao__texto">' . wp_kses_post( (string) $cfg['escolher'] ) . '</div>';
+		$h .= '<h2 class="tpv-secao" id="como-escolher">Como escolher entre os concursos policiais</h2><div class="tpv-secao__texto">' . tpcon_links_normas( wp_kses_post( (string) $cfg['escolher'] ) ) . '</div>';
 	}
 	$h .= '<p class="tpv-secao__texto">Outras áreas: <a href="' . esc_url( home_url( '/concursos/' ) ) . '">todos os guias de estudo por concurso</a>.</p>';
 	$h .= tpv_cta( 'Comece pelo seu edital', 'No app, escolha o concurso e estude pelos tópicos dele, com questões, lei seca e revisões agendadas.', 'Escolher meu concurso', add_query_arg( array( 'pagina' => 'concursos' ), tpv_app_url() ) );
