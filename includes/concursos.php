@@ -823,6 +823,8 @@ function tpcon_provas_anteriores( $c, $plano ) {
 		return '';
 	}
 	$np     = count( $inc['provas'] );
+	// Família (LEIA-ME): sem prova anterior do órgão, provas de cargo parecido de outros órgãos, ditas como tal.
+	$fam    = (string) ( $inc['familia'] ?? '' );
 	$ach    = $inc['achados'] ?? array();
 	$discs  = array();
 	foreach ( $plano['disciplinas'] ?? array() as $d ) {
@@ -847,7 +849,7 @@ function tpcon_provas_anteriores( $c, $plano ) {
 	if ( ! empty( $ach['cargo'] ) ) {
 		$k      = $ach['cargo'];
 		$cards .= '<div class="tpcon-ach"><p class="tpcon-ach-k">No cargo</p><p class="tpcon-ach-n">' . (int) $k['questoes'] . ' <small>questões</small></p>'
-			. '<p><a href="' . $ancora( $k['topico'] ) . '">' . esc_html( $k['titulo'] ) . '</a> ' . ( (int) $k['provas'] === $np && $np > 1 ? 'caiu nas ' . $np . ' últimas provas' : 'caiu ' . (int) $k['questoes'] . ' vezes nas ' . $np . ' últimas provas' ) . ' de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ' (' . tpcon_lista_e( $provas ) . ').</p></div>';
+			. '<p><a href="' . $ancora( $k['topico'] ) . '">' . esc_html( $k['titulo'] ) . '</a> ' . ( (int) $k['provas'] === $np && $np > 1 ? 'caiu nas ' . $np . ( $fam ? ' provas' : ' últimas provas' ) : 'caiu ' . (int) $k['questoes'] . ' vezes nas ' . $np . ( $fam ? ' provas' : ' últimas provas' ) ) . ' de ' . esc_html( $fam ? $fam : $c['sigla'] . ' ' . $c['cargo'] ) . ' (' . tpcon_lista_e( $provas ) . ').</p></div>';
 	}
 	if ( ! empty( $ach['geral'] ) ) {
 		$g      = $ach['geral'];
@@ -856,7 +858,7 @@ function tpcon_provas_anteriores( $c, $plano ) {
 	}
 	$h  = '<section class="tpcon-inc" id="provas-anteriores">';
 	$h .= '<h2>O que mais caiu nas provas anteriores</h2>';
-	$h .= '<p class="tpcon-sub">' . (int) $inc['questoes'] . ' questões das ' . ( 2 === $np ? 'duas' : $np ) . ' últimas provas de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ', separadas pelos tópicos deste edital'
+	$h .= '<p class="tpcon-sub">' . (int) $inc['questoes'] . ' questões ' . ( $fam ? 'de matéria deste edital em ' . $np . ' provas de ' . esc_html( $fam ) . ', o cargo mais parecido' : 'das ' . ( 2 === $np ? 'duas' : $np ) . ' últimas provas de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) ) . ', separadas pelos tópicos deste edital'
 		. ( ! empty( $ach['banca'] ) ? ', mais ' . (int) $ach['banca']['provas'] . ' provas da ' . esc_html( $ach['banca']['banca'] ) . ' em cargos parecidos' : '' ) . '.</p>';
 	$h .= $cards ? '<div class="tpcon-achs">' . $cards . '</div>' : '';
 	$h .= '<details class="tpcon-inc-mais"><summary>Ver os ' . min( 10, count( $inc['assuntos'] ) ) . ' tópicos que mais caíram</summary><ol class="tpcon-inc-l">';
@@ -867,7 +869,7 @@ function tpcon_provas_anteriores( $c, $plano ) {
 	$h .= '</ol></details>';
 	$h .= '<p class="tpcon-inc-obs">Tendência, não garantia: com ' . $np . ' provas' . ( count( $bancas ) > 1 ? ' de bancas diferentes (' . esc_html( implode( ' e ', array_keys( $bancas ) ) ) . ')' : '' ) . ', o peso de cada disciplina continua sendo o do edital. '
 		. 'A separação por tópico é automática e conferida à mão nos destaques. No edital acima, o selo <span class="tpcon-chip tpcon-chip--caiu">caiu 2×</span> mostra quantas questões de prova anterior cada tópico teve. '
-		. '<a data-tpcon-cta="provas" href="' . esc_url( tpcon_link_app( $c, 'provas' ) ) . '">Resolver as provas anteriores no app →</a>'
+		. ( $fam ? '' : '<a data-tpcon-cta="provas" href="' . esc_url( tpcon_link_app( $c, 'provas' ) ) . '">Resolver as provas anteriores no app →</a>' )
 		. ( ! empty( $inc['nota'] ) ? ' ' . esc_html( $inc['nota'] ) : '' ) . '</p>';
 	return $h . '</section>';
 }
