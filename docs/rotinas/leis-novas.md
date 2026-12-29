@@ -1,6 +1,6 @@
 # Rotina: leis novas (escrever as páginas)
 
-Roda de segunda a sexta às 9h37 de Recife, em sessão nova. O vigia sem IA (workflow `leis-novas.yml`) já rodou às 7h17 e deixou as pendências em `estado.json` no branch `vigia-leis-novas`. Regras da página: `leis-novas/LEIA-ME.md`.
+Roda de segunda a sexta às 14h37 de Recife (desde 28/12/2026), em sessão nova. O vigia sem IA (workflow `leis-novas.yml`, agendado para 7h17, mas o GitHub atrasa 6 a 7 horas) já rodou e deixou as pendências em `estado.json` no branch `vigia-leis-novas`. Regras da página: `leis-novas/LEIA-ME.md`.
 
 ## Passos
 1. Ler as pendências, sem clonar nada:
