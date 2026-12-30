@@ -95,7 +95,10 @@ function tpt_eh_hub( $id ) {
 function tpt_temas() {
 	static $c = null;
 	if ( null === $c ) {
-		$c = get_posts( array( 'post_type' => 'tese_jt', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC', 'post_name__not_in' => array( TPT_HUB ) ) );
+		// Sem post_name__not_in: o WP_Query não tem esse argumento, e o hub na lista fazia tpt_indexavel() recursar sem fim (erro 500).
+		$c = array_values( array_filter( get_posts( array( 'post_type' => 'tese_jt', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) ), function ( $p ) {
+			return TPT_HUB !== $p->post_name;
+		} ) );
 	}
 	return $c;
 }
@@ -504,7 +507,7 @@ function tpt_pagina( $id ) {
 }
 function tpt_hub() {
 	$h  = '<div class="tpl-artigo tpt tpt-hub">';
-	$h .= '<div class="tpl-lede"><p>O <strong>Jurisprudência em Teses</strong> é a publicação em que o STJ reúne, por assunto, os entendimentos repetidos das suas turmas e seções. Cada edição traz cerca de dez teses curtas, com os julgados que as sustentam. Desde 2014 são mais de 280 edições e 3.400 teses.</p>'
+	$h .= '<div class="tpl-lede"><p>O <strong>Jurisprudência em Teses</strong> é a publicação em que o STJ reúne, por assunto, os entendimentos repetidos das suas turmas e seções. Cada edição traz cerca de dez teses curtas, com os julgados que as sustentam. Desde 2013 são mais de 280 edições e 3.400 teses.</p>'
 		. '<p>Aqui cada tema ganha uma página com o texto oficial de cada tese, o que ela quer dizer em palavras simples, se ainda vale (o compêndio guarda teses antigas e algumas foram superadas ou têm divergência no STF) e os julgados de origem. Séries do mesmo assunto (por exemplo, "Bem de família" I a VI) ficam juntas numa página só.</p></div>';
 	$por = array();
 	foreach ( tpt_temas() as $p ) {
