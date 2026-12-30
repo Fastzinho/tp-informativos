@@ -81,16 +81,18 @@ if [ $TUDO = 1 ] || mexeu '^(cadernos/[^/]+\.json|ferramentas/sobreposicao\.py|f
 fi
 
 # --- Lei seca ---
-if [ $TUDO = 1 ] || mexeu '^(lei-seca/([^/]+|selos/[^/]+|texto/[^/]+)\.json|ferramentas/lei-seca/(selos\.py|confere\.py|testa-grifos\.js|testa-busca\.js)|assets/(tplg|tpv)\.js|includes/lei-seca\.php)$'; then
+if [ $TUDO = 1 ] || mexeu '^(lei-seca/([^/]+|selos/[^/]+|texto/[^/]+)\.json|ferramentas/lei-seca/(selos\.py|confere\.py|testa-grifos\.js|testa-busca\.js|testa-negrito\.php)|assets/(tplg|tpv)\.js|includes/lei-seca\.php)$'; then
 	rodar "lei seca: confere" python3 ferramentas/lei-seca/confere.py
 	rodar "lei seca: grifos" node ferramentas/lei-seca/testa-grifos.js
 	rodar "lei seca: selos" python3 ferramentas/lei-seca/selos.py
 	rodar "lei seca: busca" node ferramentas/lei-seca/testa-busca.js
+	rodar "lei seca: negrito na página" php ferramentas/lei-seca/testa-negrito.php
 fi
 
 # --- Leis novas ---
 if [ $TUDO = 1 ] || mexeu '^(leis-novas/|ferramentas/leis-novas/|\.github/workflows/leis-novas\.yml$)'; then
 	rodar "leis novas: confere" python3 -I ferramentas/leis-novas/confere.py
+	rodar "leis novas: negrito na página" php ferramentas/lei-seca/testa-negrito.php
 	# Teste de rede (o Senado às vezes não responde): só informa, não reprova o PR (igual ao workflow antigo).
 	echo "::group::leis novas: Senado a partir do GitHub (só informa)"
 	# 14/12/2026: com prazo. Sem ele, o Senado sem resposta prendia o job até o timeout de 6 min (PR #443, cancelado).
