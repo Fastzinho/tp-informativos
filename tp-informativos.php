@@ -27,6 +27,7 @@ require_once __DIR__ . '/includes/hub-tribunal.php';
 require_once __DIR__ . '/includes/lei-seca.php';
 require_once __DIR__ . '/includes/lei-seca-selos.php';
 require_once __DIR__ . '/includes/leis-novas.php';
+require_once __DIR__ . '/includes/teses.php';
 require_once __DIR__ . '/includes/links-artigos.php';
 require_once __DIR__ . '/includes/links-julgados.php';
 require_once __DIR__ . '/includes/links-normas.php';
@@ -728,7 +729,7 @@ function tpi_wrap_content( $content ) {
 		$trib = strtoupper( (string) tpi_meta( $id, 'tp_tribunal' ) );
 		if ( in_array( $trib, array( 'STJ', 'STF' ), true ) && ! tpi_embed_app() ) {
 			$content = tpi_hubt_abertura( $trib ) . $content;
-			$pos    .= tpi_hubt_teses( $trib ) . tpi_hubt_materias( $trib ) . tpi_hubt_guia( $trib ) . tpi_newsletter_cta();
+			$pos    .= tpi_hubt_teses( $trib ) . tpi_hubt_materias( $trib ) . ( 'STJ' === $trib && function_exists( 'tpt_ponte_stj' ) ? tpt_ponte_stj() : '' ) . tpi_hubt_guia( $trib ) . tpi_newsletter_cta();
 		}
 	}
 
@@ -942,6 +943,13 @@ function tpi_teses_por_numero( $tribunal, $numero ) {
 /* Selo no julgado: "Esta tese está na Edição N do Jurisprudência em Teses" (link só se a edição já tem página). */
 function tpi_selo_teses( $id ) {
 	$n = (int) tpi_meta( $id, 'tp_jt_edicao' );
+	// 30/12/2026: a página comentada do tema (includes/teses.php) vale pela edição marcada ou pelo processo do julgado,
+	// quando ele está entre os acórdãos de uma tese. Sem nenhum dos dois, não há selo.
+	$tpt = function_exists( 'tpt_selo_julgado' ) ? tpt_selo_julgado( $id, $n ) : null;
+	if ( $tpt ) {
+		$rot = 'Edição ' . $tpt['e'] . ' do Jurisprudência em Teses do STJ' . ( $tpt['tema'] ? ' (' . $tpt['tema'] . ')' : '' );
+		return '<p class="tpi-selo-teses">Esta tese também está na <a href="' . esc_url( $tpt['u'] ) . '">' . esc_html( $rot ) . '</a>, comentada.</p>';
+	}
 	if ( ! $n ) {
 		return '';
 	}

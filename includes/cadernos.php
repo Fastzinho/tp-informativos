@@ -779,6 +779,9 @@ function tpc_card( $p, $disc, $irmaos, $nivel_h = 2, $solo = false ) {
 	}
 
 	$h .= tpc_julgados_recentes( $p->ID, $hb, $sec ); // 0.49.0
+	if ( function_exists( 'tpt_bloco_caderno' ) && $p->post_parent ) { // 30/12/2026: tema -> Jurisprudência em Teses comentada
+		$h .= tpt_bloco_caderno( get_post_field( 'post_name', $p->post_parent ) . '#' . $p->post_name, $hb );
+	}
 
 	$pg = $t['pegadinha'] ?? null;
 	if ( is_array( $pg ) && ! empty( $pg['afirmacao'] ) && in_array( $pg['gabarito'] ?? '', array( 'C', 'E' ), true ) ) {

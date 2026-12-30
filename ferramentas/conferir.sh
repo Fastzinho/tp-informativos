@@ -9,6 +9,7 @@
 #               e origem do julgado (juris_origem.py: julgado novo sem súmula/tema/processo só avisa)
 #   lei seca    confere.py, testa-grifos.js, selos.py e testa-busca.js (buscas que já falharam)
 #   leis novas  confere.py e teste do Senado a partir do GitHub (sem gravar estado)
+#   teses       ferramentas/teses/confere.py (Jurisprudência em Teses comentada, desde 30/12/2026)
 # PR que só mexe em concursos/, docs/ etc. passa em poucos segundos.
 #
 # Uso local:  git diff --name-only origin/main... | ferramentas/conferir.sh
@@ -96,6 +97,11 @@ if [ $TUDO = 1 ] || mexeu '^(leis-novas/|ferramentas/leis-novas/|\.github/workfl
 	timeout 60 python3 -I ferramentas/leis-novas/vigia.py --estado "${RUNNER_TEMP:-/tmp}/estado-leis-novas" --main . | head -40 || true
 	timeout 60 python3 -I ferramentas/leis-novas/resolucoes.py --estado "${RUNNER_TEMP:-/tmp}/estado-resolucoes" | head -20 || true
 	echo "::endgroup::"
+fi
+
+# --- Jurisprudência em Teses comentada ---
+if [ $TUDO = 1 ] || mexeu '^(teses/|ferramentas/teses/)'; then
+	rodar "teses: confere" python3 -I ferramentas/teses/confere.py
 fi
 
 if [ $falhas -gt 0 ]; then
