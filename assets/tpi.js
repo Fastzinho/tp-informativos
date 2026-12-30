@@ -1001,8 +1001,15 @@
           source: { kind: 'law', law: art.getAttribute('data-tpl-unit'), label: rot, title: cfg.deck || '', revision: art.getAttribute('data-tpl-rev') || '' } }, b);
         return;
       } else if (acao === 'nota') {
-        var q = st.texto.trim().replace(/\s+/g, ' ');
-        if (ehCad(art) && st.ranges.length) q = citacaoCad(textosAlvo(art), st.ranges[0]) || q;
+        var q = String(st.texto || '').trim().replace(/\s+/g, ' ');
+        if (ehCad(art) && st.ranges && st.ranges.length) q = citacaoCad(textosAlvo(art), st.ranges[0]) || q;
+        else if (ehCad(art) && st.modo === 'mark') {
+          /* Tocou num grifo do caderno: a nota é sobre o trecho grifado (30/12/2026). */
+          var mid = st.hl ? st.hl.id : st.ul, tx = textosAlvo(art);
+          var pm = anchorCad(G.sanitizeMarks(registroAlvo(art).marks || []), tx).placed.filter(function (m) { return m.i === mid; })[0];
+          q = pm ? citacaoCad(tx, { l: pm.l, s: pm.s, e: pm.e }) : '';
+          if (!q) { fechaBarra(true); return; }
+        }
         fechaBarra(true);
         abreNota(art, '', q, G.findLine(q, textosAlvo(art)));
         return;
@@ -1029,8 +1036,12 @@
     h += st.modo === 'sel'
       ? '<button type="button" data-a="nota" aria-label="Anotar sobre o trecho" title="Anotar sobre o trecho">✍<span>Nota</span></button>'
         + (!ehCad(st.art) || !CAD.dentroApp || appRecebeCard() ? '<button type="button" data-a="card" aria-label="Criar flashcard do trecho" title="Criar flashcard do trecho">▤<span>Card</span></button>' : '')
-      : '<button type="button" data-a="rem" aria-label="Remover destaque" title="Remover destaque">✕<span>Remover</span></button>';
+      : (ehCad(st.art) ? '<button type="button" data-a="nota" aria-label="Anotar sobre o trecho grifado" title="Anotar sobre o trecho grifado">✍<span>Nota</span></button>' : '')
+        + '<button type="button" data-a="rem" aria-label="Remover destaque" title="Remover destaque">✕<span>Remover</span></button>';
     BAR.innerHTML = h;
+    /* Caderno (30/12/2026, Jonatan: "grifar nos cadernos está sem anotação"): no tema aberto no app o iframe tem menos
+       de 760 px e a barra virava só ícones; "✍" sozinho não dizia que ali se anota. Ver tpc.css (.tpl-gbar--cad). */
+    BAR.classList.toggle('tpl-gbar--cad', ehCad(st.art));
     BAR.setAttribute('aria-label', st.modo === 'sel' ? 'Grifar o trecho selecionado' : 'Destaque');
     BAR.hidden = false; BAR.style.visibility = 'hidden'; BAR.style.left = '0px'; BAR.style.top = '0px';
     var w = BAR.offsetWidth, hh = BAR.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;

@@ -312,3 +312,8 @@ mark.tpl-mk.u { background: none; border-radius: 0; text-decoration-style: solid
 .tpc-grifo-perdido p { margin: 0 0 .3rem; color: #5f5440; }
 .tpc-grifo-perdido ul { margin: 0 0 .4rem; padding-left: 1.1rem; }
 .tpc-grifo-perdido__x { min-height: 36px; padding: 0 .9rem; border-radius: 8px; border: 1px solid var(--tpi-linha, #dfe6dc); background: #fff; color: var(--tpi-verde, #2c5748); font: inherit; font-weight: 600; cursor: pointer; }
+/* 30/12/2026: no caderno a barra mostra "Nota", "Card" e "Remover" escritos até 400 px (no app o tema abre num iframe
+   de ~700 px e a barra ficava só com ícones, e o ✍ sozinho não dizia que ali se anota). */
+@media (max-width: 760px) { .tpl-gbar.tpl-gbar--cad button span { display: inline; } .tpl-gbar.tpl-gbar--cad button { min-width: 40px; padding: 0 8px; } }
+@media (max-width: 520px) { .tpl-gbar.tpl-gbar--cad .tpl-gbar__rot { display: none; } .tpl-gbar.tpl-gbar--cad button[data-a] { padding: 0 6px; } .tpl-gbar.tpl-gbar--cad .tpl-gbar__cor { min-width: 36px; } }
+@media (max-width: 360px) { .tpl-gbar.tpl-gbar--cad button span { display: none; } }
