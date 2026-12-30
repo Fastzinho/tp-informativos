@@ -32,7 +32,9 @@ Antes da 0.7.21, o site se atualizava pelo próprio WordPress (`includes/atualiz
 
 ## Jurisprudência em Teses comentada (30/12/2026)
 
-`/informativos/stj/jurisprudencia-em-teses/<tema>/`: uma página por tema (séries do STJ juntas, cada edição numa seção), montada de `teses/<tema>.json` por `includes/teses.php` (post type `tese_jt`, sincronizado como as leis novas). Nasce fora do Google (`indexar`); bloco nos cadernos, selo nos julgados e ponte no hub do STJ só para tema indexável. Regras e passo a passo: `teses/LEIA-ME.md`. Substitui, na prática, o modelo `teses_hub`/`teses` abaixo, que nunca teve página publicada.
+`/informativos/stj/jurisprudencia-em-teses/<tema>/`: uma página por tema (séries do STJ juntas, cada edição numa seção), montada de `teses/<tema>.json` por `includes/teses.php` (post type `tese_jt`, sincronizado como as leis novas). Nasce fora do Google (`indexar`); bloco nos cadernos, selo nos julgados e ponte no hub do STJ só para tema indexável. Regras e passo a passo: `teses/LEIA-ME.md`.
+
+No ar no Google desde o lote 1 (30/12/2026): Interrogatório, Princípio da insignificância e Busca pessoal e domiciliar; com 3 temas indexáveis o hub entra no Google e liga o bloco em `/informativos/` (`tpt_bloco_hub_informativos`) e no hub do STJ. Para o app: `GET /wp-json/tp/v1/teses-indice` (chave `stj-jt-EEE-TT`, a mesma da coleta, → URL `#tese-E-T`, só tema indexável) e `?tp_embed=1&t=E-T` mostra só aquela tese, sem cabeçalho, fora do Google. O menu "Informativos" virou "Jurisprudência" (Visão geral, STJ, STF, Jurisprudência em Teses), sem hub novo. Substitui, na prática, o modelo `teses_hub`/`teses` abaixo, que nunca teve página publicada.
 
 ## Cobertura retroativa (0.7)
 

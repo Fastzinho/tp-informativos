@@ -38,7 +38,7 @@ Um arquivo por tema: `teses/<slug>.json`. O slug é o assunto, sem número de ed
 
 ## 4. Passo a passo de um tema
 1. Baixar a página oficial de cada edição: `curl -s "https://scon.stj.jus.br/SCON/jt/doc.jsp?livre=%27<N>%27+INPATH%28TIT%29" -o <N>.html` (o SCON responde do ambiente; ver memória da coleta oficial).
-2. Esqueleto sem IA: `python3 -I /mnt/project-files/juris/teses-comentadas/extrair.py <N>.html > <N>.json` (texto oficial, dispositivos, acórdãos e informativos de cada tese).
+2. Esqueleto sem IA: `python3 -I /mnt/project-files/juris/teses-comentadas/extrair.py <N>.html > <N>.json` (texto oficial, dispositivos, acórdãos e informativos de cada tese). O script ignora a "Edição Extraordinária" do Informativo (numeração própria, não é o periódico) e número impossível digitado pelo STJ, e lê os dois formatos de acórdão ("Rel. Min." das edições novas e "Rel. Ministro" das antigas): confira que nenhum acórdão saiu sem relator.
 3. Conferir a atualidade (regra 3) e escrever `contexto`, `comentario`, `pegadinha`, `alerta`, `memorizar` e `cadernos`.
 4. `python3 -I ferramentas/teses/confere.py` (também roda no check `conferir` do PR).
 5. Tema com várias edições: todas no mesmo arquivo, na ordem da série.

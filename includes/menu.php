@@ -35,10 +35,13 @@ function tpi_menu_itens() {
 		) ),
 		// 27/12/2026 (pedido do Jonatan): "Informativos" vira seletor com os hubs de tribunal, que miram "informativo stj"
 		// e "informativo stf" e só tinham link no rodapé e no corpo das páginas. As URLs são as mesmas (nada de página nova).
-		array( '/informativos/', 'Informativos', 2, array(
-			array( '/informativos/', 'Todos os informativos' ),
+		// 30/12/2026 (OK do Jonatan): o seletor vira "Jurisprudência", porque o Jurisprudência em Teses não é informativo, e abre
+		// com "Visão geral" (/informativos/, que ganhou o bloco das Teses). Sem hub novo: os endereços não mudam.
+		array( '/informativos/', 'Jurisprudência', 2, array(
+			array( '/informativos/', 'Visão geral' ),
 			array( '/informativos/stj/', 'Informativo STJ' ),
 			array( '/informativos/stf/', 'Informativo STF' ),
+			array( '/informativos/stj/jurisprudencia-em-teses/', 'Jurisprudência em Teses' ),
 		) ),
 		array( '/cadernos/', 'Cadernos', 2 ),
 		// 0.7x (21/12/2026, pedido do Jonatan): "Lei seca" vira seletor expansível com as Novidades legislativas.
