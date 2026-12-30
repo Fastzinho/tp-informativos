@@ -192,6 +192,9 @@ Julgado do `juris` sem `url` ganha "Ver julgado comentado" quando o número do p
 ## Julgados recentes no tema (0.49.0)
 O tema mostra "Julgados recentes" com até 5 julgados comentados (mais novos primeiro) cujo conteúdo traz `[tp_caderno tema="<disciplina>#<tema>"]` apontando para ele (`tpc_julgados_recentes()`). Nada a preencher no caderno: o vínculo nasce no julgado (campo `caderno` do conceito no render.py). Âncora = título do julgado; rótulo = tribunal e número do informativo.
 
+## Jurisprudência em Teses no tema (30/12/2026)
+O tema listado no campo `cadernos` de um `teses/<tema>.json` mostra, logo abaixo de "Julgados recentes", o bloco "Jurisprudência em Teses" com link para as teses do STJ comentadas (`tpt_bloco_caderno()`, em `includes/teses.php`). Nada a preencher no caderno: o vínculo nasce no arquivo de teses, e só aparece quando aquele tema de teses está liberado para o Google (`indexar`). Regras em `teses/LEIA-ME.md`.
+
 ## Grifo e anotação do aluno (pedido do Jonatan em 28/12/2026)
 O aluno com conta grifa (3 cores), sublinha e anota trechos do tema, no site e no tema aberto dentro do app, com a mesma barra da lei seca (`assets/tplg.js` + `tpi.js`, bloco `CAD`). Fica num registro por tema: `tp_records` kind `settings`, id `caderno-marcas:<id do post do tema>`, separado do "Marcar como lido".
 - O grifo guarda o trecho (`q`), o bloco e a posição. Revisar o texto não apaga nada: trecho que sumiu ou ficou ambíguo (curto e repetido) aparece no fim do tema como "trecho que mudou", até o aluno descartar. Por isso, ao reescrever, prefira mexer no que está errado a reescrever o parágrafo inteiro.

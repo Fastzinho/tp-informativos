@@ -1,0 +1,22 @@
+/* Jurisprudência em Teses comentada (includes/teses.php, 30/12/2026). Reaproveita tpl.css; aqui só o que é da tese. */
+.tpt-sumario ul { margin: .5rem 0 1.5rem; padding-left: 1.1rem; }
+.tpt-ficha { color: var(--tpi-suave, #666); font-size: .9rem; margin: .25rem 0 1rem; }
+.tpt-tese { margin: 1.75rem 0; padding-top: 1.25rem; border-top: 1px solid var(--tp-borda, #e3e3e3); scroll-margin-top: 5rem; }
+.tpt-tese h3 { margin: 0 0 .6rem; font-size: 1.1rem; }
+.tpt-tag { display: inline-block; margin-left: .4rem; padding: .1rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 600; background: var(--tpi-nevoa, #f1f5f2); color: var(--tpi-suave, #555); vertical-align: middle; }
+.tpt-oficial { margin: 0 0 .75rem; padding: .75rem 1rem; border-left: 4px solid var(--tpi-verde, #2f6b4f); background: var(--tp-fundo-suave, #f7f7f9); border-radius: 0 8px 8px 0; }
+.tpt-oficial p { margin: 0; font-style: normal; }
+.tpt-oficial footer { margin-top: .35rem; font-size: .8rem; color: var(--tpi-suave, #666); }
+.tpt-situacao { margin: 0 0 .75rem; font-size: .9rem; }
+.tpt-chip { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-weight: 700; font-size: .8rem; background: #e3f1e8; color: #1f5a3c; }
+.tpi-situacao--superada .tpt-chip { background: #fbe4e2; color: #8a2017; }
+.tpi-situacao--revista .tpt-chip, .tpi-situacao--em_discussao .tpt-chip { background: #fff2d6; color: #7a5300; }
+.tpt-alerta { color: #7a5300; }
+.tpt-comentario p { margin: 0 0 .75rem; }
+.tpt-ref { font-size: .9rem; }
+.tpt-ref span { font-weight: 600; }
+.tpt-acordaos summary { cursor: pointer; font-size: .9rem; color: var(--tpi-suave, #555); }
+.tpt-acordaos ul { font-size: .88rem; margin: .5rem 0 0; }
+.tpt-lista { list-style: none; padding: 0; }
+.tpt-lista li { padding: .55rem 0; border-bottom: 1px solid var(--tp-borda, #eee); }
+.tpt-lista .tpt-ficha { display: inline; margin-left: .35rem; }
