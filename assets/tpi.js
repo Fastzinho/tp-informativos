@@ -86,12 +86,15 @@
      aqui ela ganha o mesmo conteúdo que o PHP imprimia antes (tpc_botao_lido). */
   function montaLido(box) {
     if (!box.hasAttribute('data-tpi-montar') || box.querySelector('.tpi-lido__botao')) return;
-    var fim = box.classList.contains('tpc-lido--fim');
+    /* 30/12/2026: caixa do fim sem o estilo do topo (Novidades legislativas) ganha a pergunta "Terminou a leitura?" e, como
+       a do fim do caderno, não repete o aviso para leitor de tela (o do topo já anuncia). */
+    var fim = box.classList.contains('tpc-lido--fim') || !box.classList.contains('tpi-lido--topo');
     var t = box.getAttribute('data-tpi-titulo') || '';
     var k = t.indexOf(': ');
     var tema = k > -1 ? t.slice(k + 2) : t;
     var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-    box.innerHTML = '<p class="tpi-lido__estado tpi-sr"' + (fim ? ' aria-hidden="true"' : ' role="status"') + '></p>'
+    box.innerHTML = (box.classList.contains('tpi-lido--topo') ? '' : '<p class="tpi-lido__pergunta">Terminou a leitura?</p>')
+      + '<p class="tpi-lido__estado tpi-sr"' + (fim ? ' aria-hidden="true"' : ' role="status"') + '></p>'
       + '<button type="button" class="tpi-lido__botao" aria-pressed="false" aria-label="Marcar ' + esc(tema) + ' como lido" title="Marcar como lido">'
       + ICONE_UM + ICONE_DOIS + '<span class="tpi-lido__acao" aria-hidden="true">Marcar como lido</span></button>'
       + '<p class="tpi-lido__erro" role="status"></p>'
