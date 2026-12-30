@@ -18,6 +18,11 @@
  * - 0.54.1 (Jonatan achou feio a linha única em negrito sublinhado): colunas com título pequeno, links em peso normal
  *   sem sublinhado (sublinhado no hover/foco), marca e frase à esquerda, institucional numa linha discreta embaixo.
  *   A frase do banco passa de "Plano de estudo" para "Plataforma de estudos" (posicionamento da home desde 12/11).
+ * - Selo (pedido do Jonatan em 30/12/2026): selo "Verificada por Reclame AQUI" (RA Verificada, plano Iniciante, verificação
+ *   mensal) na coluna da marca. O código é o oficial do painel do Reclame Aqui, modelo horizontal_1 (142 x 52), sem
+ *   alteração (os termos de uso do selo proíbem mudar o código). O script (~13 KB, S3 do Reclame Aqui) monta o selo
+ *   dentro do div; o espaço fica reservado no CSS para não empurrar o rodapé (CLS). Se a verificação mensal cair, o
+ *   próprio script deixa de mostrar o selo; nesse caso, tirar daqui.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -50,6 +55,11 @@ function tpi_rodape_institucional() {
 	);
 }
 
+/* Código oficial do selo RA Verificada, copiado do painel (Compartilhar selo > Para site em HTML > Modelo 4). Não alterar. */
+function tpi_rodape_selo_ra() {
+	return '<div class="tpi-rod-selo"><div id="ra-verified-seal"><script type="text/javascript" id="ra-embed-verified-seal" src="https://s3.amazonaws.com/raichu-beta/ra-verified/bundle.js" data-id="RmJFenNUVW5sYkhIUkIzcDp0Y2hhdS1wb2JyZXph" data-target="ra-verified-seal" data-model="horizontal_1"></script></div></div>';
+}
+
 function tpi_rodape_lista( $itens ) {
 	$h = '';
 	foreach ( $itens as $i ) {
@@ -66,6 +76,7 @@ function tpi_rodape_html() {
 		$cols .= '<div class="tpi-rod-col"><h2 id="' . $id . '">' . esc_html( $titulo ) . '</h2><ul aria-labelledby="' . $id . '">' . tpi_rodape_lista( $itens ) . '</ul></div>';
 	}
 	return '<nav class="tpi-rodape" aria-label="Rodapé" data-tpi="1">' . $cols . '</nav>'
+		. tpi_rodape_selo_ra()
 		. '<ul class="tpi-rod-inst" aria-label="Institucional">' . tpi_rodape_lista( tpi_rodape_institucional() ) . '</ul>'
 		. tpi_rodape_css();
 }
@@ -74,13 +85,14 @@ function tpi_rodape_css() {
 	$g = 'footer.wp-block-template-part .alignwide:has(>.tpi-rodape)';
 	return '<style>'
 		// Sem :has (navegador antigo): o grupo segue flex com quebra e o nav e a linha institucional ocupam a linha toda.
-		. '.tpi-rodape,.tpi-rod-inst{flex-basis:100%}'
+		. '.tpi-rodape,.tpi-rod-inst,.tpi-rod-selo{flex-basis:100%}'
+		. '.tpi-rod-selo{order:4;min-height:52px;margin-top:12px}'
 		. '.tpi-rodape{order:3;display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:24px 56px;font-family:Manrope,system-ui,sans-serif}'
 		. '.tpi-rod-col h2{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#263c35}'
 		. '.tpi-rodape ul,.tpi-rod-inst{margin:0;padding:0;list-style:none}'
 		. '.tpi-rodape li a{display:inline-flex;align-items:center;min-height:32px;font-size:15px;font-weight:400;color:#4c5d55;text-decoration:none}'
 		. '.tpi-rodape li a:hover,.tpi-rod-inst a:hover{color:#2c5748;text-decoration:underline;text-underline-offset:3px}'
-		. '.tpi-rod-inst{order:4;display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px!important;padding-top:16px!important;border-top:1px solid #e2e8e1;font-size:13px}'
+		. '.tpi-rod-inst{order:5;display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px!important;padding-top:16px!important;border-top:1px solid #e2e8e1;font-size:13px}'
 		. '.tpi-rod-inst a{display:inline-flex;align-items:center;min-height:32px;color:#5f6b65;text-decoration:none}'
 		. '.tpi-rodape a:focus-visible,.tpi-rod-inst a:focus-visible{outline:3px solid #b9955b;outline-offset:2px;border-radius:4px}'
 		. '.tpi-rod-marca{display:block;margin-bottom:6px;font-size:18px;font-weight:800;color:#263c35}'
@@ -89,8 +101,9 @@ function tpi_rodape_css() {
 		. $g . '>p:not(.tp-social){grid-column:1;grid-row:1;margin:0;max-width:340px;color:#5f6b65}'
 		. $g . '>.tp-social{grid-column:1;grid-row:2}'
 		. $g . '>.tpi-rodape{grid-column:2;grid-row:1/span 2;justify-content:end}'
-		. $g . '>.tpi-rod-inst{grid-column:1/-1;grid-row:3}'
-		. '@media (max-width:900px){' . $g . '{grid-template-columns:1fr;gap:8px}' . $g . '>.tpi-rodape{grid-column:1;grid-row:3;justify-content:start;margin-top:16px}' . $g . '>.tpi-rod-inst{grid-column:1;grid-row:4}}'
+		. $g . '>.tpi-rod-selo{grid-column:1;grid-row:3}'
+		. $g . '>.tpi-rod-inst{grid-column:1/-1;grid-row:4}'
+		. '@media (max-width:900px){' . $g . '{grid-template-columns:1fr;gap:8px}' . $g . '>.tpi-rodape{grid-column:1;grid-row:3;justify-content:start;margin-top:16px}' . $g . '>.tpi-rod-selo{grid-column:1;grid-row:4}' . $g . '>.tpi-rod-inst{grid-column:1;grid-row:5}}'
 		. '@media (max-width:600px){.tpi-rodape{grid-template-columns:1fr 1fr;gap:20px 24px}.tpi-rod-col:last-child{grid-column:1/-1}.tpi-rodape li a,.tpi-rod-inst a{min-height:44px}}'
 		. '</style>';
 }
