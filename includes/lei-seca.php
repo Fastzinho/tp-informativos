@@ -10,6 +10,9 @@
  *   "revisao_pendente" (a lei mudou depois do comentário) não é publicado.
  * - Google (política de scaled content): o artigo só vai ao índice e ao sitemap com 4 ou mais questões no app
  *   (tpl_min_questoes); os demais ficam no ar com noindex,follow e funcionam no painel do app.
+ *   30/12/2026 (Jonatan, cartão): também vai ao Google, nas leis liberadas em tpl_leis_regua_qualidade(), o artigo
+ *   com comentário no formato novo (bloco "secao"), revisado e com tpl_min_palavras() palavras ou mais, mesmo com
+ *   menos questões (o GSC mostrou que o número de questões não prevê impressão). Lote 1: CF, CPC e CC.
  * - 0.36.0 (Jonatan, 01/12/2026): formato do caderno. /lei-seca/ é vitrine (busca de artigo em todas as leis e cards);
  *   a página da lei traz a lei inteira (lei-seca/texto/<lei>.json, gerado do app) com sumário e busca do caderno e um
  *   card por artigo. As páginas por Título (0.34) saíram e redirecionam para a âncora. A página da lei vai ao Google só
@@ -28,6 +31,66 @@ define( 'TPL_DIR', dirname( __DIR__ ) . '/lei-seca' );
 
 function tpl_min_questoes() {
 	return (int) apply_filters( 'tpl_min_questoes', 4 );
+}
+/* 30/12/2026: régua de qualidade (lote 1). O CP fica de fora até a medição de ~27/01/2027 (lote 2). */
+function tpl_leis_regua_qualidade() {
+	return (array) apply_filters( 'tpl_leis_regua_qualidade', array( 'constituicao-federal', 'codigo-de-processo-civil', 'codigo-civil' ) );
+}
+function tpl_min_palavras() {
+	return (int) apply_filters( 'tpl_min_palavras', 250 );
+}
+/* Palavras do comentário, contadas como o texto_blocos() + palavras() do ferramentas/lei-seca/confere.py. */
+function tpl_palavras_comentario( $a ) {
+	$out = array();
+	foreach ( (array) ( $a['blocos'] ?? array() ) as $b ) {
+		$out[] = (string) ( $b['titulo'] ?? '' );
+		$out[] = (string) ( $b['texto'] ?? '' );
+		foreach ( (array) ( $b['linhas'] ?? array() ) as $l ) {
+			foreach ( (array) $l as $c ) {
+				$out[] = (string) $c;
+			}
+		}
+		foreach ( (array) ( $b['colunas'] ?? array() ) as $c ) {
+			$out[] = (string) $c;
+		}
+		foreach ( (array) ( $b['itens'] ?? array() ) as $i ) {
+			$out[] = is_array( $i ) ? (string) ( $i['texto'] ?? '' ) : '';
+		}
+		foreach ( (array) ( $b['partes'] ?? array() ) as $pt ) {
+			if ( is_array( $pt ) ) {
+				$out[] = (string) ( $pt['titulo'] ?? '' );
+				foreach ( (array) ( $pt['colunas'] ?? array() ) as $c ) {
+					$out[] = (string) $c;
+				}
+				foreach ( (array) ( $pt['linhas'] ?? array() ) as $l ) {
+					foreach ( (array) $l as $c ) {
+						$out[] = (string) $c;
+					}
+				}
+			} else {
+				$out[] = (string) $pt;
+			}
+		}
+		$out[] = (string) ( $b['enunciado'] ?? '' );
+		$out[] = (string) ( $b['explicacao'] ?? '' );
+		foreach ( (array) ( $b['alternativas'] ?? array() ) as $c ) {
+			$out[] = (string) $c;
+		}
+	}
+	return (int) preg_match_all( '/\w+/u', implode( ' ', $out ) );
+}
+function tpl_passa_regua_qualidade( $d, $lei ) {
+	if ( ! in_array( (string) ( $lei['slug'] ?? '' ), tpl_leis_regua_qualidade(), true ) ) {
+		return false;
+	}
+	$novo = false;
+	foreach ( (array) ( $d['blocos'] ?? array() ) as $b ) {
+		if ( 'secao' === ( $b['tipo'] ?? '' ) ) {
+			$novo = true;
+			break;
+		}
+	}
+	return $novo && preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $d['revisado_em'] ?? '' ) ) && tpl_palavras_comentario( $d ) >= tpl_min_palavras();
 }
 
 /* ---------------------------------------------------------------------------
@@ -126,7 +189,7 @@ function tpl_indexavel( $id ) {
 	if ( ( isset( $d['indexar'] ) && false === $d['indexar'] ) || ( isset( $lei['indexar'] ) && false === $lei['indexar'] ) ) {
 		return false;
 	}
-	return (int) ( $d['questoes'] ?? 0 ) >= tpl_min_questoes();
+	return (int) ( $d['questoes'] ?? 0 ) >= tpl_min_questoes() || ( ! tpl_eh_comentada( $id ) && tpl_passa_regua_qualidade( $d, $lei ) );
 }
 
 /* ---------------------------------------------------------------------------
@@ -396,7 +459,7 @@ add_filter( 'rank_math/sitemap/entry', function ( $url, $tipo, $obj ) {
  * A lista é guardada por assinatura da sincronização (muda quando um JSON da lei seca muda) e por um dia.
  */
 function tpl_ids_fora_do_sitemap() {
-	$chave = 'tpl_sitemap_fora_' . md5( (string) get_option( 'tpl_sync_assinatura' ) );
+	$chave = 'tpl_sitemap_fora_' . md5( (string) get_option( 'tpl_sync_assinatura' ) . TPI_VERSION );
 	$ids   = get_transient( $chave );
 	if ( is_array( $ids ) ) {
 		return $ids;
