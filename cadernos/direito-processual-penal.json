@@ -16404,7 +16404,7 @@
    "detalhes": [
     "O voto vencido define o limite dos embargos infringentes: se o vencido só reduzia a pena, os embargos não podem pedir absolvição.",
     "No juizado especial criminal, os embargos de declaração têm prazo de 5 dias e interrompem o prazo para outros recursos (Lei 9.099/1995, art. 83).",
-    "No habeas corpus, a regra do empate também favorece o paciente (art. 664, parágrafo único).",
+    "No habeas corpus vale a mesma regra do empate a favor do imputado (art. 615, § 1º); o parágrafo único do art. 664, que a repetia, foi revogado pela Lei 15.605/2026.",
     "Os recursos de habeas corpus são julgados na primeira sessão após a designação do relator (art. 612).",
     "Se algum prazo dos arts. 610 e 613 não puder ser cumprido, os motivos da demora são declarados nos autos (art. 614)."
    ],
@@ -16449,6 +16449,13 @@
     "recursos-no-processo-penal",
     "apelacao-criminal",
     "recursos-especial-extraordinario-e-carta-testemunhavel"
+   ],
+   "mudancas": [
+    {
+     "em": "2026-12-30",
+     "tipo": "lei",
+     "nota": "Lei 15.605/2026 revogou o parágrafo único do art. 664 do CPP; o empate no HC segue o art. 615, § 1º."
+    }
    ]
   },
   {
@@ -17040,7 +17047,8 @@
     "salvo-conduto",
     "empate a favor do paciente",
     "HC substitutivo de recurso",
-    "mandado de segurança em matéria penal"
+    "mandado de segurança em matéria penal",
+    "sustentação oral no HC"
    ],
    "palavras": [
     "habeas corpus",
@@ -17169,7 +17177,7 @@
       "<strong>Arts. 647 a 648.</strong> Cabimento, salvo punição disciplinar; habeas corpus de ofício, individual ou coletivo (Lei 14.836/2024); as sete hipóteses de coação ilegal.",
       "<strong>Arts. 649 a 653.</strong> Ordem expedida seja qual for a coatora; competência originária e cessação da competência do juiz diante de autoridade de igual ou superior jurisdição; a concessão não encerra o processo; nulidade leva à renovação; custas para a autoridade de má-fé.",
       "<strong>Arts. 654 a 660.</strong> Legitimidade universal e requisitos da petição; concessão de ofício; multa a quem embaraça a ordem; apresentação do preso; pedido prejudicado se cessou a coação; decisão em 24 horas, soltura, salvo-conduto.",
-      "<strong>Arts. 661 a 667.</strong> Habeas corpus no tribunal: informações da autoridade, indeferimento liminar pelo colegiado, julgamento na primeira sessão, empate a favor do paciente, expedição da ordem."
+      "<strong>Arts. 661 a 667.</strong> Habeas corpus no tribunal: informações da autoridade, indeferimento liminar pelo colegiado, julgamento na primeira sessão (art. 664), expedição da ordem. Desde a Lei 15.605/2026, o impetrante que pedir na impetração é intimado da data do julgamento e tem a sustentação oral assegurada (art. 664, § 1º); cabe sustentação oral também no agravo interno contra a decisão monocrática que extingue o HC ou lhe nega seguimento, mesmo que o relator tenha examinado a concessão de ofício (§ 2º); aplica-se a esses julgamentos o art. 937 do CPC (§ 3º). O empate segue a regra geral do art. 615, § 1º: prevalece a decisão mais favorável ao imputado."
      ],
      "literalidades": [
       {
@@ -17254,13 +17262,22 @@
        "porque": "No HC preventivo, concede-se salvo-conduto (art. 660, § 4º)."
       },
       {
-       "trecho": "Havendo empate, se o presidente não tiver tomado parte na votação, proferirá voto de desempate; no caso contrário, prevalecerá a decisão mais favorável ao paciente.",
+       "trecho": "Se o impetrante o requerer na impetração, será intimado da data do julgamento do habeas corpus, no qual ser-lhe-á assegurada a sustentação oral.",
        "marcas": [
-        "mais favorável ao paciente"
+        "o requerer na impetração"
        ],
-       "afirmacao": "No julgamento de HC no tribunal, com o presidente votando, há empate. Prevalece a decisão mais favorável ao paciente.",
-       "gabarito": "C",
-       "porque": "É a regra do art. 664, parágrafo único, reforçada pelo art. 615, § 1º."
+       "afirmacao": "O advogado impetra habeas corpus no tribunal sem pedir para ser avisado da sessão. Mesmo assim, tem direito a ser intimado da data do julgamento para sustentar oralmente.",
+       "gabarito": "E",
+       "porque": "A intimação da data e a sustentação oral asseguradas dependem de requerimento feito na própria impetração (art. 664, § 1º, incluído pela Lei 15.605/2026)."
+      },
+      {
+       "trecho": "ainda que tenha sido analisada a hipótese do § 2º do art. 654 deste Código",
+       "marcas": [
+        "ainda que"
+       ],
+       "afirmacao": "O relator nega seguimento ao HC e afasta a concessão da ordem de ofício. No agravo interno contra essa decisão, não cabe sustentação oral.",
+       "gabarito": "E",
+       "porque": "Cabe sustentação oral no agravo interno contra a decisão monocrática que extingue o HC ou lhe nega seguimento, ainda que analisada a concessão de ofício (art. 664, § 2º)."
       }
      ],
      "conferido": {
@@ -17282,7 +17299,7 @@
       "Art. 661.": "85f5335ca1fc",
       "Art. 662.": "9900f9ab0dde",
       "Art. 663.": "033b9656f907",
-      "Art. 664.": "d3f4c14fd7c0",
+      "Art. 664.": "4709a2aa5005",
       "Art. 665.": "abd1260c9635",
       "Art. 666.": "94e4b2ebe02a",
       "Art. 667.": "ab34845b2bdf"
@@ -17321,7 +17338,8 @@
     "Habeas corpus coletivo: contra resolução estadual que torna inelegível para trabalho e estudo todo preso com qualquer falta nos últimos 12 meses, cabe HC coletivo da Defensoria diretamente no Tribunal de Justiça, com o Secretário de Estado como autoridade coatora (STF, HC 143.641) (FGV, Defensor DPE-RJ 2026).",
     "Mandado de segurança em matéria penal: cabe contra ato judicial que viole direito líquido e certo não amparado por habeas corpus, como a negativa de vista dos autos ao advogado. Se impetrado pelo MP contra decisão do juiz criminal, o réu deve ser citado como litisconsorte (Súmula 701 do STF).",
     "Se o paciente estiver preso, nenhum motivo escusa a sua apresentação, salvo grave enfermidade, não estar sob a guarda de quem se aponta como detentor ou não ter sido determinada a apresentação; o juiz pode ir ao local se ele estiver doente (art. 657).",
-    "Não cabe HC contra prisão administrativa de responsável por dinheiro público, salvo prova de quitação ou depósito, ou se a prisão exceder o prazo legal (art. 650, § 2º)."
+    "Não cabe HC contra prisão administrativa de responsável por dinheiro público, salvo prova de quitação ou depósito, ou se a prisão exceder o prazo legal (art. 650, § 2º).",
+    "Lei 15.605/2026 (DOU de 29/12/2026): sustentação oral no julgamento do habeas corpus, a pedido do impetrante feito na impetração, e no agravo interno contra decisão monocrática que extingue o HC ou lhe nega seguimento (art. 664, §§ 1º a 3º); revogado o parágrafo único do art. 664."
    ],
    "macetes": [
     {
@@ -17374,6 +17392,13 @@
     "inquerito-policial",
     "recurso-em-sentido-estrito",
     "habeas-corpus-e-habeas-data"
+   ],
+   "mudancas": [
+    {
+     "em": "2026-12-30",
+     "tipo": "lei",
+     "nota": "Lei 15.605/2026: sustentação oral no HC e no agravo interno contra decisão monocrática; revogado o parágrafo único do art. 664 do CPP."
+    }
    ]
   }
  ]
