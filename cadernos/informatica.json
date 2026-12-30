@@ -2784,7 +2784,9 @@
    "tax": [
     "info.seguranca-conceitos",
     "info.ferramentas-seguranca",
-    "info.backup"
+    "info.backup",
+    "info.triade-cid",
+    "info.seguranca-transmissao"
    ],
    "dispositivos": [],
    "conceitos": [
@@ -2851,7 +2853,14 @@
     "restauracao",
     "versionamento",
     "sincronizacao",
-    "imagem do sistema"
+    "imagem do sistema",
+    "triade cid",
+    "https",
+    "tls",
+    "criptografia em repouso",
+    "criptografia em transito",
+    "compartilhamento de arquivos",
+    "link publico"
    ],
    "resumo": "A segurança da informação protege três coisas, os <strong>pilares</strong>: <strong>confidencialidade</strong> (só quem pode lê), <strong>integridade</strong> (ninguém altera sem autorização) e <strong>disponibilidade</strong> (o sistema está no ar quando se precisa). Somam-se a <strong>autenticidade</strong>, que confirma quem é o autor, e o <strong>não repúdio</strong>, que impede o autor de negar o que fez. Um exemplo junta os três primeiros: se alguém lê o processo sigiloso, fere a confidencialidade; se troca um valor no sistema de pagamentos, fere a integridade; se derruba o portal do órgão, fere a disponibilidade. Contra essas ameaças, cada ferramenta tem um papel, e nenhuma resolve tudo sozinha: o <strong>firewall</strong> é o porteiro da rede e o <strong>antivírus</strong> revista os arquivos. Por fim, o <strong>backup</strong> é a cópia de segurança que permite voltar atrás quando o resto falha. A tabela mostra o que cada ferramenta faz e o que não faz.",
    "esquema": {
@@ -2932,6 +2941,46 @@
       "nome": "Imagem do sistema",
       "o_que_e": "Cópia do estado inteiro do Windows para recuperação.",
       "grupo": "Proteções"
+     },
+     {
+      "nome": "Confidencialidade",
+      "o_que_e": "Confidencialidade garante que a informação seja acessada só por quem tem autorização; é violada, por exemplo, quando um relatório sigiloso vaza.",
+      "grupo": "Tríade CID"
+     },
+     {
+      "nome": "Integridade",
+      "o_que_e": "Integridade garante que a informação não seja alterada de forma indevida ou acidental; é violada quando alguém modifica um valor numa planilha sem autorização.",
+      "grupo": "Tríade CID"
+     },
+     {
+      "nome": "Disponibilidade",
+      "o_que_e": "Disponibilidade garante que a informação e o sistema estejam acessíveis a quem tem direito, quando precisar; é violada quando um ataque de negação de serviço derruba o site.",
+      "grupo": "Tríade CID"
+     },
+     {
+      "nome": "Outros princípios",
+      "o_que_e": "Além da tríade, costuma-se citar a autenticidade (certeza da origem) e o não repúdio (o autor não pode negar a autoria).",
+      "grupo": "Tríade CID"
+     },
+     {
+      "nome": "HTTPS",
+      "o_que_e": "O HTTPS usa o protocolo TLS para cifrar a comunicação entre o navegador e o site, protegendo os dados em trânsito; o cadeado indica conexão cifrada, mas não garante que o site seja legítimo.",
+      "grupo": "Transmissão e armazenamento"
+     },
+     {
+      "nome": "Criptografia em repouso",
+      "o_que_e": "A criptografia em repouso protege os dados guardados em disco, pendrive ou nuvem, de modo que quem obtiver o dispositivo sem a chave não consiga ler o conteúdo.",
+      "grupo": "Transmissão e armazenamento"
+     },
+     {
+      "nome": "Compartilhamento",
+      "o_que_e": "Ao compartilhar arquivos na nuvem, deve-se dar acesso só às pessoas necessárias, com o menor nível de permissão, e evitar links públicos para informação sensível.",
+      "grupo": "Transmissão e armazenamento"
+     },
+     {
+      "nome": "Redes públicas",
+      "o_que_e": "Em redes Wi-Fi públicas, recomenda-se evitar acesso a sistemas sensíveis ou usar VPN, porque o tráfego pode ser interceptado.",
+      "grupo": "Transmissão e armazenamento"
      }
     ]
    },
@@ -3014,7 +3063,8 @@
    "base": "Itens de Informática da Cebraspe com gabarito definitivo",
    "tax": [
     "info.criptografia",
-    "info.autenticacao"
+    "info.autenticacao",
+    "info.metodos-autenticacao"
    ],
    "dispositivos": [],
    "conceitos": [
@@ -3072,7 +3122,11 @@
     "privilegio minimo",
     "captcha",
     "biometria",
-    "senha forte"
+    "senha forte",
+    "algo que voce sabe",
+    "algo que voce tem",
+    "algo que voce e",
+    "gerenciador de senhas"
    ],
    "resumo": "<strong>Criptografia</strong> é embaralhar a mensagem com uma <strong>chave</strong> para que só quem tem a chave certa consiga lê-la. Na <strong>simétrica</strong>, a mesma chave fecha e abre, como o cadeado de bicicleta com segredo que os dois amigos sabem. Na <strong>assimétrica</strong>, cada pessoa tem um par: a <strong>chave pública</strong>, que pode ser divulgada, e a <strong>chave privada</strong>, que só o dono guarda. O que uma chave do par fecha, só a outra abre. O <strong>hash</strong> é diferente: não esconde nada, só calcula uma impressão digital do arquivo, de tamanho fixo, que muda inteira se um único caractere mudar. Combinando hash e chave privada nasce a <strong>assinatura digital</strong>, e o <strong>certificado digital</strong> é o documento que diz de quem é cada chave pública. Do outro lado está a <strong>autenticação</strong>: provar ao sistema que você é você. A prova pode vir de algo que você <strong>sabe</strong> (senha), <strong>tem</strong> (celular, token) ou <strong>é</strong> (digital, rosto).",
    "esquema": {
@@ -3160,6 +3214,31 @@
       "o_que_e": "Cada usuário ou processo recebe apenas as permissões estritamente necessárias para executar suas tarefas, e não o conjunto inteiro.",
       "atencao": "O estagiário que só consulta processos não recebe permissão de excluir.",
       "grupo": "Autenticação"
+     },
+     {
+      "nome": "Fatores de autenticação",
+      "o_que_e": "Os fatores de autenticação são três: algo que você sabe (senha, PIN), algo que você tem (token, celular, cartão) e algo que você é (biometria, como digital e face).",
+      "grupo": "Autenticação"
+     },
+     {
+      "nome": "Autenticação multifator",
+      "o_que_e": "Autenticação multifator (MFA) combina fatores de categorias diferentes; senha mais PIN não é multifator, porque os dois são algo que você sabe.",
+      "grupo": "Autenticação"
+     },
+     {
+      "nome": "Senha forte",
+      "o_que_e": "Senha forte é longa, mistura tipos de caracteres, não usa dados pessoais e não se repete entre serviços; o gerenciador de senhas ajuda a manter senhas diferentes.",
+      "grupo": "Autenticação"
+     },
+     {
+      "nome": "Biometria",
+      "o_que_e": "A biometria autentica por característica física ou comportamental; é cômoda e difícil de compartilhar, mas não pode ser trocada se for comprometida, como uma senha.",
+      "grupo": "Autenticação"
+     },
+     {
+      "nome": "Autenticação e autorização",
+      "o_que_e": "Autenticação confirma quem é o usuário; autorização define o que ele pode fazer depois de autenticado.",
+      "grupo": "Autenticação"
      }
     ]
    },
@@ -3239,7 +3318,10 @@
    "base": "Itens de Informática da Cebraspe com gabarito definitivo",
    "tax": [
     "info.ia-aprendizado-maquina",
-    "info.big-data"
+    "info.big-data",
+    "info.ia-aplicacoes",
+    "info.ia-limitacoes",
+    "info.ia-supervisao-humana"
    ],
    "dispositivos": [],
    "conceitos": [
@@ -3312,7 +3394,18 @@
     "mapreduce",
     "streaming",
     "lote",
-    "escalabilidade horizontal"
+    "escalabilidade horizontal",
+    "automacao",
+    "reconhecimento de padroes",
+    "previsao",
+    "apoio a decisao",
+    "vies algoritmico",
+    "falso positivo",
+    "falso negativo",
+    "qualidade dos dados",
+    "supervisao humana",
+    "humano no circuito",
+    "verificacao de fontes"
    ],
    "resumo": "<strong>Inteligência artificial</strong> é a área que faz sistemas executarem tarefas que exigiriam inteligência humana, como reconhecer um rosto ou resumir um texto. O <strong>aprendizado de máquina</strong> é a parte da IA em que o sistema aprende padrões a partir de exemplos, em vez de seguir só regras escritas à mão: em vez de listar todas as palavras de spam, mostram-se milhares de e-mails já marcados e o modelo aprende sozinho a separar. A <strong>IA generativa</strong> cria conteúdo novo; os <strong>LLMs</strong> (grandes modelos de linguagem) são redes neurais treinadas com muito texto para prever a próxima palavra, e assim escrevem respostas. Eles podem soar convincentes e estar errados, o que se chama <strong>alucinação</strong>. <strong>Big data</strong> é o volume de dados grande, rápido e variado demais para as ferramentas comuns, como os sensores de trânsito de uma cidade enviando leituras a cada segundo. A tabela separa os conceitos que mais se confundem.",
    "esquema": {
@@ -3420,6 +3513,66 @@
       "nome": "Lote e fluxo (streaming)",
       "o_que_e": "No lote, os dados são acumulados e processados de uma só vez, em horário predefinido, como à noite; no fluxo, são processados continuamente, à medida que chegam.",
       "grupo": "Big data"
+     },
+     {
+      "nome": "Automação",
+      "o_que_e": "Na automação, a IA executa tarefas repetitivas, como triagem de e-mails e extração de dados de documentos, liberando as pessoas para o trabalho de análise.",
+      "grupo": "IA nas organizações"
+     },
+     {
+      "nome": "Classificação",
+      "o_que_e": "Na classificação, o modelo atribui cada item a uma categoria, como separar mensagens de atendimento por assunto ou marcar transações como suspeitas ou normais.",
+      "grupo": "IA nas organizações"
+     },
+     {
+      "nome": "Reconhecimento de padrões",
+      "o_que_e": "No reconhecimento de padrões, a IA encontra regularidades em grandes volumes de dados, como comportamentos típicos de fraude ou imagens com determinado objeto.",
+      "grupo": "IA nas organizações"
+     },
+     {
+      "nome": "Previsão",
+      "o_que_e": "Na previsão, o modelo estima valores futuros a partir de dados históricos, como a demanda de atendimento do mês seguinte ou o consumo de material.",
+      "grupo": "IA nas organizações"
+     },
+     {
+      "nome": "Apoio à decisão",
+      "o_que_e": "No apoio à decisão, a IA oferece recomendações e análises, mas a decisão e a responsabilidade continuam com as pessoas.",
+      "grupo": "IA nas organizações"
+     },
+     {
+      "nome": "Alucinação",
+      "o_que_e": "Alucinação é a resposta de um modelo de linguagem que soa convincente, mas é falsa ou inventada, como citar lei, julgado ou referência que não existe.",
+      "grupo": "Limitações"
+     },
+     {
+      "nome": "Viés algorítmico",
+      "o_que_e": "Viés algorítmico é o tratamento sistematicamente injusto de um grupo, que costuma vir de dados de treinamento desequilibrados ou que refletem preconceitos do passado.",
+      "grupo": "Limitações"
+     },
+     {
+      "nome": "Erros de classificação",
+      "o_que_e": "Todo classificador erra: o falso positivo marca como suspeito o que é normal, e o falso negativo deixa passar o que era suspeito.",
+      "grupo": "Limitações"
+     },
+     {
+      "nome": "Qualidade dos dados",
+      "o_que_e": "O resultado da IA depende da qualidade dos dados: dados incompletos, desatualizados ou errados produzem modelos ruins, o que se resume na expressão \"entra lixo, sai lixo\".",
+      "grupo": "Limitações"
+     },
+     {
+      "nome": "Avaliação crítica",
+      "o_que_e": "O resultado de uma ferramenta de IA deve ser conferido antes do uso: verificar fatos, números e fontes, e checar se a resposta atende ao que foi pedido.",
+      "grupo": "Supervisão humana"
+     },
+     {
+      "nome": "Supervisão humana",
+      "o_que_e": "A supervisão humana é necessária sobretudo em decisões que afetam direitos de pessoas; a responsabilidade pelo ato continua sendo de quem o pratica, e não da ferramenta.",
+      "grupo": "Supervisão humana"
+     },
+     {
+      "nome": "Dados sigilosos",
+      "o_que_e": "Não se deve inserir em ferramentas de IA públicas dados pessoais ou informações sigilosas do órgão, porque o conteúdo pode ser armazenado ou usado fora do controle da organização.",
+      "grupo": "Supervisão humana"
      }
     ]
    },
@@ -3679,7 +3832,10 @@
    "tax": [
     "info.banco-dados",
     "info.sql",
-    "info.dados-estruturados"
+    "info.dados-estruturados",
+    "info.chaves-integridade",
+    "info.manipulacao-dados",
+    "info.nosql"
    ],
    "dispositivos": [],
    "conceitos": [
@@ -3756,7 +3912,13 @@
     "is null",
     "delete",
     "drop table",
-    "update"
+    "update",
+    "integridade de entidade",
+    "crud",
+    "insert",
+    "colunar",
+    "esquema flexivel",
+    "escalabilidade horizontal"
    ],
    "resumo": "Num <strong>banco de dados relacional</strong>, os dados ficam em <strong>tabelas</strong>, com linhas (cada servidor) e colunas (matrícula, nome, lotação). O <strong>SGBD</strong> é o programa que guarda e controla o banco, como PostgreSQL, MySQL, SQL Server e Oracle, e decide quem pode fazer o quê: ter conta não dá acesso a todas as funções. A <strong>chave primária</strong> é a coluna que identifica cada linha, como a matrícula; a <strong>chave estrangeira</strong> é a coluna que aponta para a chave de outra tabela, como o código do departamento na tabela de servidores. <strong>Normalizar</strong> é repartir os dados em tabelas para não repetir a mesma informação em vários lugares, o que evita erros na hora de atualizar. O <strong>SQL</strong> é a linguagem para consultar e alterar o banco; o esquema mostra o papel de cada cláusula. <strong>Dado estruturado</strong> é o que cabe em linhas e colunas com tipo definido, como essa tabela de servidores.",
    "esquema": {
@@ -3866,6 +4028,61 @@
       "o_que_e": "Bancos de esquema flexível, como os orientados a documentos, os de chave-valor e os de grafos, adequados a dados semiestruturados e não estruturados em grande volume.",
       "atencao": "O de grafos trata entidades como nós e relações como arestas: serve a redes de vínculos entre investigados, empresas e contas bancárias.",
       "grupo": "Tipos de dados"
+     },
+     {
+      "nome": "Chave primária",
+      "o_que_e": "A chave primária identifica de forma única cada registro de uma tabela; não pode se repetir nem ficar vazia (nula), regra chamada de integridade de entidade.",
+      "grupo": "Chaves e integridade"
+     },
+     {
+      "nome": "Chave estrangeira",
+      "o_que_e": "A chave estrangeira é o campo de uma tabela que referencia a chave primária de outra, criando o relacionamento entre elas; ela pode se repetir na tabela em que está.",
+      "grupo": "Chaves e integridade"
+     },
+     {
+      "nome": "Integridade referencial",
+      "o_que_e": "A integridade referencial impede que a chave estrangeira aponte para registro que não existe: o SGBD recusa incluir um pedido de cliente inexistente ou excluir um cliente que ainda tem pedidos, salvo regra de exclusão em cascata.",
+      "grupo": "Chaves e integridade"
+     },
+     {
+      "nome": "Chave composta",
+      "o_que_e": "Chave primária composta é a formada por mais de um campo, quando nenhum campo sozinho identifica o registro.",
+      "grupo": "Chaves e integridade"
+     },
+     {
+      "nome": "Operações CRUD",
+      "o_que_e": "As quatro operações básicas sobre dados formam a sigla CRUD: criar (inclusão), ler (consulta), atualizar e excluir; em SQL, correspondem a INSERT, SELECT, UPDATE e DELETE.",
+      "grupo": "CRUD"
+     },
+     {
+      "nome": "UPDATE e DELETE sem WHERE",
+      "o_que_e": "Os comandos UPDATE e DELETE sem a cláusula WHERE atingem todas as linhas da tabela, por isso a condição deve ser conferida antes de executar.",
+      "grupo": "CRUD"
+     },
+     {
+      "nome": "SELECT não altera",
+      "o_que_e": "O SELECT apenas consulta e devolve dados; ele não altera o conteúdo das tabelas.",
+      "grupo": "CRUD"
+     },
+     {
+      "nome": "Relacional e NoSQL",
+      "o_que_e": "O banco relacional guarda dados em tabelas com esquema fixo e usa SQL; os bancos não relacionais (NoSQL) usam outros modelos e têm esquema flexível, o que facilita dados variados e grandes volumes.",
+      "grupo": "NoSQL"
+     },
+     {
+      "nome": "Modelos NoSQL",
+      "o_que_e": "Os principais modelos NoSQL são chave-valor, documentos (como JSON), colunar (famílias de colunas) e grafos.",
+      "grupo": "NoSQL"
+     },
+     {
+      "nome": "Escalabilidade",
+      "o_que_e": "Bancos NoSQL costumam escalar horizontalmente, distribuindo os dados entre vários servidores; os relacionais tradicionais escalam sobretudo verticalmente, com servidor mais potente.",
+      "grupo": "NoSQL"
+     },
+     {
+      "nome": "Quando usar relacional",
+      "o_que_e": "O banco relacional continua indicado quando a consistência das transações é essencial, como em sistemas financeiros e contábeis, graças às propriedades ACID.",
+      "grupo": "NoSQL"
      }
     ]
    },

@@ -33,7 +33,11 @@
     "habilidade humana",
     "habilidade conceitual",
     "niveis organizacionais",
-    "mintzberg"
+    "mintzberg",
+    "eficiencia",
+    "eficacia",
+    "efetividade",
+    "plano de acao"
    ],
    "resumo": "Administrar é fazer uma organização alcançar seus objetivos com os recursos que tem. <strong>Henri Fayol</strong>, engenheiro francês do início do século XX, dividiu as operações da empresa em <strong>seis funções</strong>: técnica, comercial, financeira, de segurança, contábil e <strong>administrativa</strong>. A administrativa é a que coordena as outras cinco, e para Fayol administrar é <strong>prever, organizar, comandar, coordenar e controlar</strong>. Os <strong>neoclássicos</strong>, autores que retomaram Fayol a partir dos anos 1950, condensaram esses elementos no <strong>PODC</strong>: planejamento, organização, direção e controle, como mostra a tabela. As funções formam um <strong>ciclo contínuo</strong>: o controle mede o resultado, compara com o padrão, corrige e realimenta o planejamento. E são exercidas em todos os níveis da organização: institucional (estratégico), intermediário (tático) e operacional. <strong>Robert Katz</strong> descreveu as três <strong>habilidades</strong> do administrador. A <strong>técnica</strong> é lidar com métodos e ferramentas; a <strong>humana</strong>, com pessoas; a <strong>conceitual</strong>, com a organização como um todo e suas relações com o ambiente. Quanto mais alto o cargo, mais conceitual e menos técnica; a humana importa em todos os níveis.",
    "esquema": {
@@ -97,6 +101,31 @@
       "nome": "Papéis de Mintzberg",
       "o_que_e": "Dez papéis do administrador em três grupos: interpessoais (figura de proa, líder, ligação), informacionais (monitor, disseminador, porta-voz) e decisórios (empreendedor, solucionador de distúrbios, alocador de recursos, negociador).",
       "grupo": "Papéis do administrador"
+     },
+     {
+      "nome": "Eficiência",
+      "o_que_e": "Eficiência é fazer certo as coisas: usar bem os meios e recursos, com o menor custo e desperdício possível.",
+      "grupo": "Desempenho"
+     },
+     {
+      "nome": "Eficácia",
+      "o_que_e": "Eficácia é fazer as coisas certas: alcançar os objetivos e metas propostos, olhando para os resultados.",
+      "grupo": "Desempenho"
+     },
+     {
+      "nome": "Efetividade",
+      "o_que_e": "Efetividade é o impacto real do resultado na sociedade ou no problema que motivou a ação; no setor público, mede se a política mudou a realidade.",
+      "grupo": "Desempenho"
+     },
+     {
+      "nome": "Combinações",
+      "o_que_e": "Uma equipe pode ser eficiente sem ser eficaz (gasta pouco, mas não entrega a meta) ou eficaz sem ser eficiente (entrega a meta com desperdício); o ideal é ser as duas coisas.",
+      "grupo": "Desempenho"
+     },
+     {
+      "nome": "Plano de ação",
+      "o_que_e": "O plano de ação, típico do nível operacional, detalha para cada meta as tarefas, os responsáveis, os recursos e os prazos de execução.",
+      "grupo": "Desempenho"
      }
     ]
    },
@@ -145,6 +174,155 @@
    ]
   },
   {
+   "slug": "estrutura-organizacional-e-gestao-publica",
+   "titulo": "Estrutura organizacional e departamentalização; gestão pública e gestão privada",
+   "grupo": "Fundamentos da administração",
+   "base": "Chiavenato, Introdução à Teoria Geral da Administração; Maximiano, Teoria Geral da Administração; Constituição Federal, art. 37",
+   "tax": [
+    "administracao-geral.estrutura-organizacional",
+    "administracao-geral.gestao-publica-privada"
+   ],
+   "dispositivos": [],
+   "conceitos": [
+    "estrutura organizacional",
+    "departamentalização",
+    "estrutura matricial",
+    "centralização e descentralização",
+    "gestão pública e gestão privada"
+   ],
+   "palavras": [
+    "estrutura linear",
+    "estrutura funcional",
+    "linha staff",
+    "estrutura divisional",
+    "estrutura matricial",
+    "estrutura em rede",
+    "departamentalizacao funcional",
+    "por produto",
+    "por cliente",
+    "geografica",
+    "por processo",
+    "por projeto",
+    "amplitude de controle",
+    "centralizacao",
+    "descentralizacao",
+    "organizacao formal",
+    "organizacao informal",
+    "gestao publica",
+    "gestao privada",
+    "legalidade estrita",
+    "interesse publico"
+   ],
+   "resumo": "A <strong>estrutura organizacional</strong> diz como o trabalho é dividido, agrupado e coordenado. A <strong>departamentalização</strong> agrupa as atividades por um critério: <strong>função</strong> (finanças, pessoas), <strong>produto ou serviço</strong>, <strong>cliente</strong>, <strong>região</strong>, <strong>processo</strong> ou <strong>projeto</strong>. A estrutura <strong>linear</strong> tem cadeia única de comando; a <strong>linha-staff</strong> soma assessorias que aconselham sem mandar; a <strong>matricial</strong> cruza funções e projetos e dá ao empregado dois chefes. <strong>Centralizar</strong> concentra as decisões no topo; <strong>descentralizar</strong> leva as decisões para perto de onde o problema acontece, com mais agilidade e menos uniformidade. Na <strong>gestão pública</strong>, o fim é o interesse público e a regra é a <strong>legalidade estrita</strong>: o gestor só faz o que a lei autoriza. Na <strong>gestão privada</strong>, o fim é o resultado econômico, e vale fazer tudo o que a lei não proíbe.",
+   "esquema": {
+    "rotulo": "tipos de estrutura e gestão pública × privada",
+    "html": "<table><thead><tr><th>Estrutura</th><th>Traço</th><th>Ponto fraco</th></tr></thead><tbody><tr><td>Linear</td><td>cadeia única de comando</td><td>rígida, sobrecarrega o topo</td></tr><tr><td>Funcional</td><td>especialistas mandam na sua área</td><td>várias chefias para o mesmo subordinado</td></tr><tr><td>Linha-staff</td><td>assessoria que aconselha, sem comando</td><td>atrito entre linha e assessoria</td></tr><tr><td>Matricial</td><td>funções cruzadas com projetos; dupla subordinação</td><td>conflito entre os dois chefes</td></tr></tbody></table><table><thead><tr><th></th><th>Gestão pública</th><th>Gestão privada</th></tr></thead><tbody><tr><td>Fim</td><td>interesse público</td><td>resultado econômico</td></tr><tr><td>Regra</td><td>só o que a lei autoriza</td><td>tudo o que a lei não proíbe</td></tr><tr><td>Recursos</td><td>tributos e orçamento</td><td>receitas da atividade e capital</td></tr></tbody></table>"
+   },
+   "figuras": {
+    "titulo": "Cada figura, em uma linha",
+    "linhas": [
+     {
+      "nome": "Estrutura organizacional",
+      "o_que_e": "A estrutura organizacional é a forma como as atividades são divididas, agrupadas e coordenadas, com a definição de autoridade, responsabilidade e comunicação entre as unidades.",
+      "grupo": "Estrutura"
+     },
+     {
+      "nome": "Departamentalização",
+      "o_que_e": "Departamentalização é o agrupamento das atividades em unidades por um critério: funcional, por produto ou serviço, por cliente, geográfico, por processo ou por projeto.",
+      "grupo": "Estrutura"
+     },
+     {
+      "nome": "Por cliente",
+      "o_que_e": "Na departamentalização por cliente, as unidades se organizam conforme o público atendido, como pessoa física, pessoa jurídica e setor público.",
+      "grupo": "Estrutura"
+     },
+     {
+      "nome": "Por resultados",
+      "o_que_e": "A departamentalização por produto ou serviço agrupa as atividades pelos resultados que a organização entrega, e cada unidade responde por um produto ou serviço inteiro.",
+      "grupo": "Estrutura"
+     },
+     {
+      "nome": "Linear",
+      "o_que_e": "Na estrutura linear, cada subordinado tem um único chefe e a autoridade desce numa cadeia única de comando; é simples e clara, mas rígida e sobrecarrega o topo.",
+      "grupo": "Estrutura"
+     },
+     {
+      "nome": "Linha-staff",
+      "o_que_e": "Na estrutura linha-staff, os órgãos de linha têm o comando e os órgãos de staff (assessoria) aconselham e prestam serviços especializados, sem autoridade de comando sobre a linha.",
+      "grupo": "Estrutura"
+     },
+     {
+      "nome": "Matricial",
+      "o_que_e": "Na estrutura matricial, a estrutura funcional se cruza com a de projetos, e o empregado responde ao mesmo tempo ao gerente funcional e ao gerente do projeto (dupla subordinação).",
+      "grupo": "Estrutura"
+     },
+     {
+      "nome": "Amplitude de controle",
+      "o_que_e": "Amplitude de controle é o número de subordinados que um chefe supervisiona diretamente; amplitude maior gera estrutura mais achatada, com menos níveis hierárquicos.",
+      "grupo": "Estrutura"
+     },
+     {
+      "nome": "Descentralização",
+      "o_que_e": "Descentralizar é levar as decisões para níveis mais baixos e mais próximos do problema; ganha-se agilidade, motivação e adaptação local, mas perde-se uniformidade e controle.",
+      "grupo": "Estrutura"
+     },
+     {
+      "nome": "Organização formal e informal",
+      "o_que_e": "A organização formal é a planejada e registrada em organograma e normas; a informal nasce espontaneamente das relações pessoais entre os membros.",
+      "grupo": "Estrutura"
+     },
+     {
+      "nome": "Finalidade",
+      "o_que_e": "A gestão pública persegue o interesse público e o bem comum; a gestão privada persegue o resultado econômico e a continuidade do negócio.",
+      "grupo": "Gestão pública e privada"
+     },
+     {
+      "nome": "Legalidade",
+      "o_que_e": "Na gestão pública vale a legalidade estrita, e o gestor só pode fazer o que a lei autoriza; na gestão privada, vale fazer tudo o que a lei não proíbe.",
+      "grupo": "Gestão pública e privada"
+     },
+     {
+      "nome": "Pontos em comum",
+      "o_que_e": "Gestão pública e privada compartilham ferramentas, como planejamento, indicadores, gestão de processos e foco no usuário, mas a gestão pública não se reduz à lógica de negócios, porque responde também a valores como equidade, transparência e participação.",
+      "grupo": "Gestão pública e privada"
+     },
+     {
+      "nome": "Recursos e controle",
+      "o_que_e": "Na gestão pública, os recursos vêm de tributos e do orçamento e se sujeitam a controle interno, externo e social; na privada, vêm da atividade e do capital dos sócios.",
+      "grupo": "Gestão pública e privada"
+     }
+    ]
+   },
+   "lei": [],
+   "juris": [],
+   "macetes": [
+    {
+     "sigla": "MATRIZ = DOIS CHEFES",
+     "texto": "Na estrutura matricial, o empregado responde ao gerente funcional e ao gerente do projeto."
+    },
+    {
+     "sigla": "STAFF ACONSELHA, LINHA MANDA",
+     "texto": "A assessoria não tem autoridade de comando sobre a linha."
+    }
+   ],
+   "pegadinha": {
+    "afirmacao": "Na estrutura linha-staff, os órgãos de assessoria têm autoridade de comando sobre os órgãos de linha.",
+    "gabarito": "E",
+    "explicacao": "A assessoria aconselha e presta serviços especializados; o comando continua com a linha."
+   },
+   "pegadinhas": [
+    {
+     "errado": "Na gestão pública, como na privada, o gestor pode fazer tudo o que a lei não proíbe.",
+     "certo": "Na gestão pública vale a legalidade estrita: só o que a lei autoriza.",
+     "fonte": "Questão do app sobre gestão pública"
+    }
+   ],
+   "relacionados": [
+    "funcoes-da-administracao-e-habilidades-do-administrador",
+    "modelos-de-administracao-publica"
+   ]
+  },
+  {
    "slug": "planejamento-estrategico-tatico-e-operacional",
    "titulo": "Planejamento estratégico, tático e operacional; missão, visão, valores e SWOT",
    "grupo": "Fundamentos da administração",
@@ -171,7 +349,16 @@
     "swot",
     "fofa",
     "forcas fraquezas oportunidades ameacas",
-    "objetivos e metas"
+    "objetivos e metas",
+    "balanced scorecard",
+    "bsc",
+    "perspectivas",
+    "porter",
+    "estrategias genericas",
+    "cinco forcas",
+    "matriz bcg",
+    "ansoff",
+    "etapas do planejamento estrategico"
    ],
    "para_entender": [
     {
@@ -228,6 +415,46 @@
       "nome": "Objetivo e meta",
       "o_que_e": "Missão e visão ficam acima de objetivos e metas. \"Melhorar o atendimento\" é objetivo; \"espera de 15 minutos até dezembro\" é meta, e é a meta que permite ao controle comparar o obtido com o esperado.",
       "grupo": "Objetivos e metas"
+     },
+     {
+      "nome": "Etapas do planejamento estratégico",
+      "o_que_e": "O planejamento estratégico segue, em regra, estas etapas: definição de missão, visão e valores; diagnóstico interno e externo; formulação de objetivos e estratégias; implementação; e controle e avaliação.",
+      "grupo": "Administração estratégica"
+     },
+     {
+      "nome": "Balanced Scorecard",
+      "o_que_e": "O Balanced Scorecard (BSC), de Kaplan e Norton, traduz a estratégia em objetivos e indicadores equilibrados em quatro perspectivas: financeira, clientes, processos internos e aprendizado e crescimento.",
+      "grupo": "Administração estratégica"
+     },
+     {
+      "nome": "BSC no setor público",
+      "o_que_e": "No setor público, o BSC costuma pôr no topo a perspectiva da sociedade ou do cidadão (missão), e a perspectiva financeira passa a tratar da gestão dos recursos, não do lucro.",
+      "grupo": "Administração estratégica"
+     },
+     {
+      "nome": "Aprendizado e crescimento",
+      "o_que_e": "A perspectiva de aprendizado e crescimento é a base do BSC: trata das pessoas, dos sistemas e da cultura que sustentam a melhoria dos processos internos.",
+      "grupo": "Administração estratégica"
+     },
+     {
+      "nome": "Estratégias genéricas de Porter",
+      "o_que_e": "Porter descreve três estratégias genéricas: liderança em custo (produzir mais barato que os concorrentes), diferenciação (oferecer algo percebido como único) e enfoque (concentrar-se num segmento específico).",
+      "grupo": "Administração estratégica"
+     },
+     {
+      "nome": "Cinco forças de Porter",
+      "o_que_e": "As cinco forças de Porter que definem a competição num setor são: rivalidade entre concorrentes, ameaça de novos entrantes, ameaça de produtos substitutos, poder de negociação dos fornecedores e poder de negociação dos clientes.",
+      "grupo": "Administração estratégica"
+     },
+     {
+      "nome": "Matriz BCG",
+      "o_que_e": "A matriz BCG classifica produtos pela participação de mercado e pelo crescimento do mercado: estrela (alta e alto), vaca leiteira (alta participação em mercado de baixo crescimento), ponto de interrogação (baixa participação em mercado de alto crescimento) e abacaxi (baixa e baixo).",
+      "grupo": "Administração estratégica"
+     },
+     {
+      "nome": "Matriz de Ansoff",
+      "o_que_e": "A matriz de Ansoff combina produtos e mercados atuais ou novos: penetração de mercado (produto atual, mercado atual), desenvolvimento de mercado, desenvolvimento de produto e diversificação (produto novo em mercado novo).",
+      "grupo": "Administração estratégica"
      }
     ]
    },
@@ -1017,7 +1244,18 @@
     "recompensa",
     "legitimo",
     "competencia",
-    "referencia"
+    "referencia",
+    "inteligencia emocional",
+    "goleman",
+    "lideranca situacional",
+    "hersey e blanchard",
+    "fatores higienicos",
+    "fatores motivacionais",
+    "lider coach",
+    "continuo de tannenbaum",
+    "gestao por resultados",
+    "metas smart",
+    "apo"
    ],
    "resumo": "<strong>Motivação</strong> é o que leva a pessoa a agir e a manter o esforço. As teorias se dividem em dois grupos: as de <strong>conteúdo</strong> dizem o que motiva (Maslow, Herzberg, McClelland); as de <strong>processo</strong> explicam como a motivação acontece (Vroom, Adams). <strong>Maslow</strong> pôs as necessidades numa hierarquia: fisiológicas, segurança, sociais, estima e autorrealização; as duas primeiras são primárias, e a necessidade já satisfeita deixa de motivar. <strong>Herzberg</strong> separou dois grupos de fatores que não são extremos de uma régua: os <strong>higiênicos</strong>, de fora do trabalho em si (salário, benefícios, condições físicas, políticas, supervisão, colegas, segurança no cargo), só evitam a insatisfação; os <strong>motivacionais</strong>, do próprio trabalho (realização, reconhecimento, o trabalho em si, responsabilidade, crescimento), geram satisfação. <strong>Liderança</strong> é influenciar pessoas a buscar objetivos; o estilo certo depende do liderado, e o poder do líder pode vir do cargo ou da própria pessoa, como mostra o esquema.",
    "esquema": {
@@ -1090,6 +1328,46 @@
       "o_que_e": "Inspira a ir além do interesse próprio: influência idealizada (carisma), motivação inspiradora, estímulo intelectual e consideração individualizada (Bass).",
       "atencao": "Não é a troca de recompensa por desempenho.",
       "grupo": "Liderança"
+     },
+     {
+      "nome": "Inteligência emocional",
+      "o_que_e": "Inteligência emocional, na formulação de Goleman, é a capacidade de reconhecer e administrar as próprias emoções e as dos outros; seus componentes são autoconsciência, autocontrole, automotivação, empatia e habilidades sociais.",
+      "grupo": "Liderança e resultados"
+     },
+     {
+      "nome": "Liderança situacional",
+      "o_que_e": "Na liderança situacional de Hersey e Blanchard, o estilo depende da maturidade do liderado: determinar (pouca maturidade), persuadir, compartilhar e delegar (alta maturidade, com competência e motivação).",
+      "grupo": "Liderança e resultados"
+     },
+     {
+      "nome": "Herzberg",
+      "o_que_e": "Para Herzberg, fatores higiênicos (salário, condições de trabalho, chefia, políticas) evitam a insatisfação, mas não motivam; fatores motivacionais (realização, reconhecimento, o próprio trabalho, responsabilidade, crescimento) geram satisfação.",
+      "grupo": "Liderança e resultados"
+     },
+     {
+      "nome": "Maslow",
+      "o_que_e": "Na hierarquia de Maslow, as necessidades vão das fisiológicas às de segurança, sociais, de estima e de autorrealização; a necessidade satisfeita deixa de motivar e a do nível seguinte passa a dominar.",
+      "grupo": "Liderança e resultados"
+     },
+     {
+      "nome": "Líder coach",
+      "o_que_e": "O líder coach apoia a equipe, faz perguntas em vez de dar respostas prontas, ensina e desenvolve as pessoas para que ganhem autonomia.",
+      "grupo": "Liderança e resultados"
+     },
+     {
+      "nome": "Contínuo de Tannenbaum e Schmidt",
+      "o_que_e": "O contínuo de Tannenbaum e Schmidt mostra graus de influência entre o líder e o grupo, que vão do uso da autoridade pelo líder (ele decide e comunica) à liberdade do grupo (o grupo decide dentro de limites).",
+      "grupo": "Liderança e resultados"
+     },
+     {
+      "nome": "Gestão por resultados",
+      "o_que_e": "Na gestão por resultados, o desempenho é acompanhado por metas claras e indicadores; a meta bem escrita é específica, mensurável, alcançável, relevante e com prazo (SMART).",
+      "grupo": "Liderança e resultados"
+     },
+     {
+      "nome": "Administração por objetivos",
+      "o_que_e": "Na administração por objetivos (APO), proposta por Drucker, chefe e subordinado definem juntos os objetivos, que depois servem de base para avaliar o desempenho.",
+      "grupo": "Liderança e resultados"
      }
     ]
    },
@@ -1196,7 +1474,8 @@
     "leniencia",
     "severidade",
     "contraste",
-    "subjetividade"
+    "subjetividade",
+    "escala grafica"
    ],
    "resumo": "<strong>Avaliação de desempenho</strong> é a apreciação sistemática de como a pessoa trabalha no cargo e de quanto ela ainda pode crescer. Serve para dar retorno (feedback) ao servidor, apontar necessidades de capacitação e embasar decisões como promoção e lotação. Os métodos <strong>tradicionais</strong> medem traços e comportamentos com formulários: escalas gráficas, escolha forçada, incidentes críticos, pesquisa de campo e lista de verificação. Os <strong>modernos</strong> ampliam quem avalia ou mudam o foco para resultados: a avaliação <strong>360 graus</strong>, feita por todos os que interagem com o avaliado (superior, pares, subordinados, usuários do serviço e ele próprio); a <strong>autoavaliação</strong>; e a <strong>administração por objetivos</strong> (APO), proposta por Drucker, em que chefe e subordinado fixam os objetivos juntos e a avaliação mede o alcance. Como quem avalia é gente, há <strong>erros do avaliador</strong> típicos. Métodos e erros estão no esquema.",
    "esquema": {
@@ -1222,6 +1501,41 @@
       "nome": "Feedback",
       "o_que_e": "Retorno ao avaliado sobre o que vai bem e o que precisa melhorar.",
       "atencao": "Sem retorno, a avaliação perde a função de desenvolvimento."
+     },
+     {
+      "nome": "Escala gráfica",
+      "o_que_e": "Na escala gráfica, o avaliador marca, para cada fator (qualidade, produtividade, assiduidade), um grau numa escala que vai de insatisfatório a excelente; é o método mais simples e o mais sujeito a vieses.",
+      "grupo": "Métodos e erros"
+     },
+     {
+      "nome": "Escolha forçada",
+      "o_que_e": "Na escolha forçada, o avaliador escolhe, em blocos de frases, a que mais e a que menos descreve o avaliado, o que reduz a influência pessoal, mas dá pouco retorno ao avaliado.",
+      "grupo": "Métodos e erros"
+     },
+     {
+      "nome": "Incidentes críticos",
+      "o_que_e": "No método dos incidentes críticos, o avaliador registra fatos marcantes, positivos e negativos, do comportamento do avaliado ao longo do período.",
+      "grupo": "Métodos e erros"
+     },
+     {
+      "nome": "Avaliação 360 graus",
+      "o_que_e": "Na avaliação 360 graus, o avaliado recebe retorno de várias fontes ao seu redor: chefia, colegas, subordinados, clientes e a própria autoavaliação.",
+      "grupo": "Métodos e erros"
+     },
+     {
+      "nome": "Efeito halo",
+      "o_que_e": "Efeito halo é deixar que uma característica marcante do avaliado, boa ou ruim, contamine a nota de todos os outros fatores.",
+      "grupo": "Métodos e erros"
+     },
+     {
+      "nome": "Tendência central e leniência",
+      "o_que_e": "Tendência central é dar notas medianas a todos para não se comprometer; leniência é ser benevolente demais com todos.",
+      "grupo": "Métodos e erros"
+     },
+     {
+      "nome": "Recência",
+      "o_que_e": "O erro de recência é avaliar o período inteiro só pelos fatos mais recentes, esquecendo o que aconteceu antes.",
+      "grupo": "Métodos e erros"
      }
     ]
    },
@@ -1353,7 +1667,14 @@
     "resistencia",
     "inovacao",
     "diagnostico",
-    "swot"
+    "swot",
+    "janela de johari",
+    "networking",
+    "administracao do tempo",
+    "urgente e importante",
+    "comunicacao externa",
+    "estilos de conflito",
+    "thomas kilmann"
    ],
    "resumo": "<strong>Grupo</strong> e <strong>equipe</strong> não são a mesma coisa. No grupo, cada um responde pelo próprio trabalho e as pessoas só trocam informação; na equipe, há meta comum, habilidades que se completam e responsabilidade individual e coletiva, e o resultado do conjunto supera a soma das partes (sinergia positiva). A equipe se comunica o tempo todo, e <strong>comunicação</strong> é a transferência e a compreensão de uma mensagem: o emissor codifica a ideia, escolhe um canal, o receptor decodifica e devolve um retorno (feedback); tudo o que atrapalha no caminho é <strong>ruído</strong>. Onde há gente trabalhando junto há <strong>conflito</strong>, que nem sempre é ruim: a divergência sobre como organizar a pauta pode melhorar o trabalho. Para lidar com ele, Thomas descreve cinco estilos, que combinam o quanto a pessoa defende o próprio interesse (assertividade) e o quanto considera o do outro (cooperação), como mostra o esquema. Por fim, a <strong>mudança organizacional</strong> é a passagem de um estado para outro, na estrutura, na tecnologia, nos processos ou nas pessoas.",
    "esquema": {
@@ -1472,6 +1793,41 @@
       "o_que_e": "Identifica problemas e oportunidades a partir da coleta e da análise de dados sobre a organização.",
       "atencao": "Antecede a intervenção de mudança.",
       "grupo": "Mudança"
+     },
+     {
+      "nome": "Comunicação externa",
+      "o_que_e": "A comunicação externa é a que a organização mantém com o público, a imprensa, os usuários e outras instituições; a interna circula entre as pessoas e as unidades da própria organização.",
+      "grupo": "Comunicação e relacionamento"
+     },
+     {
+      "nome": "Janela de Johari",
+      "o_que_e": "A Janela de Johari divide o que se sabe de uma pessoa em quatro áreas: aberta (todos sabem), cega (os outros sabem, ela não), oculta (ela sabe e esconde) e desconhecida; o feedback reduz a área cega.",
+      "grupo": "Comunicação e relacionamento"
+     },
+     {
+      "nome": "Networking",
+      "o_que_e": "Networking é manter contato frequente com colegas, clientes e antigos parceiros, construindo uma rede de relacionamentos profissionais de apoio mútuo.",
+      "grupo": "Comunicação e relacionamento"
+     },
+     {
+      "nome": "Administração do tempo",
+      "o_que_e": "Na administração do tempo, a matriz de Eisenhower separa o urgente do importante: o importante e não urgente (planejamento, prevenção) é o que mais merece agenda, para não virar crise.",
+      "grupo": "Comunicação e relacionamento"
+     },
+     {
+      "nome": "Estilos de administração de conflitos",
+      "o_que_e": "Thomas e Kilmann descrevem cinco estilos de lidar com conflitos: competição (impor a própria posição), acomodação (ceder ao outro), evitação (adiar ou fugir), compromisso (cada lado cede parte) e colaboração (buscar solução que atenda plenamente aos dois).",
+      "grupo": "Conflitos"
+     },
+     {
+      "nome": "Quando colaborar",
+      "o_que_e": "A colaboração é o estilo mais adequado quando os interesses dos dois lados são importantes demais para serem sacrificados e há tempo para construir a solução conjunta.",
+      "grupo": "Conflitos"
+     },
+     {
+      "nome": "Quando evitar",
+      "o_que_e": "A evitação pode ser adequada quando o assunto é trivial ou quando os ânimos estão exaltados e convém esfriar a discussão antes de decidir.",
+      "grupo": "Conflitos"
      }
     ]
    },
