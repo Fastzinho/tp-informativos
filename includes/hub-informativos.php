@@ -44,6 +44,8 @@ function tpi_hub_guia_html() {
 	$h .= '<p>Os informativos de jurisprudência são boletins que o Superior Tribunal de Justiça e o Supremo Tribunal Federal publicam com o resumo das decisões mais relevantes de cada período: a tese firmada, o caso e o processo de origem. Os dois tribunais avisam que o informativo não é repositório oficial de jurisprudência, porque o que vale é o acórdão; mesmo assim, ele é a forma mais rápida de acompanhar o que mudou, e as bancas tiram dele boa parte das questões de jurisprudência.</p>';
 	$h .= '<p>O <a href="' . $u( '/informativos/stj/' ) . '">Informativo STJ comentado</a> reúne a interpretação da lei federal: Direito Penal e Processual Penal, Civil, Processo Civil, Administrativo, Tributário, Consumidor e outras matérias. O <a href="' . $u( '/informativos/stf/' ) . '">Informativo STF comentado</a> traz a palavra final sobre a Constituição, com as ações de controle de constitucionalidade e os temas de repercussão geral. Cada página de tribunal mostra a edição mais recente e todas as anteriores.' . $conta . '</p>';
 
+	$h .= function_exists( 'tpt_bloco_hub_informativos' ) ? tpt_bloco_hub_informativos() : '';
+
 	$h .= '<h2>O que cada julgado comentado traz</h2>';
 	$h .= '<ul>';
 	$h .= '<li><strong>A tese em uma frase</strong>, com o tribunal, o órgão julgador, o número do processo e a data, e o link para a fonte oficial.</li>';
