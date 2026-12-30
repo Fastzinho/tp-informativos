@@ -9,6 +9,2185 @@
  "especie": "Decreto-Lei",
  "descricao": "Lei de Introdução às Normas (LINDB) inteira, com o texto em vigor, o número de questões e a jurisprudência de cada artigo e o link para praticar no app.",
  "ordem": 274,
- "artigos": [],
- "fonte": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-4657-4-setembro-1942-414605-normaatualizada-pe.html"
+ "artigos": [
+  {
+   "unit": "n4657-1942-art-1",
+   "slug": "art-1-comentado",
+   "rotulo": "Art. 1º",
+   "tema": "Início da vigência e vacatio legis",
+   "resumo": "Salvo disposição contrária, a lei começa a vigorar em todo o país 45 dias depois de oficialmente publicada; no exterior, quando admitida, três meses depois. Se o texto for republicado para correção antes de a lei entrar em vigor, o prazo recomeça da nova publicação; a correção de lei já em vigor é considerada lei nova.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Uma lei passa por etapas: é aprovada, sancionada, **publicada** no Diário Oficial e só então começa a **vigorar**, isto é, a ser obrigatória. O tempo entre a publicação e o início da vigência se chama **vacatio legis** (vacância da lei). Serve para que as pessoas e o próprio Estado conheçam a lei e se preparem para cumpri-la."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Qual é o prazo geral (caput)?",
+     "partes": [
+      "**Quarenta e cinco dias** depois da publicação oficial, **salvo disposição contrária**. A ressalva é essencial: a regra dos 45 dias só se aplica quando a própria lei não diz quando entra em vigor. Muitas leis trazem cláusula própria (\"entra em vigor na data de sua publicação\" ou \"após 180 dias\"); a própria Lei 13.655/2018, que incluiu os arts. 20 a 30 desta lei, fixou 180 dias só para o art. 29 (ver o art. 29).\n\nImagine que uma lei publicada em 1º de março não diga nada sobre vigência. Ela começa a valer depois de 45 dias. Se a mesma lei dissesse \"entra em vigor em 90 dias\", valeriam os 90 dias: a lei especial afasta o prazo da LINDB."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. E fora do Brasil (§ 1º)?",
+     "partes": [
+      "Nos **Estados estrangeiros**, quando a lei brasileira for admitida lá (por exemplo, para atos praticados nos consulados), a obrigatoriedade começa **três meses** depois da publicação. Atenção: são três **meses**, não 90 dias, nem 45 dias.\n\nO § 2º foi revogado pela Lei 12.036/2009."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. E se o texto for publicado com erro?",
+     "partes": [
+      "A lei separa dois momentos:",
+      {
+       "colunas": [
+        "Quando vem a correção",
+        "O que acontece",
+        "Dispositivo"
+       ],
+       "linhas": [
+        [
+         "Antes de a lei entrar em vigor",
+         "O prazo de vacância recomeça, contado da nova publicação",
+         "§ 3º"
+        ],
+        [
+         "Depois de a lei entrar em vigor",
+         "A correção é considerada lei nova (com sua própria vacância)",
+         "§ 4º"
+        ]
+       ]
+      },
+      "Imagine que uma lei sem cláusula de vigência seja publicada e, no 20º dia, republicada para corrigir um erro. O prazo de 45 dias volta a correr do zero, a partir da republicação. Agora imagine que o erro só seja percebido depois que a lei já está valendo: a correção não \"volta no tempo\"; ela é tratada como uma lei nova, e o texto antigo valeu até ela.\n\nA lógica é a mesma nos dois casos: ninguém pode ser obrigado a cumprir um texto que ainda está mudando, e um texto que já obriga só muda por outra lei."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sem cláusula própria, 45 dias no Brasil e três meses no exterior; correção antes da vigência reinicia o prazo, depois dela é lei nova."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões trocam os três meses do exterior por 45 dias e dizem que, republicado o texto para correção antes da vigência, o prazo continua contado da publicação original (ele recomeça da nova publicação)."
+    }
+   ],
+   "juris": [],
+   "revisao": "c52d24386086",
+   "rubrica": "",
+   "texto": "Art. 1º Salvo disposição contrária, a lei começa a vigorar em todo o país quarenta e cinco dias depois de oficialmente publicada.\n\n§ 1º Nos Estados estrangeiros, a obrigatoriedade da lei brasileira, quando admitida, se inicia três meses depois de oficialmente publicada. (Vide Lei nº 5.338, de 16/10/1967)\n\n§ 2º (Revogado pela Lei nº 12.036, de 1/10/2009)\n\n§ 3º Se, antes de entrar a lei em vigor, ocorrer nova publicação de seu texto, destinada a correção, o prazo deste artigo e dos parágrafos anteriores começará a correr da nova publicação.\n\n§ 4º As correções a texto de lei já em vigor consideram-se lei nova.",
+   "questoes": 6,
+   "questoes_ids": [
+    "q-civil-0001",
+    "q-civil-0002",
+    "q-civil-0003",
+    "q-ls-11147",
+    "q-ls-11148",
+    "q-sim-0203"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-2",
+   "slug": "art-2-comentado",
+   "rotulo": "Art. 2º",
+   "tema": "Revogação e repristinação",
+   "resumo": "A lei não temporária vigora até que outra a modifique ou revogue; o desuso não a revoga. A lei posterior revoga a anterior quando o declara expressamente, quando é incompatível com ela ou quando regula inteiramente a matéria. Lei nova com disposições gerais ou especiais a par das existentes não revoga a anterior. Salvo disposição em contrário, a lei revogada não volta a valer porque a revogadora perdeu a vigência.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "**Revogar** é tirar a vigência de uma lei. O art. 2º diz quem pode fazer isso (só outra lei), de que formas e o que acontece quando a lei que revogou também deixa de existir."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Até quando a lei vale (caput)?",
+     "partes": [
+      "A lei que **não se destina à vigência temporária** vale **até que outra a modifique ou revogue**. É o princípio da **continuidade** das leis. Duas consequências:\n\n- **Lei temporária** é a que já nasce com prazo ou condição para acabar (por exemplo, uma lei que vale \"durante o estado de calamidade\"). Ela deixa de valer sozinha, sem precisar de outra lei.\n- **O desuso não revoga lei.** Imagine uma lei municipal que ninguém aplica há trinta anos. Ela continua em vigor até que outra lei a revogue."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Como a lei nova revoga a anterior (§ 1º)?",
+     "partes": [
+      {
+       "colunas": [
+        "Forma",
+        "Como acontece",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "Expressa",
+         "A lei nova declara: \"fica revogada a Lei X\"",
+         "O CPC de 2015 declarou revogado o CPC de 1973, a Lei 5.869/1973 (CPC, art. 1.046)"
+        ],
+        [
+         "Tácita, por incompatibilidade",
+         "A lei nova diz o contrário da anterior, e as duas não podem valer juntas",
+         "Lei antiga fixa prazo de 10 dias; lei nova, para o mesmo caso, fixa 15"
+        ],
+        [
+         "Tácita, por regular inteiramente a matéria",
+         "A lei nova trata de todo o assunto da anterior, mesmo sem contradizer cada ponto",
+         "Um novo estatuto completo de uma profissão substitui o estatuto antigo"
+        ]
+       ]
+      },
+      "**Revogação tácita** é a que não está escrita, mas decorre da comparação entre as leis."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Lei geral e lei especial convivem (§ 2º)?",
+     "partes": [
+      "Sim. A lei nova que traz disposições gerais ou especiais **a par das** (ao lado das) já existentes **não revoga nem modifica** a anterior. Imagine que exista uma lei geral sobre contratos e venha uma lei especial sobre contratos de consumo. A especial não revoga a geral: cada uma rege o seu campo. Só haverá revogação se houver incompatibilidade ou regulação inteira da matéria (§ 1º)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "4. A lei revogada volta a valer (§ 3º)?",
+     "partes": [
+      "**Repristinação** é a volta da lei revogada quando a lei que a revogou também perde a vigência. A regra é: **não há repristinação automática**, salvo disposição em contrário.\n\nImagine três leis: a Lei A trata de um tema; a Lei B revoga a Lei A; depois, a Lei C revoga a Lei B. A Lei A **não renasce** só porque a Lei B caiu. Ela só volta se a Lei C disser expressamente que a Lei A volta a vigorar.\n\n**Não confunda** com o **efeito repristinatório** do controle de constitucionalidade: quando o STF suspende uma lei em medida cautelar de ação direta, a legislação anterior volta a ser aplicável, salvo manifestação expressa em contrário (Lei 9.868/1999, art. 11, § 2º). Lá a lei revogadora é afastada por vício; aqui ela foi validamente revogada."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "só lei revoga lei (desuso não revoga), e a lei revogada só volta se a lei nova mandar expressamente."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que, revogada a lei revogadora, a anterior volta automaticamente (não volta, salvo disposição expressa), que a lei especial editada ao lado da geral revoga a anterior (não revoga) e que o desuso prolongado faz a lei perder a vigência (só outra lei a revoga)."
+    }
+   ],
+   "juris": [],
+   "revisao": "8351311b129f",
+   "rubrica": "",
+   "texto": "Art. 2º Não se destinando à vigência temporária, a lei terá vigor até que outra a modifique ou revogue.\n\n§ 1º A lei posterior revoga a anterior quando expressamente o declare, quando seja com ela incompatível ou quando regule inteiramente a matéria de que tratava a lei anterior.\n\n§ 2º A lei nova, que estabeleça disposições gerais ou especiais a par das já existentes, não revoga nem modifica a lei anterior.\n\n§ 3º Salvo disposição em contrário, a lei revogada não se restaura por ter a lei revogadora perdido a vigência.",
+   "questoes": 5,
+   "questoes_ids": [
+    "q-civil-0004",
+    "q-civil-0005",
+    "q-civil-0006",
+    "q-ls-32111",
+    "q-ls-32112"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-3",
+   "slug": "art-3-comentado",
+   "rotulo": "Art. 3º",
+   "tema": "Ninguém se escusa alegando desconhecer a lei",
+   "resumo": "Ninguém pode deixar de cumprir a lei alegando que não a conhece. A regra garante que a lei, depois de publicada e em vigor, obrigue a todos por igual; no direito penal, o desconhecimento da lei é inescusável, mas o erro sobre a ilicitude do fato pode isentar ou diminuir a pena (CP, art. 21).",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "**Escusar-se** é desculpar-se para não cumprir. O art. 3º diz que \"não sabia que a lei existia\" não é desculpa aceitável. É o princípio da **obrigatoriedade** das leis."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Por que a lei não aceita essa desculpa?",
+     "partes": [
+      "Se bastasse alegar ignorância, a lei valeria só para quem a conhecesse, e cumprir a lei viraria escolha. A publicação oficial e a vacatio legis (art. 1º) existem justamente para dar a todos a chance de conhecer a lei antes de ela obrigar.\n\nImagine que Carlos construa um muro sem a licença exigida por lei municipal e, multado, diga que não sabia da exigência. A multa vale: o desconhecimento da lei não o livra."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Há alguma válvula no direito penal?",
+     "partes": [
+      "O Código Penal repete a regra e a tempera. O art. 21 diz que **o desconhecimento da lei é inescusável**, mas trata do **erro sobre a ilicitude do fato**: quando a pessoa conhece a lei, mas acredita, por engano, que a sua conduta é permitida. Se o erro era **inevitável**, isenta de pena; se era **evitável**, pode diminuí-la de um sexto a um terço. Além disso, o desconhecimento da lei é **circunstância atenuante** (CP, art. 65, II).",
+      {
+       "colunas": [
+        "Situação",
+        "Efeito",
+        "Fonte"
+       ],
+       "linhas": [
+        [
+         "\"Não sabia que a lei existia\"",
+         "Não livra do cumprimento",
+         "LINDB, art. 3º; CP, art. 21"
+        ],
+        [
+         "Erro inevitável sobre a ilicitude do fato",
+         "Isenta de pena",
+         "CP, art. 21"
+        ],
+        [
+         "Erro evitável sobre a ilicitude do fato",
+         "Pode diminuir a pena de 1/6 a 1/3",
+         "CP, art. 21"
+        ],
+        [
+         "Desconhecimento da lei",
+         "Atenua a pena",
+         "CP, art. 65, II"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "alegar que não conhecia a lei nunca livra do cumprimento; no penal, o que pode ajudar é o erro sobre a ilicitude do fato ou a atenuante."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Cuidado com a confusão entre o desconhecimento da lei (que não escusa) e o erro sobre a ilicitude do fato do Código Penal (que, se inevitável, isenta de pena)."
+    }
+   ],
+   "juris": [],
+   "revisao": "7df5b8207d5c",
+   "rubrica": "",
+   "texto": "Art. 3º Ninguém se escusa de cumprir a lei, alegando que não a conhece.",
+   "questoes": 1,
+   "questoes_ids": [
+    "q-civil-0007"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-4",
+   "slug": "art-4-comentado",
+   "rotulo": "Art. 4º",
+   "tema": "Lacunas da lei: analogia, costumes e princípios gerais",
+   "resumo": "Quando a lei for omissa, o juiz decide o caso de acordo com a analogia, os costumes e os princípios gerais de direito. O juiz não pode deixar de julgar por haver lacuna (CPC, art. 140), e só decide por equidade nos casos previstos em lei.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "**Lacuna** é a falta de lei para um caso concreto. O art. 4º diz o que o juiz faz quando isso acontece. Esse trabalho de preencher a lacuna se chama **integração** do direito."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O juiz pode deixar de julgar por falta de lei?",
+     "partes": [
+      "Não. O CPC diz que o juiz **não se exime de decidir** alegando lacuna ou obscuridade do ordenamento jurídico (art. 140). O art. 4º da LINDB dá as ferramentas para decidir mesmo assim."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Quais são as ferramentas?",
+     "partes": [
+      {
+       "colunas": [
+        "Ferramenta",
+        "O que é",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "Analogia",
+         "Aplicar a um caso sem lei a regra prevista para um caso parecido",
+         "Uma regra feita para um tipo de contrato é usada para outro, muito semelhante, que a lei não regulou"
+        ],
+        [
+         "Costumes",
+         "Prática repetida e aceita como obrigatória pela comunidade",
+         "Uso comercial constante numa praça para o prazo de entrega de mercadoria"
+        ],
+        [
+         "Princípios gerais de direito",
+         "Ideias-base do ordenamento",
+         "Ninguém pode se beneficiar da própria torpeza; boa-fé"
+        ]
+       ]
+      },
+      "Imagine que Joana proponha uma ação sobre uma situação que nenhuma lei regula de forma direta. O juiz não pode extinguir o processo por falta de lei: procura uma regra feita para situação parecida (analogia); se não houver, olha a prática aceita (costumes); se ainda faltar, decide pelos princípios gerais."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. E a equidade?",
+     "partes": [
+      "**Equidade** é decidir pelo senso de justiça do caso concreto. Ela não está na lista do art. 4º, e o CPC diz que o juiz só decide por equidade **nos casos previstos em lei** (art. 140, parágrafo único)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "4. Há limites em outros ramos?",
+     "partes": [
+      "Sim. No direito tributário, o CTN tem lista própria (art. 108: analogia, princípios gerais de direito tributário, princípios gerais de direito público e equidade) e proíbe que a analogia resulte em tributo não previsto em lei (§ 1º). No direito penal, não há crime nem pena sem lei anterior (CF, art. 5º, XXXIX; CP, art. 1º), de modo que a analogia não pode servir para criar crime ou agravar pena."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "diante da lacuna, o juiz decide com analogia, costumes e princípios gerais; equidade só quando a lei autoriza."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Cuidado com quem inclui a equidade na lista do art. 4º ou diz que o juiz pode deixar de julgar por falta de lei: o art. 4º traz só analogia, costumes e princípios gerais, e o juiz é obrigado a decidir (CPC, art. 140)."
+    }
+   ],
+   "juris": [],
+   "revisao": "d58793ba44ea",
+   "rubrica": "",
+   "texto": "Art. 4º Quando a lei for omissa, o juiz decidirá o caso de acordo com a analogia, os costumes e os princípios gerais de direito.",
+   "questoes": 1,
+   "questoes_ids": [
+    "q-civil-0008"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-5",
+   "slug": "art-5-comentado",
+   "rotulo": "Art. 5º",
+   "tema": "Interpretação pelos fins sociais e pelo bem comum",
+   "resumo": "Na aplicação da lei, o juiz atenderá aos fins sociais a que ela se dirige e às exigências do bem comum. É a interpretação teleológica: ler a lei pela finalidade. O CPC repete a regra e acrescenta dignidade da pessoa humana, proporcionalidade, razoabilidade, legalidade, publicidade e eficiência (art. 8º).",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "**Interpretar** é descobrir o sentido e o alcance da lei. O art. 5º manda o juiz olhar **para que** a lei existe (os fins sociais) e o que interessa à coletividade (o bem comum). Esse modo de ler a lei pelo objetivo se chama **interpretação teleológica** (de *telos*, fim)."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Como isso funciona na prática?",
+     "partes": [
+      "Imagine que uma lei garanta \"às mães\" uma licença para cuidar do filho recém-adotado, e Pedro, pai solo, adote um bebê. Uma leitura só pela palavra excluiria Pedro. Uma leitura pelos fins sociais pergunta para que a licença existe (cuidar da criança nos primeiros meses) e leva em conta o bem comum. O art. 5º manda o juiz fazer essa pergunta antes de decidir."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Qual a relação com o art. 4º e com o CPC?",
+     "partes": [
+      {
+       "colunas": [
+        "Dispositivo",
+        "Quando entra",
+        "O que manda"
+       ],
+       "linhas": [
+        [
+         "LINDB, art. 4º",
+         "Quando **não há** lei para o caso",
+         "Integrar a lacuna com analogia, costumes e princípios"
+        ],
+        [
+         "LINDB, art. 5º",
+         "Quando **há** lei e é preciso aplicá-la",
+         "Atender aos fins sociais e ao bem comum"
+        ],
+        [
+         "CPC, art. 8º",
+         "Na aplicação do ordenamento pelo juiz",
+         "Fins sociais e bem comum, mais dignidade da pessoa humana, proporcionalidade, razoabilidade, legalidade, publicidade e eficiência"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o art. 4º preenche a falta de lei; o art. 5º manda aplicar a lei que existe pela sua finalidade social e pelo bem comum."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Cuidado com a troca entre os dois artigos: analogia, costumes e princípios gerais são do art. 4º (lacuna); fins sociais e bem comum são do art. 5º (aplicação da lei existente)."
+    }
+   ],
+   "juris": [],
+   "revisao": "1a3a568e388d",
+   "rubrica": "",
+   "texto": "Art. 5º Na aplicação da lei, o juiz atenderá aos fins sociais a que ela se dirige e às exigências do bem comum.",
+   "questoes": 1,
+   "questoes_ids": [
+    "q-ls-1646"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-6",
+   "slug": "art-6-comentado",
+   "rotulo": "Art. 6º",
+   "tema": "Lei nova, ato jurídico perfeito, direito adquirido e coisa julgada",
+   "resumo": "A lei em vigor tem efeito imediato e geral, mas respeita o ato jurídico perfeito (o já consumado segundo a lei do seu tempo), o direito adquirido (o que o titular já pode exercer, inclusive com termo prefixado ou condição inalterável a arbítrio de outrem) e a coisa julgada (decisão judicial de que já não cabe recurso). A proteção também está na CF, art. 5º, XXXVI.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quando uma lei nova entra em vigor, surge a pergunta: ela alcança situações que começaram antes dela? O art. 6º responde com uma regra (efeito imediato) e três limites. É o chamado **direito intertemporal**, que resolve o conflito de leis no tempo."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O que diz o caput?",
+     "partes": [
+      "A lei em vigor tem **efeito imediato e geral**: passa a valer na hora e para todos. Mas respeita três coisas, que a Constituição também protege (art. 5º, XXXVI: \"a lei não prejudicará o direito adquirido, o ato jurídico perfeito e a coisa julgada\"). Esse respeito vale mesmo diante de lei dita de ordem pública: o texto não abre exceção."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O que é cada um dos três?",
+     "partes": [
+      {
+       "colunas": [
+        "Instituto",
+        "Definição da LINDB",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "Ato jurídico perfeito (§ 1º)",
+         "O já consumado segundo a lei vigente ao tempo em que se efetuou",
+         "Ana e Bruno assinam, em 2020, um contrato válido pela lei da época; lei de 2022 passa a exigir escritura para aquele contrato. O contrato de 2020 continua válido"
+        ],
+        [
+         "Direito adquirido (§ 2º)",
+         "O direito que o titular, ou alguém por ele, já pode exercer, inclusive com termo prefixo ou condição preestabelecida inalterável a arbítrio de outrem",
+         "Carla cumpriu todos os requisitos da aposentadoria antes da lei nova que os endureceu. O direito já é dela, ainda que só peça depois"
+        ],
+        [
+         "Coisa julgada (§ 3º)",
+         "A decisão judicial de que já não caiba recurso",
+         "Diego ganhou uma ação e a sentença transitou em julgado. Lei posterior não pode desfazer o resultado"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O que significam \"termo prefixo\" e \"condição inalterável a arbítrio de outrem\" (§ 2º)?",
+     "partes": [
+      "**Termo** é um evento futuro e certo (uma data). **Condição** é um evento futuro e incerto. O § 2º diz que também é adquirido:\n\n- o direito cujo exercício começa numa **data já fixada** (termo prefixo). Imagine que Eduardo tenha direito a receber um bônus em 1º de julho; lei nova de maio não lhe tira esse direito, embora ainda não possa exercê-lo;\n- o direito que depende de **condição preestabelecida que outra pessoa não pode alterar** por vontade própria.\n\nSe a condição puder ser alterada a arbítrio de outrem, não há direito adquirido: há só expectativa, porque o direito depende da vontade de outra pessoa."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "4. Como isso se liga à Defensoria e à prática?",
+     "partes": [
+      "A coisa julgada só pode ser desfeita pelos meios que a própria lei processual prevê, como a ação rescisória, no prazo de 2 anos do trânsito em julgado (CPC, arts. 966 e 975). E a irretroatividade tem exceção constitucional a favor da pessoa: a lei penal retroage para beneficiar o réu (CF, art. 5º, XL), e a lei posterior que de qualquer modo favorecer o agente se aplica aos fatos anteriores, ainda que decididos por sentença condenatória transitada em julgado (CP, art. 2º, parágrafo único). É uma exceção expressa à proteção da coisa julgada, invocada pela defesa em favor de condenados."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "5. Como o STJ aplica o artigo?",
+     "partes": [
+      "Dois julgados mostram o ato jurídico perfeito e o tempo do ato em ação:\n\n- **Termo de ajustamento de conduta (TAC)**, o acordo em que alguém se compromete com um órgão público a corrigir uma conduta: o seu cumprimento deve observar as normas vigentes à época da celebração, e alterações legislativas posteriores não têm potencial para atingir o ato jurídico perfeito (Jurisprudência em Teses do STJ, edição 217). Imagine que uma empresa assine TAC ambiental em 2018 e uma lei de 2022 afrouxe a exigência: o TAC continua a ser cumprido nos termos da lei de 2018.\n- **Tempo especial por ruído (aposentadoria especial)**: o limite de tolerância ao ruído é de 90 dB no período de 6/3/1997 a 18/11/2003, conforme os Decretos 2.172/1997 e 3.048/1999; não se aplica retroativamente o Decreto 4.882/2003, que reduziu o patamar para 85 dB, sob pena de ofensa ao art. 6º da LINDB (Tema 694 dos recursos repetitivos do STJ). Imagine que Rosa tenha trabalhado exposta a 87 dB em 2001: esse período não é especial, porque a regra de 85 dB só veio em 2003. É matéria previdenciária, da Justiça Federal, onde atua a Defensoria Pública da União."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a lei nova vale na hora e para todos, mas não desfaz o ato já consumado, o direito já incorporado nem a decisão de que não cabe mais recurso."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões trocam os conceitos (chamam de ato jurídico perfeito a decisão irrecorrível, que é a coisa julgada), dizem que a condição \"alterável\" a arbítrio de outrem gera direito adquirido (é a inalterável) e afirmam que lei de ordem pública alcança a coisa julgada (o art. 6º não abre essa exceção)."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stj-jt-217-06",
+     "quem": "STJ, Jurisprudência em Teses 217.6",
+     "texto": "O cumprimento do Termo de Ajustamento de Conduta - TAC deve observar as normas vigentes à época de sua celebração, posteriores alterações legislativas não têm potencial para atingir ato jurídico perfeito.",
+     "url": "https://scon.stj.jus.br/SCON/jt/doc.jsp?livre=%27217%27+INPATH%28TIT%29"
+    },
+    {
+     "k": "stj-rep-694",
+     "quem": "STJ, Tema repetitivo 694",
+     "texto": "O limite de tolerância para configuração da especialidade do tempo de serviço para o agente ruído deve ser de 90 dB no período de 6.3.1997 a 18.11.2003, conforme Anexo IV do Decreto 2.172/1997 e Anexo IV do Decreto 3.048/1999, sendo impossível aplicação retroativa do Decreto 4.882/2003, que reduziu o patamar para 85 dB, sob pena de ofensa ao art. 6º da LINDB (ex-LICC).",
+     "url": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=694&cod_tema_final=694"
+    }
+   ],
+   "revisao": "a271fb58fe32",
+   "rubrica": "",
+   "texto": "Art. 6º A Lei em vigor terá efeito imediato e geral, respeitados o ato jurídico perfeito, o direito adquirido e a coisa julgada. (“Caput” do artigo com redação dada pela Lei nº 3.238, de 1/8/1957)\n\n§ 1º Reputa-se ato jurídico perfeito o já consumado segundo a lei vigente ao tempo em que se efetuou. (Parágrafo acrescido pela Lei nº 3.238, de 1/8/1957)\n\n§ 2º Consideram-se adquiridos assim os direitos que o seu titular, ou alguém por ele, possa exercer, como aqueles cujo começo do exercício tenha termo prefixo, ou condição pre-estabelecida inalterável, a arbítrio de outrem. (Parágrafo acrescido pela Lei nº 3.238, de 1/8/1957)\n\n§ 3º Chama-se coisa julgada ou caso julgado a decisão judicial de que já não caiba recurso. (Parágrafo acrescido pela Lei nº 3.238, de 1/8/1957)",
+   "questoes": 7,
+   "questoes_ids": [
+    "q-civil-0009",
+    "q-ls-11149",
+    "q-ls-11150",
+    "q-ls-11151",
+    "q-ls-11152",
+    "q-ls-11153",
+    "q-prof-2089"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-7",
+   "slug": "art-7-comentado",
+   "rotulo": "Art. 7º",
+   "tema": "Estatuto pessoal: lei do domicílio, casamento e regime de bens",
+   "resumo": "A lei do país do domicílio da pessoa rege começo e fim da personalidade, nome, capacidade e direitos de família. Casamento celebrado no Brasil segue a lei brasileira quanto a impedimentos dirimentes e formalidades. Invalidade do casamento e regime de bens, com domicílios diversos, seguem o primeiro domicílio conjugal. O naturalizado pode adotar a comunhão parcial com anuência do cônjuge, e o divórcio estrangeiro de brasileiros depende de homologação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Aqui começa o **direito internacional privado**: o conjunto de regras que diz **qual lei** (a brasileira ou a de outro país) se aplica a um caso que envolve mais de um país. Essas regras não resolvem o caso: apontam a lei que vai resolvê-lo. O critério usado para apontar se chama **elemento de conexão** (domicílio, lugar da coisa, lugar da celebração...). O art. 7º trata do **estatuto pessoal**, as questões ligadas à própria pessoa, e escolhe como conexão o **domicílio**, não a nacionalidade."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O que a lei do domicílio rege (caput)?",
+     "partes": [
+      "Quatro assuntos: **começo e fim da personalidade** (quando a pessoa passa a ter e deixa de ter direitos), **nome**, **capacidade** (aptidão para praticar sozinha os atos da vida civil) e **direitos de família**.\n\nImagine que Lucas, italiano, more há anos em Curitiba e queira saber se, com 17 anos, pode assinar sozinho um contrato. A pergunta é de capacidade, e vale a lei do país do domicílio dele: a brasileira. A nacionalidade italiana não decide."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Que regras valem para o casamento (§§ 1º a 4º)?",
+     "partes": [
+      {
+       "colunas": [
+        "Assunto",
+        "Lei aplicável",
+        "Dispositivo"
+       ],
+       "linhas": [
+        [
+         "Impedimentos dirimentes e formalidades da celebração, se o casamento for no Brasil",
+         "Lei brasileira",
+         "§ 1º"
+        ],
+        [
+         "Casamento de estrangeiros perante cônsul",
+         "Autoridade diplomática ou consular do país de **ambos** os nubentes",
+         "§ 2º"
+        ],
+        [
+         "Invalidade do casamento, se os nubentes tiverem domicílios diversos",
+         "Lei do **primeiro domicílio conjugal**",
+         "§ 3º"
+        ],
+        [
+         "Regime de bens, legal ou convencional",
+         "Lei do domicílio dos nubentes; se diverso, do **primeiro domicílio conjugal**",
+         "§ 4º"
+        ]
+       ]
+      },
+      "Alguns termos: **nubentes** são os noivos. **Impedimentos dirimentes** são os que tornam o casamento inválido; no Código Civil, os impedimentos do art. 1.521 (por exemplo, casamento entre pai e filha ou de pessoa já casada), cuja violação torna o casamento nulo (art. 1.548, II). **Primeiro domicílio conjugal** é o lugar onde o casal fixou residência logo depois do casamento.\n\nExemplos:\n\n- **§ 1º:** um casal de argentinos domiciliados em Buenos Aires casa-se em Florianópolis. Os impedimentos dirimentes e as formalidades seguem a lei brasileira, embora a capacidade de cada um siga a lei do domicílio (caput).\n- **§ 2º:** dois italianos podem casar-se no consulado da Itália em São Paulo. Se forem um italiano e uma francesa, o cônsul italiano não serve, porque a autoridade tem de ser do país de **ambos**.\n- **§§ 3º e 4º:** Mariana, domiciliada no Brasil, casa-se com Hans, domiciliado na Alemanha, e os dois vão morar em Lisboa. Como os domicílios eram diversos, a invalidade do casamento e o regime de bens seguem a lei portuguesa, do primeiro domicílio conjugal. Se os dois já fossem domiciliados no Brasil, o regime de bens seguiria a lei brasileira."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O que o naturalizado pode fazer com o regime de bens (§ 5º)?",
+     "partes": [
+      "**Naturalização** é o ato pelo qual o estrangeiro se torna brasileiro. O estrangeiro casado que se naturaliza pode pedir ao juiz, **no ato de entrega do decreto de naturalização**, que se anote (**apostile**) no decreto a adoção do regime de **comunhão parcial** de bens. São requisitos:\n\n1. **expressa anuência** do cônjuge;\n2. pedido no ato de entrega do decreto;\n3. respeito aos **direitos de terceiros** (credores, por exemplo, não podem ser prejudicados);\n4. registro da adoção no registro competente.\n\nImagine que Yuki, japonesa, casada sob separação de bens, se naturalize brasileira. Com a concordância expressa do marido, pode pedir a comunhão parcial ao receber o decreto. Sem a anuência dele, não pode. E não pode escolher a comunhão universal: a lei só fala em comunhão parcial."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "4. E o divórcio feito no exterior (§ 6º)?",
+     "partes": [
+      "Pelo texto em vigor, o divórcio realizado no estrangeiro, quando **um ou ambos** os cônjuges forem brasileiros, só é reconhecido no Brasil **depois de 1 ano da data da sentença**, salvo se tiver sido antecedido de separação judicial por igual prazo (aí a homologação produz efeito imediato). Em qualquer caso, obedecidas as condições para a eficácia das sentenças estrangeiras. A parte final permite que o **STJ**, **a requerimento do interessado**, reexamine decisões já proferidas em pedidos de homologação de divórcio de brasileiros, para que produzam todos os efeitos.\n\n**Homologar** é o ato pelo qual o tribunal brasileiro reconhece a sentença estrangeira para que ela valha aqui; hoje é competência do STJ (CF, art. 105, I, i). Leia o § 6º junto com duas regras posteriores. A Constituição, na redação da Emenda Constitucional 66/2010, diz apenas que o casamento civil pode ser dissolvido pelo divórcio, sem mencionar prazo nem separação prévia (art. 226, § 6º). E o CPC diz que a sentença estrangeira de **divórcio consensual** produz efeitos no Brasil **independentemente de homologação** pelo STJ, cabendo a qualquer juiz examinar a validade dela quando a questão surgir em processo de sua competência (art. 961, §§ 5º e 6º). O divórcio estrangeiro litigioso continua dependendo de homologação (CPC, art. 961, caput). O texto do § 6º não foi alterado e as questões cobram a sua letra, em especial o reexame pelo STJ \"a requerimento do interessado\"."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "5. Como se define o domicílio da família e de quem não tem domicílio (§§ 7º e 8º)?",
+     "partes": [
+      "- **§ 7º:** salvo abandono, o domicílio do \"chefe da família\" estende-se ao outro cônjuge e aos **filhos não emancipados**; o do tutor ou curador, aos incapazes sob sua guarda. A expressão \"chefe da família\" vem de 1942: a Constituição de 1988 deu direitos e deveres iguais ao homem e à mulher na sociedade conjugal (art. 226, § 5º). As questões, porém, cobram a letra.\n- **§ 8º:** quem **não tem domicílio** é considerado domiciliado no lugar de sua **residência** ou naquele **em que se encontre**. Imagine um andarilho estrangeiro sem moradia fixa: para a LINDB, vale o lugar onde ele estiver. O Código Civil tem regra parecida para a pessoa sem residência habitual (art. 73)."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "no estatuto pessoal vale o domicílio, não a nacionalidade; com domicílios diversos, invalidade e regime de bens seguem o primeiro domicílio conjugal."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões trocam o elemento de conexão (invalidade pela lei do lugar da celebração, regime de bens pela nacionalidade do marido, formalidades pela lei do domicílio dos nubentes), dizem que basta o cônsul ser do país de um dos nubentes (tem de ser de ambos), trocam a comunhão parcial pela universal, dizem que o STJ reexamina o divórcio de ofício (é a requerimento) e estendem o domicílio aos filhos emancipados."
+    }
+   ],
+   "juris": [],
+   "revisao": "e503b39a8be9",
+   "rubrica": "",
+   "texto": "Art. 7º A lei do país em que for domiciliada a pessoa determina as regras sobre o começo e o fim da personalidade, o nome, a capacidade e os direitos de família.\n\n§ 1º Realizando-se o casamento no Brasil, será aplicada a lei brasileira quanto aos impedimentos dirimentes e às formalidades da celebração.\n\n§ 2º O casamento de estrangeiros poderá celebrar-se perante autoridades diplomáticas ou consulares do país de ambos os nubentes. (Parágrafo com redação dada pela Lei nº 3.238, de 1/8/1957)\n\n§ 3º Tendo os nubentes domicílio diverso, regerá os casos de invalidade do matrimônio a lei do primeiro domicílio conjugal.\n\n§ 4º O regime de bens, legal ou convencional, obedece à lei do país em que tiverem os nubentes domicílio, e, se este for diverso, à do primeiro domicílio conjugal. (Parágrafo retificado no DOU de 17/6/1943)\n\n§ 5º O estrangeiro casado, que se naturalizar brasileiro, pode, mediante expressa anuência de seu cônjuge, requerer ao juiz, no ato de entrega do decreto de naturalização, se apostile ao mesmo a adoção do regime de comunhão parcial de bens, respeitados os direitos de terceiros e dada esta adoção ao competente registro. (Parágrafo com redação dada pela Lei nº 6.515, de 26/12/1977)\n\n§ 6º O divórcio realizado no estrangeiro, se um ou ambos os cônjuges forem brasileiros, só será reconhecido no Brasil depois de 1 (um) ano da data da sentença, salvo se houver sido antecedida de separação judicial por igual prazo, caso em que a homologação produzirá efeito imediato, obedecidas as condições estabelecidas para a eficácia das sentenças estrangeiras no país. O Superior Tribunal de Justiça, na forma de seu regimento interno, poderá reexaminar, a requerimento do interessado, decisões já proferidas em pedidos de homologação de sentenças estrangeiras de divórcio de brasileiros, a fim de que passem a produzir todos os efeitos legais. (Parágrafo com redação dada pela Lei nº 12.036, de 1/10/2009)\n\n§ 7º Salvo o caso de abandono, o domicílio do chefe da família estende-se ao outro cônjuge e aos filhos não emancipados, e o do tutor ou curador aos incapazes sob sua guarda.\n\n§ 8º Quando a pessoa não tiver domicílio, considerar-se-á domiciliada no lugar de sua residência ou naquele em que se encontre.",
+   "questoes": 17,
+   "questoes_ids": [
+    "q-ls-11154",
+    "q-ls-11155",
+    "q-ls-11156",
+    "q-ls-11157",
+    "q-ls-11158",
+    "q-ls-11159",
+    "q-ls-11160",
+    "q-ls-11161",
+    "q-ls-11162",
+    "q-ls-11163",
+    "q-ls-11164",
+    "q-ls-11165",
+    "q-ls-11166",
+    "q-ls-11167",
+    "q-ls-11168",
+    "q-ls-11169",
+    "q-ls-1647"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-8",
+   "slug": "art-8-comentado",
+   "rotulo": "Art. 8º",
+   "tema": "Bens: lei do lugar onde estão",
+   "resumo": "Para qualificar os bens e regular as relações a eles relativas, aplica-se a lei do país em que estiverem situados. Os bens móveis que o proprietário trouxer consigo ou que se destinarem a transporte seguem a lei do domicílio do proprietário. O penhor segue a lei do domicílio de quem tem a posse da coisa empenhada.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Para os bens, a conexão principal é o **lugar onde a coisa está**, a chamada *lex rei sitae* (lei da situação da coisa). Faz sentido: é ali que a coisa pode ser registrada, entregue, apreendida."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Qual é a regra geral (caput)?",
+     "partes": [
+      "A lei do país em que os bens estiverem situados serve para **qualificar** os bens (dizer se são móveis ou imóveis, públicos ou privados, por exemplo) e para **regular as relações** sobre eles (propriedade, posse, garantias). Imagine que Roberto, domiciliado na França, tenha um apartamento em Recife. As questões sobre esse apartamento seguem a lei brasileira."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Quais são as exceções (§§ 1º e 2º)?",
+     "partes": [
+      {
+       "colunas": [
+        "Caso",
+        "Lei aplicável",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "Regra geral (caput)",
+         "Lei do país onde o bem está",
+         "Apartamento de Roberto em Recife: lei brasileira"
+        ],
+        [
+         "Bens móveis que o proprietário trouxer consigo ou destinados a transporte (§ 1º)",
+         "Lei do domicílio do proprietário",
+         "Turista domiciliada na Itália que traz joias de uso pessoal ao Brasil: lei italiana"
+        ],
+        [
+         "Penhor (§ 2º)",
+         "Lei do domicílio de quem tem a posse da coisa empenhada",
+         "Joia entregue em penhor a um credor domiciliado no Uruguai: lei uruguaia"
+        ]
+       ]
+      },
+      "O § 1º existe porque o bem em trânsito muda de país o tempo todo; amarrá-lo à lei de cada lugar por onde passa traria insegurança. **Penhor** é a garantia em que o devedor entrega uma coisa móvel ao credor até pagar a dívida; quem tem a posse da coisa, normalmente, é o **credor**, e não o devedor que a deu em garantia."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "bens seguem o lugar onde estão; o móvel que viaja com o dono segue o domicílio do dono; o penhor segue o domicílio de quem está com a coisa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que os bens móveis que o proprietário traz em viagem seguem a lei do lugar onde estão (seguem a do domicílio do proprietário) e que o penhor segue a lei do domicílio do devedor que deu a coisa (segue a de quem tem a posse, normalmente o credor)."
+    }
+   ],
+   "juris": [],
+   "revisao": "ea5a02441b77",
+   "rubrica": "",
+   "texto": "Art. 8º Para qualificar os bens e regular as relações a eles concernentes, aplicar-se-á a lei do país em que estiverem situados.\n\n§ 1º Aplicar-se-á a lei do país em que for domiciliado o proprietário, quanto aos bens moveis que ele trouxer ou se destinarem a transporte para outros lugares.\n\n§ 2º O penhor regula-se pela lei do domicílio que tiver a pessoa, em cuja posse se encontre a coisa apenhada.",
+   "questoes": 5,
+   "questoes_ids": [
+    "q-ls-1648",
+    "q-ls-32113",
+    "q-ls-32114",
+    "q-ls-32115",
+    "q-ls-32116"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-9o",
+   "slug": "art-9-comentado",
+   "rotulo": "Art. 9º",
+   "tema": "Obrigações: lei do lugar onde se constituem",
+   "resumo": "Para qualificar e reger as obrigações, aplica-se a lei do país em que se constituírem. Se a obrigação for executada no Brasil e depender de forma essencial, essa forma será observada, admitidas as peculiaridades da lei estrangeira quanto aos requisitos extrínsecos. A obrigação resultante de contrato considera-se constituída no lugar em que residir o proponente.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "**Obrigação** é o vínculo pelo qual uma pessoa deve uma prestação a outra (pagar, entregar, fazer). Para as obrigações, a conexão é o **lugar onde elas nascem** (*lex loci celebrationis*, lei do lugar da celebração), e não o lugar onde serão cumpridas."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Qual é a regra geral (caput)?",
+     "partes": [
+      "Imagine que Sofia e Tomás, reunidos em Buenos Aires, assinem um contrato de prestação de serviços. A obrigação nasceu na Argentina: para qualificá-la e regê-la, aplica-se a lei argentina, ainda que o serviço seja prestado no Brasil."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. E se a obrigação for cumprida no Brasil e exigir forma especial (§ 1º)?",
+     "partes": [
+      "**Forma essencial** é a forma sem a qual o ato não vale (por exemplo, a escritura pública que a lei brasileira exige para certos negócios com imóveis). Se a obrigação se destinar a ser **executada no Brasil** e depender de forma essencial, **essa forma será observada**, admitidas as peculiaridades da lei estrangeira quanto aos **requisitos extrínsecos** (os aspectos externos do ato, como o modo de lavrar o documento lá fora).\n\nImagine um contrato assinado em Portugal para ser cumprido no Brasil, num negócio para o qual a lei brasileira exige escritura pública. A escritura é necessária; mas ela pode ser lavrada segundo o modo português de fazer escrituras. O que não pode é dispensar a forma essencial com base apenas na lei estrangeira."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. E o contrato entre pessoas em países diferentes (§ 2º)?",
+     "partes": [
+      "Quando as partes não estão no mesmo lugar, a obrigação do contrato reputa-se constituída **no lugar em que residir o proponente**. **Proponente** é quem fez a proposta. Imagine que Úrsula, residente em Madri, mande por e-mail uma proposta de venda a Vítor, em Salvador, que aceita. O contrato se considera constituído na Espanha.\n\n**Não confunda** com o Código Civil, que, para os contratos em geral, diz que o contrato se reputa celebrado **no lugar em que foi proposto** (art. 435). A LINDB fala no lugar em que **reside** o proponente."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a obrigação segue a lei do lugar onde nasceu; o contrato à distância nasce onde reside quem propôs, e a forma essencial exigida para o cumprimento no Brasil não se dispensa."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que a obrigação segue a lei do país onde deve ser cumprida (segue a do país onde se constituiu; o lugar de execução só entra no § 1º, quanto à forma) e que a obrigação a ser executada no Brasil dispensa a forma essencial brasileira (ela é observada)."
+    }
+   ],
+   "juris": [],
+   "revisao": "4f00a024d0ce",
+   "rubrica": "",
+   "texto": "Art. 9o Para qualificar e reger as obrigações, aplicar-se-á a lei do país em que se constituírem.\n\n§ 1º Destinando-se a obrigação a ser executada no Brasil e dependendo de forma essencial, será esta observada, admitidas as peculiaridades da lei estrangeira quanto aos requisitos extrínsecos do ato.\n\n§ 2º A obrigação resultante do contrato reputa-se constituida no lugar em que residir o proponente.",
+   "questoes": 5,
+   "questoes_ids": [
+    "q-ls-1649",
+    "q-ls-32117",
+    "q-ls-32118",
+    "q-ls-32119",
+    "q-ls-32120"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-10",
+   "slug": "art-10-comentado",
+   "rotulo": "Art. 10",
+   "tema": "Sucessão: lei do domicílio do falecido",
+   "resumo": "A sucessão por morte ou por ausência segue a lei do país do domicílio do falecido ou desaparecido, qualquer que seja a natureza e a situação dos bens. Bens de estrangeiros situados no Brasil seguem a lei brasileira em benefício do cônjuge ou dos filhos brasileiros, ou de quem os represente, sempre que a lei pessoal do falecido não lhes for mais favorável. A capacidade para suceder segue a lei do domicílio do herdeiro ou legatário.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "**Sucessão** é a transmissão do patrimônio de quem morreu (ou foi declarado ausente) aos herdeiros. **De cujus** é o falecido. **Ausente** é quem desapareceu sem deixar notícia e teve a ausência declarada pelo juiz (Código Civil, arts. 22 e seguintes)."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Qual é a regra geral (caput)?",
+     "partes": [
+      "A sucessão segue a lei do **último domicílio do falecido ou do desaparecido**, **qualquer que seja a natureza e a situação dos bens**. Isto é: uma só lei rege toda a herança, sejam os bens móveis ou imóveis, estejam onde estiverem. Imagine que Walter, domiciliado em Portugal, morra deixando bens em Lisboa e em Natal. Em regra, toda a sucessão segue a lei portuguesa."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Quando entra a lei brasileira (§ 1º)?",
+     "partes": [
+      "Para proteger a família brasileira, a sucessão de **bens de estrangeiros situados no Brasil** é regulada pela **lei brasileira** em benefício do **cônjuge ou dos filhos brasileiros**, ou de quem os represente, **sempre que não lhes seja mais favorável a lei pessoal do de cujus**. A Constituição traz a mesma regra (art. 5º, XXXI).\n\nImagine que Walter deixe uma filha brasileira, Ximena. Para o imóvel de Natal, compara-se a lei portuguesa com a brasileira: aplica-se a que for mais favorável a Ximena. Se a lei portuguesa der a ela mais do que a brasileira, vale a portuguesa. Repare nos três requisitos: (1) bens situados no Brasil; (2) cônjuge ou filhos brasileiros; (3) a lei pessoal do falecido não ser mais favorável a eles (se as duas derem o mesmo resultado, fica a brasileira)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Quem pode herdar (§ 2º)?",
+     "partes": [
+      "A **capacidade para suceder** (a aptidão para ser herdeiro ou legatário) segue a lei do domicílio do **herdeiro ou legatário**. **Legatário** é quem recebe um bem certo deixado em testamento. Imagine que Yara, herdeira de Walter, more na França: se ela pode herdar é questão da lei francesa, embora a sucessão em si siga a lei portuguesa.",
+      {
+       "colunas": [
+        "Questão",
+        "Lei aplicável"
+       ],
+       "linhas": [
+        [
+         "A sucessão como um todo",
+         "Domicílio do falecido ou desaparecido (caput)"
+        ],
+        [
+         "Bens de estrangeiro no Brasil, com cônjuge ou filhos brasileiros",
+         "Lei brasileira, salvo se a do falecido for mais favorável a eles (§ 1º)"
+        ],
+        [
+         "Capacidade para suceder",
+         "Domicílio do herdeiro ou legatário (§ 2º)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "herança segue o domicílio do falecido; a capacidade de herdar segue o domicílio do herdeiro; para bens no Brasil, a família brasileira fica com a lei que lhe for mais favorável."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que a sucessão de bens de estrangeiro no Brasil é **sempre** regulada pela lei brasileira, mesmo quando a estrangeira é mais favorável aos filhos brasileiros (vale a mais favorável), e que a capacidade para suceder segue o domicílio do falecido (segue o do herdeiro ou legatário)."
+    }
+   ],
+   "juris": [],
+   "revisao": "46bc7e23c555",
+   "rubrica": "",
+   "texto": "Art. 10. A sucessão por morte ou por ausência obedece à lei do país em que domiciliado o defunto ou o desaparecido, qualquer que seja a natureza e a situação dos bens.\n\n§ 1º A sucessão de bens de estrangeiros, situados no País, será regulada pela lei brasileira em benefício do cônjuge ou dos filhos brasileiros, ou de quem os represente, sempre que não lhes seja mais favorável a lei pessoal do de cujus. (Parágrafo com redação dada pela Lei nº 9.047, de 18/5/1995)\n\n§ 2º A lei do domicílio do herdeiro ou legatário regula a capacidade para suceder.",
+   "questoes": 5,
+   "questoes_ids": [
+    "q-ls-1650",
+    "q-ls-32121",
+    "q-ls-32122",
+    "q-ls-32123",
+    "q-ls-32124"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-11",
+   "slug": "art-11-comentado",
+   "rotulo": "Art. 11",
+   "tema": "Pessoas jurídicas estrangeiras e imóveis de governos estrangeiros",
+   "resumo": "Sociedades, fundações e demais organizações de interesse coletivo seguem a lei do Estado em que se constituírem, mas só podem ter filial, agência ou estabelecimento no Brasil depois que o Governo brasileiro aprovar seus atos constitutivos, ficando sujeitas à lei brasileira. Governos estrangeiros e organizações ligadas a eles não podem adquirir imóveis ou bens suscetíveis de desapropriação no Brasil, salvo os prédios necessários à sede diplomática ou consular.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "**Pessoa jurídica** é a entidade (empresa, associação, fundação) que a lei trata como sujeito de direitos, separada das pessoas que a compõem. O art. 11 diz qual lei a rege e o que ela precisa para atuar aqui."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Qual lei rege a pessoa jurídica (caput)?",
+     "partes": [
+      "A lei do **Estado em que se constituir** (onde foi criada), e não a lei do domicílio dos administradores ou dos sócios. Imagine uma fundação criada na Suíça: sua organização interna segue a lei suíça."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O que ela precisa para atuar no Brasil (§ 1º)?",
+     "partes": [
+      "Para ter **filiais, agências ou estabelecimentos** no Brasil, precisa antes ter os **atos constitutivos aprovados pelo Governo brasileiro**, e fica sujeita à **lei brasileira**. **Atos constitutivos** são os documentos que criam a entidade (contrato social, estatuto). Não basta o registro na junta comercial. O Código Civil repete a exigência de autorização do Poder Executivo para a sociedade estrangeira funcionar no país (art. 1.134).\n\nImagine que a fundação suíça queira abrir um escritório em Brasília. Primeiro, obtém a aprovação do Governo brasileiro; depois, abre o escritório, que fica sujeito à lei brasileira."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Governo estrangeiro pode comprar imóvel no Brasil (§§ 2º e 3º)?",
+     "partes": [
+      {
+       "colunas": [
+        "Regra",
+        "Alcance",
+        "Dispositivo"
+       ],
+       "linhas": [
+        [
+         "Proibição",
+         "Governos estrangeiros e organizações de qualquer natureza que eles tenham constituído, dirijam ou tenham investido de funções públicas **não podem adquirir** no Brasil imóveis ou bens suscetíveis de desapropriação",
+         "§ 2º"
+        ],
+        [
+         "Exceção",
+         "Podem adquirir a propriedade dos **prédios necessários à sede** dos representantes diplomáticos ou dos agentes consulares",
+         "§ 3º"
+        ]
+       ]
+      },
+      "A finalidade é proteger a soberania: um Estado estrangeiro dono de terras no Brasil criaria conflito sobre bens que o poder público brasileiro poderia precisar desapropriar. A exceção atende às relações diplomáticas: a embaixada precisa de sede. Imagine que um país estrangeiro queira comprar uma fazenda no interior: não pode. Se quiser comprar o prédio do seu consulado em Porto Alegre, pode."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a pessoa jurídica segue a lei de onde nasceu, mas só abre filial no Brasil com aprovação prévia do Governo; governo estrangeiro só compra aqui o prédio da sua sede diplomática ou consular."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões trocam o elemento de conexão (lei do domicílio dos administradores, em vez da lei do Estado da constituição), dizem que basta o registro na junta comercial para abrir filial (é preciso aprovação dos atos constitutivos pelo Governo) e que governo estrangeiro não pode adquirir imóvel em nenhuma hipótese (pode o prédio da sede diplomática ou consular)."
+    }
+   ],
+   "juris": [],
+   "revisao": "afbfd193f123",
+   "rubrica": "",
+   "texto": "Art. 11. As organizações destinadas a fins de interesse coletivo, como as sociedades e as fundações, obedecem à lei do Estado em que se constituirem.\n\n§ 1º Não poderão, entretanto, ter no Brasil filiais, agências ou estabelecimentos antes de serem os atos constitutivos aprovados pelo Governo brasileiro, ficando sujeitas à lei brasileira.\n\n§ 2º Os Governos estrangeiros, bem como as organizações de qualquer natureza, que eles tenham constituido, dirijam ou hajam investido de funções públicas, não poderão adquirir no Brasil bens imóveis ou susceptiveis de desapropriação.\n\n§ 3º Os Governos estrangeiros podem adquirir a propriedade dos prédios necessários à sede dos representantes diplomáticos ou dos agentes consulares.",
+   "questoes": 7,
+   "questoes_ids": [
+    "q-ls-11170",
+    "q-ls-11171",
+    "q-ls-11172",
+    "q-ls-11173",
+    "q-ls-11174",
+    "q-ls-11175",
+    "q-ls-11176"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-12",
+   "slug": "art-12-comentado",
+   "rotulo": "Art. 12",
+   "tema": "Competência do juiz brasileiro e carta rogatória",
+   "resumo": "A autoridade judiciária brasileira é competente quando o réu for domiciliado no Brasil ou aqui tiver de ser cumprida a obrigação (competência concorrente). Só ela pode julgar ações relativas a imóveis situados no Brasil (competência exclusiva). Concedido o exequatur, cumpre as diligências pedidas por autoridade estrangeira, na forma da lei brasileira e observando a lei estrangeira quanto ao objeto.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os arts. 7º a 11 dizem **qual lei** se aplica. O art. 12 trata de outra pergunta: **qual juiz** pode julgar, o brasileiro ou o estrangeiro. É a chamada **competência internacional**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Quando o juiz brasileiro é competente (caput)?",
+     "partes": [
+      "Em dois casos: quando o **réu for domiciliado no Brasil** ou quando a **obrigação tiver de ser cumprida aqui**. Essa competência é **concorrente**: o juiz brasileiro pode julgar, mas a ação também pode ser proposta no exterior, e a sentença estrangeira pode depois ser homologada.\n\nImagine que Zélia, domiciliada em Goiânia, deixe de pagar um empréstimo feito por um banco chileno. O banco pode processá-la no Brasil (réu domiciliado aqui), mas também pode processá-la no Chile e depois pedir a homologação da sentença."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Quando só o juiz brasileiro pode julgar (§ 1º)?",
+     "partes": [
+      "Nas ações relativas a **imóveis situados no Brasil**. É competência **exclusiva**: sentença estrangeira sobre esses imóveis não é homologada (CPC, art. 964). Imagine uma disputa entre dois franceses sobre a propriedade de uma casa em Paraty: só a Justiça brasileira pode decidir.\n\nO CPC detalha e amplia essas regras:",
+      {
+       "colunas": [
+        "Tipo",
+        "Casos no CPC",
+        "O que significa"
+       ],
+       "linhas": [
+        [
+         "Concorrente (art. 21)",
+         "Réu domiciliado no Brasil; obrigação a cumprir no Brasil; fundamento em fato ocorrido ou ato praticado no Brasil",
+         "O juiz brasileiro pode julgar, mas a sentença estrangeira também pode valer aqui"
+        ],
+        [
+         "Exclusiva (art. 23)",
+         "Imóveis situados no Brasil; confirmação de testamento particular, inventário e partilha de bens situados no Brasil; partilha de bens situados no Brasil em divórcio, separação ou dissolução de união estável",
+         "Só o juiz brasileiro; sentença estrangeira não é homologada"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Como o juiz brasileiro cumpre pedidos de juiz estrangeiro (§ 2º)?",
+     "partes": [
+      "Quando um juiz estrangeiro precisa que algo seja feito no Brasil (ouvir uma testemunha, citar um réu), ele envia uma **carta rogatória**. Antes de ser cumprida, ela precisa do **exequatur** (\"cumpra-se\"), concedido hoje pelo **STJ** (CF, art. 105, I, i). Depois, o cumprimento cabe aos juízes federais (CF, art. 109, X).\n\nA regra de lei aplicável é dupla:\n\n- a **forma** de cumprir segue a **lei brasileira**;\n- o **objeto** das diligências (o que se quer obter) segue a **lei da autoridade estrangeira**.\n\nImagine que um juiz alemão peça a oitiva de uma testemunha que mora em Belém. A audiência segue o rito brasileiro; o que se pergunta e para que serve a prova segue a lei alemã."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "réu domiciliado aqui ou obrigação a cumprir aqui dá competência concorrente; imóvel no Brasil dá competência exclusiva; na rogatória, forma brasileira e objeto estrangeiro."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que a competência por réu domiciliado no Brasil é exclusiva (é concorrente; exclusiva é a dos imóveis) e que, na carta rogatória, o objeto das diligências segue a lei brasileira (segue a lei da autoridade estrangeira; a brasileira rege a forma)."
+    }
+   ],
+   "juris": [],
+   "revisao": "61c5e699d8f1",
+   "rubrica": "",
+   "texto": "Art. 12. É competente a autoridade judiciária brasileira, quando for o réu domiciliado no Brasil ou aqui tiver de ser cumprida a obrigação.\n\n§ 1º Só à autoridade judiciária brasileira compete conhecer das ações relativas a imóveis situados no Brasil.\n\n§ 2º A autoridade judiciária brasileira cumprirá, concedido o exequatur e segundo a forma estabelecida pele lei brasileira, as diligências deprecadas por autoridade estrangeira competente, observando a lei desta, quanto ao objeto das diligências.",
+   "questoes": 5,
+   "questoes_ids": [
+    "q-ls-1651",
+    "q-ls-32125",
+    "q-ls-32126",
+    "q-ls-32127",
+    "q-ls-32128"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-13",
+   "slug": "art-13-comentado",
+   "rotulo": "Art. 13",
+   "tema": "Prova de fatos ocorridos no exterior",
+   "resumo": "A prova dos fatos ocorridos em país estrangeiro rege-se pela lei de lá quanto ao ônus e aos meios de produzi-la, mas os tribunais brasileiros não admitem provas que a lei brasileira desconheça. Para o STJ, a prova obtida por cooperação internacional mede sua validade pela lei do Estado onde foi produzida, salvo ofensa à ordem pública, à soberania ou aos bons costumes.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quando um fato importante para um processo no Brasil aconteceu no exterior, surge a dúvida: quem tem de provar e por quais meios? O art. 13 responde com a lei do lugar do fato, com um limite."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Duas regras:\n\n- **ônus da prova** (quem tem o encargo de provar) e **meios de prova** (documento, testemunha, perícia) seguem a **lei do país onde o fato ocorreu**;\n- mas os tribunais brasileiros **não admitem provas que a lei brasileira desconheça**.\n\nImagine que Ângela processe no Brasil uma empresa por um acidente ocorrido no México. Quem deve provar o quê e por quais meios segue a lei mexicana. Se a lei mexicana admitisse um meio de prova que a lei brasileira não conhece, o juiz brasileiro não o aceitaria."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Como o STJ aplica o artigo na cooperação penal?",
+     "partes": [
+      "Para o STJ (Informativo 854), a prova obtida por **cooperação jurídica internacional** em matéria penal (pedido de um país a outro para obter provas) tem como parâmetro de validade a **lei do Estado onde foi produzida**, como diz o art. 13. Imagine que a Suíça envie ao Brasil extratos bancários de um investigado, obtidos segundo a lei suíça, que não exige ali a mesma forma de autorização prevista no Brasil. A validade se mede pela lei suíça. O limite é a ordem pública (art. 17): a prova pode ser recusada se o meio de obtenção violar a ordem pública, a soberania nacional ou os bons costumes, como a obtida sob tortura. Para a defesa, o caminho de impugnação é mostrar essa violação, e não a simples diferença de forma entre as leis."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "fato no exterior se prova pela lei de lá quanto ao ônus e aos meios, mas nunca por prova que a lei brasileira desconheça."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "A questão diz que a prova de fato ocorrido no exterior se rege pela lei brasileira quanto ao ônus e aos meios. Rege-se pela lei do país onde o fato ocorreu; a lei brasileira só barra a prova que ela desconhece."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stj-inf-0854-021588",
+     "quem": "STJ, Informativo 854",
+     "texto": "A prova obtida por meio de cooperação internacional em matéria penal deve ter como parâmetro de validade a lei do Estado no qual foi produzida, nos termos do art. 13 da LINDB, podendo, contudo, não ser\nadmitida no processo em curso no território nacional se o meio de sua obtenção violar a ordem pública, a soberania nacional e os bons costumes brasileiros.",
+     "url": "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=021588"
+    }
+   ],
+   "revisao": "6b8ecb8a8e0d",
+   "rubrica": "",
+   "texto": "Art. 13. A prova dos fatos ocorridos em país estrangeiro rege-se pela lei que nele vigorar, quanto ao ônus e aos meios de produzir-se, não admitindo os tribunais brasileiros provas que a lei brasileira desconheça.",
+   "questoes": 3,
+   "questoes_ids": [
+    "q-deln3-0164",
+    "q-ls-11177",
+    "q-ls-11178"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-14",
+   "slug": "art-14-comentado",
+   "rotulo": "Art. 14",
+   "tema": "Prova da lei estrangeira",
+   "resumo": "Se não conhecer a lei estrangeira, o juiz pode exigir de quem a invoca a prova do texto e da vigência. O CPC traz regra semelhante para o direito municipal, estadual, estrangeiro ou consuetudinário (art. 376).",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O juiz tem o dever de conhecer a lei brasileira, mas não se pode exigir que conheça as leis de todos os países. Quando as regras de conexão mandam aplicar lei estrangeira, quem a invoca pode ter de prová-la."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O que o juiz pode exigir?",
+     "partes": [
+      "Prova do **texto** (o que a lei diz) e da **vigência** (que ela está valendo). Repare no verbo: o juiz **poderá** exigir, se não conhecer a lei. Não é obrigação automática da parte; depende da determinação do juiz.\n\nImagine que Bianca alegue, numa ação de alimentos, que a lei paraguaia lhe dá certo direito. Se o juiz não conhecer essa lei, pode mandar Bianca juntar o texto e a prova de que está em vigor. O CPC diz o mesmo, estendendo a regra ao direito municipal, estadual e consuetudinário (art. 376: a parte prova o teor e a vigência \"se assim o juiz determinar\")."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a lei estrangeira só precisa ser provada se o juiz não a conhecer e exigir; a prova é do texto e da vigência."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "Cuidado com o verbo: o juiz \"poderá\" exigir a prova, quando não conhecer a lei estrangeira; não há dever automático de provar, nem a prova se limita ao texto (inclui a vigência)."
+    }
+   ],
+   "juris": [],
+   "revisao": "d700bd7185e3",
+   "rubrica": "",
+   "texto": "Art. 14. Não conhecendo a lei estrangeira, poderá o juiz exigir de quem a invoca prova do texto e da vigência.",
+   "questoes": 1,
+   "questoes_ids": [
+    "q-ls-1652"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-15",
+   "slug": "art-15-comentado",
+   "rotulo": "Art. 15",
+   "tema": "Requisitos para executar sentença estrangeira",
+   "resumo": "A sentença estrangeira só é executada no Brasil se tiver sido proferida por juiz competente, com citação das partes ou revelia legalmente verificada, transitada em julgado e com as formalidades para execução no lugar de origem, traduzida por intérprete autorizado e homologada. O texto fala em homologação pelo STF, mas desde a EC 45/2004 ela compete ao STJ (CF, art. 105, I, i).",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Uma sentença proferida em outro país não vale automaticamente no Brasil: é ato de outro Estado soberano. Para produzir efeitos aqui, precisa passar por um controle, a **homologação**. O art. 15 lista os requisitos."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Quais são os requisitos?",
+     "partes": [
+      {
+       "colunas": [
+        "Alínea",
+        "Requisito",
+        "Exemplo do caso em que falta"
+       ],
+       "linhas": [
+        [
+         "a",
+         "Proferida por juiz competente",
+         "Sentença sobre imóvel em Paraty dada por juiz francês (a competência é exclusiva do Brasil, art. 12, § 1º)"
+        ],
+        [
+         "b",
+         "Partes citadas ou revelia legalmente verificada",
+         "Réu que nunca foi chamado ao processo"
+        ],
+        [
+         "c",
+         "Trânsito em julgado e formalidades necessárias para a execução no lugar em que foi proferida",
+         "Sentença ainda pendente de recurso no país de origem"
+        ],
+        [
+         "d",
+         "Tradução por intérprete autorizado",
+         "Sentença em inglês sem tradução oficial"
+        ],
+        [
+         "e",
+         "Homologação (hoje pelo STJ)",
+         "Sentença que não passou pelo STJ"
+        ]
+       ]
+      },
+      "**Citação** é o ato que chama o réu ao processo. **Revelia** é a situação do réu que, citado, não se defende. A alínea b não exige que o réu tenha se defendido: basta ter sido citado. Imagine que Caio, citado regularmente numa ação na Itália, não responda. A sentença pode ser homologada, se cumprir os demais requisitos.\n\nO parágrafo único foi revogado pela Lei 12.036/2009."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Quem homologa e quem executa?",
+     "partes": [
+      "A alínea e ainda fala em **Supremo Tribunal Federal**, mas a Emenda Constitucional 45/2004 passou a competência ao **STJ** (CF, art. 105, I, i), como indica a remissão no próprio texto. Depois de homologada, a sentença é executada pelos **juízes federais** (CF, art. 109, X). A execução corre, portanto, na Justiça Federal, onde atua a Defensoria Pública da União (LC 80/1994, art. 14); o mesmo vale para o cumprimento da carta rogatória (art. 12, § 2º)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Como o CPC trata o tema?",
+     "partes": [
+      "O CPC regula a homologação nos arts. 960 a 965. O art. 963 exige: decisão proferida por autoridade competente; citação regular, ainda que verificada a revelia; eficácia no país em que foi proferida; não ofensa à coisa julgada brasileira; tradução oficial, salvo dispensa prevista em tratado; e ausência de manifesta ofensa à ordem pública. Repare que o CPC admite dispensa da tradução por tratado, coisa que a alínea d da LINDB não prevê."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "sentença estrangeira só vale aqui com juiz competente, citação, trânsito em julgado, tradução e homologação pelo STJ."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que a sentença pode ser executada mesmo proferida por juiz incompetente, ainda pendente de recurso ou sem tradução por estar em língua de uso internacional. Faltando qualquer requisito, não é executada; e a homologação, apesar do texto, é do STJ."
+    }
+   ],
+   "juris": [],
+   "revisao": "8e12a5aefa0b",
+   "rubrica": "",
+   "texto": "Art. 15. Será executada no Brasil a sentença proferida no estrangeiro, que reuna os seguintes requisitos:\n\na) haver sido proferida por juiz competente;\n\nb) terem sido as partes citadas ou haver-se legalmente verificado à revelia;\n\nc) ter passado em julgado e estar revestida das formalidades necessárias para a execução no lugar em que foi proferida;\n\nd) estar traduzida por intérprete autorizado;\n\ne) ter sido homologada pelo Supremo Tribunal Federal. (Vide art. 105, I, i, da Constituição Federal, com redação dada pela Emenda Constitucional nº 45, de 2004)\n\nParágrafo único. (Revogado pela Lei nº 12.036, de 1/10/2009)",
+   "questoes": 5,
+   "questoes_ids": [
+    "q-ls-11179",
+    "q-ls-11180",
+    "q-ls-11181",
+    "q-ls-11182",
+    "q-ls-11183"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-16",
+   "slug": "art-16-comentado",
+   "rotulo": "Art. 16",
+   "tema": "Proibição do reenvio",
+   "resumo": "Quando as regras da LINDB mandarem aplicar a lei estrangeira, aplica-se a disposição dessa lei sem considerar remissão que ela faça a outra lei. É a proibição do reenvio (ou retorno): o juiz brasileiro aplica direto a regra material estrangeira.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "**Reenvio** é o \"pingue-pongue\" entre leis de países diferentes. A regra brasileira manda aplicar a lei do país X; a lei de X, por sua vez, tem sua própria regra de conexão, que manda aplicar a lei do Brasil ou de um terceiro país. O art. 16 corta esse caminho."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O que diz o artigo?",
+     "partes": [
+      "Quando se tiver de aplicar lei estrangeira, aplica-se **a disposição dela**, **sem considerar qualquer remissão** que ela faça a outra lei.\n\nImagine que Dalva, argentina domiciliada na Argentina, tenha um caso de capacidade julgado no Brasil. A LINDB manda aplicar a lei do domicílio (art. 7º): a argentina. Suponha que a regra de conexão argentina mandasse aplicar a lei da nacionalidade, ou a brasileira. O juiz brasileiro ignora essa remissão e aplica diretamente a regra argentina sobre capacidade.\n\nA finalidade é a previsibilidade: o caso não fica girando entre sistemas jurídicos, e a escolha feita pela lei brasileira é a que vale."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "apontada a lei estrangeira, aplica-se a regra dela sobre o caso, nunca a remissão que ela faz a outra lei."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "A questão diz que, ao aplicar a lei estrangeira, admite-se o reenvio, considerando-se a remissão por ela feita a outra lei. Está errado: o art. 16 veda o reenvio."
+    }
+   ],
+   "juris": [],
+   "revisao": "930577b59668",
+   "rubrica": "",
+   "texto": "Art. 16. Quando, nos termos dos artigos precedentes, se houver de aplicar a lei estrangeira, ter-se-á em vista a disposição desta, sem considerar-se qualquer remissão por ela feita a outra lei.",
+   "questoes": 1,
+   "questoes_ids": [
+    "q-ls-1653"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-17",
+   "slug": "art-17-comentado",
+   "rotulo": "Art. 17",
+   "tema": "Ordem pública, soberania e bons costumes",
+   "resumo": "Leis, atos e sentenças de outro país, e quaisquer declarações de vontade, não têm eficácia no Brasil quando ofenderem a soberania nacional, a ordem pública e os bons costumes. É o filtro que barra a aplicação do direito estrangeiro apontado pelas regras de conexão; o CPC repete a regra na homologação (art. 963, VI).",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "As regras dos arts. 7º a 16 podem mandar aplicar uma lei estrangeira. O art. 17 é o freio: há valores do Brasil que nenhuma lei, sentença ou acordo estrangeiro pode atropelar."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O que o filtro alcança?",
+     "partes": [
+      "Não só **leis** estrangeiras, mas também **atos**, **sentenças** e **quaisquer declarações de vontade** (como um contrato ou um testamento feito no exterior)."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Quais valores protege?",
+     "partes": [
+      "- **Soberania nacional**: o poder do Brasil de decidir sobre seu território e suas instituições;\n- **Ordem pública**: os princípios fundamentais do ordenamento brasileiro, como a igualdade e a dignidade da pessoa humana;\n- **Bons costumes**: os padrões éticos básicos da sociedade.\n\nImagine que a lei do domicílio de um casal estrangeiro, apontada pelo art. 7º, permita que o marido decida sozinho sobre os bens da esposa, tratando-a como incapaz. O juiz brasileiro deixa de aplicar essa regra por ofensa à ordem pública (igualdade entre homem e mulher).\n\nO filtro aparece em outros pontos: o CPC exige, na homologação, que a decisão não contenha manifesta ofensa à ordem pública (art. 963, VI) e manda recusar o pedido de cooperação jurídica internacional que configure manifesta ofensa à ordem pública (art. 39). É também o limite da prova obtida no exterior (ver o art. 13)."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "nada que venha de fora (lei, ato, sentença ou declaração de vontade) vale no Brasil se ofender a soberania, a ordem pública ou os bons costumes."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "A questão diz que o filtro da ordem pública alcança só leis estrangeiras, não sentenças nem declarações de vontade. Está errado: o art. 17 alcança leis, atos, sentenças e quaisquer declarações de vontade."
+    }
+   ],
+   "juris": [],
+   "revisao": "9ebc40fa99be",
+   "rubrica": "",
+   "texto": "Art. 17. As leis, atos e sentenças de outro país, bem como quaisquer declarações de vontade, não terão eficácia no Brasil, quando ofenderem a soberania nacional, a ordem pública e os bons costumes.",
+   "questoes": 3,
+   "questoes_ids": [
+    "q-dpu-0487",
+    "q-dpu-0488",
+    "q-ls-1654"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-18",
+   "slug": "art-18-comentado",
+   "rotulo": "Art. 18",
+   "tema": "Atos do cônsul brasileiro: casamento, registro e divórcio consensual",
+   "resumo": "As autoridades consulares brasileiras podem celebrar o casamento e os demais atos de registro civil e de tabelionato de brasileiros, inclusive o registro de nascimento e óbito dos filhos nascidos no país do consulado. Também podem celebrar separação e divórcio consensuais, sem filhos menores ou incapazes, por escritura com partilha, pensão e nome, com assistência indispensável de advogado, cuja assinatura não precisa constar da escritura.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O brasileiro que vive no exterior continua precisando de cartório: para casar, registrar o filho, registrar um óbito, fazer uma procuração. O **consulado** brasileiro faz esse papel."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O que o cônsul pode fazer (caput)?",
+     "partes": [
+      "Tratando-se de **brasileiros**, as autoridades consulares brasileiras são competentes para:\n\n- celebrar o **casamento**;\n- praticar os demais **atos de Registro Civil e de tabelionato** (procurações, escrituras);\n- registrar o **nascimento e o óbito dos filhos** de brasileiro ou brasileira nascidos no país da sede do consulado.\n\nImagine que Elaine e Fábio, brasileiros, morem em Tóquio. Podem casar-se no consulado brasileiro, e o filho que nascer no Japão pode ser registrado lá mesmo."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. E o divórcio no consulado (§ 1º)?",
+     "partes": [
+      "O cônsul pode celebrar a **separação consensual** e o **divórcio consensual** de brasileiros, com estes requisitos:\n\n1. o casal estar de acordo (consensual);\n2. **não haver filhos menores ou incapazes** do casal;\n3. observância dos requisitos legais quanto aos prazos;\n4. a **escritura pública** deve conter: a descrição e a partilha dos bens comuns, a pensão alimentícia e o acordo sobre retomar o nome de solteiro ou manter o nome de casado.\n\nImagine que Elaine e Fábio decidam se divorciar, sem filhos. Podem fazê-lo no consulado. Se tiverem um filho de 10 anos, não podem fazê-lo no consulado, mesmo que concordem sobre a guarda."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Precisa de advogado (§ 2º)?",
+     "partes": [
+      "Sim, a assistência de **advogado** é **indispensável**. Ela se dá pela **assinatura da petição**, junto com ambas as partes, ou com uma só delas, se a outra tiver advogado próprio. **Não é necessário que a assinatura do advogado conste da escritura pública.**"
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "4. Divórcio no consulado e divórcio no cartório: qual a diferença?",
+     "partes": [
+      {
+       "colunas": [
+        "Ponto",
+        "Consulado (LINDB, art. 18)",
+        "Cartório no Brasil (CPC, art. 733)"
+       ],
+       "linhas": [
+        [
+         "Filhos",
+         "Sem filhos menores ou incapazes",
+         "Sem nascituro ou filhos incapazes"
+        ],
+        [
+         "Quem assiste",
+         "Advogado",
+         "Advogado ou defensor público"
+        ],
+        [
+         "Assinatura de quem assiste",
+         "Não precisa constar da escritura",
+         "Qualificação e assinatura constam do ato notarial"
+        ]
+       ]
+      },
+      "No Brasil, o CPC menciona expressamente o **defensor público** como quem pode assistir o casal no divórcio em cartório (art. 733, § 2º); o § 2º do art. 18 fala apenas em advogado.\n\nOs §§ 1º e 2º foram acrescidos pela Lei 12.874/2013 e entraram em vigor 120 dias após a publicação."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o cônsul faz casamento, registros e divórcio consensual de brasileiros sem filhos menores ou incapazes; o advogado assina a petição, não a escritura."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que o cônsul pode fazer o divórcio consensual mesmo com filhos menores, se houver acordo sobre a guarda (não pode), e que a assinatura do advogado deve constar da escritura (basta a petição)."
+    }
+   ],
+   "juris": [],
+   "revisao": "ba9b325fe8cc",
+   "rubrica": "",
+   "texto": "Art. 18. Tratando-se de brasileiros, são competentes as autoridades consulares brasileiras para lhes celebrar o casamento e os mais atos de Registro Civil e de tabelionato, inclusive o registro de nascimento e de óbito dos filhos de brasileiro ou brasileira nascido no país da sede do Consulado. (“Caput” do artigo com redação dada pela Lei nº 3.238, de 1/8/1957)\n\n§ 1º As autoridades consulares brasileiras também poderão celebrar a separação consensual e o divórcio consensual de brasileiros, não havendo filhos menores ou incapazes do casal e observados os requisitos legais quanto aos prazos, devendo constar da respectiva escritura pública as disposições relativas à descrição e à partilha dos bens comuns e à pensão alimentícia e, ainda, ao acordo quanto à retomada pelo cônjuge de seu nome de solteiro ou à manutenção do nome adotado quando se deu o casamento. (Parágrafo acrescido pela Lei nº 12.874, de 29/10/2013, publicada no DOU de 30/10/2013, em vigor 120 dias após a publicação)\n\n§ 2º É indispensável a assistência de advogado, devidamente constituído, que se dará mediante a subscrição de petição, juntamente com ambas as partes, ou com apenas uma delas, caso a outra constitua advogado próprio, não se fazendo necessário que a assinatura do advogado conste da escritura pública. (Parágrafo acrescido pela Lei nº 12.874, de 29/10/2013, publicada no DOU de 30/10/2013, em vigor 120 dias após a publicação)",
+   "questoes": 5,
+   "questoes_ids": [
+    "q-ls-11184",
+    "q-ls-11185",
+    "q-ls-11186",
+    "q-ls-11187",
+    "q-ls-11188"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-19",
+   "slug": "art-19-comentado",
+   "rotulo": "Art. 19",
+   "tema": "Validação dos atos consulares anteriores",
+   "resumo": "São válidos os atos do art. 18 celebrados pelos cônsules brasileiros na vigência do Decreto-Lei 4.657/1942, desde que cumpram todos os requisitos legais. Quem teve o pedido recusado com base no antigo art. 18 pôde renová-lo em 90 dias da publicação da Lei 3.238/1957.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Regra de transição incluída em 1957, quando a Lei 3.238 deu nova redação ao art. 18. O caput **valida** os atos do art. 18 já celebrados por cônsules desde 1942, **desde que satisfaçam todos os requisitos legais**. O parágrafo único deu a quem teve o pedido recusado com base na redação antiga o direito de renová-lo em **90 dias** contados da publicação daquela lei. O prazo já se esgotou; o artigo tem interesse histórico."
+    }
+   ],
+   "juris": [],
+   "revisao": "ea7d472acc2e",
+   "rubrica": "",
+   "texto": "Art. 19. Reputam-se válidos todos os atos indicados no artigo anterior e celebrados pelos cônsules brasileiros na vigência do Decreto-Lei nº 4.657, de 4 de setembro de 1942, desde que satisfaçam todos os requisitos legais.\n\nParágrafo único. No caso em que a celebração desses atos tiver sido recusada pelas autoridades consulares, com fundamento no artigo 18 do mesmo Decreto-Lei, ao interessado é facultado renovar o pedido dentro em 90 (noventa) dias contados da data da publicação desta Lei. (Artigo acrescido pela Lei nº 3.238, de 1/8/1957)",
+   "questoes": 0,
+   "questoes_ids": [],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-20",
+   "slug": "art-20-comentado",
+   "rotulo": "Art. 20",
+   "tema": "Consequências práticas da decisão",
+   "resumo": "Nas esferas administrativa, controladora e judicial, não se decide com base em valores jurídicos abstratos sem considerar as consequências práticas da decisão. A motivação deve demonstrar a necessidade e a adequação da medida imposta ou da invalidação de ato, contrato, ajuste, processo ou norma administrativa, inclusive diante das alternativas possíveis.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Os arts. 20 a 30 foram incluídos pela **Lei 13.655/2018** e tratam da **segurança jurídica** no direito público: a previsibilidade que o cidadão, a empresa e o próprio gestor precisam ter sobre como as decisões públicas serão tomadas. O art. 20 abre o bloco com a ideia central: decidir olhando para o que vai acontecer depois da decisão. Essa forma de decidir se chama **consequencialismo**."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. A quem o artigo se dirige (caput)?",
+     "partes": [
+      "A três **esferas**:\n\n- **administrativa**: o próprio administrador (um prefeito, um secretário, uma agência);\n- **controladora**: os órgãos de controle, como os tribunais de contas e as controladorias;\n- **judicial**: os juízes e tribunais."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O que é proibido (caput)?",
+     "partes": [
+      "Decidir com base em **valores jurídicos abstratos** sem considerar as **consequências práticas**. Valor jurídico abstrato é uma ideia de conteúdo muito aberto, como \"moralidade\", \"interesse público\" ou \"dignidade\". O artigo não proíbe usar esses valores; proíbe usá-los **sozinhos**, sem pensar no efeito concreto da decisão.\n\nImagine que um juiz anule o contrato de merenda escolar de um município invocando apenas \"a moralidade administrativa\". Pelo art. 20, ele precisa considerar o que acontece no dia seguinte: as crianças ficam sem merenda? Há outro fornecedor? Quanto custa refazer a licitação?"
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. O que a motivação precisa mostrar (parágrafo único)?",
+     "partes": [
+      "A **motivação** (as razões escritas da decisão) deve demonstrar a **necessidade** e a **adequação** da medida imposta ou da invalidação de ato, contrato, ajuste, processo ou norma administrativa, **inclusive em face das possíveis alternativas**:\n\n1. **necessidade**: não havia medida menos gravosa que resolvesse o problema;\n2. **adequação**: a medida escolhida serve para alcançar o objetivo;\n3. **alternativas**: a decisão compara com outros caminhos possíveis, como convalidar o ato (corrigir o vício e mantê-lo) ou anular só em parte.\n\nImagine que uma Corregedoria decida anular a nomeação de toda uma turma de agentes por vício no edital. A decisão precisa explicar por que a anulação total é necessária e adequada, comparando com alternativas como a anulação parcial. Se não fizer isso, a motivação é deficiente. O art. 21 completa: a decisão que invalida também precisa indicar as consequências da invalidação."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "4. Como o STJ aplicou o artigo?",
+     "partes": [
+      "O STJ admitiu que o Judiciário imponha à Administração a obrigação de construir uma **Casa do Albergado** (estabelecimento para o cumprimento da pena em regime aberto), mas exigiu que a decisão se baseie em normas concretas, considere as consequências práticas e as alternativas possíveis, inclusive as menos onerosas, e preveja um plano construído em diálogo com o poder público para o problema estrutural. A decisão é do Informativo 860 do STJ. É o art. 20 aplicado ao controle judicial de políticas públicas, campo em que a Defensoria Pública atua como legitimada à ação civil pública (Lei 7.347/1985, art. 5º, II): o pedido que já mostra consequências e alternativas responde de antemão a essa exigência."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "juiz, controlador e administrador podem usar valores abstratos, mas nunca sem medir as consequências práticas e comparar as alternativas."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "A questão diz que a decisão administrativa pode se apoiar apenas em valores jurídicos abstratos, dispensando considerar as consequências práticas. Está errado; e cuidado com o alcance: o art. 20 vale também para os tribunais de contas (esfera controladora) e para o juiz."
+    }
+   ],
+   "juris": [
+    {
+     "k": "stj-inf-0860-021772",
+     "quem": "STJ, Informativo 860",
+     "texto": "É possível impor à Administração Pública a obrigação de construir a Casa do Albergado, considerando alternativas menos onerosas e mais eficazes, devendo a decisão judicial ser baseada em normas concretas,\nconsideradas as consequências práticas e alternativas possíveis, reconhecendo-se a necessidade de ser elaborado um plano dialógico para a solução do dano estrutural.",
+     "url": "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=021772"
+    }
+   ],
+   "revisao": "cc441109b3d4",
+   "rubrica": "",
+   "texto": "Art. 20. Nas esferas administrativa, controladora e judicial, não se decidirá com base em valores jurídicos abstratos sem que sejam consideradas as consequências práticas da decisão.\n\nParágrafo único. A motivação demonstrará a necessidade e a adequação da medida imposta ou da invalidação de ato, contrato, ajuste, processo ou norma administrativa, inclusive em face das possíveis alternativas. (Artigo acrescido pela Lei nº 13.655, de 25/4/2018)",
+   "questoes": 7,
+   "questoes_ids": [
+    "q-admcomp-30-081",
+    "q-civil-0010",
+    "q-deln3-0814",
+    "q-prof-1243",
+    "q-prof-19309",
+    "q-tjpb-0607",
+    "q-tjpb-0611"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-21",
+   "slug": "art-21-comentado",
+   "rotulo": "Art. 21",
+   "tema": "Consequências da invalidação e regularização",
+   "resumo": "A decisão administrativa, controladora ou judicial que invalidar ato, contrato, ajuste, processo ou norma administrativa deve indicar expressamente suas consequências jurídicas e administrativas e, quando for o caso, as condições para a regularização proporcional, equânime e sem prejuízo aos interesses gerais, sem impor aos atingidos ônus ou perdas anormais ou excessivos.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "**Invalidar** é declarar que um ato, contrato ou norma não vale por ter um vício. O art. 20 manda justificar a invalidação; o art. 21 manda dizer **o que acontece depois** dela."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O que a decisão deve indicar (caput)?",
+     "partes": [
+      "As **consequências jurídicas e administrativas** da invalidação, **de modo expresso**. Imagine que um tribunal de contas anule o contrato de coleta de lixo de uma cidade. A decisão deve dizer o que acontece com o serviço, com os pagamentos já feitos, com a obra em andamento. Não basta declarar \"o contrato é nulo\"."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. E a regularização (parágrafo único)?",
+     "partes": [
+      "Quando for o caso, a decisão **deverá** indicar as **condições para a regularização**, que deve ocorrer:\n\n- de modo **proporcional** e **equânime** (justo para todos os envolvidos);\n- **sem prejuízo aos interesses gerais**;\n- **sem impor aos atingidos ônus ou perdas anormais ou excessivos**, consideradas as peculiaridades do caso.\n\nImagine que a nomeação de Gabriel, servidor há anos, seja anulada por vício no concurso que ele não causou. A decisão deve dizer como se dará a transição (prazo para a saída, destino dos atos que ele praticou) e não pode impor a ele, por exemplo, devolver salários por serviço efetivamente prestado, se isso for uma perda excessiva para as circunstâncias. Repare no verbo: é **dever** (\"deverá\"), e não liberalidade do órgão.",
+      {
+       "colunas": [
+        "Artigo",
+        "O que exige da decisão que invalida"
+       ],
+       "linhas": [
+        [
+         "Art. 20, parágrafo único",
+         "Mostrar que a invalidação é necessária e adequada, diante das alternativas"
+        ],
+        [
+         "Art. 21, caput",
+         "Indicar expressamente as consequências jurídicas e administrativas"
+        ],
+        [
+         "Art. 21, parágrafo único",
+         "Indicar, quando for o caso, as condições de regularização, sem ônus anormais ou excessivos"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "quem invalida deve dizer, por escrito, o que acontece depois e como regularizar sem impor perdas anormais aos atingidos."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que, por haver ilegalidade, a decisão pode impor aos atingidos quaisquer ônus, ainda que anormais ou excessivos (é vedado), e que indicar as condições de regularização é mera liberalidade da esfera controladora (é dever, \"quando for o caso\")."
+    }
+   ],
+   "juris": [],
+   "revisao": "b43528023bef",
+   "rubrica": "",
+   "texto": "Art. 21. A decisão que, nas esferas administrativa, controladora ou judicial, decretar a invalidação de ato, contrato, ajuste, processo ou norma administrativa deverá indicar de modo expresso suas consequências jurídicas e administrativas.\n\nParágrafo único. A decisão a que se refere o caput deste artigo deverá, quando for o caso, indicar as condições para que a regularização ocorra de modo proporcional e equânime e sem prejuízo aos interesses gerais, não se podendo impor aos sujeitos atingidos ônus ou perdas que, em função das peculiaridades do caso, sejam anormais ou excessivos. (Artigo acrescido pela Lei nº 13.655, de 25/4/2018)",
+   "questoes": 5,
+   "questoes_ids": [
+    "q-admcomp-30-071",
+    "q-admcomp-30-073",
+    "q-ls-1655",
+    "q-prof-1261",
+    "q-prof-17757"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-22",
+   "slug": "art-22-comentado",
+   "rotulo": "Art. 22",
+   "tema": "Dificuldades reais do gestor e dosimetria das sanções",
+   "resumo": "Na interpretação de normas sobre gestão pública, consideram-se os obstáculos e as dificuldades reais do gestor e as exigências das políticas públicas, sem prejuízo dos direitos dos administrados. Na decisão sobre regularidade ou validade, contam as circunstâncias práticas que limitaram o agente. Na sanção, contam natureza e gravidade da infração, danos, agravantes ou atenuantes e antecedentes; e as sanções de mesma natureza pelo mesmo fato são levadas em conta na dosimetria.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 22 consagra o chamado **primado da realidade**: o gestor público não trabalha num mundo ideal, com orçamento farto e equipe completa. Quem o julga deve levar em conta as condições reais em que ele decidiu."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Como interpretar normas de gestão pública (caput)?",
+     "partes": [
+      "Consideram-se **os obstáculos e as dificuldades reais do gestor** e **as exigências das políticas públicas a seu cargo**, **sem prejuízo dos direitos dos administrados**. A ressalva final é essencial: as dificuldades do gestor não servem para negar direitos ao cidadão.\n\nImagine que Helena, prefeita de um município pequeno, atrase a entrega de relatórios porque a cidade tem um único contador. Isso é considerado na interpretação. Mas a falta de estrutura não justifica deixar um paciente sem o medicamento a que tem direito."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. E na decisão sobre a validade do ato (§ 1º)?",
+     "partes": [
+      "Em decisão sobre **regularidade de conduta** ou **validade** de ato, contrato, ajuste, processo ou norma administrativa, consideram-se as **circunstâncias práticas** que **impuseram, limitaram ou condicionaram** a ação do agente. Imagine que, numa enchente, Ítalo, secretário de obras, contrate uma empresa às pressas, sem todas as etapas usuais. O órgão de controle, ao julgar a validade desse contrato, deve considerar a emergência. Repare: o § 1º vale para a decisão sobre validade e regularidade, e não só para a aplicação da sanção."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Como dosar a sanção (§§ 2º e 3º)?",
+     "partes": [
+      "**Dosimetria** é o cálculo da medida da punição. O § 2º manda considerar cinco fatores:\n\n1. a **natureza** e\n2. a **gravidade** da infração;\n3. os **danos** que dela provierem para a administração pública;\n4. as **circunstâncias agravantes ou atenuantes**;\n5. os **antecedentes** do agente.\n\nO **§ 3º** manda que as sanções já aplicadas ao agente sejam **levadas em conta** na dosimetria das demais sanções **de mesma natureza** e **relativas ao mesmo fato**. Imagine que Joaquim, servidor, já tenha recebido de um órgão uma multa por certo fato; outro órgão, ao multá-lo pelo mesmo fato, deve considerar a primeira multa ao calcular a sua.\n\n**Não confunda** com o Estatuto dos Servidores federais: a Lei 8.112/1990 traz lista quase igual à do § 2º, mas fala em danos \"para o serviço público\" e em antecedentes \"funcionais\" (art. 128)."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "quem julga o gestor olha a realidade em que ele agiu, sem sacrificar o direito do cidadão; e quem pune considera gravidade, dano, circunstâncias, antecedentes e as outras sanções pelo mesmo fato."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que as circunstâncias práticas só contam na aplicação da sanção, não na decisão sobre a validade do ato (o § 1º manda considerá-las também aí), e que a LINDB proíbe considerar os antecedentes ou os danos causados à administração (o § 2º manda considerar os dois)."
+    }
+   ],
+   "juris": [],
+   "revisao": "5b70a49df181",
+   "rubrica": "",
+   "texto": "Art. 22. Na interpretação de normas sobre gestão pública, serão considerados os obstáculos e as dificuldades reais do gestor e as exigências das políticas públicas a seu cargo, sem prejuízo dos direitos dos administrados.\n\n§ 1º Em decisão sobre regularidade de conduta ou validade de ato, contrato, ajuste, processo ou norma administrativa, serão consideradas as circunstâncias práticas que houverem imposto, limitado ou condicionado a ação do agente.\n\n§ 2º Na aplicação de sanções, serão consideradas a natureza e a gravidade da infração cometida, os danos que dela provierem para a administração pública, as circunstâncias agravantes ou atenuantes e os antecedentes do agente.\n\n§ 3º As sanções aplicadas ao agente serão levadas em conta na dosimetria das demais sanções de mesma natureza e relativas ao mesmo fato. (Artigo acrescido pela Lei nº 13.655, de 25/4/2018)",
+   "questoes": 6,
+   "questoes_ids": [
+    "q-ls-11189",
+    "q-ls-11190",
+    "q-ls-1656",
+    "q-prof-17758",
+    "q-prof-19316",
+    "q-tjpb-0608"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-23",
+   "slug": "art-23-comentado",
+   "rotulo": "Art. 23",
+   "tema": "Regime de transição para interpretação nova",
+   "resumo": "A decisão administrativa, controladora ou judicial que fixar interpretação ou orientação nova sobre norma de conteúdo indeterminado, impondo novo dever ou novo condicionamento de direito, deve prever regime de transição quando indispensável para que o novo dever seja cumprido de modo proporcional, equânime e eficiente e sem prejuízo aos interesses gerais.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Às vezes a lei não muda, mas muda a **interpretação** dela. Para quem seguia o entendimento antigo, o efeito é o mesmo de uma lei nova: de repente, passa a ter um dever que antes não tinha. O art. 23 manda dar tempo de adaptação."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Quando o regime de transição é exigido?",
+     "partes": [
+      "São requisitos cumulativos:\n\n1. decisão **administrativa, controladora ou judicial**;\n2. que estabeleça **interpretação ou orientação nova**;\n3. sobre **norma de conteúdo indeterminado** (norma com termos abertos, como \"prazo razoável\" ou \"padrão adequado\");\n4. que imponha **novo dever** ou **novo condicionamento de direito** (nova condição para exercer um direito);\n5. sendo a transição **indispensável** para que o dever seja cumprido de modo **proporcional, equânime e eficiente** e sem prejuízo aos interesses gerais.\n\n**Regime de transição** é a regra que diz como e em quanto tempo se passa do entendimento velho para o novo.\n\nImagine que um tribunal de contas passe a entender que a expressão \"transparência adequada\", da lei, obriga os municípios a publicar todos os contratos num portal com certos dados. Os municípios pequenos não têm sistema para isso. Se a transição for indispensável, a decisão deve prever prazo e etapas. Se faltar um requisito (por exemplo, a norma não era indeterminada, mas clara, e o órgão só passou a cobrar o que ela sempre disse), o art. 23 não se aplica."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Vale para o juiz?",
+     "partes": [
+      "Sim. O artigo alcança a esfera judicial. Imagine um juiz que, numa ação civil pública, adote interpretação nova sobre conceito indeterminado e imponha às empresas de um setor nova condição para atuar: deve prever regime de transição, se indispensável. O CPC tem lógica parecida para a jurisprudência: na alteração de jurisprudência dominante do STF e dos tribunais superiores, ou da oriunda de casos repetitivos, pode haver **modulação dos efeitos** no interesse social e no da segurança jurídica (art. 927, § 3º).\n\nO parágrafo único foi vetado."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "interpretação nova que cria dever com base em norma aberta exige prazo de adaptação sempre que ele for indispensável."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "A questão diz que a nova orientação de um tribunal de contas vale de imediato, sem regime de transição, ainda que ele seja indispensável. Está errado; e cuidado com a ressalva: a transição é exigida \"quando indispensável\", e não em toda mudança de interpretação."
+    }
+   ],
+   "juris": [],
+   "revisao": "63d252203509",
+   "rubrica": "",
+   "texto": "Art. 23. A decisão administrativa, controladora ou judicial que estabelecer interpretação ou orientação nova sobre norma de conteúdo indeterminado, impondo novo dever ou novo condicionamento de direito, deverá prever regime de transição quando indispensável para que o novo dever ou condicionamento de direito seja cumprido de modo proporcional, equânime e eficiente e sem prejuízo aos interesses gerais.\n\nParágrafo único. (VETADO). (Artigo acrescido pela Lei nº 13.655, de 25/4/2018)",
+   "questoes": 3,
+   "questoes_ids": [
+    "q-ls-1657",
+    "q-tjpb-0605",
+    "q-tjpb-0606"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-24",
+   "slug": "art-24-comentado",
+   "rotulo": "Art. 24",
+   "tema": "Revisão pelo entendimento da época",
+   "resumo": "A revisão da validade de ato, contrato, ajuste, processo ou norma administrativa já completados leva em conta as orientações gerais da época, vedado declarar inválidas situações plenamente constituídas com base em mudança posterior de orientação geral. Orientações gerais são as interpretações de atos públicos de caráter geral, da jurisprudência judicial ou administrativa majoritária e da prática administrativa reiterada e de amplo conhecimento público.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 23 olha para o futuro (dar tempo para cumprir o dever novo). O art. 24 olha para o passado: o que foi feito de acordo com o entendimento da época não pode ser desfeito porque o entendimento mudou depois."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O que diz o caput?",
+     "partes": [
+      "A revisão (nas esferas administrativa, controladora ou judicial) da validade de ato, contrato, ajuste, processo ou norma administrativa **cuja produção já se completou** deve levar em conta as **orientações gerais da época**. E é **vedado** declarar inválidas **situações plenamente constituídas** com base em **mudança posterior** de orientação geral.\n\nImagine que, em 2019, um município tenha contratado um serviço sem licitação, seguindo o entendimento majoritário do tribunal de contas na época. Em 2023, o tribunal muda de posição. O contrato de 2019, já executado, não pode ser invalidado com base no entendimento de 2023, ainda que ele pareça \"mais correto\"."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O que são orientações gerais (parágrafo único)?",
+     "partes": [
+      {
+       "colunas": [
+        "Fonte",
+        "Exemplo"
+       ],
+       "linhas": [
+        [
+         "Interpretações e especificações em atos públicos de caráter geral",
+         "Uma instrução normativa ou um parecer normativo"
+        ],
+        [
+         "Jurisprudência judicial ou administrativa **majoritária**",
+         "Entendimento dominante de um tribunal judicial ou de contas"
+        ],
+        [
+         "Prática administrativa reiterada **e** de amplo conhecimento público",
+         "Procedimento adotado há anos por todos os órgãos, às claras"
+        ]
+       ]
+      },
+      "Repare nos qualificativos: jurisprudência isolada não basta (tem de ser **majoritária**), e a prática tem de ser **reiterada e de amplo conhecimento público** ao mesmo tempo.\n\n**Não confunda** com a Lei do Processo Administrativo federal, que manda interpretar a norma administrativa da forma que melhor garanta o fim público, **vedada aplicação retroativa de nova interpretação** (Lei 9.784/1999, art. 2º, parágrafo único, XIII). As duas regras protegem a confiança de quem agiu conforme o entendimento vigente; a LINDB estende a proteção às esferas controladora e judicial."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o que foi feito conforme o entendimento majoritário da época não cai porque o entendimento mudou depois."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que a mudança posterior de orientação geral autoriza invalidar situações plenamente constituídas, ainda mais se a nova interpretação for \"mais correta\". O art. 24 veda exatamente isso."
+    }
+   ],
+   "juris": [],
+   "revisao": "e417f06602f9",
+   "rubrica": "",
+   "texto": "Art. 24. A revisão, nas esferas administrativa, controladora ou judicial, quanto à validade de ato, contrato, ajuste, processo ou norma administrativa cuja produção já se houver completado levará em conta as orientações gerais da época, sendo vedado que, com base em mudança posterior de orientação geral, se declarem inválidas situações plenamente constituídas.\n\nParágrafo único. Consideram-se orientações gerais as interpretações e especificações contidas em atos públicos de caráter geral ou em jurisprudência judicial ou administrativa majoritária, e ainda as adotadas por prática administrativa reiterada e de amplo conhecimento público. (Artigo acrescido pela Lei nº 13.655, de 25/4/2018)",
+   "questoes": 5,
+   "questoes_ids": [
+    "q-admcomp-30-072",
+    "q-admcomp-30-080",
+    "q-admcomp-30-082",
+    "q-ls-1658",
+    "q-prof-2232"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-26",
+   "slug": "art-26-comentado",
+   "rotulo": "Art. 26",
+   "tema": "Compromisso com os interessados",
+   "resumo": "Para eliminar irregularidade, incerteza jurídica ou situação contenciosa no direito público, inclusive na expedição de licença, a autoridade administrativa pode celebrar compromisso com os interessados, após oitiva do órgão jurídico e, quando for o caso, consulta pública, presentes razões de relevante interesse geral. O compromisso só produz efeitos após a publicação oficial, busca solução proporcional e compatível com os interesses gerais, não dá desoneração permanente de dever e deve prever obrigações, prazo e sanções.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 25 foi vetado; o bloco segue no art. 26, que trata de um acordo. **Compromisso**, aqui, é o acordo que a Administração firma com o particular para resolver um problema jurídico sem brigar até o fim."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Para que serve e quais os requisitos (caput)?",
+     "partes": [
+      "Serve para **eliminar irregularidade, incerteza jurídica ou situação contenciosa** (de conflito) na aplicação do direito público, **inclusive na expedição de licença**. Requisitos:\n\n1. celebração pela **autoridade administrativa**;\n2. **oitiva do órgão jurídico** (parecer da procuradoria ou da assessoria jurídica);\n3. **consulta pública**, **quando for o caso**;\n4. **razões de relevante interesse geral**;\n5. observância da **legislação aplicável**.\n\nE o efeito: o compromisso **só produz efeitos a partir da publicação oficial**. A assinatura não basta.\n\nImagine que uma fábrica funcione há anos com uma licença ambiental cuja validade é discutida. Em vez de fechar a fábrica ou deixar a dúvida no ar, o órgão ambiental, ouvida a procuradoria, firma compromisso: a empresa instala filtros em 18 meses e a licença é regularizada. O acordo só vale depois de publicado no Diário Oficial."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Qual o conteúdo do compromisso (§ 1º)?",
+     "partes": [
+      {
+       "colunas": [
+        "Inciso",
+        "Regra",
+        "Caso em que falha"
+       ],
+       "linhas": [
+        [
+         "I",
+         "Buscará solução proporcional, equânime, eficiente e **compatível com os interesses gerais**",
+         "Acordo que atende só aos interesses do particular"
+        ],
+        [
+         "III",
+         "Não pode conferir **desoneração permanente** de dever ou condicionamento de direito reconhecidos por orientação geral",
+         "Acordo que libera a fábrica para sempre de instalar filtros exigidos de todas"
+        ],
+        [
+         "IV",
+         "Deve prever com clareza as **obrigações** das partes, o **prazo** para cumprimento e as **sanções** em caso de descumprimento",
+         "Acordo sem multa ou outra sanção para o descumprimento"
+        ]
+       ]
+      },
+      "O inciso II e o § 2º foram vetados."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. Qual a diferença para o TAC da ação civil pública?",
+     "partes": [
+      "O **termo de ajustamento de conduta** (TAC) da Lei da Ação Civil Pública pode ser tomado pelos **órgãos públicos legitimados** à ação civil pública, com eficácia de título executivo extrajudicial (Lei 7.347/1985, art. 5º, § 6º). A Defensoria Pública está entre os legitimados (art. 5º, II). O compromisso do art. 26 é firmado pela **autoridade administrativa**, no exercício da sua própria competência."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o compromisso do art. 26 exige parecer jurídico, interesse geral relevante e publicação para valer, e precisa trazer obrigações, prazo e sanções, sem perdão permanente de dever."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que o compromisso produz efeitos desde a assinatura (só após a publicação oficial), que busca solução compatível com os interesses exclusivos do particular (deve ser compatível com os interesses gerais) e que pode dispensar a previsão de sanções (o inciso IV as exige)."
+    }
+   ],
+   "juris": [],
+   "revisao": "df17f9042e07",
+   "rubrica": "",
+   "texto": "Art. 26. Para eliminar irregularidade, incerteza jurídica ou situação contenciosa na aplicação do direito público, inclusive no caso de expedição de licença, a autoridade administrativa poderá, após oitiva do órgão jurídico e, quando for o caso, após realização de consulta pública, e presentes razões de relevante interesse geral, celebrar compromisso com os interessados, observada a legislação aplicável, o qual só produzirá efeitos a partir de sua publicação oficial.\n\n§ 1º O compromisso referido no caput deste artigo:\n\nI - buscará solução jurídica proporcional, equânime, eficiente e compatível com os interesses gerais;\n\nII - (VETADO);\n\nIII - não poderá conferir desoneração permanente de dever ou condicionamento de direito reconhecidos por orientação geral;\n\nIV - deverá prever com clareza as obrigações das partes, o prazo para seu cumprimento e as sanções aplicáveis em caso de descumprimento.\n\n§ 2º (VETADO). (Artigo acrescido pela Lei nº 13.655, de 25/4/2018)",
+   "questoes": 7,
+   "questoes_ids": [
+    "q-ls-11191",
+    "q-ls-11192",
+    "q-ls-11193",
+    "q-ls-11194",
+    "q-ls-1659",
+    "q-prof-12314",
+    "q-prof-12315"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-27",
+   "slug": "art-27-comentado",
+   "rotulo": "Art. 27",
+   "tema": "Compensação por benefícios indevidos ou prejuízos anormais",
+   "resumo": "A decisão do processo, nas esferas administrativa, controladora ou judicial, pode impor compensação por benefícios indevidos ou prejuízos anormais ou injustos resultantes do processo ou da conduta dos envolvidos. A decisão é motivada e exige oitiva prévia das partes sobre cabimento, forma e, se for o caso, valor. Os envolvidos podem celebrar compromisso processual para prevenir ou regular a compensação.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Um processo pode, por si só, gerar ganhos ou perdas injustas. Imagine uma empresa que continuou explorando um serviço graças a uma liminar depois revogada, ou um particular que teve a atividade paralisada por anos por um processo demorado. O art. 27 permite **reequilibrar** essa situação."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O que diz o caput?",
+     "partes": [
+      "A decisão do processo **poderá** impor **compensação** por:\n\n- **benefícios indevidos** (ganhos que alguém não deveria ter tido); ou\n- **prejuízos anormais ou injustos**,\n\n**resultantes do processo ou da conduta dos envolvidos**. Vale nas três esferas: administrativa, controladora e judicial. O verbo é \"poderá\": é faculdade de quem decide.\n\nImagine que Karina, empresária, tenha sido obrigada por decisão administrativa a manter preços abaixo do custo durante todo o processo, depois julgado a seu favor. A autoridade pode impor compensação pelo prejuízo anormal."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Como decidir a compensação (§ 1º)?",
+     "partes": [
+      "A decisão será **motivada** e as partes devem ser **ouvidas previamente** sobre três pontos: o **cabimento**, a **forma** e, se for o caso, o **valor**. Sem a oitiva prévia, a compensação não pode ser imposta, mesmo que a decisão seja bem fundamentada."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "3. As partes podem acordar a compensação (§ 2º)?",
+     "partes": [
+      "Sim. Para **prevenir ou regular** a compensação, os envolvidos podem celebrar **compromisso processual**. Imagine que, num processo no tribunal de contas, a empresa e o órgão público firmem acordo definindo como será compensado o prejuízo anormal. A LINDB admite."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a compensação do art. 27 é facultativa, cabe nas três esferas, exige motivação com oitiva prévia das partes e pode ser acertada por compromisso processual."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que a compensação pode ser imposta de ofício, sem ouvir as partes, bastando a motivação (a oitiva prévia é obrigatória), que só cabe na esfera judicial (cabe nas três) e que é vedado acordo entre os envolvidos (o § 2º o permite)."
+    }
+   ],
+   "juris": [],
+   "revisao": "00b73ebb956b",
+   "rubrica": "",
+   "texto": "Art. 27. A decisão do processo, nas esferas administrativa, controladora ou judicial, poderá impor compensação por benefícios indevidos ou prejuízos anormais ou injustos resultantes do processo ou da conduta dos envolvidos.\n\n§ 1º A decisão sobre a compensação será motivada, ouvidas previamente as partes sobre seu cabimento, sua forma e, se for o caso, seu valor.\n\n§ 2º Para prevenir ou regular a compensação, poderá ser celebrado compromisso processual entre os envolvidos. (Artigo acrescido pela Lei nº 13.655, de 25/4/2018)",
+   "questoes": 6,
+   "questoes_ids": [
+    "q-admcomp-30-083",
+    "q-ls-32129",
+    "q-ls-32130",
+    "q-ls-32131",
+    "q-ls-32132",
+    "q-prof-17759"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-28",
+   "slug": "art-28-comentado",
+   "rotulo": "Art. 28",
+   "tema": "Responsabilidade pessoal só por dolo ou erro grosseiro",
+   "resumo": "O agente público responde pessoalmente por suas decisões ou opiniões técnicas apenas em caso de dolo ou erro grosseiro. Culpa leve não basta. Os três parágrafos foram vetados. O Decreto 9.830/2019 define erro grosseiro como o manifesto, evidente e inescusável, praticado com culpa grave.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "Quem decide sobre dinheiro público ou dá parecer técnico assume riscos. Se qualquer erro gerasse punição pessoal, o gestor teria medo de decidir (o chamado \"apagão das canetas\"). O art. 28 protege a decisão honesta, ainda que equivocada."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. Quando o agente responde pessoalmente?",
+     "partes": [
+      "Só em caso de:\n\n- **dolo**: agir com intenção, sabendo que o ato é ilícito; ou\n- **erro grosseiro**: erro manifesto, evidente e inescusável, praticado com culpa grave, com elevado grau de negligência, imprudência ou imperícia (Decreto 9.830/2019, art. 12, § 1º, que regulamenta os arts. 20 a 30).\n\n**Culpa leve**, o pequeno descuido que qualquer pessoa cuidadosa poderia cometer, **não basta**.\n\nImagine dois pareceristas. Lúcia, procuradora, opina pela validade de um contrato com base numa interpretação razoável, que o tribunal de contas depois não aceita: não responde pessoalmente. Mário, outro procurador, aprova um contrato sem ler o anexo que mostrava preços dez vezes acima do mercado: há erro grosseiro, e ele pode responder.\n\nO artigo fala em **decisões ou opiniões técnicas**: alcança tanto quem decide quanto quem dá parecer."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. E a responsabilidade do Estado perante a vítima?",
+     "partes": [
+      "O art. 28 trata da responsabilidade **pessoal** do agente. Ela não se confunde com a responsabilidade do **Estado** perante quem sofreu o dano: a pessoa jurídica responde pelos danos que seus agentes causarem a terceiros, com direito de regresso contra o agente nos casos de dolo ou culpa (CF, art. 37, § 6º). Os §§ 1º a 3º do art. 28 foram vetados."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "o agente só responde pessoalmente por decisão ou parecer quando age com dolo ou erro grosseiro; erro comum, de boa-fé, não basta."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "A questão diz que o agente público responde pessoalmente por suas decisões ou opiniões técnicas sempre que agir com culpa, ainda que leve. Está errado: só em caso de dolo ou erro grosseiro."
+    }
+   ],
+   "juris": [],
+   "revisao": "9589ace1d2f5",
+   "rubrica": "",
+   "texto": "Art. 28. O agente público responderá pessoalmente por suas decisões ou opiniões técnicas em caso de dolo ou erro grosseiro.\n\n§ 1º (VETADO).\n\n§ 2º (VETADO).\n\n§ 3º (VETADO). (Artigo acrescido pela Lei nº 13.655, de 25/4/2018)",
+   "questoes": 1,
+   "questoes_ids": [
+    "q-civil-0011"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-29",
+   "slug": "art-29-comentado",
+   "rotulo": "Art. 29",
+   "tema": "Consulta pública antes de atos normativos",
+   "resumo": "Em qualquer órgão ou Poder, a edição de atos normativos por autoridade administrativa, salvo os de mera organização interna, pode ser precedida de consulta pública, preferencialmente eletrônica, que será considerada na decisão. A convocação traz a minuta do ato e fixa prazo e condições, observadas as normas específicas. A LINDB não fixa prazo mínimo. O artigo entrou em vigor 180 dias após a publicação da Lei 13.655/2018.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "**Ato normativo** é o ato da Administração que cria regras gerais (uma resolução, uma portaria regulamentar). **Consulta pública** é a abertura do texto para que qualquer interessado opine antes da edição."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O que diz o caput?",
+     "partes": [
+      "- vale **em qualquer órgão ou Poder**;\n- a consulta é **facultativa** (\"poderá ser precedida\");\n- **não se aplica** aos atos de **mera organização interna** (por exemplo, a portaria que muda o horário de um setor);\n- deve ser feita **preferencialmente por meio eletrônico**;\n- as manifestações **serão consideradas** na decisão. Facultativa é a consulta; se ela for feita, considerar as contribuições é obrigatório.\n\nImagine que uma agência reguladora prepare uma resolução sobre tarifas. Pode abrir consulta pública na internet. Se abrir, terá de considerar o que os interessados disseram ao decidir."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. O que a convocação deve trazer (§ 1º)?",
+     "partes": [
+      "A **minuta** do ato (o rascunho do texto), o **prazo** e as **demais condições** da consulta, observadas as normas legais e regulamentares específicas, se houver. Quem fixa o prazo é a própria convocação: a LINDB não estabelece prazo mínimo.\n\nO § 2º foi vetado. Pelo texto, o art. 29 entrou em vigor **180 dias** após a publicação da Lei 13.655/2018 (que saiu no DOU de 26/04/2018); os demais artigos do bloco não tiveram essa vacância."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "a consulta pública do art. 29 é facultativa, não vale para atos de mera organização interna e, se feita, tem de ser considerada na decisão."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "As questões dizem que a consulta é obrigatória para qualquer ato normativo, inclusive os de mera organização interna (é facultativa e não alcança esses atos), e que a LINDB fixa prazo mínimo de trinta dias (não fixa; a convocação define o prazo)."
+    }
+   ],
+   "juris": [],
+   "revisao": "196a11eb3f12",
+   "rubrica": "",
+   "texto": "Art. 29. Em qualquer órgão ou Poder, a edição de atos normativos por autoridade administrativa, salvo os de mera organização interna, poderá ser precedida de consulta pública para manifestação de interessados, preferencialmente por meio eletrônico, a qual será considerada na decisão.\n\n§ 1º A convocação conterá a minuta do ato normativo e fixará o prazo e demais condições da consulta pública, observadas as normas legais e regulamentares específicas, se houver.\n\n§ 2º (VETADO). (Artigo acrescido pela Lei nº 13.655, de 25/4/2018, publicada no DOU de 26/4/2018, em vigor 180 dias após a publicação)",
+   "questoes": 4,
+   "questoes_ids": [
+    "q-admcomp-30-076",
+    "q-ls-32133",
+    "q-ls-32134",
+    "q-prof-2274"
+   ],
+   "revisado_em": "2026-12-30"
+  },
+  {
+   "unit": "n4657-1942-art-30",
+   "slug": "art-30-comentado",
+   "rotulo": "Art. 30",
+   "tema": "Dever de aumentar a segurança jurídica",
+   "resumo": "As autoridades públicas devem atuar para aumentar a segurança jurídica na aplicação das normas, inclusive por meio de regulamentos, súmulas administrativas e respostas a consultas. Esses instrumentos vinculam o órgão ou a entidade a que se destinam, até ulterior revisão.",
+   "blocos": [
+    {
+     "tipo": "contexto",
+     "texto": "O art. 30 fecha o bloco com um **dever** de agir: não basta evitar surpresas; a autoridade deve criar ferramentas para que todos saibam de antemão como ela aplica as normas."
+    },
+    {
+     "tipo": "secao",
+     "titulo": "1. O que diz o caput?",
+     "partes": [
+      "As autoridades públicas **devem** atuar para aumentar a segurança jurídica, **inclusive** por meio de:\n\n- **regulamentos** (normas que detalham a lei);\n- **súmulas administrativas** (enunciados que resumem o entendimento do órgão);\n- **respostas a consultas** (respostas formais a dúvidas de interessados sobre um caso).\n\nO \"inclusive\" mostra que a lista é exemplificativa. Imagine que uma Secretaria de Fazenda edite súmulas e responda a consultas de contribuintes para dar previsibilidade à cobrança: cumpre o dever do art. 30."
+     ]
+    },
+    {
+     "tipo": "secao",
+     "titulo": "2. Qual a força desses instrumentos (parágrafo único)?",
+     "partes": [
+      "Têm **caráter vinculante** em relação ao **órgão ou entidade a que se destinam**, **até ulterior revisão**. Imagine que a Secretaria responda a Nélson que determinada operação não gera tributo. Enquanto essa resposta não for revista, a própria Secretaria fica presa a ela. Isso não impede a mudança: a revisão é possível, mas o órgão não pode simplesmente ignorar o próprio entendimento. Mudado o entendimento, valem as garantias dos arts. 23 e 24."
+     ]
+    },
+    {
+     "tipo": "memorizar",
+     "itens": [
+      {
+       "texto": "dar segurança jurídica é dever da autoridade, e o regulamento, a súmula administrativa e a resposta a consulta prendem o próprio órgão até serem revistos."
+      }
+     ]
+    },
+    {
+     "tipo": "pegadinha",
+     "texto": "A questão diz que as autoridades **podem**, se quiserem, atuar para aumentar a segurança jurídica, sem dever legal nesse sentido. Está errado: o art. 30 usa \"devem\". Cuidado também com o alcance do efeito vinculante: vale para o órgão ou a entidade a que se destinam, até revisão."
+    }
+   ],
+   "juris": [],
+   "revisao": "933386b92e50",
+   "rubrica": "",
+   "texto": "Art. 30. As autoridades públicas devem atuar para aumentar a segurança jurídica na aplicação das normas, inclusive por meio de regulamentos, súmulas administrativas e respostas a consultas.\n\nParágrafo único. Os instrumentos previstos no caput deste artigo terão caráter vinculante em relação ao órgão ou entidade a que se destinam, até ulterior revisão. (Artigo acrescido pela Lei nº 13.655, de 25/4/2018)",
+   "questoes": 3,
+   "questoes_ids": [
+    "q-ls-1660",
+    "q-ls-32135",
+    "q-ls-32136"
+   ],
+   "revisado_em": "2026-12-30"
+  }
+ ],
+ "fonte": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-4657-4-setembro-1942-414605-normaatualizada-pe.html",
+ "formato": "pagina_unica",
+ "comentada": {
+  "titulo": "Lei de Introdução às Normas do Direito Brasileiro comentada (Decreto-Lei nº 4.657/1942 atualizado)",
+  "tema": "LINDB: vigência, aplicação e interpretação das leis, direito internacional privado e segurança jurídica no direito público",
+  "resumo": "LINDB (Decreto-Lei nº 4.657/1942) comentada artigo por artigo: vacatio legis de 45 dias, revogação e repristinação, lacunas, direito adquirido, ato jurídico perfeito e coisa julgada, regras de conexão do direito internacional privado, homologação de sentença estrangeira, atos consulares e os arts. 20 a 30 da Lei 13.655/2018 sobre consequências práticas, regime de transição, compromisso e responsabilidade do agente por dolo ou erro grosseiro.",
+  "revisado_em": "2026-12-30",
+  "abertura": [
+   {
+    "tipo": "contexto",
+    "texto": "A **Lei de Introdução às Normas do Direito Brasileiro**, a **LINDB**, é uma \"lei sobre leis\". Ela não diz como fazer um contrato nem qual é a pena de um crime: diz quando uma lei começa e deixa de valer, o que o juiz faz quando a lei é omissa, como uma lei nova convive com situações já formadas e qual país tem a lei que vale quando o caso envolve mais de um país. Por isso vale para todos os ramos do direito, e não só para o direito civil. Antes ela se chamava Lei de Introdução ao Código Civil (LICC); o nome atual deixa claro esse alcance geral.\n\nA lei tem três blocos, de épocas diferentes:\n\n- **Como as leis funcionam** (arts. 1º a 6º): vigência, revogação, obrigatoriedade, lacunas, interpretação e o respeito ao ato jurídico perfeito, ao direito adquirido e à coisa julgada.\n- **Direito internacional privado** (arts. 7º a 19): regras que apontam qual lei, a brasileira ou a estrangeira, rege o caso que toca mais de um país (nome, casamento, bens, contratos, herança, empresas), quando o juiz brasileiro é competente, como se executa a sentença estrangeira e o que o cônsul brasileiro pode fazer.\n- **Segurança jurídica no direito público** (arts. 20 a 30): incluídos pela Lei 13.655/2018, exigem que juízes, tribunais de contas e administradores pensem nas consequências práticas das decisões, deem prazo de adaptação quando mudam de entendimento, não invalidem o passado com base em interpretação nova e só responsabilizem pessoalmente o agente por dolo ou erro grosseiro."
+   },
+   {
+    "tipo": "secao",
+    "titulo": "Como a lei se organiza?",
+    "partes": [
+     {
+      "colunas": [
+       "Faixa",
+       "Assunto"
+      ],
+      "linhas": [
+       [
+        "Arts. 1º a 3º",
+        "Início da vigência (vacatio legis), revogação, repristinação e obrigatoriedade da lei"
+       ],
+       [
+        "Arts. 4º e 5º",
+        "Lacunas (analogia, costumes, princípios gerais) e interpretação pelos fins sociais"
+       ],
+       [
+        "Art. 6º",
+        "Lei nova no tempo: ato jurídico perfeito, direito adquirido e coisa julgada"
+       ],
+       [
+        "Arts. 7º a 11",
+        "Regras de conexão: pessoa e família, bens, obrigações, sucessão e pessoas jurídicas"
+       ],
+       [
+        "Arts. 12 a 17",
+        "Competência do juiz brasileiro, prova, lei estrangeira, sentença estrangeira, reenvio e ordem pública"
+       ],
+       [
+        "Arts. 18 e 19",
+        "Casamento, registros e divórcio consensual feitos pelo cônsul brasileiro"
+       ],
+       [
+        "Arts. 20 a 30",
+        "Consequências práticas, invalidação, gestor real, transição, orientações gerais, compromisso, compensação, erro grosseiro, consulta pública e segurança jurídica (o art. 25 foi vetado e não existe)"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "tipo": "secao",
+    "titulo": "O que mais cai?",
+    "partes": [
+     "O ponto de atenção é a troca de uma palavra. No bloco geral: 45 dias e três meses, \"nova publicação\" antes e depois da vigência, repristinação só expressa. No direito internacional privado, as questões trocam o **elemento de conexão**, isto é, o critério que aponta a lei aplicável: domicílio por nacionalidade, primeiro domicílio conjugal por lugar da celebração, domicílio do herdeiro por domicílio do falecido. Nos arts. 20 a 30, trocam \"deve\" por \"pode\", \"dolo ou erro grosseiro\" por \"culpa\" e apagam ressalvas como \"quando indispensável\" e \"salvo os de mera organização interna\"."
+    ]
+   }
+  ],
+  "fecho": [
+   {
+    "tipo": "secao",
+    "titulo": "Que lei se aplica em cada caso do direito internacional privado?",
+    "partes": [
+     {
+      "colunas": [
+       "Assunto",
+       "Elemento de conexão",
+       "Onde"
+      ],
+      "linhas": [
+       [
+        "Personalidade, nome, capacidade, família",
+        "Domicílio da pessoa",
+        "Art. 7º, caput"
+       ],
+       [
+        "Formalidades e impedimentos do casamento celebrado no Brasil",
+        "Lei brasileira",
+        "Art. 7º, § 1º"
+       ],
+       [
+        "Invalidade do casamento e regime de bens, com domicílios diversos",
+        "Primeiro domicílio conjugal",
+        "Art. 7º, §§ 3º e 4º"
+       ],
+       [
+        "Bens",
+        "Lugar onde estão (móvel em viagem: domicílio do dono; penhor: domicílio de quem tem a posse)",
+        "Art. 8º"
+       ],
+       [
+        "Obrigações",
+        "Lugar onde se constituem (contrato à distância: residência do proponente)",
+        "Art. 9º"
+       ],
+       [
+        "Sucessão",
+        "Domicílio do falecido (capacidade para suceder: domicílio do herdeiro)",
+        "Art. 10"
+       ],
+       [
+        "Pessoas jurídicas",
+        "Estado em que se constituírem",
+        "Art. 11"
+       ],
+       [
+        "Prova de fato no exterior",
+        "Lei do lugar do fato, sem prova desconhecida da lei brasileira",
+        "Art. 13"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "tipo": "secao",
+    "titulo": "Deve ou pode nos arts. 20 a 30?",
+    "partes": [
+     {
+      "colunas": [
+       "Dispositivo",
+       "Verbo",
+       "O que se cobra"
+      ],
+      "linhas": [
+       [
+        "Art. 21, parágrafo único; art. 23",
+        "Deve",
+        "Indicar condições de regularização e prever transição, \"quando for o caso\" e \"quando indispensável\""
+       ],
+       [
+        "Art. 26; art. 27; art. 29",
+        "Pode",
+        "Compromisso, compensação e consulta pública são faculdades"
+       ],
+       [
+        "Art. 30",
+        "Devem",
+        "Aumentar a segurança jurídica; os instrumentos vinculam o órgão até revisão"
+       ],
+       [
+        "Art. 28",
+        "Responde só",
+        "Responsabilidade pessoal do agente apenas por dolo ou erro grosseiro"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "tipo": "memorizar",
+    "itens": [
+     {
+      "texto": "no direito internacional privado, a LINDB escolhe o domicílio para a pessoa e o lugar para a coisa e para a obrigação; nos arts. 20 a 30, decidir no direito público exige medir consequências, respeitar o entendimento da época e punir o agente só por dolo ou erro grosseiro."
+     }
+    ]
+   }
+  ]
+ }
 }
