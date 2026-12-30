@@ -5,7 +5,7 @@ Roda de segunda a sexta às 14h37 de Recife (desde 28/12/2026), em sessão nova.
 ## Passos
 1. Ler as pendências, sem clonar nada:
    `gh api repos/Fastzinho/tp-informativos/contents/estado.json?ref=vigia-leis-novas --jq .content | base64 -d`
-   Campo `pendentes` (ordem: alta primeiro, mais antiga primeiro). **Lista vazia, `resolucoes.json` (passo 1b) sem pendente e `leis-novas/fila/` sem arquivo: encerrar a sessão aqui, sem PR e sem mensagem.** Com fila, seguir para "Fila de 2026" abaixo (hoje PAUSADA: ver a seção; com a fila pausada e sem pendência, encerrar aqui).
+   Campo `pendentes` (ordem: alta primeiro, mais antiga primeiro). **Lista vazia, `resolucoes.json` (passo 1b) sem pendente e `leis-novas/fila/` sem arquivo: encerrar a sessão aqui, sem PR e sem mensagem.** Com fila, seguir para "Fila de 2026" abaixo.
 1b. **Resoluções do CNMP, do CNJ e do TSE** (desde 16/12/2026, pedido do Jonatan): mesmo comando com `resolucoes.json` no lugar de `estado.json`. Campo `pendentes` (alta primeiro). Entra **1 ato por dia**, além das 2 normas do passo 2. Não tem página no site: o pacote é o do app e dos cadernos.
    - Ato que altera resolução do acervo do app (ex.: `nCNJ...` em `codigo-fonte/sources/legal/`): atualizar o texto como no passo 3b. Ato autônomo que cai em prova de carreira (MP, magistratura, cartórios, eleitoral): importar no acervo (`import.py` + `package.py --novas`), com a URL oficial do campo `url`.
    - Cadernos e questões: passos 3e a 3g (questões com base no texto do ato no acervo).
@@ -30,7 +30,7 @@ Roda de segunda a sexta às 14h37 de Recife (desde 28/12/2026), em sessão nova.
 6. Quando o PR do site entrar no main, a norma passa sozinha a "publicada" no estado na rodada seguinte do vigia.
 
 ## Fila de 2026 (Jonatan, 10/12/2026)
-**PAUSADA desde 11/12/2026 (auditoria geral do site, OK do Jonatan):** não pegar normas da fila. Volta quando o Google tiver indexado pelo menos 50% do sitemap (GSC > Páginas) ou em 15/01/2027, o que vier primeiro; quem retomar apaga esta linha. As pendências do dia (passo 1 em diante) seguem normais.
+Retomada em 30/12/2026 (pausada de 11/12 a 29/12): o GSC mostrava 1,61 mil páginas indexadas para 1.990 URLs no sitemap (~80%, acima da meta de 50%).
 
 Depois das pendências do dia (ou se não houver nenhuma, em vez de encerrar no passo 1), pegar até **8 normas** de `leis-novas/fila/2026.json`, na ordem, pulando as que já têm `leis-novas/<slug>.json`. Para estas, **só a página** (passo 3c: JSON + `texto.py`, comentário e flashcards pela régua do LEIA-ME), sem o pacote completo: o acervo do app já recebeu essas mudanças pela vigia semanal. Entram no mesmo PR do site do dia. Fila vazia: apagar o arquivo no PR e avisar o Jonatan que acabou.
 
