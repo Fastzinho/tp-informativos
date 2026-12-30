@@ -724,7 +724,7 @@ function tpl_tabela( $b ) {
 	if ( ! empty( $b['colunas'] ) ) {
 		$h .= '<thead><tr>';
 		foreach ( $b['colunas'] as $c ) {
-			$h .= '<th scope="col">' . esc_html( $c ) . '</th>';
+			$h .= '<th scope="col">' . tpl_md_inline( $c ) . '</th>';
 		}
 		$h .= '</tr></thead>';
 	}
@@ -732,7 +732,7 @@ function tpl_tabela( $b ) {
 	foreach ( (array) ( $b['linhas'] ?? array() ) as $l ) {
 		$h .= '<tr>';
 		foreach ( array_values( (array) $l ) as $i => $c ) {
-			$h .= 0 === $i ? '<th scope="row">' . esc_html( $c ) . '</th>' : '<td>' . esc_html( $c ) . '</td>';
+			$h .= 0 === $i ? '<th scope="row">' . tpl_md_inline( $c ) . '</th>' : '<td>' . tpl_md_inline( $c ) . '</td>';
 		}
 		$h .= '</tr>';
 	}
@@ -764,6 +764,8 @@ function tpl_md( $t ) {
 	}
 	return $h;
 }
+/* 30/12/2026 (Jonatan, print do art. 9º da LIA): o negrito **x** aparecia cru nas tabelas, no "Para memorizar" e na pegadinha,
+   que usavam esc_html. Todo texto de bloco passa por aqui; ferramentas/lei-seca/testa-negrito.php renderiza tudo e reprova "**" na página. */
 function tpl_md_inline( $t ) {
 	return preg_replace( '/\*\*(.+?)\*\*/u', '<strong>$1</strong>', esc_html( $t ) );
 }
@@ -795,9 +797,9 @@ function tpl_bloco( $b ) {
 		case 'fixacao':
 			return tpl_fixacao( $b );
 		case 'exemplo':
-			return '<section class="tpl-sec"><h2>Exemplo prático</h2><p>' . esc_html( $b['texto'] ?? '' ) . '</p></section>';
+			return '<section class="tpl-sec"><h2>Exemplo prático</h2><p>' . tpl_md_inline( $b['texto'] ?? '' ) . '</p></section>';
 		case 'texto':
-			return '<section class="tpl-sec" id="' . esc_attr( sanitize_title( $b['titulo'] ?? '' ) ) . '"><h2>' . $tit . '</h2><p>' . esc_html( $b['texto'] ?? '' ) . '</p></section>';
+			return '<section class="tpl-sec" id="' . esc_attr( sanitize_title( $b['titulo'] ?? '' ) ) . '"><h2>' . $tit . '</h2><p>' . tpl_md_inline( $b['texto'] ?? '' ) . '</p></section>';
 		case 'tabela':
 			return '<section class="tpl-sec"><h2>' . ( $tit ? $tit : 'Quadro' ) . '</h2>' . tpl_tabela( $b ) . '</section>';
 		case 'nao_confunda':
@@ -805,11 +807,11 @@ function tpl_bloco( $b ) {
 		case 'memorizar':
 			$h = '<section class="tpl-sec tpl-mem"><h2>Para memorizar</h2><ul>';
 			foreach ( (array) ( $b['itens'] ?? array() ) as $i ) {
-				$h .= '<li>' . esc_html( $i['texto'] ?? '' ) . '</li>';
+				$h .= '<li>' . tpl_md_inline( $i['texto'] ?? '' ) . '</li>';
 			}
 			return $h . '</ul></section>';
 		case 'pegadinha':
-			return '<p class="tpl-peg"><strong>Pegadinha:</strong> ' . esc_html( $b['texto'] ?? '' ) . '</p>';
+			return '<p class="tpl-peg"><strong>Pegadinha:</strong> ' . tpl_md_inline( $b['texto'] ?? '' ) . '</p>';
 	}
 	return '';
 }
