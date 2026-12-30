@@ -23,7 +23,7 @@ Lei curta (resolução, lei de poucos artigos): página única da norma, `"forma
 7. **Lacunas** (etapa 5): dispositivo ou julgado do comentário sem questão vira questão no PR do app da leva (skill `produzir-questoes` de lá); ponto que falta no caderno vai ao tema (skill `caderno`).
 
 ## Muda sozinho (não mexer)
-Botão "Ver artigo comentado" e "Praticar" no app, links automáticos, ponte com os cadernos, Google só com 4+ questões.
+Botão "Ver artigo comentado" e "Praticar" no app, links automáticos, ponte com os cadernos, Google com 4+ questões ou pela régua de qualidade (LEIA-ME seção 2).
 
 ## Pare e pergunte ao Jonatan se
 - há julgado divergente sem tese firmada ou dúvida de mérito;
