@@ -660,6 +660,7 @@ function tpn_pagina( $id, $comentada = false ) {
 		if ( ! empty( $d['revisado_em'] ) ) {
 			$h .= '<p class="tpl-revisado">Conferido com o texto oficial em ' . esc_html( tpn_data_br( $d['revisado_em'] ) ) . '.</p>';
 		}
+		$h .= tpn_caixa_lido( $id, true ); // 30/12/2026 (Jonatan): "Marcar como lido" também no fim, o mesmo registro do topo.
 	} else {
 		$h .= '<p class="tpn-ponte"><a href="' . esc_url( tpn_url_comentada( $id ) ) . '"><strong>' . esc_html( tpn_curto( $d ) ) . ' comentada:</strong> o que muda, desde quando vale, questão de fixação e flashcards <span aria-hidden="true">→</span></a></p>';
 		if ( ! empty( $d['texto'] ) ) {
@@ -991,6 +992,6 @@ add_filter( 'body_class', function ( $c ) {
 	return $c;
 } );
 /* Caixa de lido no topo da comentada (mesmo registro do card da página de novidades). */
-function tpn_caixa_lido( $id ) {
-	return '<div class="tpi-lido tpi-lido--topo" data-tpi-id="' . esc_attr( $id ) . '" data-tpi-tipo="norma" data-tpi-titulo="' . esc_attr( tpn_curto( tpn_dados( $id ) ) ) . '" data-tpi-montar hidden></div>';
+function tpn_caixa_lido( $id, $fim = false ) {
+	return '<div class="tpi-lido' . ( $fim ? '' : ' tpi-lido--topo' ) . '" data-tpi-id="' . esc_attr( $id ) . '" data-tpi-tipo="norma" data-tpi-titulo="' . esc_attr( tpn_curto( tpn_dados( $id ) ) ) . '" data-tpi-montar hidden></div>';
 }
