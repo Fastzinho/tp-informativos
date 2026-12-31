@@ -78,6 +78,7 @@ Texto didático curto sobre UM artigo da lei, aberto pelo botão "Ver artigo com
 ## 6. Trava quando a lei muda
 - `atualiza.py` compara a `revisao` guardada com a do app. Se mudou num artigo já comentado, marca `revisao_pendente: true`: o artigo sai do site (rascunho) e do índice do app até ser revisto.
 - O app também confere: se a revisão do índice for diferente da do texto que ele tem, não mostra o botão.
+- **Clone do app na `origin/main`** (31/12/2026, Jonatan: art. 16 da LIA comentado no site e sem botão no app). Revisão gravada de um ramo do app ainda não mesclado não bate com o app no ar, e o botão some. O `atualiza.py` trava se o clone estiver fora da `origin/main`. Quando a mudança da lei vem num PR do app ainda aberto (vigia, nota do STF), rode com `--permite-ramo` e só abra o PR do site depois do merge do app.
 - Ao rever: conferir cada frase com o texto novo, ajustar o comentário, apagar `revisao_pendente` e atualizar `revisado_em`.
 
 ## 7. Como aparece (simetria com o julgado comentado)
