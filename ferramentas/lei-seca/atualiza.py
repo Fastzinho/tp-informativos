@@ -383,13 +383,34 @@ def gera_texto(doc, units, por, jl, destino, prec=None, com=None):
     return len(out)
 
 
+def confere_app_na_main(app, permite):
+    """31/12/2026 (Jonatan: art. 16 da LIA comentado no site e sem botão no app): o app só mostra "Ver artigo comentado"
+    quando a revisão do site é a do texto publicado. Rodar com o clone do app num ramo não mesclado grava revisões que o
+    app no ar não tem (LIA, CPC 525/535 e CF 7/96 em 30/12). Por isso o clone precisa estar contido na origin/main."""
+    import subprocess
+    r = subprocess.run(["git", "-C", str(app), "merge-base", "--is-ancestor", "HEAD", "origin/main"], capture_output=True)
+    if r.returncode == 0:
+        return
+    msg = ("clone do app fora da origin/main: as revisões gravadas não batem com o app no ar e o botão "
+           "'Ver artigo comentado' some até o merge. Rode git -C <app> fetch && git -C <app> checkout --detach origin/main")
+    if r.returncode != 1:
+        msg = "não deu para conferir o git do clone do app (" + r.stderr.decode(errors="replace").strip() + ")"
+    if permite:
+        print("AVISO " + msg, file=sys.stderr)
+        return
+    sys.exit("TRAVA " + msg + " (ou use --permite-ramo e abra o PR do site só depois do merge do app)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("arquivo")
     ap.add_argument("--app", required=True, help="pasta codigo-fonte do clone do app")
     ap.add_argument("--novos", help="intervalo de artigos a criar, ex.: 21-40")
     ap.add_argument("--comentados", default=COMENTADOS, help="mapa dos julgados comentados do site (URL ou arquivo; vazio = sem link)")
+    ap.add_argument("--permite-ramo", action="store_true",
+                    help="aceita clone do app fora da origin/main (o botão some no app até o merge; ver LEIA-ME)")
     a = ap.parse_args()
+    confere_app_na_main(Path(a.app), a.permite_ramo)
     arq = Path(a.arquivo)
     doc = json.loads(arq.read_text(encoding="utf-8"))
     lei, por, prec, jl = carrega_app(Path(a.app), doc["id_app"])
