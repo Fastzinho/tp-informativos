@@ -45,8 +45,12 @@ function tpi_menu_itens() {
 		) ),
 		array( '/cadernos/', 'Cadernos', 2 ),
 		// 0.7x (21/12/2026, pedido do Jonatan): "Lei seca" vira seletor expansível com as Novidades legislativas.
+		// 31/12/2026 (Jonatan: "Leis comentadas" levava a todas as leis): "Todas as leis" abre o hub e "Leis comentadas"
+		// vai direto ao bloco delas no mesmo hub (âncora, sem URL nova disputando a busca com /lei-seca/). No celular, o
+		// 1º item vira o próprio "Lei seca" e os demais entram recuados, então "Leis comentadas" passa a aparecer lá também.
 		array( '/lei-seca/', 'Lei seca', 3, array(
-			array( '/lei-seca/', 'Leis comentadas' ),
+			array( '/lei-seca/', 'Todas as leis' ),
+			array( '/lei-seca/#leis-comentadas', 'Leis comentadas' ),
 			array( '/lei-seca/novidades-legislativas/', 'Novidades legislativas' ),
 		) ),
 		array( '/como-estudar/', 'Como estudar', 3 ),
