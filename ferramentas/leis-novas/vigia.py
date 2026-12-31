@@ -32,7 +32,7 @@ TIPOS = ("LEI", "LCP", "MPV", "EMC")
 UA = "Mozilla/5.0 (compatible; vigia-leis-novas/1.0)"
 
 IGNORAR = re.compile(
-    r"(denomina|institui o dia|dia (nacional|mundial|estadual|do |da |de )|semana nacional|m[eê]s (nacional|de )|"
+    r"(\bdenomina\b|institui o dia|dia (nacional|mundial|estadual|do |da |de )|semana nacional|m[eê]s (nacional|de )|"
     r"como m[eê]s d|campanha|inscreve o nome|livro dos her|patron[oa]|capital nacional|t[ií]tulo de capital|"
     r"manifesta[cç][aã]o da cultura|cultura (nacional|brasileira)|patrim[oô]nio (hist[oó]ric|cultural|imaterial)|"
     r"calend[aá]rio (tur[ií]stico|oficial)|rota tur[ií]stica|roteiro tur[ií]stico|fruta nacional|"
