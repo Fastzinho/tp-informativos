@@ -19,6 +19,7 @@ Vale para qualquer disciplina, jurídica ou não: os blocos vazios simplesmente 
 | `autor` | opcional `{nome, credenciais, url}`. Sem ele, a assinatura é "Equipe Tchau Pobreza, com curadoria de <autor dos informativos>" |
 | `fontes` | opcional (HTML curto); sem ele, disciplinas com lei/juris mostram as fontes oficiais |
 | `indexar` | opcional. `false` tira a página do Google (`noindex,follow`, fora do sitemap) **sem tirar nada do ar**: a página, o hub, o app e os links seguem iguais. Só por decisão da poda trimestral (seção abaixo), nunca na criação |
+| `grupo_hub` | `"estadual"` em todo caderno "Legislação de <estado>": o hub `/cadernos/` mostra o caderno na faixa "Legislação estadual" (`#legislacao-estadual`), mesmo antes de ter 8 temas (a página continua fora do Google até lá). Regra na seção "Legislação estadual" abaixo |
 | `temas` | lista na ordem do sumário |
 
 ## Tema
@@ -73,6 +74,24 @@ decide só a indexação. Regra completa no playbook de conteúdo, seção 11.
   `python3 ferramentas/poda_cadernos.py --gsc export.zip --registrar`. Página com 0 impressões: 1ª vez, melhorar;
   2ª vez seguida, sugerir `"indexar": false` para o Jonatan decidir. Página com menos de 90 dias no ar fica de fora.
   Os dados da poda ficam em `ferramentas/poda/` (fora do deploy).
+
+## Legislação estadual: um caderno por estado (31/12/2026)
+
+Lei, decreto, resolução ou constituição **de um estado** (e atos do TJ, da Defensoria ou do MP estaduais) moram sempre no
+caderno `legislacao-de-<estado>` / `legislacao-da-<estado>` / `legislacao-do-<estado>`, com `"grupo_hub": "estadual"`,
+título "Caderno de Legislação de <estado>" e grupos do sumário por norma ("Constituição de São Paulo", "Estatuto dos
+Servidores (LC 58/2003)"). Nunca na disciplina do assunto (Administrativo, Tributário) nem num caderno de vários estados.
+Lei **nacional** (ex.: Leis orgânicas nacionais das polícias, 14.735 e 14.751/2023) nunca vai para caderno estadual: fica
+na disciplina do assunto. Estado com menos de 8 temas já nasce caderno próprio; ele fica fora do Google sozinho até ter 8.
+Mesma lógica da taxonomia do app (`legislacao-pb`, `legislacao-sp`...).
+
+## Aposentar um caderno inteiro (31/12/2026)
+
+Mova todos os temas para os cadernos novos (seção abaixo), apague o JSON antigo e acrescente o slug em
+`tpc_aposentados()` (`includes/cadernos.php`) com o destino do 301. Na sincronização, a página do caderno vira rascunho
+(só se não sobrou tema nela), `/cadernos/<antigo>/` responde 301 para o destino, `/cadernos/<antigo>/<tema>/` segue o 301
+do tema, e o hub leva `#tema` ao lugar novo. Nunca reaproveite um slug aposentado. Aposentados até agora:
+`legislacao-estadual-e-organica` (→ faixa do hub) e `legislacao-tributaria-de-alagoas` (→ `legislacao-de-alagoas`).
 
 ## Mudar um tema de caderno (0.22.0)
 
