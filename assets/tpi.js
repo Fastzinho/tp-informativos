@@ -105,7 +105,7 @@
     montaLido(box);
     box.classList.toggle('is-lido', lido);
     var estado = box.querySelector('.tpi-lido__estado');
-    var novoEstado = lido ? ({ caderno: 'Tema marcado como lido.', norma: 'Norma marcada como lida.' }[box.getAttribute('data-tpi-tipo')] || 'Julgado marcado como lido.') : '';
+    var novoEstado = lido ? ({ caderno: 'Tema marcado como lido.', norma: 'Norma marcada como lida.', teses: 'Tema marcado como lido.' }[box.getAttribute('data-tpi-tipo')] || 'Julgado marcado como lido.') : '';
     if (estado.textContent !== novoEstado) estado.textContent = novoEstado;
     var botao = box.querySelector('.tpi-lido__botao');
     botao.setAttribute('aria-pressed', String(lido));
@@ -316,12 +316,14 @@
   var NORMA = { antes: null };
   function caixasNorma() { return Array.prototype.slice.call(document.querySelectorAll('.tpl-unica .tpl-lido-com[data-tpl-unit]')); }
   function pintaNorma() {
-    var box = document.querySelector('.tpl-lido-norma');
     var arts = caixasNorma();
-    if (!box || arts.length < 2) return;
+    if (arts.length < 2) return;
     var n = arts.filter(leiLido).length, todos = n === arts.length;
+    /* 31/12/2026: a caixa da norma inteira fica no topo (compacta) e no fim; as duas mostram o mesmo estado. */
+    document.querySelectorAll('.tpl-lido-norma').forEach(function (box) {
     if (!box.querySelector('.tpi-lido__botao')) {
-      box.innerHTML = '<p class="tpi-lido__pergunta"></p><p class="tpi-lido__estado tpi-sr" role="status"></p>'
+      var topo = box.classList.contains('tpi-lido--topo');
+      box.innerHTML = '<p class="tpi-lido__pergunta"' + (topo ? ' hidden' : '') + '></p><p class="tpi-lido__estado tpi-sr"' + (topo ? ' aria-hidden="true"' : ' role="status"') + '></p>'
         + '<button type="button" class="tpi-lido__botao tpl-lido-norma__botao" aria-pressed="false">' + ICONE_UM + ICONE_DOIS
         + '<span class="tpi-lido__acao" aria-hidden="true"></span></button>'
         + '<button type="button" class="tpi-lido__entendi tpl-lido-norma__desfazer" hidden>Desfazer</button>'
@@ -337,6 +339,7 @@
     box.querySelector('.tpi-lido__acao').textContent = acao;
     box.querySelector('.tpi-lido__pergunta').textContent = semSessao ? 'Terminou a norma?' : n + ' de ' + arts.length + ' artigos lidos';
     box.querySelector('.tpl-lido-norma__desfazer').hidden = !NORMA.antes || semSessao;
+    });
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.tpl-lido-norma__botao, .tpl-lido-norma__desfazer');

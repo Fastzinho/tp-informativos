@@ -927,7 +927,7 @@ function tpl_pagina_artigo( $id ) {
 		// 0.39.0 (Jonatan, 01/12/2026): tela única. Saíram as abas Resumo | Comentado, o "Ler o comentário completo"
 		// e o "Em resumo", que repetiam a lei e o próprio comentário. O texto da lei fica recolhido no topo.
 		return '<div class="tpl tpl-embed-wrap"><p class="tpl-kicker">Artigo comentado</p><h1 class="tpl-h1">' . esc_html( $d['rotulo'] . ' ' . tpl_prep( $lei ) . $lei['sigla'] ) . ( ! empty( $d['tema'] ) ? ' · ' . esc_html( $d['tema'] ) : '' ) . '</h1>'
-			. $sbox . '<details class="tpl-lei tpl-lei--dobra"><summary>Texto da lei' . ( ! empty( $d['rubrica'] ) ? ' · ' . esc_html( $d['rubrica'] ) : '' ) . '</summary>' . tpl_lei_html( $d['texto'] ?? '' ) . '</details>'
+			. tpl_caixa_lido( $d, true ) . $sbox . '<details class="tpl-lei tpl-lei--dobra" open><summary>Texto da lei' . ( ! empty( $d['rubrica'] ) ? ' · ' . esc_html( $d['rubrica'] ) : '' ) . '</summary>' . tpl_lei_html( $d['texto'] ?? '' ) . '</details>'
 			. '<div class="tpl-com">' . tpl_comentado( $d ) . '</div>' . tpl_caixa_lido( $d ) . '</div>';
 	}
 	$irmaos = tpl_artigos( $p->post_parent );
@@ -1013,17 +1013,18 @@ function tpl_pagina_comentada( $id ) {
 			return $t;
 		}
 		// Página inteira: vários artigos, então os ids de dispositivo (d-caput...) sairiam repetidos.
-		return '<details class="tpl-lei tpl-lei--dobra"><summary>Texto do ' . esc_html( $a['rotulo'] ) . '</summary>' . preg_replace( '/ id="d-[a-z0-9-]+"/', '', $t ) . '</details>';
+		// 31/12/2026 (Jonatan: "a página do artigo comentado tá sem o dispositivo"): o texto vem aberto; a pessoa pode recolher.
+		return '<details class="tpl-lei tpl-lei--dobra" open><summary>Texto do ' . esc_html( $a['rotulo'] ) . '</summary>' . preg_replace( '/ id="d-[a-z0-9-]+"/', '', $t ) . '</details>';
 	};
 	// Um artigo só (?a=art-N): painel do app, gaveta do site e link compartilhado. Fora do Google.
 	if ( $um ) {
 		if ( tpl_eh_embed() ) {
-			return '<div class="tpl tpl-embed-wrap"><p class="tpl-kicker">Artigo comentado</p><h1 class="tpl-h1">' . esc_html( $tit_art( $um ) ) . '</h1>'
-				. '<details class="tpl-lei tpl-lei--dobra"><summary>Texto da lei</summary>' . tpl_lei_html( $um['texto'] ?? '' ) . '</details>'
+			return '<div class="tpl tpl-embed-wrap"><p class="tpl-kicker">Artigo comentado</p><h1 class="tpl-h1">' . esc_html( $tit_art( $um ) ) . '</h1>' . tpl_caixa_lido( $um, true )
+				. '<details class="tpl-lei tpl-lei--dobra" open><summary>Texto da lei</summary>' . tpl_lei_html( $um['texto'] ?? '' ) . '</details>'
 				. '<div class="tpl-com">' . tpl_com_artigo( $um, false ) . '</div>' . tpl_caixa_lido( $um ) . '</div>';
 		}
 		return '<div class="tpl"><p class="tpl-trilha"><a href="' . esc_url( get_permalink( $lei_id ) ) . '">' . esc_html( get_the_title( $lei_id ) ) . '</a> › <a href="' . esc_url( $url . '#' . $sel ) . '">' . esc_html( get_the_title( $id ) ) . '</a></p>'
-			. '<p class="tpl-kicker">' . esc_html( $tit_art( $um ) ) . '</p>'
+			. '<p class="tpl-kicker">' . esc_html( $tit_art( $um ) ) . '</p>' . tpl_caixa_lido( $um, true )
 			. '<section class="tpl-lei" aria-label="Texto da lei">' . tpl_lei_html( $um['texto'] ?? '' ) . tpl_fonte( $lei ) . '</section>'
 			. '<div class="tpl-com"><h2 class="tpl-h2">Comentário</h2>' . tpl_com_artigo( $um, false ) . '</div>' . tpl_caixa_lido( $um )
 			. '<p class="tpl-caderno"><a href="' . esc_url( $url . '#' . $sel ) . '">Ver a norma comentada inteira</a></p></div>';
@@ -1031,6 +1032,8 @@ function tpl_pagina_comentada( $id ) {
 	$h  = '<div class="tpl tpl-unica">';
 	$h .= '<p class="tpl-trilha"><a href="' . esc_url( get_permalink( $lei_id ) ) . '">' . esc_html( get_the_title( $lei_id ) ) . '</a> › Comentada</p>';
 	$h .= tpi_byline( array( array( 'atualizado em', get_the_modified_date( 'Y-m-d', $id ) ), array( 'conferido com o texto em vigor em', (string) ( $d['revisado_em'] ?? '' ) ) ) );
+	// 31/12/2026 (regra docs/lido.md): lido no começo e no fim. No topo, a norma inteira (compacta); no fim, a mesma caixa.
+	$h .= count( $arts ) > 1 ? '<div class="tpi-lido tpi-lido--topo tpl-lido-norma" hidden></div>' : '';
 	$h .= '<div class="tpl-com">' . tpl_blocos_soltos( $d['abertura'] ?? array() ) . '</div>';
 	$h .= '<nav class="tpl-sumario-com" aria-label="Artigos comentados"><p class="tpl-rot">Artigos comentados</p><ul>';
 	foreach ( $arts as $a ) {

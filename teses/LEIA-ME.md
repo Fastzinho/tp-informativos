@@ -26,6 +26,8 @@ Um arquivo por tema: `teses/<slug>.json`. O slug é o assunto, sem número de ed
 | `revisado_em` | AAAA-MM-DD da conferência |
 | `indexar` | `true` libera o Google, o bloco nos cadernos e o selo nos julgados. Tema novo nasce `false` até o Jonatan aprovar o formato |
 
+A página do tema tem "Marcar como lido" no topo e no fim, o mesmo registro (`informativo:<post_id>`), como toda página de leitura (`docs/lido.md`, 31/12/2026).
+
 `texto`, `dispositivos`, `acordaos` e `informativos` **não são escritos à mão**: saem do script (seção 4). `situacao`: `vigente`, `superada`, `revista` ou `em_discussao`. `alerta`: frase curta do que o leitor precisa saber antes de usar a tese (divergência no STF, julgado mais recente antigo, lei nova).
 
 ## 3. Regras de escrita
