@@ -418,6 +418,13 @@ add_action( 'template_redirect', function () {
 	if ( ! $lei || 'publish' !== $lei->post_status ) {
 		return;
 	}
+	// 31/12/2026: /lei-seca/<lei>/comentada/ de lei sem página única (Código Penal, Crimes Ambientais) volta para a
+	// própria lei. Antes o palpite do WordPress levava à "comentada" de outra norma (Código de Ética do TJPB).
+	// 302: a lei pode virar página única depois (Código Penal é reavaliado em 15/01/2027).
+	if ( 'comentada' === $m[2] ) {
+		wp_safe_redirect( get_permalink( $lei ), 302 );
+		exit;
+	}
 	$d    = tpl_dados( $lei->ID );
 	$novo = (string) ( $d['slugs_antigos'][ $m[2] ] ?? '' );
 	foreach ( (array) ( $d['partes'] ?? array() ) as $pt ) {
@@ -428,6 +435,28 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 }, 1 );
+/*
+ * 31/12/2026: o palpite de URL do WordPress (redirect_guess_404_permalink) procura o slug em qualquer norma e
+ * levava /lei-seca/<lei>/<x>/ para a página de outra lei. Em /lei-seca/<lei>/<x>/ o palpite fica dentro da lei pedida:
+ * uma página dela cujo slug começa com <x>; sem isso, a própria lei.
+ */
+add_filter( 'pre_redirect_guess_404_permalink', function ( $pre ) {
+	$path = trim( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' );
+	if ( null !== $pre || ! preg_match( '#^lei-seca/([a-z0-9-]+)/([a-z0-9-]+)$#', $path, $m ) ) {
+		return $pre;
+	}
+	$lei = tpl_post_por( $m[1], 0 );
+	if ( ! $lei || 'publish' !== $lei->post_status ) {
+		return $pre;
+	}
+	global $wpdb;
+	$filho = $wpdb->get_var( $wpdb->prepare(
+		"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'lei_seca' AND post_status = 'publish' AND post_parent = %d AND post_name LIKE %s ORDER BY menu_order LIMIT 1",
+		$lei->ID,
+		$wpdb->esc_like( $m[2] ) . '%'
+	) );
+	return $filho ? get_permalink( (int) $filho ) : get_permalink( $lei );
+} );
 add_filter( 'rank_math/frontend/canonical', function ( $c ) {
 	return tpl_eh_embed() ? get_permalink( get_queried_object_id() ) : $c;
 } );
@@ -1192,6 +1221,24 @@ function tpl_card_artigo( $a, $lei, $lei_id ) {
  * sumário lateral e busca (mesmo componente do caderno, .tpc-sumario) e um card por artigo. O artigo comentado tem
  * página própria, como o tema "solo" do caderno, e o card leva a ela.
  */
+/*
+ * 31/12/2026 (Jonatan: "E a lei comentada completa?"): na lei curta (página única), o comentário inteiro só era
+ * alcançável pelo link "Ver a norma comentada inteira" dentro de um artigo (?a=art-N). Agora a página da norma abre
+ * com o atalho para /lei-seca/<lei>/comentada/. Código e lei longa (uma página por artigo) não têm essa página.
+ */
+function tpl_ponte_comentada( $id, $d ) {
+	if ( tpl_eh_embed() || ! tpl_eh_unica( $d ) ) {
+		return '';
+	}
+	$com = tpl_post_por( 'comentada', $id );
+	if ( ! $com || 'publish' !== $com->post_status ) {
+		return '';
+	}
+	$n = count( (array) ( tpl_dados( $com->ID )['artigos'] ?? array() ) );
+	return '<p class="tpn-ponte tpl-ponte-com"><a href="' . esc_url( get_permalink( $com ) ) . '"><strong>Ler a lei comentada inteira</strong>'
+		. ( $n ? ': ' . esc_html( tpl_n( $n, 'artigo comentado', 'artigos comentados' ) ) . ' numa página só, com sumário' : '' )
+		. ' <span aria-hidden="true">→</span></a></p>';
+}
 function tpl_pagina_lei( $id ) {
 	$d   = tpl_dados( $id );
 	$tx  = tpl_texto( $d['slug'] ?? get_post_field( 'post_name', $id ) );
@@ -1201,6 +1248,7 @@ function tpl_pagina_lei( $id ) {
 	$h  .= tpl_eh_embed() ? '' : tpl_troca_lei( $id );
 	$h  .= tpi_byline( array( array( 'atualizado em', (string) ( $tx['gerado_em'] ?? get_the_modified_date( 'Y-m-d', $id ) ) ) ) );
 	$h  .= '<p class="tpc-lede">' . esc_html( tpl_descricao_lei( $d, $tx ) ) . '</p>';
+	$h  .= tpl_ponte_comentada( $id, $d );
 	if ( $tot ) {
 		$h .= '<div class="tpl-stats">';
 		foreach ( array( array( 'artigos', 'artigos em vigor' ), array( 'questoes', 'questões no app' ), array( 'com_julgado', 'artigos com jurisprudência' ), array( 'comentados', 'artigos comentados' ) ) as $k ) {
@@ -1714,7 +1762,7 @@ add_shortcode( 'tp_lei_seca', function () {
 		. '<script type="application/json" data-tpv-indice data-tpv-url="' . esc_url( tpl_busca_url() ) . '">[]</script>'
 		. '</section>'
 		. tpi_byline( array( array( 'atualizado em', (string) get_the_modified_date( 'Y-m-d', $leis ? $leis[0]->ID : 0 ) ) ) );
-	$h .= '<h2 class="tpv-secao">Leis comentadas</h2>'
+	$h .= '<h2 class="tpv-secao" id="leis-comentadas">Leis comentadas</h2>' // 31/12/2026: alvo do item "Leis comentadas" do menu
 		. '<p class="tpv-secao__texto">Cada lei está inteira numa página, com sumário e busca, na ordem do texto oficial. Os artigos comentados têm página própria, com o comentário, a jurisprudência e as pegadinhas, e os comentários entram em ordem, do art. 1º ao fim.</p>'
 		. '<ul class="tpv-grade">' . $cards . '</ul>';
 	// 0.68.3 (Jonatan, 10/12/2026): legislação no formato das edições dos informativos (número + data, por ano).
