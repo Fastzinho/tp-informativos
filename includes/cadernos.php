@@ -129,6 +129,7 @@ add_action( 'init', function () {
 		$ok = tpc_sincroniza( $f ) && $ok;
 	}
 	if ( $ok ) {
+		tpc_aposenta_cadernos();
 		update_option( 'tpc_sync_assinatura', $sig, true );
 	}
 	tpc_garante_hub();
@@ -266,6 +267,55 @@ function tpc_tema_mudou_de_caderno() {
 	}
 }
 add_action( 'template_redirect', 'tpc_tema_mudou_de_caderno', 5 ); // antes do palpite de 404 do WordPress (prioridade 10)
+
+/* 31/12/2026: caderno aposentado (JSON saiu do repositório) → destino do 301. A página da disciplina vira rascunho
+   na sincronização, só depois que todos os temas foram para outros cadernos (mesmo post, mesmo lido). O endereço
+   velho responde 301; a âncora #tema vai junto pelo navegador e o hub a leva ao lugar novo (tpc_ancoras_aposentados).
+   /cadernos/<aposentado>/<tema>/ continua no 301 de tpc_tema_mudou_de_caderno. Nunca reaproveite um slug daqui. */
+function tpc_aposentados() {
+	return array(
+		'legislacao-estadual-e-organica'  => 'cadernos/#legislacao-estadual',
+		'legislacao-tributaria-de-alagoas' => 'cadernos/legislacao-de-alagoas/',
+	);
+}
+function tpc_eh_estadual( $id ) {
+	$d = tpc_dados( $id );
+	return 'estadual' === ( $d['grupo_hub'] ?? '' );
+}
+function tpc_aposenta_cadernos() {
+	foreach ( array_keys( tpc_aposentados() ) as $slug ) {
+		$p = tpc_post_por( $slug, 0 );
+		if ( ! $p || 'publish' !== $p->post_status || tpc_temas( $p->ID ) ) {
+			continue;
+		}
+		wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'draft' ) );
+	}
+}
+function tpc_ancoras_aposentados() {
+	$h = '';
+	foreach ( array_keys( tpc_aposentados() ) as $slug ) {
+		$p = tpc_post_por( $slug, 0 );
+		if ( $p ) {
+			$h .= tpc_ancoras_antigas( $p->ID );
+		}
+	}
+	return $h;
+}
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) {
+		return;
+	}
+	$base = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( '' !== $base && 0 === strpos( $path, $base . '/' ) ) {
+		$path = substr( $path, strlen( $base ) + 1 );
+	}
+	$mapa = tpc_aposentados();
+	if ( preg_match( '#^cadernos/([^/]+)$#', $path, $m ) && isset( $mapa[ $m[1] ] ) ) {
+		wp_safe_redirect( home_url( '/' . $mapa[ $m[1] ] ), 301 );
+		exit;
+	}
+}, 5 );
 
 /* ---------------------------------------------------------------------------
  * 3. Endereços: tema sem página própria → âncora na página da disciplina (301)
@@ -1195,13 +1245,14 @@ function tpc_caderno_do_ramo( $ramo ) {
    pelo link do informativo, mas não entram na vitrine enquanto estão rasas. */
 add_shortcode( 'tp_cadernos', function () {
 	$discs = array_values( array_filter( get_posts( array( 'post_type' => 'caderno', 'post_parent' => 0, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) ), function ( $p ) {
-		return tpc_indexavel( $p->ID );
+		return tpc_indexavel( $p->ID ) || tpc_eh_estadual( $p->ID ); // 31/12/2026: caderno estadual raso aparece na faixa, fora do Google
 	} ) );
 	if ( ! $discs ) {
 		return '<p class="tpi-vazio">Os primeiros cadernos entram aqui em breve.</p>';
 	}
 	// 0.14.0: vitrine com busca de temas, cards com descrição e prévia dos temas, ponte para os guias e para o app.
 	$cards = '';
+	$cards_est = ''; // 31/12/2026: faixa "Legislação estadual" (um caderno por estado, "grupo_hub": "estadual")
 	$busca = array();
 	$total = 0;
 	$pos   = 0;
@@ -1224,7 +1275,7 @@ add_shortcode( 'tp_cadernos', function () {
 		}
 		$desc   = wp_strip_all_tags( (string) ( $d['descricao'] ?? '' ) );
 		// 26/12/2026: estrela de favorito (botão irmão do link, porque botão dentro de <a> é HTML inválido). Sem JS fica escondida.
-		$cards .= '<li class="tpv-card tpi-edicao" data-tpv-fav="' . esc_attr( $p->post_name ) . '" data-tpv-i="' . (int) $pos++ . '"' . ( $ids ? ' data-tpi-ids="' . esc_attr( implode( ',', $ids ) ) . '"' : '' ) . '>'
+		$card   = '<li class="tpv-card tpi-edicao" data-tpv-fav="' . esc_attr( $p->post_name ) . '" data-tpv-i="' . (int) $pos++ . '"' . ( $ids ? ' data-tpi-ids="' . esc_attr( implode( ',', $ids ) ) . '"' : '' ) . '>'
 			. '<button type="button" class="tpv-fav" aria-pressed="false" aria-label="' . esc_attr( 'Favoritar ' . $nome ) . '" title="Favoritar: aparece primeiro" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.8l2.8 5.7 6.3.9-4.55 4.43 1.07 6.27L12 17.13 6.38 20.1l1.07-6.27L2.9 9.4l6.3-.9z"/></svg></button>'
 			. '<a class="tpv-card__link" href="' . esc_url( get_permalink( $p ) ) . '">'
 			. '<span class="tpv-card__topo"><span class="tpv-card__selo">' . esc_html( sprintf( _n( '%d tema', '%d temas', count( $ids ) ), count( $ids ) ) ) . '</span>'
@@ -1236,6 +1287,11 @@ add_shortcode( 'tp_cadernos', function () {
 			}, $amostra ) ) . '</span>' : '' )
 			. '<span class="tpv-card__acao">Abrir caderno <span aria-hidden="true">→</span></span>'
 			. '</a></li>';
+		if ( tpc_eh_estadual( $p->ID ) ) {
+			$cards_est .= $card;
+		} else {
+			$cards .= $card;
+		}
 	}
 	$h  = '<div class="tpv alignwide">';
 	$h .= '<section class="tpv-hero" aria-label="Buscar nos cadernos">'
@@ -1258,6 +1314,12 @@ add_shortcode( 'tp_cadernos', function () {
 		. 'if(!u||!Array.isArray(f))return;var lis=[].slice.call(u.children);'
 		. 'lis.forEach(function(li){var b=li.querySelector(".tpv-fav");if(b)b.hidden=false;var on=f.indexOf(li.getAttribute("data-tpv-fav"))!==-1;li.classList.toggle("is-fav",on);if(b)b.setAttribute("aria-pressed",on?"true":"false")});'
 		. 'lis.filter(function(li){return li.classList.contains("is-fav")}).reverse().forEach(function(li){u.insertBefore(li,u.firstChild)});})();</script>';
+	if ( $cards_est ) {
+		$h .= '<h2 class="tpv-secao" id="legislacao-estadual">Legislação estadual</h2>'
+			. '<p class="tpv-secao__texto">Um caderno por estado, com a Constituição do Estado, os estatutos e as leis próprias que os editais estaduais cobram.</p>'
+			. '<ul class="tpv-grade">' . $cards_est . '</ul>';
+	}
+	$h .= tpc_ancoras_aposentados();
 	$h .= tpv_ponte_guias( array( 'como-estudar-lei-seca', 'como-estudar-jurisprudencia', 'como-estudar-por-questoes' ), 'Como usar os cadernos no seu estudo' );
 	$h .= tpv_cta( 'Transforme o caderno em plano de estudo', 'Escolha o seu concurso e o Tchau Pobreza monta o cronograma pelo edital, com questões e revisões agendadas.', 'Começar pelo meu edital' );
 	return $h . '</div>';

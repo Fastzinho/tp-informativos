@@ -11,6 +11,7 @@ Disciplina e tema (slug), ou a lista de pontos que outra frente mandou (questõe
 
 ## Passos
 1. Achar o tema pelo `tax` (nó da taxonomia) ou pelos `dispositivos`. Ponto de outro tema: corrija o `tax` da questão, não inche o tema errado.
+   Lei de um estado vai sempre no caderno `Legislação de <estado>`; lei nacional nunca vai para caderno estadual (`cadernos/LEIA-ME.md`, seção "Legislação estadual").
 2. Escrever no lugar certo do tema (resumo, esquema, figuras, lei, juris, detalhes, pegadinhas), sem repetir o que já está no card. Mudança de lei ou correção: registrar em `mudancas`.
 3. Julgado: origem conferida no acervo (`python3 ferramentas/juris_origem.py --acervo /mnt/project-files/juris cadernos/<caderno>.json`); sem origem achada, fica pendente, nunca chute.
 4. Lei: `python3 ferramentas/conferir_lei.py --acervo ../tchaupobreza/codigo-fonte/public/legal` (e `--carimbar … cadernos/<caderno>.json` quando conferido).
