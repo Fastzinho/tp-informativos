@@ -3,7 +3,8 @@
 #
 # Roda em TODO PR, para o auto-merge nunca ficar esperando um check que não existe. Recebe a lista de
 # arquivos mudados (um por linha, na entrada padrão) e só roda as checagens pesadas da área que o PR mexeu:
-#   sempre      php -l nos .php mudados, JSON válido nos .json mudados, aviso se o PR mexeu na versão
+#   sempre      php -l nos .php mudados, JSON válido nos .json mudados, aviso se o PR mexeu na versão,
+#               lido no topo e no fim de toda página de leitura (ferramentas/lido.py, docs/lido.md, desde 31/12/2026)
 #   cadernos    sobreposição entre temas, repetição dentro do tema (playbook, seções 11 e 12) e lei do artigo
 #               (norma_na_lei.py: bloco lei sem norma no ref trava; artigo solto em texto novo só avisa)
 #               e origem do julgado (juris_origem.py: julgado novo sem súmula/tema/processo só avisa)
@@ -58,6 +59,9 @@ for f in sys.argv[1:]:
 print("\n".join(ruins))
 sys.exit(1 if ruins else 0)' "${json_mudados[@]}"
 fi
+
+# Lido no começo e no fim (regra do Jonatan, 31/12/2026). Rápida: roda em todo PR.
+rodar "lido no topo e no fim" python3 -I ferramentas/lido.py
 
 # Versão: quem carimba é o deploy (.github/workflows/deploy.yml). PR que sobe a versão gera conflito com os outros.
 if mexeu '^tp-informativos\.php$' && [ -n "${BASE:-}" ] && git rev-parse -q --verify "$BASE" >/dev/null; then

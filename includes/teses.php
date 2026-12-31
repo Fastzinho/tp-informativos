@@ -570,9 +570,14 @@ function tpt_tese_html( $e, $t ) {
 	}
 	return $h . '</article>';
 }
+/* 31/12/2026 (Jonatan: "lido no começo e no fim", regra em docs/lido.md): caixa de lido do tema, o mesmo registro do site
+   (tp_records "informativo:<id do post>", tpi.js) no topo e no fim, sincronizadas. Chega vazia e o tpi.js monta. */
+function tpt_caixa_lido( $id, $fim = false ) {
+	return '<div class="tpi-lido' . ( $fim ? '' : ' tpi-lido--topo' ) . '" data-tpi-id="' . esc_attr( $id ) . '" data-tpi-tipo="teses" data-tpi-titulo="' . esc_attr( 'Jurisprudência em Teses: ' . (string) ( tpt_dados( $id )['tema'] ?? get_the_title( $id ) ) ) . '" data-tpi-url="' . esc_url( get_permalink( $id ) ) . '" data-tpi-montar hidden></div>';
+}
 function tpt_pagina( $id ) {
 	$d = tpt_dados( $id );
-	$h = '<div class="tpl-artigo tpt">';
+	$h = '<div class="tpl-artigo tpt">' . tpt_caixa_lido( $id );
 	if ( ! empty( $d['resumo'] ) ) {
 		$h .= '<p class="tpn-resumo"><strong>Em resumo:</strong> ' . esc_html( (string) $d['resumo'] )
 			. ( ! empty( $d['revisado_em'] ) ? ' <span class="tpn-resumo__data">(conferido em ' . esc_html( tpt_data_br( $d['revisado_em'] ) ) . ')</span>' : '' ) . '</p>';
@@ -623,6 +628,7 @@ function tpt_pagina( $id ) {
 	if ( ! empty( $d['revisado_em'] ) ) {
 		$h .= '<p class="tpl-revisado">Teses conferidas com a página oficial do STJ e com julgados posteriores em ' . esc_html( tpt_data_br( $d['revisado_em'] ) ) . '. O texto oficial de cada tese é do STJ; o comentário é do Tchau Pobreza.</p>';
 	}
+	$h .= tpt_caixa_lido( $id, true );
 	$h .= '<p class="tpn-volta"><a href="' . esc_url( tpt_url_hub() ) . '">Todos os temas do Jurisprudência em Teses</a> · <a href="' . esc_url( home_url( '/informativos/stj/' ) ) . '">Informativo STJ</a></p>';
 	if ( function_exists( 'tpv_cta' ) ) {
 		$h .= tpv_cta( 'Treine estas teses no app', 'No app, as teses do STJ viram questões com revisão no momento certo, junto com a lei seca e os informativos.', 'Abrir o app' );
@@ -678,6 +684,12 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'tp-lei-seca', TPI_URL . 'assets/tpl.css', array( 'tp-informativos' ), TPI_VERSION );
 	wp_enqueue_style( 'tp-cadernos', TPI_URL . 'assets/tpc.css', array(), TPI_VERSION ); // gaveta dos links de artigo e julgado
 	wp_enqueue_style( 'tp-teses', TPI_URL . 'assets/tpt.css', array( 'tp-lei-seca' ), TPI_VERSION );
+	// 31/12/2026: tpi.js para o "Marcar como lido" do tema (topo e fim). O hub não tem lido.
+	if ( ! tpt_eh_hub( get_queried_object_id() ) ) {
+		$cfg = tpi_supabase();
+		wp_enqueue_script( 'tp-informativos', TPI_URL . 'assets/tpi.js', array(), TPI_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_localize_script( 'tp-informativos', 'TPI', array( 'url' => untrailingslashit( $cfg['url'] ), 'key' => $cfg['key'], 'appUrl' => $cfg['appUrl'], 'google' => $cfg['google'] ?? '', 'signup' => ! empty( $cfg['signup'] ), 'rest' => esc_url_raw( rest_url() ) ) );
+	}
 	if ( function_exists( 'tpv_assets' ) ) {
 		tpv_assets();
 	}
