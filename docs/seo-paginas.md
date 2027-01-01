@@ -28,6 +28,7 @@ Regras para quem cria ou muda página indexável (lei seca comentada, leis novas
 13. Data de atualização verdadeira: `revisado_em` e "atualizado em" só mudam com mudança real de conteúdo.
 14. Robôs de IA liberados no robots.txt e no CDN; páginas públicas em HTML do servidor, sem depender de JS. O `llms.txt` existe, mas não é prioridade (nenhum buscador grande confirma que o usa).
 15. Bing: o IndexNow só envia URL do sitemap, 1 vez a cada 24 h, até 150 por dia (`includes/bing.php`). O ChatGPT não depende do índice do Bing.
+15a. Sitemap sem página vazia: tipo com página `noindex` precisa estar registrado em `includes/sitemap-sem-vazios.php` (filtro `tpi_sitemap_indexavel`), senão o Rank Math pagina pelo total de posts e as últimas páginas do sitemap dão 404 (lei seca 29/12/2026, cadernos 01/01/2027).
 
 ## O que não fazer
 16. Nada de rotina semanal de IA para SEO: script sem IA ou decisão pontual. Nada de link pago, troca de links ou texto de enchimento para indexar.
