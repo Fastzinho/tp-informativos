@@ -22,7 +22,7 @@
  *
  * Indexação: só com pelo menos tpcon_min_index() dos tópicos com questões no app (antes, noindex,follow e fora do
  * sitemap), contra página rasa (política de scaled content).
- * Vocabulário: "questões", nunca "Certo/Errado". "Gratuito" liberado nas páginas de concurso (Jonatan 27/11: site gratuito permanente).
+ * Vocabulário: "questões", nunca "Certo/Errado". Nada de "o plano é gratuito": desde 01/01/2027 há plano pago, e a chamada é "experimente gratuitamente" (Jonatan).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -1073,8 +1073,8 @@ function tpcon_pagina( $id ) {
 	$final = tpcon_sem_app( $c ) && empty( $c['plano'] )
 		? 'O app ainda não tem um plano com este edital. Enquanto isso, escolha o concurso mais parecido: ele monta o cronograma pelo peso de cada disciplina, traz a lei seca e marca as revisões do dia.'
 		: ( 'medicina' === tpcon_area( $c )
-		? 'O plano de ' . esc_html( $c['sigla'] ) . ' é gratuito: monta o cronograma pelo peso de cada área, guarda o que você já estudou e marca as revisões do dia. Traz também questões da prova oficial do Inep com comentário, ligadas ao Caderno de Medicina.'
-		: 'O plano de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ' é gratuito: já monta o cronograma pelo peso de cada disciplina, traz a lei seca de cada tópico e marca as revisões do dia.' );
+		? 'Experimente gratuitamente o plano de ' . esc_html( $c['sigla'] ) . ': ele monta o cronograma pelo peso de cada área, guarda o que você já estudou e marca as revisões do dia. Traz também questões da prova oficial do Inep com comentário, ligadas ao Caderno de Medicina.'
+		: 'Experimente gratuitamente o plano de ' . esc_html( $c['sigla'] . ' ' . $c['cargo'] ) . ': ele já monta o cronograma pelo peso de cada disciplina, traz a lei seca de cada tópico e marca as revisões do dia.' );
 	$h .= '<section class="tpcon-final"><div><h2>Estude por este edital no app</h2><p>' . $final . '</p></div><a class="tpcon-btn" data-tpcon-cta="final" href="' . esc_url( tpcon_link_app( $c, 'final' ) ) . '">' . ( empty( $c['plano'] ) ? 'Escolher no app' : 'Começar o plano' ) . '</a></section>';
 	$gerado = ! empty( $plano['gerado'] ) ? tpi_data_br( substr( $plano['gerado'], 0, 10 ) ) : '';
 	$h .= '<footer class="tpcon-fontes"><p><b>Fonte:</b> ' . esc_html( $c['edital'] ) . ( ! empty( $c['retificacao'] ) ? '. ' . esc_html( $c['retificacao'] ) : '' ) . ( tpcon_lista_previsao( $c ) ? ' A lista de tópicos ainda é a da previsão feita antes do edital; confira o conteúdo programático no edital oficial. A divisão em tópicos é do Tchau Pobreza.</p>' : ( tpcon_referencia( $c ) ? ' Conteúdo programático montado a partir do ' . esc_html( tpcon_referencia( $c ) ) . ' e das leis do estado; a divisão em tópicos é do Tchau Pobreza.</p>' : ' Conteúdo programático transcrito do edital oficial; a divisão em tópicos é do Tchau Pobreza.</p>' ) )
