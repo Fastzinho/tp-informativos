@@ -41,6 +41,7 @@ function tpi_rodape_grupos() {
 		),
 		'Para estudar'       => array(
 			array( '/como-estudar/cronograma-de-estudos-para-concurso/', 'Cronograma de estudos para concurso' ),
+			array( '/planos/', 'Planos e preços' ),
 			array( '/estudar/', 'Entrar no app' ),
 		),
 	);

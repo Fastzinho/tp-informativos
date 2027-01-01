@@ -55,6 +55,8 @@ function tpi_menu_itens() {
 		) ),
 		array( '/como-estudar/', 'Como estudar', 3 ),
 		array( '/estudo-inteligente/', 'Como funciona', 4 ),
+		// 01/01/2027 (Jonatan): plano pago no ar. Abaixo de 1200 px não cabe na barra sem tirar outro item: vai para o "Menu".
+		array( '/planos/', 'Planos', 4 ),
 	);
 }
 
@@ -66,7 +68,7 @@ function tpi_menu_html() {
 	foreach ( tpi_menu_itens() as $i ) {
 		list( $url, $rotulo, $prio ) = $i;
 		$subs   = isset( $i[3] ) ? $i[3] : array();
-		$secao  = '/estudo-inteligente/' === $url ? '' : ' data-secao="1"';
+		$secao  = in_array( $url, array( '/estudo-inteligente/', '/planos/' ), true ) ? '' : ' data-secao="1"';
 		if ( $subs ) {
 			// Seletor expansível (details/summary: abre por teclado e leitor de tela sem JS).
 			$lista = '';
@@ -137,8 +139,8 @@ function tpi_menu_css() {
 		. '.tp-nav-cta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}'
 		. '.tp-nav-cta:hover svg{transform:translateX(2px)}'
 		. '.tp-nav a:focus-visible,.tp-nav details summary:focus-visible{outline:3px solid #b9955b;outline-offset:3px}'
-		// Prioridade 4 (Como funciona) vai para o Menu.
-		. '@media (max-width:1099px){.tp-n4{display:none}.tp-m4{display:block}.tp-nav-mais{display:block}}'
+		// Prioridade 4 (Como funciona e Planos) vai para o Menu.
+		. '@media (max-width:1199px){.tp-n4{display:none}.tp-m4{display:block}.tp-nav-mais{display:block}}'
 		// Prioridade 3 (Lei seca, Como estudar).
 		. '@media (max-width:1023px){.tp-n3{display:none}.tp-m3{display:block}}'
 		// Celular: só Concursos, Menu e Estudar.
