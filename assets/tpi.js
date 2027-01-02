@@ -972,7 +972,7 @@
   /* Barra única de grifo: aparece ao selecionar texto de um artigo ou ao tocar num grifo. Visitante vê a barra e,
      ao escolher, recebe o convite para entrar (o grifo mora na conta, como no app). */
   var BAR = null, barEstado = null, COR_CH = 'tp-law:markColor';
-  function ultimaCor() { try { var c = Number(localStorage.getItem(COR_CH)); return c >= 0 && c < 3 ? c : 0; } catch (e) { return 0; } }
+  function ultimaCor() { try { var c = Number(localStorage.getItem(COR_CH)); return G.MARK_COLOR_CODES.indexOf(c) >= 0 ? c : 0; } catch (e) { return 0; } }
   function grosso() { return typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches; }
   function montaBarra() {
     BAR = document.createElement('div'); BAR.className = 'tpl-gbar'; BAR.setAttribute('role', 'toolbar'); BAR.hidden = true;
@@ -1033,7 +1033,8 @@
     barEstado = st;
     var cor = st.modo === 'mark' ? (st.hl ? st.hl.c : -1) : ultimaCor(), subOn = st.modo === 'mark' && !!st.ul;
     var h = '<span class="tpl-gbar__rot" aria-hidden="true">✎<em>Grifar</em></span>';
-    G.MARK_COLORS.forEach(function (n, c) {
+    G.MARK_COLOR_CODES.forEach(function (c) {
+      var n = G.MARK_COLOR_NAMES[c];
       var rot = (st.modo === 'sel' || !st.hl ? 'Grifar em ' : 'Trocar para ') + n.toLowerCase();
       h += '<button type="button" class="tpl-gbar__cor c' + c + (c === cor ? ' on' : '') + '" data-a="cor" data-c="' + c + '" aria-label="' + rot + '" title="' + rot + '"' + (st.modo === 'mark' ? ' aria-pressed="' + (c === cor) + '"' : '') + '><i aria-hidden="true"></i></button>';
     });
