@@ -480,38 +480,7 @@ add_filter( 'rank_math/sitemap/entry', function ( $url, $tipo, $obj ) {
 	}
 	return $url;
 }, 10, 3 );
-/*
- * 29/12/2026: o Rank Math calcula quantas páginas o sitemap da lei seca tem pelo total de posts publicados e só depois
- * tira os não indexáveis no filtro entry acima. Com ~2/3 dos posts fora do Google, as últimas páginas ficavam vazias
- * e davam 404 (lei_seca-sitemap12 e 13 no índice). Aqui os não indexáveis saem da própria consulta, na contagem e na
- * listagem, e o índice passa a ter só páginas com URL. O filtro entry continua como rede de segurança.
- * A lista é guardada por assinatura da sincronização (muda quando um JSON da lei seca muda) e por um dia.
- */
-function tpl_ids_fora_do_sitemap() {
-	$chave = 'tpl_sitemap_fora_' . md5( (string) get_option( 'tpl_sync_assinatura' ) . TPI_VERSION );
-	$ids   = get_transient( $chave );
-	if ( is_array( $ids ) ) {
-		return $ids;
-	}
-	$ids   = array();
-	$todos = get_posts( array( 'post_type' => 'lei_seca', 'post_status' => 'publish', 'posts_per_page' => -1, 'fields' => 'ids', 'no_found_rows' => true, 'suppress_filters' => true ) );
-	foreach ( $todos as $id ) {
-		if ( ! tpl_indexavel( $id ) ) {
-			$ids[] = (int) $id;
-		}
-	}
-	set_transient( $chave, $ids, DAY_IN_SECONDS );
-	return $ids;
-}
-function tpl_sitemap_where( $where, $tipo ) {
-	if ( 'lei_seca' !== ( is_array( $tipo ) ? reset( $tipo ) : $tipo ) ) {
-		return $where;
-	}
-	$ids = array_filter( array_map( 'intval', tpl_ids_fora_do_sitemap() ) );
-	return $ids ? $where . ' AND p.ID NOT IN (' . implode( ',', $ids ) . ')' : $where;
-}
-add_filter( 'rank_math/sitemap/post_count/where', 'tpl_sitemap_where', 10, 2 );
-add_filter( 'rank_math/sitemap/get_posts/where', 'tpl_sitemap_where', 10, 2 );
+/* 29/12/2026: os não indexáveis também saem da consulta do sitemap (páginas vazias davam 404): includes/sitemap-sem-vazios.php. */
 
 add_filter( 'rank_math/frontend/title', function ( $title ) {
 	if ( ! is_singular( 'lei_seca' ) ) {
@@ -1522,6 +1491,7 @@ function tpl_indice() {
 					'u' => tpl_url_com( get_permalink( $p ), $a['rotulo'] ),
 					't' => tpl_titulo_artigo( $a, $lei ),
 					'm' => $a['tema'] ?? '',
+					'w' => tpl_palavras_comentario( $a ), // palavras do comentário: tempo de leitura no Estudo inteligente (01/01/2027)
 				);
 			}
 			continue;
@@ -1536,6 +1506,7 @@ function tpl_indice() {
 			'u' => get_permalink( $p ),     // o app abre com ?tp_embed=1
 			't' => get_the_title( $p ),
 			'm' => $d['tema'] ?? '',
+			'w' => tpl_palavras_comentario( $d ), // palavras do comentário: o app soma o tempo de leitura na parte do IE (01/01/2027)
 		);
 	}
 	set_transient( 'tpl_indice', $items, DAY_IN_SECONDS );

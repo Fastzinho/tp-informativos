@@ -32,6 +32,7 @@ require_once __DIR__ . '/includes/links-artigos.php';
 require_once __DIR__ . '/includes/links-julgados.php';
 require_once __DIR__ . '/includes/links-normas.php';
 require_once __DIR__ . '/includes/concursos.php';
+require_once __DIR__ . '/includes/sitemap-sem-vazios.php';
 require_once __DIR__ . '/includes/como-estudar.php';
 require_once __DIR__ . '/includes/vitrine.php';
 require_once __DIR__ . '/includes/menu.php';
