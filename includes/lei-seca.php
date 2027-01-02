@@ -1491,6 +1491,7 @@ function tpl_indice() {
 					'u' => tpl_url_com( get_permalink( $p ), $a['rotulo'] ),
 					't' => tpl_titulo_artigo( $a, $lei ),
 					'm' => $a['tema'] ?? '',
+					'w' => tpl_palavras_comentario( $a ), // palavras do comentário: tempo de leitura no Estudo inteligente (01/01/2027)
 				);
 			}
 			continue;
@@ -1505,6 +1506,7 @@ function tpl_indice() {
 			'u' => get_permalink( $p ),     // o app abre com ?tp_embed=1
 			't' => get_the_title( $p ),
 			'm' => $d['tema'] ?? '',
+			'w' => tpl_palavras_comentario( $d ), // palavras do comentário: o app soma o tempo de leitura na parte do IE (01/01/2027)
 		);
 	}
 	set_transient( 'tpl_indice', $items, DAY_IN_SECONDS );
