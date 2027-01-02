@@ -12,9 +12,11 @@
   var MARK_COLORS = ['Amarelo', 'Verde', 'Azul'];
   /* Vermelho (28/12/2026, Jonatan: "Falta uma cor vermelha"): código 4, depois do sublinhado, igual ao app
      (codigo-fonte/src/lib/law-marks.ts). Etapa 1: aceitar e mostrar, para o site não apagar ao gravar o grifo
-     vermelho feito no app. O botão na barra só entra na etapa 2, junto com o MARK_RED_ON do app. */
+     vermelho feito no app. Etapa 2 (02/01/2027): botão na barra (MARK_COLOR_CODES). */
   var RED = 4, MAX_COLOR = 4;
   var MARK_COLOR_NAMES = { 0: 'Amarelo', 1: 'Verde', 2: 'Azul', 4: 'Vermelho' };
+  /* Etapa 2 (02/01/2027): o vermelho entra na barra, junto com o MARK_RED_ON do app. */
+  var MARK_COLOR_CODES = [0, 1, 2, RED];
   function isUnderline(m) { return m.c === UNDERLINE; }
   function layer(c) { return c === UNDERLINE ? 1 : 0; }
   function int(v, max) { return typeof v === 'number' && Math.floor(v) === v && v >= 0 && v <= max; }
@@ -160,7 +162,7 @@
   }
 
   var API = {
-    UNDERLINE: UNDERLINE, MAX_MARKS: MAX_MARKS, MAX_QUOTE: MAX_QUOTE, MARK_COLORS: MARK_COLORS, MARK_COLOR_NAMES: MARK_COLOR_NAMES, RED: RED, MAX_COLOR: MAX_COLOR, isUnderline: isUnderline,
+    UNDERLINE: UNDERLINE, MAX_MARKS: MAX_MARKS, MAX_QUOTE: MAX_QUOTE, MARK_COLORS: MARK_COLORS, MARK_COLOR_NAMES: MARK_COLOR_NAMES, MARK_COLOR_CODES: MARK_COLOR_CODES, RED: RED, MAX_COLOR: MAX_COLOR, isUnderline: isUnderline,
     sanitizeMarks: sanitizeMarks, anchor: anchor, addMarks: addMarks, removeMark: removeMark, recolorMark: recolorMark,
     copyMark: copyMark, newMarkId: newMarkId, pieces: pieces, trimRange: trimRange, rangesToMarks: rangesToMarks,
     splitNote: splitNote, quoteOf: quoteOf, findLine: findLine, placeNote: placeNote, replaceSeg: replaceSeg,
