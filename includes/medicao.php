@@ -34,6 +34,14 @@ add_action( 'init', function () {
 			return preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $v );
 		},
 	) );
+	// 02/01/2027 (Jonatan, thread das conversões do ChatGPT): a opção estava vazia em produção e o pixel e o aviso
+	// tinham sumido do site inteiro (o anúncio cai na home e o clique se perdia). Religa uma vez; depois, vale a opção.
+	if ( ! get_option( 'tpi_oaiq_religado_v1' ) ) {
+		update_option( 'tpi_oaiq_religado_v1', '1', true );
+		if ( '' === (string) get_option( 'tpi_oaiq_pixel', TPI_OAIQ_PADRAO ) ) {
+			update_option( 'tpi_oaiq_pixel', TPI_OAIQ_PADRAO, true );
+		}
+	}
 	register_setting( 'general', 'tpi_cookies_aviso', array(
 		'type'              => 'string',
 		'default'           => '',
